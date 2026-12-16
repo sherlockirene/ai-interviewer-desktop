@@ -8,7 +8,9 @@ export async function prepareAcceptanceScene(
   /** 中文：当前生产应用画布。 */ canvasElement: HTMLElement,
   /** 中文：矩阵登记的状态与准备操作。 */ scene: AcceptanceScene,
   /** 中文：通过正式设置生效的外观模式。 */ mode: 'light' | 'dark',
-  /** 当前 Full Application 的演示资料语言。 */ language: 'zh-CN' | 'en' = 'zh-CN'
+  /** 当前 Full Application 的演示资料语言。 */ language:
+    | 'zh-CN'
+    | 'en' = 'zh-CN'
 ) {
   const canvas = within(canvasElement);
   await waitFor(() =>
@@ -23,12 +25,29 @@ export async function prepareAcceptanceScene(
         expect(canvasElement.querySelector(target.selector)).not.toBeNull()
       );
   };
+  const openNotificationInbox = async () => {
+    await userEvent.click(
+      await canvas.findByRole('button', {
+        name: /打开通知|Open notifications/,
+      })
+    );
+    return canvas.findByRole('dialog', { name: /通知|Notifications/ });
+  };
   const preparation = scene.preparation;
   switch (preparation.kind) {
+    case 'local-model-notice': {
+      const notificationDialog = await openNotificationInbox();
+      await expect(
+        await within(notificationDialog).findByRole('button', {
+          name: /查看可选功能|View available features/,
+        })
+      ).toBeInTheDocument();
+      break;
+    }
     case 'local-model-picker': {
-      const notice = await canvas.findByTestId('notification-toast-item');
+      const notificationDialog = await openNotificationInbox();
       await userEvent.click(
-        within(notice).getByRole('button', {
+        await within(notificationDialog).findByRole('button', {
           name: /查看可选功能|View available features/,
         })
       );
@@ -71,7 +90,12 @@ export async function prepareAcceptanceScene(
       break;
     }
     case 'interview':
-      await prepareInterviewScene(canvasElement, scene.scenario, mode, language);
+      await prepareInterviewScene(
+        canvasElement,
+        scene.scenario,
+        mode,
+        language
+      );
       break;
     case 'settings': {
       const button = await canvas.findByTestId(

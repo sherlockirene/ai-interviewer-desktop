@@ -272,13 +272,7 @@ export const ACCEPTANCE_SCENES = {
     storyId: 'acceptance-settings--local-models-first-run',
     route: '/',
     scenario: 'local-models-first-run',
-    preparation: {
-      kind: 'ready',
-      target: {
-        kind: 'selector',
-        selector: '[data-testid="notification-toast-item"]',
-      },
-    },
+    preparation: { kind: 'local-model-notice' },
     checkpoint: '主界面保持可见；首次本地模型提示只出现在现有消息通知中心',
   },
   localModelsPicker: {

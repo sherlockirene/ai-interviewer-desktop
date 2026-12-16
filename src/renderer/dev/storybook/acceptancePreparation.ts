@@ -18,6 +18,10 @@ export type AcceptanceReadyTarget =
 /** 中文：能力矩阵唯一允许的准备操作类别，扩展类别必须同时扩展公共执行器。 */
 export type AcceptancePreparation =
   | {
+      /** 中文：打开持久通知收件箱并确认首次提示的正式操作可用。 */
+      kind: 'local-model-notice';
+    }
+  | {
       /** 中文：从首次提示通知进入正式本地模型选择器。 */
       kind: 'local-model-picker';
     }
