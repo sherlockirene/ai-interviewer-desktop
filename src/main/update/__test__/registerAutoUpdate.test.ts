@@ -41,6 +41,7 @@ type UpdaterMock = {
   autoDownload: boolean;
   forceDevUpdateConfig?: boolean;
   autoInstallOnAppQuit?: boolean;
+  setFeedURL: ReturnType<typeof vi.fn>;
   checkForUpdates: ReturnType<typeof vi.fn>;
   downloadUpdate: ReturnType<typeof vi.fn>;
   quitAndInstall: ReturnType<typeof vi.fn>;
@@ -55,6 +56,7 @@ const createUpdaterMock = (): UpdaterMock => {
   return {
     autoDownload: false,
     autoInstallOnAppQuit: true,
+    setFeedURL: vi.fn(),
     checkForUpdates: vi.fn().mockResolvedValue(undefined),
     downloadUpdate: vi.fn().mockResolvedValue(undefined),
     quitAndInstall: vi.fn(),
@@ -755,6 +757,109 @@ describe('registerAutoUpdate', () => {
       expect.stringContaining('ai-interviewer-v0.3.0-mac-x64.dmg'),
       expect.any(Function)
     );
+  });
+
+  it('selects the current architecture from the combined GitHub Mac feed', () => {
+    const manualDownloadDmg = vi.fn().mockResolvedValue(undefined);
+    const autoUpdate = registerAutoUpdate({
+      logger,
+      updater,
+      isDev: false,
+      isPackaged: true,
+      signingMode: 'ad-hoc',
+      runtimeArch: 'x64',
+      downloadDmg: manualDownloadDmg,
+      schedule,
+      broadcastState,
+      registerGetStateHandler,
+      registerInstallHandler,
+    });
+    updater.emit('update-available', {
+      version: '0.3.0',
+      files: [
+        { url: 'https://releases.example.com/mac-arm64.zip' },
+        { url: 'https://releases.example.com/ai-interviewer-v0.3.0-mac-x64.zip' },
+      ],
+    });
+
+    autoUpdate.installUpdate();
+
+    expect(manualDownloadDmg).toHaveBeenCalledWith(
+      'https://releases.example.com/ai-interviewer-v0.3.0-mac-x64.dmg',
+      expect.stringContaining('ai-interviewer-v0.3.0-mac-x64.dmg'),
+      expect.any(Function)
+    );
+  });
+
+  it('downloads the same Mac DMG from OSS if the GitHub asset is unavailable', async () => {
+    const manualDownloadDmg = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('github unavailable'))
+      .mockResolvedValueOnce(undefined);
+    const autoUpdate = registerAutoUpdate({
+      logger,
+      updater,
+      isDev: false,
+      isPackaged: true,
+      signingMode: 'ad-hoc',
+      updateFallbackBaseUrl: 'https://oss.example.com/releases/latest',
+      downloadDmg: manualDownloadDmg,
+      schedule,
+      broadcastState,
+      registerGetStateHandler,
+      registerInstallHandler,
+    });
+    const version = '0.3.0';
+
+    updater.emit('update-available', {
+      version,
+      files: [
+        {
+          url: `https://github.com/sherlockirene/ai-interviewer-desktop/releases/download/v${version}/ai-interviewer-v${version}-mac-${HOST_ARCH}.zip`,
+        },
+      ],
+    });
+    autoUpdate.installUpdate();
+    await vi.waitFor(() => expect(manualDownloadDmg).toHaveBeenCalledTimes(2));
+
+    expect(manualDownloadDmg.mock.calls[1][0]).toBe(
+      `https://oss.example.com/releases/v${version}/ai-interviewer-v${version}-mac-${HOST_ARCH}.dmg`
+    );
+    await vi.waitFor(() =>
+      expect(autoUpdate.getState().status).toBe('downloaded')
+    );
+  });
+
+  it('checks GitHub first and retries the update check from OSS', async () => {
+    const autoUpdate = registerAutoUpdate({
+      logger,
+      updater,
+      isDev: false,
+      isPackaged: true,
+      updateFallbackBaseUrl: 'https://oss.example.com/releases/latest',
+      schedule,
+      broadcastState,
+      registerGetStateHandler,
+      registerInstallHandler,
+    });
+    updater.checkForUpdates
+      .mockRejectedValueOnce(new Error('github unavailable'))
+      .mockResolvedValueOnce({ isUpdateAvailable: true });
+
+    schedule.mock.calls[0][0]();
+    await vi.waitFor(() => expect(updater.checkForUpdates).toHaveBeenCalledTimes(2));
+
+    expect(updater.setFeedURL).toHaveBeenNthCalledWith(1, {
+      provider: 'github',
+      owner: 'sherlockirene',
+      repo: 'ai-interviewer-desktop',
+      releaseType: 'release',
+    });
+    expect(updater.setFeedURL).toHaveBeenNthCalledWith(2, {
+      provider: 'generic',
+      url: `https://oss.example.com/releases/latest${HOST_ARCH === 'x64' ? '/x64' : ''}`,
+    });
+    expect(autoUpdate.getState().status).toBe('idle');
   });
 
   it('publishes downloaded state and caches version after manual DMG download succeeds', async () => {

@@ -221,34 +221,29 @@ Vitest · Storybook · Tailwind CSS · Pino
 
 ## 发布打包（macOS）
 
-- Ad-hoc（默认）打包：`pnpm run release`（或 `pnpm run release:mac:adhoc`）
-- Ad-hoc（发布）：`pnpm run release:mac:adhoc:publish`
-- Developer ID + Notarization（不发布）：`pnpm run release:mac:developerid`
-- Developer ID + Notarization（发布）：`pnpm run release:mac:publish`
-- OSS 上传：`pnpm release:upload-oss`
-- GitHub Release（推送 `v*` tag 后由 Actions 自动构建并发布）
-- 手动上传已校验的安装包：`pnpm release:upload-github`
+- 本地 Ad-hoc 构建测试：`pnpm package:prod:mac:adhoc`
+- 本地 Developer ID 构建测试：`pnpm run release:mac:developerid`
+- 本地更新冒烟：`pnpm smoke:update:local`
 
-应用使用 `SEE LICENSE IN EULA.md` 专有软件元数据。GitHub Release 与源码位于
-同一仓库；tag 工作流会在三平台构建成功后，仅上传经过发布清单和 SHA-256
-校验的 DMG、ZIP 和 Windows 安装器。OSS 同步可以单独执行，不是 GitHub
-Release 发布的前置步骤。
+生产包只由推送 `v*` tag 触发的 GitHub Actions 构建。三平台构建和 SHA-256
+校验通过后，Actions 在本仓库创建 GitHub Release，再把同一批包镜像到 OSS。
+GitHub Release 是生产包唯一真相源，OSS 仅作备用。手动 workflow_dispatch
+只生成短期测试工件，不创建 Release；本地发布与上传命令已禁用。
+
+客户端优先从 GitHub Release 检查和下载更新，仅在 GitHub 请求失败时回退 OSS。
+macOS 更新下载对应架构 DMG 后在 Finder 打开；Ad-hoc 签名需要用户手动安装。
+当前 CI 对 macOS 使用 Ad-hoc 签名，Windows 包未签名，尚无 Developer ID、公证
+或 Windows 代码签名证书。
+
+Actions 需在仓库 Secrets 中配置 `OSS_ACCESS_KEY_ID` 和
+`OSS_ACCESS_KEY_SECRET`。发布步骤与本地测试说明见
+[`docs/DESKTOP_RELEASE.md`](docs/DESKTOP_RELEASE.md)。
 
 当前 release 链会在 macOS 打包前自动构建 `SpeechSttHelper`，并把 helper 一并带入应用包。
 因此 macOS release 产物不再依赖外部手工注入 `MAC_SPEECH_STT_BINARY`。
 
-当前更新行为为“半自动下载”：
-
-- 应用发现并下载更新
-- 下载完成后显示 `Update`
-- 点击 `Update` 打开配置的下载页
-
-下载页地址优先级：
-
-- `ELECTRON_UPDATE_DOWNLOAD_URL`
-- `ELECTRON_UPDATE_BASE_URL`
-
-详细流程与检查清单见：`docs/product/release-macos.md`
+更新器的本地 generic feed 验收方式见
+[`docs/product/release-macos.md`](docs/product/release-macos.md)。
 
 更详细的技术与架构说明，请参见 `TECHNOLOGY.md` 与 `docs/ARCHITECTURE.md`。
 

@@ -18,9 +18,6 @@ export type ReadGit = (args: string[]) => string;
 
 const githubReleaseUploadScripts: Record<string, string> = {
   'release:upload-github': 'tsx scripts/release/uploadGithubRelease.ts all',
-  'release:upload-github:mac': 'tsx scripts/release/uploadGithubRelease.ts mac',
-  'release:upload-github:windows':
-    'tsx scripts/release/uploadGithubRelease.ts windows',
 };
 const releaseToolDocumentation = new Set([
   'README.md',
@@ -28,7 +25,7 @@ const releaseToolDocumentation = new Set([
   'docs/product/release-macos.md',
 ]);
 
-/** package.json may add only the GitHub release upload commands after a tag. */
+/** package.json may add only the all-platform GitHub uploader after a tag. */
 const isGithubReleaseScriptOnlyChange = (
   root: string,
   tag: string,
@@ -47,7 +44,7 @@ const isGithubReleaseScriptOnlyChange = (
 
   const withoutScripts = (packageJson: Record<string, unknown>) => {
     const result = { ...packageJson };
-    delete result.scripts;
+    result.scripts = undefined;
     return result;
   };
   if (

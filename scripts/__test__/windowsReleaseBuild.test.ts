@@ -62,7 +62,7 @@ describe('Windows production build configuration', () => {
     const module = await load();
     const sensitiveEnv = { ...env, WIN_CSC_KEY_PASSWORD: 'private-value', WINDOWS_TEST_API_BASE_URL: 'http://192.168.1.10:8787' };
     expect(JSON.stringify(module.resolveWindowsReleaseBuild(sensitiveEnv))).not.toMatch(/private-value|certificate\.pfx|192\.168/);
-    expect(module.createWindowsReleaseBuildEnvironment(sensitiveEnv)).toMatchObject({ BUILD_CHANNEL: 'windows-release', API_BASE_URL: env.API_BASE_URL, ELECTRON_UPDATE_BASE_URL: env.WINDOWS_UPDATE_BASE_URL });
+    expect(module.createWindowsReleaseBuildEnvironment(sensitiveEnv)).toMatchObject({ BUILD_CHANNEL: 'windows-release', API_BASE_URL: env.API_BASE_URL, ELECTRON_UPDATE_BASE_URL: env.WINDOWS_UPDATE_BASE_URL, ELECTRON_UPDATE_PROVIDER: 'github' });
   });
 
   it('rejects unsafe output directory overrides', async () => {

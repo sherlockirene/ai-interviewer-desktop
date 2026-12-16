@@ -200,6 +200,8 @@ jobs:
         if: matrix.platform == 'macos'
         env:
           API_BASE_URL: https://api.simpleloop.cn
+          ELECTRON_UPDATE_PROVIDER: github
+          ELECTRON_UPDATE_BASE_URL: https://interviewer-oss-releases.oss-cn-hangzhou.aliyuncs.com/releases/latest
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             pnpm release:mac:adhoc
@@ -309,11 +311,27 @@ jobs:
       - name: Install release tooling
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      - name: Validate OSS mirror credentials
+        env:
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+        run: |
+          test -n "$OSS_ACCESS_KEY_ID" || { echo "OSS_ACCESS_KEY_ID is required" >&2; exit 1; }
+          test -n "$OSS_ACCESS_KEY_SECRET" || { echo "OSS_ACCESS_KEY_SECRET is required" >&2; exit 1; }
+
       - name: Verify and publish all platform packages
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_RELEASE_REPOSITORY: ${{ github.repository }}
         run: pnpm release:upload-github
+
+      - name: Mirror the verified packages to OSS
+        env:
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+          OSS_BUCKET: interviewer-oss-releases
+          OSS_REGION: cn-hangzhou
+        run: pnpm release:upload-oss
 
   cleanup-manual-artifacts:
     name: Clean previous manual build artifacts

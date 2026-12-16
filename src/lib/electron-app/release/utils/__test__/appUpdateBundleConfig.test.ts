@@ -22,6 +22,7 @@ describe('embedAppUpdateBundleConfig', () => {
       appOutDir: '/tmp/mac-arm64',
       productFilename: '面试舱',
       packageName: 'ai-interviewer',
+      provider: 'generic',
       updateBaseUrl: 'http://127.0.0.1:5500',
       arch: 'arm64',
     });
@@ -47,6 +48,7 @@ describe('embedAppUpdateBundleConfig', () => {
       appOutDir: '/tmp/mac',
       productFilename: '面试舱',
       packageName: 'ai-interviewer',
+      provider: 'generic',
       updateBaseUrl: 'https://example.com/releases/latest',
       arch: 'x64',
     });
@@ -68,11 +70,35 @@ describe('embedAppUpdateBundleConfig', () => {
       appOutDir: '/tmp/mac-arm64',
       productFilename: '面试舱',
       packageName: 'ai-interviewer',
+      provider: 'generic',
       updateBaseUrl: '   ',
       arch: 'arm64',
     });
 
     expect(mkdirMock).not.toHaveBeenCalled();
     expect(writeFileMock).not.toHaveBeenCalled();
+  });
+
+  it('embeds the official GitHub Release provider without credentials', async () => {
+    await embedAppUpdateBundleConfig({
+      appOutDir: '/tmp/mac-arm64',
+      productFilename: '面试舱',
+      packageName: 'ai-interviewer',
+      provider: 'github',
+      arch: 'arm64',
+    });
+
+    expect(writeFileMock).toHaveBeenCalledWith(
+      '/tmp/mac-arm64/面试舱.app/Contents/Resources/app-update.yml',
+      [
+        'provider: github',
+        'owner: sherlockirene',
+        'repo: ai-interviewer-desktop',
+        'releaseType: release',
+        'updaterCacheDirName: ai-interviewer-arm64-updater',
+        '',
+      ].join('\n'),
+      'utf8'
+    );
   });
 });

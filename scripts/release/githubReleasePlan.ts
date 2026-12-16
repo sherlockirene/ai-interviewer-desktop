@@ -1,11 +1,12 @@
 // 仅将通过发布清单校验的安装包放入公开 GitHub Release。
 import { join } from 'node:path';
+import { writeCombinedMacUpdateFeed } from './macUpdateFeed';
 import type { ReleaseManifest } from './releaseArtifactManifest';
+import { PRODUCTION_RELEASE_REPOSITORY } from './releaseContext';
 import type { ReleaseIdentity } from './releaseIdentity';
 import { type UploadTarget, prepareReleaseUpload } from './releaseUploadPlan';
 
-export const DEFAULT_GITHUB_RELEASE_REPOSITORY =
-  'sherlockirene/ai-interviewer-desktop';
+export const DEFAULT_GITHUB_RELEASE_REPOSITORY = PRODUCTION_RELEASE_REPOSITORY;
 export const DEFAULT_GITHUB_RELEASE_OSS_BASE_URL =
   'https://interviewer-oss-releases.oss-cn-hangzhou.aliyuncs.com';
 
@@ -106,10 +107,17 @@ export const prepareGitHubReleaseUpload = async (
       name => name.endsWith('.dmg') || name.endsWith('.zip')
     )
   );
+  if (sourcePlan.mac.length > 0) {
+    assets.push(
+      await writeCombinedMacUpdateFeed(root, identity, sourcePlan.mac)
+    );
+  }
   if (sourcePlan.windows)
     assets.push(
-      ...assetsFromManifest(root, sourcePlan.windows.manifest, name =>
-        name.endsWith('-setup.exe')
+      ...assetsFromManifest(
+        root,
+        sourcePlan.windows.manifest,
+        name => name.endsWith('-setup.exe') || name === 'latest.yml'
       )
     );
   assets.sort((left, right) => left.name.localeCompare(right.name));
@@ -122,6 +130,22 @@ export const prepareGitHubReleaseUpload = async (
     assets,
     missing: sourcePlan.missing,
   };
+};
+
+/** Requires a full update-capable release for the production all-platform path. */
+export const assertCompleteGitHubReleasePlan = (
+  plan: GitHubReleasePlan
+): void => {
+  const requiredFeeds = ['latest-mac.yml', 'latest.yml'];
+  if (
+    plan.missing.length > 0 ||
+    !plan.assets.some(asset => asset.name.includes('-mac-arm64.dmg')) ||
+    !plan.assets.some(asset => asset.name.includes('-mac-x64.dmg')) ||
+    !plan.assets.some(asset => asset.name.endsWith('-setup.exe')) ||
+    requiredFeeds.some(name => !plan.assets.some(asset => asset.name === name))
+  ) {
+    throw new Error('github_release_artifacts_incomplete');
+  }
 };
 
 const verifiedRemoteAssets = (

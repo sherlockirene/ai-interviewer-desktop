@@ -83,7 +83,12 @@ const ABOUT_DATA = {
     await writeFile(resolve(feedDir, 'latest-mac.yml'), 'version: 0.0.2\n');
 
     const removedPaths: string[] = [];
-    const commandCalls: Array<{ command: string; args: string[] }> = [];
+    const commandCalls: Array<{
+      command: string;
+      args: string[];
+      provider?: string;
+      updateBaseUrl?: string;
+    }> = [];
 
     const artifactSetupByVersion: Record<string, () => Promise<void>> = {
       '0.0.1': async () => {
@@ -124,8 +129,13 @@ const ABOUT_DATA = {
       removeDirectory: async path => {
         removedPaths.push(path);
       },
-      runCommand: async (command, args) => {
-        commandCalls.push({ command, args });
+      runCommand: async (command, args, options) => {
+        commandCalls.push({
+          command,
+          args,
+          provider: options.env.ELECTRON_UPDATE_PROVIDER,
+          updateBaseUrl: options.env.ELECTRON_UPDATE_BASE_URL,
+        });
         if (
           command === 'pnpm' &&
           args[0] === 'run' &&
@@ -150,5 +160,14 @@ const ABOUT_DATA = {
           args[1] === 'package:prod:mac:adhoc:artifacts'
       )
     ).toHaveLength(2);
+    expect(
+      commandCalls
+        .filter(({ args }) => args[1] === 'package:prod:mac:adhoc:app')
+        .every(
+          call =>
+            call.provider === 'generic' &&
+            call.updateBaseUrl === 'http://127.0.0.1:5500'
+        )
+    ).toBe(true);
   });
 });

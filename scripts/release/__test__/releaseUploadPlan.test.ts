@@ -66,6 +66,16 @@ describe('release upload plan', () => {
     expect(putText).not.toHaveBeenCalled();
     expect(publishMac).not.toHaveBeenCalled();
   });
+  it('refuses an incomplete all-platform OSS mirror plan', async () => {
+    const { prepareReleaseUpload, assertCompleteReleaseUploadPlan } =
+      await load();
+    await windowsFixture();
+    const plan = await prepareReleaseUpload(root, identity, 'all', base);
+
+    expect(() => assertCompleteReleaseUploadPlan(plan)).toThrow(
+      'release_artifacts_incomplete'
+    );
+  });
   it('rewrites the Windows feed paths but preserves the real SHA512 and version', async () => {
     const { prepareReleaseUpload } = await load();
     await windowsFixture();

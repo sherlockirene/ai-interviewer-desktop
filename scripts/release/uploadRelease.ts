@@ -1,6 +1,7 @@
 // OSS 发布入口：先检查当前目标对象，冲突时不写 feed；凭据仅在上传主机读取。
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { assertGitHubTagReleaseContext } from './releaseContext';
 import { resolveReleaseIdentity } from './releaseIdentity';
 import {
   loadReleaseEnvironment,
@@ -9,6 +10,7 @@ import {
 } from './releaseRuntime';
 import {
   type UploadTarget,
+  assertCompleteReleaseUploadPlan,
   executeReleaseUpload,
   prepareReleaseUpload,
 } from './releaseUploadPlan';
@@ -45,6 +47,11 @@ const main = async () => {
   const root = process.cwd();
   loadReleaseEnvironment(root);
   const identity = resolveReleaseIdentity(root);
+  assertGitHubTagReleaseContext(
+    identity.tag,
+    process.env.GITHUB_REPOSITORY ?? ''
+  );
+  if (target !== 'all') throw new Error('release_all_platforms_required');
   const bucket = process.env.OSS_BUCKET ?? 'interviewer-oss-releases';
   const region = process.env.OSS_REGION ?? 'cn-hangzhou';
   const base = `https://${bucket}.oss-${region}.aliyuncs.com`;
@@ -54,6 +61,7 @@ const main = async () => {
     target as UploadTarget,
     base
   );
+  assertCompleteReleaseUploadPlan(plan);
   for (const item of plan.missing)
     process.stdout.write(`未找到当前版本的 ${item} 产物，已跳过。\n`);
   if (!plan.mac.length && !plan.windows) {

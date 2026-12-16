@@ -9,10 +9,12 @@ import {
   DEFAULT_GITHUB_RELEASE_REPOSITORY,
   type GitHubReleasePlan,
   type GitHubReleasePorts,
+  assertCompleteGitHubReleasePlan,
   assertProprietaryReleaseLicense,
   executeGitHubReleaseUpload,
   prepareGitHubReleaseUpload,
 } from './githubReleasePlan';
+import { assertGitHubTagReleaseContext } from './releaseContext';
 import { resolveReleaseIdentity } from './releaseIdentity';
 import { loadReleaseEnvironment } from './releaseRuntime';
 import type { UploadTarget } from './releaseUploadPlan';
@@ -86,6 +88,8 @@ const main = async (): Promise<void> => {
   const identity = resolveReleaseIdentity(root);
   const repository =
     process.env.GITHUB_RELEASE_REPOSITORY ?? DEFAULT_GITHUB_RELEASE_REPOSITORY;
+  assertGitHubTagReleaseContext(identity.tag, repository);
+  if (target !== 'all') throw new Error('release_all_platforms_required');
   const bucket = process.env.OSS_BUCKET ?? 'interviewer-oss-releases';
   const region = process.env.OSS_REGION ?? 'cn-hangzhou';
   const ossBaseUrl =
@@ -99,6 +103,7 @@ const main = async (): Promise<void> => {
     repository,
     ossBaseUrl
   );
+  assertCompleteGitHubReleasePlan(plan);
 
   for (const platform of plan.missing)
     process.stdout.write(`未找到当前版本的 ${platform} 产物，已跳过。\n`);

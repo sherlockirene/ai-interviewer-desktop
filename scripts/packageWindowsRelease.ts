@@ -103,8 +103,10 @@ const main = async () => {
   );
   if (
     JSON.stringify(bundledMetadata) !== JSON.stringify(metadata) ||
-    update.provider !== 'generic' ||
-    update.url?.replace(/\/+$/, '') !== metadata.updateBaseUrl
+    update.provider !== 'github' ||
+    update.owner !== 'sherlockirene' ||
+    update.repo !== 'ai-interviewer-desktop' ||
+    update.releaseType !== 'release'
   )
     throw new Error('windows_release_bundle_config_mismatch');
   await pnpm([...builder, '--win', 'nsis', '--prepackaged', unpacked]);

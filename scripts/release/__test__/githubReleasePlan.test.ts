@@ -1,10 +1,10 @@
 // 仅上传通过发布清单校验的公开安装包，并将 Release 发布做成幂等操作。
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { stringify } from 'yaml';
+import { parse, stringify } from 'yaml';
 import {
   windowsReleaseFiles,
   writeReleaseManifest,
@@ -103,6 +103,7 @@ const load = async () => {
   const module = await import('../githubReleasePlan').catch(() => null);
   expect(module?.prepareGitHubReleaseUpload).toBeTypeOf('function');
   expect(module?.executeGitHubReleaseUpload).toBeTypeOf('function');
+  expect(module?.assertCompleteGitHubReleasePlan).toBeTypeOf('function');
   expect(module?.assertProprietaryReleaseLicense).toBeTypeOf('function');
   if (!module) throw new Error('github_release_plan_missing');
   return module;
@@ -133,10 +134,53 @@ describe('GitHub release upload plan', () => {
       'ai-interviewer-v0.2.9-mac-arm64.dmg',
       'ai-interviewer-v0.2.9-mac-arm64.zip',
       windowsExe,
+      'latest-mac.yml',
+      'latest.yml',
     ]);
     expect(plan.assets.every(asset => asset.sha256.length === 64)).toBe(true);
     expect(plan.missing).toEqual(['Mac x64']);
     expect(plan.notes).not.toContain('此仓库仅分发安装包');
+  });
+
+  it('includes combined Mac and Windows updater feeds for all architectures', async () => {
+    const { prepareGitHubReleaseUpload } = await load();
+    await writeMacFixture('arm64');
+    await writeMacFixture('x64');
+    await writeWindowsFixture();
+
+    const plan = await prepareGitHubReleaseUpload(
+      root,
+      identity,
+      'all',
+      targetRepo
+    );
+
+    const names = plan.assets.map(asset => asset.name);
+    expect(names).toContain('latest-mac.yml');
+    expect(names).toContain('latest.yml');
+    const macFeedAsset = plan.assets.find(asset => asset.name === 'latest-mac.yml');
+    const macFeed = parse(await readFile(macFeedAsset!.path, 'utf8'));
+    expect(macFeed.version).toBe(identity.version);
+    expect(macFeed.files.map((file: { url: string }) => file.url)).toEqual([
+      'ai-interviewer-v0.2.9-mac-arm64.zip',
+      'ai-interviewer-v0.2.9-mac-x64.zip',
+    ]);
+  });
+
+  it('refuses to publish when any platform package is missing', async () => {
+    const { prepareGitHubReleaseUpload, assertCompleteGitHubReleasePlan } =
+      await load();
+    await writeMacFixture('arm64');
+    const plan = await prepareGitHubReleaseUpload(
+      root,
+      identity,
+      'all',
+      targetRepo
+    );
+
+    expect(() => assertCompleteGitHubReleasePlan(plan)).toThrow(
+      'github_release_artifacts_incomplete'
+    );
   });
 
   it('reports an empty plan without inventing artifacts', async () => {
@@ -188,6 +232,7 @@ describe('GitHub release upload plan', () => {
     expect(plan.assets.map(asset => asset.name)).toEqual([
       'ai-interviewer-v0.2.9-mac-arm64.dmg',
       'ai-interviewer-v0.2.9-mac-arm64.zip',
+      'latest-mac.yml',
     ]);
   });
 
@@ -260,7 +305,7 @@ describe('GitHub release upload plan', () => {
 
     expect(events[0]).toBe('create');
     expect(events.at(-1)).toBe('publish');
-    expect(events.filter(event => event.startsWith('upload:'))).toHaveLength(2);
+    expect(events.filter(event => event.startsWith('upload:'))).toHaveLength(3);
   });
 
   it('does not overwrite a published asset with a different digest', async () => {

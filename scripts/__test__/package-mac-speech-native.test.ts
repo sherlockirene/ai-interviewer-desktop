@@ -11,12 +11,17 @@ describe('macOS Speech native packaging', () => {
   it.each([
     'package:prod:mac:adhoc',
     'package:prod:mac:developerid',
-    'release:mac:adhoc:publish',
   ])('uses the shared native build in %s', scriptName => {
     expect(packageJson.scripts[scriptName]).toContain('auto-native-electron');
     expect(packageJson.scripts[scriptName]).not.toContain(
       'build:stt-helper:macos'
     );
+  });
+
+  it('removes local release publisher commands', () => {
+    expect(packageJson.scripts['release:mac:adhoc:publish']).toBeUndefined();
+    expect(packageJson.scripts['release:mac:publish']).toBeUndefined();
+    expect(packageJson.scripts['release:publish']).toBeUndefined();
   });
 
   it('does not expose legacy helper commands or environment variables', () => {

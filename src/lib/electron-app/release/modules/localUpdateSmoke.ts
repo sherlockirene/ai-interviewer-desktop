@@ -1,8 +1,8 @@
-// Local dual-version smoke helpers and runner for generic update feeds.
-import { readFile, writeFile, access, rm } from 'node:fs/promises';
-import { constants } from 'node:fs';
-import { resolve, join } from 'node:path';
 import { spawn } from 'node:child_process';
+import { constants } from 'node:fs';
+// Local dual-version smoke helpers and runner for generic update feeds.
+import { access, readFile, rm, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const PACKAGE_VERSION_PATTERN = /"version"\s*:\s*"([^"]+)"/;
@@ -17,11 +17,7 @@ export const decrementPatchVersion = (version: string): string => {
   const major = Number.parseInt(majorRaw, 10);
   const minor = Number.parseInt(minorRaw, 10);
   const patch = Number.parseInt(patchRaw, 10);
-  if (
-    Number.isNaN(major) ||
-    Number.isNaN(minor) ||
-    Number.isNaN(patch)
-  ) {
+  if (Number.isNaN(major) || Number.isNaN(minor) || Number.isNaN(patch)) {
     throw new Error(`invalid semver: ${version}`);
   }
   if (patch <= 0) {
@@ -52,10 +48,7 @@ export const replacePackageVersion = (
   if (!PACKAGE_VERSION_PATTERN.test(content)) {
     throw new Error('unable to replace package.json version');
   }
-  return content.replace(
-    PACKAGE_VERSION_PATTERN,
-    `"version": "${version}"`
-  );
+  return content.replace(PACKAGE_VERSION_PATTERN, `"version": "${version}"`);
 };
 
 export const replaceAboutVersion = (
@@ -133,7 +126,10 @@ const verifyBuildArtifacts = async (input: {
       `app-update.yml does not contain expected update url for ${input.version}`
     );
   }
-  const latestMacPath = resolve(input.cwd, `dist/v${input.version}/latest-mac.yml`);
+  const latestMacPath = resolve(
+    input.cwd,
+    `dist/v${input.version}/latest-mac.yml`
+  );
   await access(latestMacPath, constants.R_OK);
   const latestFeedPath = join(input.feedDir, 'latest-mac.yml');
   await access(latestFeedPath, constants.R_OK);
@@ -145,26 +141,27 @@ const verifyBuildArtifacts = async (input: {
   }
 };
 
-const defaultRunCommand: NonNullable<RunLocalUpdateSmokeInput['runCommand']> =
-  async (command, args, options) => {
-    await new Promise<void>((resolveRun, rejectRun) => {
-      const child = spawn(command, args, {
-        cwd: options.cwd,
-        env: options.env,
-        stdio: 'inherit',
-      });
-      child.on('exit', code => {
-        if (code === 0) {
-          resolveRun();
-          return;
-        }
-        rejectRun(
-          new Error(`${command} ${args.join(' ')} failed with exit code ${code}`)
-        );
-      });
-      child.on('error', rejectRun);
+const defaultRunCommand: NonNullable<
+  RunLocalUpdateSmokeInput['runCommand']
+> = async (command, args, options) => {
+  await new Promise<void>((resolveRun, rejectRun) => {
+    const child = spawn(command, args, {
+      cwd: options.cwd,
+      env: options.env,
+      stdio: 'inherit',
     });
-  };
+    child.on('exit', code => {
+      if (code === 0) {
+        resolveRun();
+        return;
+      }
+      rejectRun(
+        new Error(`${command} ${args.join(' ')} failed with exit code ${code}`)
+      );
+    });
+    child.on('error', rejectRun);
+  });
+};
 
 const defaultRemoveDirectory: NonNullable<
   RunLocalUpdateSmokeInput['removeDirectory']
@@ -179,15 +176,17 @@ export const runLocalUpdateSmoke = async (
   input: RunLocalUpdateSmokeInput = {}
 ) => {
   const cwd = resolve(input.cwd ?? process.cwd());
-  const packageJsonPath = resolve(input.packageJsonPath ?? join(cwd, 'package.json'));
+  const packageJsonPath = resolve(
+    input.packageJsonPath ?? join(cwd, 'package.json')
+  );
   const aboutScreenPath = resolve(
     input.aboutScreenPath ??
       join(cwd, 'src/renderer/features/about/ui/AboutScreen.tsx')
   );
-  const feedDir = input.feedDir?.trim() ?? process.env.ELECTRON_UPDATE_FEED_DIR?.trim();
+  const feedDir =
+    input.feedDir?.trim() ?? process.env.ELECTRON_UPDATE_FEED_DIR?.trim();
   const updateBaseUrl =
-    input.updateBaseUrl?.trim() ??
-    process.env.ELECTRON_UPDATE_BASE_URL?.trim();
+    input.updateBaseUrl?.trim() ?? process.env.ELECTRON_UPDATE_BASE_URL?.trim();
   if (!feedDir) {
     throw new Error('missing ELECTRON_UPDATE_FEED_DIR');
   }
@@ -198,6 +197,11 @@ export const runLocalUpdateSmoke = async (
   const log = input.log ?? (message => process.stdout.write(`${message}\n`));
   const runCommand = input.runCommand ?? defaultRunCommand;
   const removeDirectory = input.removeDirectory ?? defaultRemoveDirectory;
+  const localUpdateEnvironment = {
+    ...process.env,
+    ELECTRON_UPDATE_PROVIDER: 'generic',
+    ELECTRON_UPDATE_BASE_URL: updateBaseUrl,
+  };
   const originalPackageJsonContent = await readFile(packageJsonPath, 'utf8');
   const originalAboutScreenContent = await readFile(aboutScreenPath, 'utf8');
   const plan = planLocalUpdateSmokeVersions({
@@ -206,66 +210,38 @@ export const runLocalUpdateSmoke = async (
   });
 
   log('[smoke] shared prep');
-  await runCommand(
-    'pnpm',
-    ['run', 'sync:vad-assets'],
-    {
-      cwd,
-      env: process.env,
-    }
-  );
-  await runCommand(
-    'pnpm',
-    ['run', 'auto-native-electron'],
-    {
-      cwd,
-      env: process.env,
-    }
-  );
+  await runCommand('pnpm', ['run', 'sync:vad-assets'], {
+    cwd,
+    env: localUpdateEnvironment,
+  });
+  await runCommand('pnpm', ['run', 'auto-native-electron'], {
+    cwd,
+    env: localUpdateEnvironment,
+  });
 
   const buildVersion = async (version: string): Promise<void> => {
     log(`[smoke] build ${version}`);
     await removeDirectory(resolve(cwd, `dist/v${version}`));
-    await runCommand(
-      'pnpm',
-      ['run', 'prebuild'],
-      {
-        cwd,
-        env: process.env,
-      }
-    );
-    await runCommand(
-      'pnpm',
-      ['run', 'package:prod:mac:adhoc:app'],
-      {
-        cwd,
-        env: process.env,
-      }
-    );
-    await runCommand(
-      'pnpm',
-      ['run', 'package:prod:mac:adhoc:resign'],
-      {
-        cwd,
-        env: process.env,
-      }
-    );
-    await runCommand(
-      'pnpm',
-      ['run', 'package:prod:mac:adhoc:artifacts'],
-      {
-        cwd,
-        env: process.env,
-      }
-    );
-    await runCommand(
-      'pnpm',
-      ['run', 'update:feed:sync'],
-      {
-        cwd,
-        env: process.env,
-      }
-    );
+    await runCommand('pnpm', ['run', 'prebuild'], {
+      cwd,
+      env: localUpdateEnvironment,
+    });
+    await runCommand('pnpm', ['run', 'package:prod:mac:adhoc:app'], {
+      cwd,
+      env: localUpdateEnvironment,
+    });
+    await runCommand('pnpm', ['run', 'package:prod:mac:adhoc:resign'], {
+      cwd,
+      env: localUpdateEnvironment,
+    });
+    await runCommand('pnpm', ['run', 'package:prod:mac:adhoc:artifacts'], {
+      cwd,
+      env: localUpdateEnvironment,
+    });
+    await runCommand('pnpm', ['run', 'update:feed:sync'], {
+      cwd,
+      env: localUpdateEnvironment,
+    });
     await verifyBuildArtifacts({
       cwd,
       version,
@@ -276,11 +252,7 @@ export const runLocalUpdateSmoke = async (
 
   try {
     await writeFile(packageJsonPath, plan.previousPackageJsonContent, 'utf8');
-    await writeFile(
-      aboutScreenPath,
-      plan.previousAboutScreenContent,
-      'utf8'
-    );
+    await writeFile(aboutScreenPath, plan.previousAboutScreenContent, 'utf8');
     await buildVersion(plan.previousVersion);
 
     await writeFile(packageJsonPath, originalPackageJsonContent, 'utf8');

@@ -3,14 +3,15 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import {
-  getMacUpdateBaseUrl,
   type MacReleaseArch,
+  getMacUpdateBaseUrl,
 } from '../../../../../scripts/releaseArchitecture';
 
 type EmbedAppUpdateBundleConfigInput = {
   appOutDir: string;
   productFilename: string;
   packageName: string;
+  provider?: 'github' | 'generic';
   updateBaseUrl?: string;
   arch: MacReleaseArch;
 };
@@ -29,26 +30,39 @@ const buildArchitectureUpdaterCacheDirName = (
 ): string => `${packageName.trim().toLowerCase()}-${arch}-updater`;
 
 const buildAppUpdateYaml = (
-  updateBaseUrl: string,
+  input: { provider: 'github' | 'generic'; updateBaseUrl?: string },
   packageName: string,
   arch: MacReleaseArch
-): string =>
-  [
-    'provider: generic',
-    `url: ${getMacUpdateBaseUrl(updateBaseUrl, arch)}`,
+): string => {
+  const lines =
+    input.provider === 'github'
+      ? [
+          'provider: github',
+          'owner: sherlockirene',
+          'repo: ai-interviewer-desktop',
+          'releaseType: release',
+        ]
+      : [
+          'provider: generic',
+          `url: ${getMacUpdateBaseUrl(input.updateBaseUrl ?? '', arch)}`,
+        ];
+  lines.push(
     `updaterCacheDirName: ${buildArchitectureUpdaterCacheDirName(packageName, arch)}`,
-    '',
-  ].join('\n');
+    ''
+  );
+  return lines.join('\n');
+};
 
 export const embedAppUpdateBundleConfig = async ({
   appOutDir,
   productFilename,
   packageName,
+  provider = 'github',
   updateBaseUrl,
   arch,
 }: EmbedAppUpdateBundleConfigInput): Promise<void> => {
   const normalizedUrl = updateBaseUrl?.trim();
-  if (!normalizedUrl) {
+  if (provider === 'generic' && !normalizedUrl) {
     return;
   }
 
@@ -61,7 +75,11 @@ export const embedAppUpdateBundleConfig = async ({
   await mkdir(resourcesDir, { recursive: true });
   await writeFile(
     join(resourcesDir, 'app-update.yml'),
-    buildAppUpdateYaml(normalizedUrl, packageName, arch),
+    buildAppUpdateYaml(
+      { provider, updateBaseUrl: normalizedUrl },
+      packageName,
+      arch
+    ),
     'utf8'
   );
 };

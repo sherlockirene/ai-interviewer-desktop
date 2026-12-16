@@ -5,6 +5,7 @@ import type { Logger } from 'lib/logger/Logger';
 import { UPDATE_IPC_CHANNELS } from 'shared/update/ipc';
 import type { UpdateState } from 'shared/update/types';
 import { setUpdateQuitRequested } from './updateQuitIntent';
+import { createUpdateSourceFailover } from './updateSourceFailover';
 
 type WindowsUpdaterEvent =
   | 'checking-for-update'
@@ -17,6 +18,9 @@ type WindowsUpdaterEvent =
 interface WindowsUpdater {
   autoDownload: boolean;
   autoInstallOnAppQuit?: boolean;
+  setFeedURL: (
+    options: import('./updateSourceFailover').UpdateFeedOptions
+  ) => void;
   checkForUpdates: () => Promise<unknown>;
   downloadUpdate: () => Promise<unknown>;
   quitAndInstall: (silent?: boolean, restart?: boolean) => void;
@@ -35,6 +39,7 @@ export interface WindowsAutoUpdateOptions {
   broadcast?: (state: UpdateState) => void;
   handle?: (channel: string, callback: () => unknown) => void;
   schedule?: (callback: () => void, delay: number) => void;
+  fallbackFeedUrl?: string;
 }
 
 const asRecord = (value: unknown): Record<string, unknown> =>
@@ -59,10 +64,16 @@ export const registerWindowsAutoUpdate = ({
   schedule = (callback, delay) => {
     setTimeout(callback, delay);
   },
+  fallbackFeedUrl = process.env.ELECTRON_UPDATE_BASE_URL?.trim(),
 }: WindowsAutoUpdateOptions) => {
+  const updateSources =
+    process.env.ELECTRON_UPDATE_PROVIDER === 'generic' || !fallbackFeedUrl
+      ? null
+      : createUpdateSourceFailover({ updater, fallbackFeedUrl });
   let state: UpdateState = { status: 'idle', currentVersion: getVersion() };
   let targetVersion: string | undefined;
   let checkInFlight: Promise<void> | undefined;
+  let downloadInFlight = false;
   let installing = false;
   const isDownloaded = () => state.status === 'downloaded';
   const publish = (next: UpdateState) => {
@@ -80,11 +91,20 @@ export const registerWindowsAutoUpdate = ({
     if (checkInFlight) return checkInFlight;
     publish({ status: 'checking' });
     const operation = Promise.resolve()
-      .then(() => updater.checkForUpdates())
+      .then(() =>
+        updateSources
+          ? updateSources.checkForUpdates()
+          : updater.checkForUpdates()
+      )
       .then(() => undefined)
       .catch(() => {
         if (state.status !== 'downloaded')
           publish({ status: 'error', message: 'update_check_failed' });
+      })
+      .then(() => {
+        if (updateSources?.activeSource === 'oss') {
+          logger.warn('[update] GitHub feed unavailable; OSS feed used');
+        }
       });
     checkInFlight = operation;
     try {
@@ -97,11 +117,19 @@ export const registerWindowsAutoUpdate = ({
     if (!isEnabled || installing) return false;
     if (state.status === 'available') {
       publish({ status: 'downloading', percent: 0, version: targetVersion });
+      downloadInFlight = true;
       try {
-        await updater.downloadUpdate();
+        await (updateSources
+          ? updateSources.downloadUpdate()
+          : updater.downloadUpdate());
+        if (updateSources?.activeSource === 'oss') {
+          logger.warn('[update] GitHub download unavailable; OSS package used');
+        }
       } catch {
         if (!isDownloaded())
           publish({ status: 'error', message: 'update_download_failed' });
+      } finally {
+        downloadInFlight = false;
       }
       return true;
     }
@@ -162,6 +190,7 @@ export const registerWindowsAutoUpdate = ({
         publish({ status: 'idle' });
     });
     updater.on('error', () => {
+      if (checkInFlight || downloadInFlight) return;
       if (state.status === 'downloaded') {
         if (installing) {
           installing = false;

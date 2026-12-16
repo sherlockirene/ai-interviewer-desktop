@@ -74,8 +74,6 @@ describe('tag release identity', () => {
         version: '0.2.9',
         scripts: {
           'release:upload-github': 'tsx scripts/release/uploadGithubRelease.ts all',
-          'release:upload-github:mac': 'tsx scripts/release/uploadGithubRelease.ts mac',
-          'release:upload-github:windows': 'tsx scripts/release/uploadGithubRelease.ts windows',
         },
       })
     );

@@ -9,7 +9,7 @@ vi.mock('electron', () => ({
 }));
 vi.mock('electron-updater', () => ({ autoUpdater: {} }));
 
-const createHarness = async (enabled = true) => {
+const createHarness = async (enabled = true, fallbackFeedUrl?: string) => {
   const module = await import('../registerWindowsAutoUpdate').catch(() => null);
   expect(module?.registerWindowsAutoUpdate).toBeTypeOf('function');
   if (!module) throw new Error('windows_updater_missing');
@@ -18,6 +18,7 @@ const createHarness = async (enabled = true) => {
   const updater = {
     autoDownload: true,
     autoInstallOnAppQuit: true,
+    setFeedURL: vi.fn(),
     checkForUpdates: vi.fn().mockResolvedValue(undefined),
     downloadUpdate: vi.fn().mockResolvedValue(undefined),
     quitAndInstall: vi.fn(),
@@ -34,6 +35,7 @@ const createHarness = async (enabled = true) => {
     broadcast,
     beforeInstall,
     schedule,
+    fallbackFeedUrl,
     handle: (channel, callback) => { ipc.set(channel, callback); },
   });
   return { ...result, updater, broadcast, schedule, beforeInstall, ipc, emit: (event: string, value?: unknown) => events.get(event)?.(value) };
@@ -83,6 +85,53 @@ describe('Windows NSIS update flow', () => {
     expect(h.updater.checkForUpdates).toHaveBeenCalledOnce();
     h.emit('update-available', { version: '0.2.8-rc.2' });
     expect(await h.installUpdate()).toBe(true);
+    expect(h.updater.downloadUpdate).toHaveBeenCalledTimes(2);
+  });
+
+  it('falls back to the OSS feed when the GitHub update check fails', async () => {
+    const h = await createHarness(
+      true,
+      'https://oss.example.com/releases/windows/x64'
+    );
+    h.updater.checkForUpdates
+      .mockRejectedValueOnce(new Error('github unavailable'))
+      .mockResolvedValueOnce({ isUpdateAvailable: true });
+
+    await h.ipc.get(UPDATE_IPC_CHANNELS.checkForUpdates)?.();
+
+    expect(h.updater.setFeedURL).toHaveBeenNthCalledWith(1, {
+      provider: 'github',
+      owner: 'sherlockirene',
+      repo: 'ai-interviewer-desktop',
+      releaseType: 'release',
+    });
+    expect(h.updater.setFeedURL).toHaveBeenNthCalledWith(2, {
+      provider: 'generic',
+      url: 'https://oss.example.com/releases/windows/x64',
+    });
+    expect(h.updater.checkForUpdates).toHaveBeenCalledTimes(2);
+  });
+
+  it('rechecks and downloads the Windows update from OSS after GitHub download fails', async () => {
+    const h = await createHarness(
+      true,
+      'https://oss.example.com/releases/windows/x64'
+    );
+    await h.ipc.get(UPDATE_IPC_CHANNELS.checkForUpdates)?.();
+    h.updater.checkForUpdates.mockClear();
+    h.updater.downloadUpdate.mockRejectedValueOnce(
+      new Error('github download failed')
+    );
+    h.updater.checkForUpdates.mockResolvedValueOnce({ isUpdateAvailable: true });
+    h.emit('update-available', { version: '0.2.8-rc.2' });
+
+    await h.installUpdate();
+
+    expect(h.updater.setFeedURL).toHaveBeenNthCalledWith(2, {
+      provider: 'generic',
+      url: 'https://oss.example.com/releases/windows/x64',
+    });
+    expect(h.updater.checkForUpdates).toHaveBeenCalledOnce();
     expect(h.updater.downloadUpdate).toHaveBeenCalledTimes(2);
   });
 

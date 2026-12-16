@@ -1,6 +1,8 @@
-# macOS 发布指南（Ad-hoc 与 Developer ID）
+# macOS 构建与更新测试指南
 
-本文件用于说明前端子仓在 Step 6.2 的 macOS 发布流程。
+生产发布唯一入口是推送版本 tag 后运行的 GitHub Actions。完整流程、OSS secrets
+和客户端 GitHub 优先/OSS 备用更新策略见
+[`../DESKTOP_RELEASE.md`](../DESKTOP_RELEASE.md)。本文只说明本地构建和更新测试。
 
 ## 1）Ad-hoc 签名打包（当前默认，不发布）
 
@@ -10,19 +12,19 @@
 
 说明：
 
-- 若设置了 `ELECTRON_UPDATE_BASE_URL`，打包阶段会在 `.app` 内自动写入 `app-update.yml`，保证安装包具备自动更新 feed 配置。
+- 正式打包默认把 GitHub Release 写入 `.app` 的 `app-update.yml`；本地 feed 冒烟会显式设置 `ELECTRON_UPDATE_PROVIDER=generic`。
 - macOS 打包阶段会按当前机器架构自动构建进程内 Speech 原生模块，并通过
   `extraResources` 放入应用资源目录。
 - release 产物中的语音识别、录音权限和签名均归属主应用，不再启动辅助程序。
 
 ```bash
-pnpm run release
+pnpm package:prod:mac:adhoc
 ```
 
 或显式执行：
 
 ```bash
-pnpm run release:mac:adhoc
+pnpm package:prod:mac:adhoc
 ```
 
 产物输出目录：
@@ -33,35 +35,15 @@ pnpm run release:mac:adhoc
 - Intel：`dist/v<version>/ai-interviewer-v<version>-mac-x64.zip`
 
 命令会按当前 Mac 的原生架构自动选择 `arm64` 或 `x64`。Apple Silicon
-若使用 Rosetta/x64 Node 启动发布会被前置检查拒绝，避免误上传 Intel 包。
+若使用 Rosetta/x64 Node 启动构建会被前置检查拒绝，避免误产出 Intel 包。
 
-同一个应用版本需要分别在 M 芯片和 Intel Mac 执行：
+本地构建只用于验证，不上传到 GitHub 或 OSS。生产包由 tag CI 一次构建三平台并上传同一批产物。不能从本机补产后手动上传。
 
-```bash
-pnpm release:mac:adhoc
-pnpm release:upload-oss
-```
+当前签名和更新说明：
 
-两个架构的产物和元数据相互隔离；上传顺序不影响结果。Apple Silicon
-继续使用 `releases/latest/latest-mac.yml` 以兼容已安装客户端，Intel 使用
-`releases/latest/x64/latest-mac.yml`。
-
-## 2）Ad-hoc 打包并发布
-
-用于“先不接入付费账号，但仍需要把产物上传到发布渠道”的场景。
-
-```bash
-pnpm run release:mac:adhoc:publish
-```
-
-该流程会执行：构建 `.app` → Ad-hoc 签名 → 基于已签名 `.app` 生成 `zip/dmg` → 发布上传。
-
-注意：该命令虽然会签名并上传产物，但不包含 Developer ID + Notarization 的正式分发能力，终端用户仍可能看到安全提示。
-
-更新说明：
-
-- 当前更新行为为“发现更新并下载”后，点击 `Update` 打开下载页。
-- 当前不再尝试在 Ad-hoc 环境里做自动安装替换。
+- GitHub Release 是更新主源，检查或下载失败时才尝试 OSS。
+- Ad-hoc 更新会下载对应架构 DMG 并在 Finder 打开；用户需要手动安装。
+- Ad-hoc 签名不等于 Developer ID 或公证，首次打开可能需要在系统设置中允许。
 
 ## 3）Developer ID + Notarization 打包（不发布）
 
@@ -87,77 +69,40 @@ pnpm run release:mac:developerid
 
 该命令会先执行 `release:env:check`，如果关键环境变量缺失会立即失败。
 
-## 4）Developer ID + Notarization 并发布
+## 4）生产发布
 
-在本地验证签名产物后执行：
-
-```bash
-set -a
-source .env.release
-set +a
-pnpm run release:mac:publish
-```
-
-## 4.1）发布安装包到本仓库 GitHub Release
-
-源码和安装包 Release 位于 `sherlockirene/ai-interviewer-desktop`。推送
-`v*` 版本 tag 后，GitHub Actions 会构建 macOS Apple Silicon、macOS Intel
-和 Windows x64。全部平台构建成功后，工作流下载各平台工件，按发布清单
-验证 SHA-256，再创建并发布同 tag 的 GitHub Release。Release 只包含安装包，
-不会把 Actions 临时工件、调试文件或 Qdrant 依赖镜像混入应用资产。
-
-本地补传当前 tag 的已校验安装包时执行：
-
-```bash
-pnpm release:upload-github
-```
-
-命令默认上传到本仓库，只上传发布清单验证过的 Mac DMG/ZIP 与 Windows
-安装器；重复上传时会核对 GitHub 返回的文件大小和 SHA-256。新 Release
-先以草稿创建，所有文件校验通过后才公开。也可按平台执行：
-
-```bash
-pnpm release:upload-github:mac
-pnpm release:upload-github:windows
-```
-
-本地运行需要已登录且具备本仓库 Release 写入权限的 `gh` CLI。可通过
-`GITHUB_RELEASE_REPOSITORY=owner/repository` 显式指定其他目标；GitHub Actions
-使用本仓库的 `GITHUB_TOKEN` 和 `contents: write` 权限，不需要额外密钥。
-GitHub Release 发布不依赖 OSS 上传；OSS 更新源仍可按需单独同步。
+不要从本机发布 Developer ID、Ad-hoc 或 OSS 安装包。生产发布只接受公开源仓库的版本 tag，工作流会先校验三个平台和 OSS secrets，再从同一批 Actions 工件发布 GitHub Release 并镜像 OSS。具体步骤见 [`../DESKTOP_RELEASE.md`](../DESKTOP_RELEASE.md)。
 
 桌面包当前使用 `SEE LICENSE IN EULA.md` 专有软件元数据。发布器会接受该标记
 或 `UNLICENSED`，并拒绝 MIT 或其他未确定许可标记；已发布的 `v0.2.13` 安装包
 内部仍含 MIT 元数据，因此不会由此命令公开。
 
-## 5）必需环境变量
+## 5）Developer ID 本地构建环境变量
 
 - `CSC_LINK`
 - `CSC_KEY_PASSWORD`
 - `APPLE_ID`
 - `APPLE_APP_SPECIFIC_PASSWORD`
 - `APPLE_TEAM_ID`
-- `ELECTRON_UPDATE_BASE_URL`
+- `ELECTRON_UPDATE_BASE_URL`：正式 OSS 备用地址或本地测试 feed 地址
 
 字段说明见 `.env.release.example`。
 
 ## 5.1）本地自动更新测试可选环境变量
 
 - `ELECTRON_UPDATE_FEED_DIR`
-- `ELECTRON_UPDATE_DOWNLOAD_URL`
 
 用途：
 
-- 用于把当前版本产物自动同步到本地 `generic` 更新目录。
-- 配合 `ELECTRON_UPDATE_BASE_URL=http://127.0.0.1:5500` 可完成本机升级验证。
-- 如果设置了 `ELECTRON_UPDATE_DOWNLOAD_URL`，点击 `Update` 时会优先打开该地址。
+- 本地双版本冒烟使用 `generic` feed；正式包默认使用 GitHub Release。
+- 配合 `ELECTRON_UPDATE_BASE_URL=http://127.0.0.1:5500` 完成本机升级验证。
+- 生产更新先查 GitHub，只有检查或下载失败时才查 OSS。
 
 示例：
 
 ```bash
 export ELECTRON_UPDATE_BASE_URL=http://127.0.0.1:5500
 export ELECTRON_UPDATE_FEED_DIR=/Users/developer/tmp/ai-updates
-export ELECTRON_UPDATE_DOWNLOAD_URL=http://127.0.0.1:5500
 ```
 
 ## 6）发布前检查清单
@@ -168,23 +113,19 @@ export ELECTRON_UPDATE_DOWNLOAD_URL=http://127.0.0.1:5500
   之后的 commit 标题生成 `release-notes.json`。
 - `pnpm run typecheck`
 - `pnpm run lint`
-- `pnpm run release`（Ad-hoc 不发布）
-- `pnpm run release:mac:adhoc:publish`（Ad-hoc 发布）
-- `pnpm run release:mac:developerid`（Developer ID 不发布）
-- `pnpm run release:mac:publish`（Developer ID 发布）
-- `pnpm release:upload-oss`（发布后同步 OSS 更新源）
-- 推送 `v*` tag 后检查 Actions 的三平台构建与 GitHub Release 发布结果
-- `pnpm release:upload-github`（手动补传本仓库 GitHub Release）
+- `pnpm package:prod:mac:adhoc`（本地构建测试，不发布）
+- `pnpm run release:mac:developerid`（本地签名构建测试，不发布）
+- `pnpm smoke:update:local`（本地 generic feed 更新冒烟）
+- 有意推送版本 tag 后，在 Actions 中检查三平台构建、GitHub Release 和 OSS 镜像
 - 启动一次生成的 `.app` 并确认：
   - 应用可正常启动
   - 设置页可正常打开
   - STT Provider 面板可正常渲染
   - macOS 语音识别可正常工作
 - 若要验证自动更新：
-  - 使用 `ELECTRON_UPDATE_BASE_URL` 指向可访问的静态更新目录
-  - 确认 Apple Silicon 发布目录含 `latest-mac.yml` 和 arm64 `zip`
-  - 确认 Intel 发布目录含 `x64/latest-mac.yml` 和 x64 `zip`
-  - 若要验证点击动作，设置 `ELECTRON_UPDATE_DOWNLOAD_URL`
+  - 本地双版本测试使用 `ELECTRON_UPDATE_BASE_URL`、`ELECTRON_UPDATE_FEED_DIR` 指向本地静态目录
+  - 执行 `pnpm smoke:update:local`，确认旧包发现新包并能下载安装
+  - 正式构建的主更新源是 GitHub Release；OSS 只在 GitHub 请求失败时作为备用
 - 若要自动同步本地 feed：
   - 设置 `ELECTRON_UPDATE_FEED_DIR`
   - 执行 `pnpm run release:mac:adhoc:local-feed`
@@ -224,51 +165,19 @@ pnpm run release:mac:developerid
 
 5. 验证通过后再正式发布
 
-```bash
-pnpm run release:mac:publish
-```
-
-说明：
-
-- 日常内测继续用 `pnpm run release`（Ad-hoc）即可。
-- 只有对外正式分发时，再切换到 Developer ID + Notarization 流程。
+生产发布仍必须通过公开源仓库的 tag workflow。要把 Developer ID 签名加入生产 CI，需单独配置并验证 Actions 签名凭据；本地构建不直接发布。
 
 ## 8）本机自动更新完整验证
 
-1. 启动本地静态服务：
-
-```bash
-cd /Users/developer/tmp/ai-updates
-npx http-server -p 5500 -c-1
-```
-
-2. 设置本地更新环境变量：
+设置本地 feed 环境变量后运行：
 
 ```bash
 export ELECTRON_UPDATE_BASE_URL=http://127.0.0.1:5500
 export ELECTRON_UPDATE_FEED_DIR=/Users/developer/tmp/ai-updates
-export ELECTRON_UPDATE_DOWNLOAD_URL=http://127.0.0.1:5500
+pnpm smoke:update:local
 ```
 
-3. 打包并同步旧版本到本地 feed：
-
-```bash
-pnpm run release:mac:adhoc:local-feed
-```
-
-4. 安装旧版本 `.app` 或 `dmg`。
-
-5. 升级 `package.json` 版本，重新执行：
-
-```bash
-pnpm run release:mac:adhoc:local-feed
-```
-
-6. 启动已安装旧版本，等待后台下载完成。
-
-7. 在面试列表右上角确认出现蓝底白字更新胶囊。
-
-8. 点击 `Update`，确认打开 `ELECTRON_UPDATE_DOWNLOAD_URL`（未设置时回退为 `ELECTRON_UPDATE_BASE_URL`）。
+该命令用本地 generic feed 构建前后两个版本，并恢复版本文件。按命令输出安装旧版，启动后确认发现新版本、下载 DMG 并在 Finder 中打开。该流程不连接生产 GitHub/OSS，也不发布安装包。
 
 ## 免费本地模型独立分发
 

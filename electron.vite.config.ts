@@ -4,11 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 import { codeInspectorPlugin } from 'code-inspector-plugin';
 import { defineConfig, externalizeDepsPlugin } from 'electron-vite';
 import { loadEnv } from 'vite';
-import { resolveAuthApiBaseUrl } from './src/preload/auth/authConfig';
 import { describeDevApi } from './scripts/devApiTarget';
 import { documentParserAssets } from './scripts/documentParserAssets';
 import { createWindowsReleaseBuildEnvironment } from './scripts/windowsReleaseBuild';
 import { createWindowsTestBuildEnvironment } from './scripts/windowsTestBuild';
+import { resolveAuthApiBaseUrl } from './src/preload/auth/authConfig';
 
 const isWindowsTestBuild = process.env.BUILD_CHANNEL === 'windows-test';
 if (isWindowsTestBuild) {
@@ -91,6 +91,8 @@ export default defineConfig({
         plugins: [
           injectProcessEnvPlugin({
             APPLE_SIGNING_MODE: process.env.APPLE_SIGNING_MODE ?? 'ad-hoc',
+            ELECTRON_UPDATE_PROVIDER:
+              process.env.ELECTRON_UPDATE_PROVIDER ?? 'github',
             ELECTRON_UPDATE_BASE_URL:
               process.env.ELECTRON_UPDATE_BASE_URL ?? '',
           }),

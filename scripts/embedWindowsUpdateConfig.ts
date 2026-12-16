@@ -6,16 +6,27 @@ import { stringify } from 'yaml';
 /** 保留发布者签名校验信息；未签名 RC 不伪造 publisherName。 */
 export const embedWindowsUpdateConfig = async (
   appOutDir: string,
-  metadata: { updateBaseUrl: string; publisherName?: string }
+  metadata: {
+    updateBaseUrl: string;
+    publisherName?: string;
+    provider?: 'github' | 'generic';
+  }
 ): Promise<void> => {
   const resources = join(appOutDir, 'resources');
   await mkdir(resources, { recursive: true });
+  const provider = metadata.provider ?? 'github';
   await writeFile(
     join(resources, 'app-update.yml'),
     stringify({
-      provider: 'generic',
+      provider,
+      ...(provider === 'github'
+        ? {
+            owner: 'sherlockirene',
+            repo: 'ai-interviewer-desktop',
+            releaseType: 'release',
+          }
+        : { url: metadata.updateBaseUrl }),
       channel: 'latest',
-      url: metadata.updateBaseUrl,
       updaterCacheDirName: 'ai-interviewer-windows-x64-updater',
       ...(metadata.publisherName
         ? { publisherName: [metadata.publisherName] }

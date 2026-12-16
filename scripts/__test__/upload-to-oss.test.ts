@@ -86,6 +86,11 @@ const BASE_ENV = {
   OSS_BUCKET: "test-bucket",
   OSS_REGION: "cn-hangzhou",
   RELEASE_ARCH: "x64",
+  RELEASE_ARTIFACTS_UPLOADED: "1",
+  GITHUB_ACTIONS: "true",
+  GITHUB_EVENT_NAME: "push",
+  GITHUB_REF: `refs/tags/v${VERSION}`,
+  GITHUB_REPOSITORY: "sherlockirene/ai-interviewer-desktop",
 };
 
 function setEnv(overrides: Record<string, string> = {}) {
@@ -166,6 +171,28 @@ describe("upload-to-oss", () => {
     }
   });
 
+  it("refuses OSS publication outside the pushed tag workflow", () => {
+    try {
+      execFileSync("node", [SCRIPT_PATH], {
+        cwd: process.cwd(),
+        env: {
+          ...process.env,
+          ...BASE_ENV,
+          OSS_ACCESS_KEY_ID: "",
+          OSS_ACCESS_KEY_SECRET: "",
+          GITHUB_ACTIONS: "",
+        },
+        encoding: "utf8",
+        stdio: "pipe",
+      });
+      throw new Error("expected script to fail");
+    } catch (error: unknown) {
+      expect((error as { stderr?: string }).stderr ?? "").toContain(
+        "oss_upload_tag_ci_required"
+      );
+    }
+  });
+
   it("fails when dist directory does not exist", async () => {
     cleanupDistFixture();
     const exitSpy = vi.spyOn(process, "exit").mockImplementation(() => {
@@ -224,19 +251,18 @@ describe("upload-to-oss", () => {
     expect(putCalls.map(call => call.name)).toContain('releases/latest/x64/latest-mac.yml');
   });
 
-  it("uploads dmg, zip, blockmap to versioned path", async () => {
-    await runUpload();
+  it("rejects direct invocation without the unified uploader marker", async () => {
+    delete process.env.RELEASE_ARTIFACTS_UPLOADED;
+    const exitSpy = vi.spyOn(process, "exit").mockImplementation(() => {
+      throw new Error("process.exit called");
+    });
 
-    const names = putCalls.map((c) => c.name);
-    expect(names).toContain(
-      `releases/v${VERSION}/ai-interviewer-v${VERSION}-mac-x64.dmg`
+    await expect(runUpload()).rejects.toThrow("process.exit called");
+    expect(stderrSpy).toHaveBeenCalledWith(
+      expect.stringContaining("oss_upload_pipeline_required")
     );
-    expect(names).toContain(
-      `releases/v${VERSION}/ai-interviewer-v${VERSION}-mac-x64.zip`
-    );
-    expect(names).toContain(
-      `releases/v${VERSION}/ai-interviewer-v${VERSION}-mac-x64.zip.blockmap`
-    );
+    expect(ossConstructorArgs).toHaveLength(0);
+    exitSpy.mockRestore();
   });
 
   it("uploads latest-mac.yml only to releases/latest/ (zip served from versioned dir)", async () => {

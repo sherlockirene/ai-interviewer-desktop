@@ -1,9 +1,9 @@
-import {Arch} from 'electron-builder';
-import { verifyLocalModelRuntimeResources } from './src/main/localModels/verifyRuntimeResources';
-import { LOCAL_MODEL_RUNTIME_RESOURCES } from './scripts/localModelPackaging';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Arch } from 'electron-builder';
 import type { Configuration } from 'electron-builder';
+import { LOCAL_MODEL_RUNTIME_RESOURCES } from './scripts/localModelPackaging';
+import { verifyLocalModelRuntimeResources } from './src/main/localModels/verifyRuntimeResources';
 
 import {
   author as _author,
@@ -81,12 +81,24 @@ export default {
   publish: undefined,
 
   afterPack: async context => {
-    verifyLocalModelRuntimeResources(resolve(context.appOutDir, context.electronPlatformName === 'darwin' ? `${context.packager.appInfo.productFilename}.app/Contents/Resources` : 'resources'), `${context.electronPlatformName === 'win32' ? 'win' : context.electronPlatformName}-${Arch[context.arch]}`);
+    verifyLocalModelRuntimeResources(
+      resolve(
+        context.appOutDir,
+        context.electronPlatformName === 'darwin'
+          ? `${context.packager.appInfo.productFilename}.app/Contents/Resources`
+          : 'resources'
+      ),
+      `${context.electronPlatformName === 'win32' ? 'win' : context.electronPlatformName}-${Arch[context.arch]}`
+    );
 
     await embedAppUpdateBundleConfig({
       appOutDir: context.appOutDir,
       productFilename: context.packager.appInfo.productFilename,
       packageName: name,
+      provider:
+        process.env.ELECTRON_UPDATE_PROVIDER === 'generic'
+          ? 'generic'
+          : 'github',
       updateBaseUrl: process.env.ELECTRON_UPDATE_BASE_URL,
       arch: normalizeMacReleaseArch(process.arch),
     });

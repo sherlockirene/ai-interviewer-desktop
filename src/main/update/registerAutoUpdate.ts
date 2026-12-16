@@ -1,8 +1,8 @@
 // Main-process auto-update bootstrap with environment guards.
-import { readFileSync, writeFileSync, unlinkSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import { join } from 'node:path';
+import { BrowserWindow, app, ipcMain, shell } from 'electron';
 import { autoUpdater } from 'electron-updater';
 import { valid as validSemver } from 'semver';
 
@@ -10,6 +10,11 @@ import type { Logger } from 'lib/logger/Logger';
 import { UPDATE_IPC_CHANNELS } from 'shared/update/ipc';
 import type { UpdateState } from 'shared/update/types';
 import { setWindowsQuitRequested } from '../lifecycle/windowsQuitIntent';
+import {
+  createUpdateSourceFailover,
+  resolveMacFallbackArtifactUrl,
+  resolveMacFallbackFeedUrl,
+} from './updateSourceFailover';
 
 type UpdaterEvent =
   | 'checking-for-update'
@@ -23,6 +28,9 @@ type UpdaterLike = {
   autoDownload: boolean;
   autoInstallOnAppQuit?: boolean;
   forceDevUpdateConfig?: boolean;
+  setFeedURL: (
+    options: import('./updateSourceFailover').UpdateFeedOptions
+  ) => void;
   checkForUpdates: () => Promise<unknown>;
   downloadUpdate: () => Promise<unknown>;
   quitAndInstall: () => void;
@@ -46,8 +54,13 @@ type RegisterAutoUpdateInput = {
   checkDelayMs?: number;
   schedule?: (task: () => void, delayMs: number) => void;
   broadcastState?: (state: UpdateState) => void;
-  setAppVersion?: (version: string, updater: UpdaterVersionOverrideTarget) => void;
+  setAppVersion?: (
+    version: string,
+    updater: UpdaterVersionOverrideTarget
+  ) => void;
   updateDownloadUrl?: string;
+  /** Base OSS URL used only if the official GitHub source is unreachable. */
+  updateFallbackBaseUrl?: string;
   openExternalUrl?: (url: string) => Promise<void>;
   /** Code signing mode. 'developer-id' uses Squirrel.Mac automatic install via quitAndInstall. 'ad-hoc' opens the downloaded DMG in Finder for manual drag-to-install. Defaults to APPLE_SIGNING_MODE env var, falling back to 'ad-hoc'. */
   signingMode?: 'developer-id' | 'ad-hoc';
@@ -58,7 +71,11 @@ type RegisterAutoUpdateInput = {
   /** Quit the application. */
   quitApp?: () => void;
   /** Download a file from URL to a local path, with progress callback. */
-  downloadDmg?: (url: string, destPath: string, onProgress?: (percent: number, transferred: number, total: number) => void) => Promise<void>;
+  downloadDmg?: (
+    url: string,
+    destPath: string,
+    onProgress?: (percent: number, transferred: number, total: number) => void
+  ) => Promise<void>;
   /** Check if a DMG for the given version exists on disk. Returns the path if found, null otherwise. Fallback when JSON cache is empty. */
   checkDmgExists?: (version: string, arch: 'arm64' | 'x64') => string | null;
   /** Returns the version that was previously downloaded and cached, or null. */
@@ -70,12 +87,8 @@ type RegisterAutoUpdateInput = {
   registerGetStateHandler?: (
     handler: () => Promise<UpdateState> | UpdateState
   ) => void;
-  registerInstallHandler?: (
-    handler: () => Promise<boolean> | boolean
-  ) => void;
-  registerCheckHandler?: (
-    handler: () => Promise<void> | void
-  ) => void;
+  registerInstallHandler?: (handler: () => Promise<boolean> | boolean) => void;
+  registerCheckHandler?: (handler: () => Promise<void> | void) => void;
 };
 
 const DEFAULT_CHECK_DELAY_MS = 3000;
@@ -97,24 +110,37 @@ export const registerAutoUpdate = ({
   updater = autoUpdater,
   devUpdateEnabled = process.env.ELECTRON_UPDATE_DEV === '1',
   devAppVersion = process.env.ELECTRON_UPDATE_DEV_APP_VERSION,
-  signingMode = (process.env.APPLE_SIGNING_MODE as 'developer-id' | 'ad-hoc') || 'ad-hoc',
+  signingMode = (process.env.APPLE_SIGNING_MODE as 'developer-id' | 'ad-hoc') ||
+    'ad-hoc',
   runtimeArch = process.arch === 'arm64' ? 'arm64' : 'x64',
-  openInFinder = async (path) => {
+  openInFinder = async path => {
     const { shell } = await import('electron');
     return shell.openPath(path);
   },
-  quitApp = () => { setWindowsQuitRequested(true); app.quit(); },
+  quitApp = () => {
+    setWindowsQuitRequested(true);
+    app.quit();
+  },
   downloadDmg = async (url, destPath, onProgress) => {
     const { get } = await import('node:https');
     const { createWriteStream } = await import('node:fs');
     return new Promise<void>((resolve, reject) => {
-      const follow = (currentUrl: string, maxRedirects: number, cb: (res: import('node:http').IncomingMessage) => void) => {
+      const follow = (
+        currentUrl: string,
+        maxRedirects: number,
+        cb: (res: import('node:http').IncomingMessage) => void
+      ) => {
         if (maxRedirects <= 0) {
           reject(new Error('too many redirects'));
           return;
         }
-        get(currentUrl, (res) => {
-          if (res.statusCode && res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        get(currentUrl, res => {
+          if (
+            res.statusCode &&
+            res.statusCode >= 300 &&
+            res.statusCode < 400 &&
+            res.headers.location
+          ) {
             follow(res.headers.location, maxRedirects - 1, cb);
           } else if (res.statusCode && res.statusCode >= 400) {
             reject(new Error(`HTTP ${res.statusCode}`));
@@ -123,14 +149,19 @@ export const registerAutoUpdate = ({
           }
         }).on('error', reject);
       };
-      follow(url, 5, (res) => {
-        const total = Number.parseInt(res.headers['content-length'] ?? '0', 10) || 0;
+      follow(url, 5, res => {
+        const total =
+          Number.parseInt(res.headers['content-length'] ?? '0', 10) || 0;
         let transferred = 0;
         const file = createWriteStream(destPath);
         res.on('data', (chunk: Buffer) => {
           transferred += chunk.length;
           if (total > 0) {
-            onProgress?.(Math.round((transferred / total) * 100), transferred, total);
+            onProgress?.(
+              Math.round((transferred / total) * 100),
+              transferred,
+              total
+            );
           }
         });
         res.pipe(file);
@@ -141,7 +172,10 @@ export const registerAutoUpdate = ({
   },
   getCachedDownloadVersion = () => {
     try {
-      const data = readFileSync(join(app.getPath('userData'), 'update-state.json'), 'utf-8');
+      const data = readFileSync(
+        join(app.getPath('userData'), 'update-state.json'),
+        'utf-8'
+      );
       return JSON.parse(data).downloadedVersion || null;
     } catch {
       return null;
@@ -153,7 +187,9 @@ export const registerAutoUpdate = ({
         join(app.getPath('userData'), 'update-state.json'),
         JSON.stringify({ downloadedVersion: version })
       );
-    } catch { /* best-effort */ }
+    } catch {
+      /* best-effort */
+    }
   },
   checkDmgExists = (version, arch) => {
     const dmgPath = join(
@@ -165,7 +201,9 @@ export const registerAutoUpdate = ({
   clearCachedDownloadVersion = () => {
     try {
       unlinkSync(join(app.getPath('userData'), 'update-state.json'));
-    } catch { /* already gone */ }
+    } catch {
+      /* already gone */
+    }
   },
   checkDelayMs = DEFAULT_CHECK_DELAY_MS,
   broadcastState = createBroadcastState(),
@@ -187,9 +225,9 @@ export const registerAutoUpdate = ({
       value: version,
     });
   },
-  updateDownloadUrl =
-    process.env.ELECTRON_UPDATE_DOWNLOAD_URL?.trim() ??
+  updateDownloadUrl = process.env.ELECTRON_UPDATE_DOWNLOAD_URL?.trim() ??
     process.env.ELECTRON_UPDATE_BASE_URL?.trim(),
+  updateFallbackBaseUrl = process.env.ELECTRON_UPDATE_BASE_URL?.trim(),
   openExternalUrl,
   registerGetStateHandler = handler => {
     ipcMain.handle(UPDATE_IPC_CHANNELS.getState, handler);
@@ -204,11 +242,23 @@ export const registerAutoUpdate = ({
     setTimeout(task, delayMs);
   },
 }: RegisterAutoUpdateInput): RegisterAutoUpdateResult => {
-  const openExternal = openExternalUrl ?? (url => shell?.openExternal?.(url) ?? Promise.reject(new Error('shell.openExternal not available')));
+  const openExternal =
+    openExternalUrl ??
+    (url =>
+      shell?.openExternal?.(url) ??
+      Promise.reject(new Error('shell.openExternal not available')));
   const shouldRunDevUpdate = isDev && devUpdateEnabled;
   let currentState: UpdateState = { status: 'idle' };
   let adhocDmgPath = '';
   let availableDmgUrl = '';
+  const fallbackFeedUrl = updateFallbackBaseUrl
+    ? resolveMacFallbackFeedUrl(updateFallbackBaseUrl, runtimeArch)
+    : undefined;
+  const updateSources =
+    process.env.ELECTRON_UPDATE_PROVIDER === 'generic' || !fallbackFeedUrl
+      ? null
+      : createUpdateSourceFailover({ updater, fallbackFeedUrl });
+  let updateOperationInFlight = false;
 
   const getStateSummary = (state: UpdateState) => {
     if (state.status === 'downloading') {
@@ -237,8 +287,14 @@ export const registerAutoUpdate = ({
 
   const publishState = (state: UpdateState) => {
     // Always include current app version so the UI can show current → new version.
-    const enriched: UpdateState = { ...state, currentVersion: app.getVersion() };
-    if (currentState.status === 'downloaded' && enriched.status === 'checking') {
+    const enriched: UpdateState = {
+      ...state,
+      currentVersion: app.getVersion(),
+    };
+    if (
+      currentState.status === 'downloaded' &&
+      enriched.status === 'checking'
+    ) {
       logger.info('[update] stale state ignored', {
         currentState: getStateSummary(currentState),
         nextState: getStateSummary(enriched),
@@ -262,6 +318,47 @@ export const registerAutoUpdate = ({
     broadcastState(enriched);
   };
 
+  const checkForUpdates = async (): Promise<unknown> => {
+    updateOperationInFlight = true;
+    try {
+      const result = await (updateSources
+        ? updateSources.checkForUpdates()
+        : updater.checkForUpdates());
+      if (updateSources?.activeSource === 'oss') {
+        logger.warn('[update] GitHub feed unavailable; OSS feed used');
+      }
+      return result;
+    } catch {
+      if (currentState.status !== 'downloaded') {
+        publishState({ status: 'error', message: 'update_check_failed' });
+      }
+      throw new Error('update_check_failed');
+    } finally {
+      updateOperationInFlight = false;
+    }
+  };
+
+  const downloadManualDmg = async (
+    version: string,
+    dmgPath: string,
+    onProgress: (percent: number, transferred: number, total: number) => void
+  ): Promise<void> => {
+    try {
+      await downloadDmg(availableDmgUrl, dmgPath, onProgress);
+    } catch (primaryError) {
+      const fallbackDmgUrl = resolveMacFallbackArtifactUrl(
+        fallbackFeedUrl,
+        version,
+        runtimeArch
+      );
+      if (!fallbackDmgUrl || updateSources?.activeSource === 'oss') {
+        throw primaryError;
+      }
+      logger.warn('[update] GitHub DMG download failed; trying OSS');
+      await downloadDmg(fallbackDmgUrl, dmgPath, onProgress);
+    }
+  };
+
   const installUpdate = (): boolean => {
     if (currentState.status === 'available') {
       const version = currentState.version ?? '';
@@ -271,8 +368,14 @@ export const registerAutoUpdate = ({
           tmpdir(),
           `ai-interviewer-v${version}-mac-${runtimeArch}.dmg`
         );
-        downloadDmg(availableDmgUrl, dmgPath, (percent, transferred, total) => {
-          publishState({ status: 'downloading', percent, transferredBytes: transferred, totalBytes: total, version });
+        downloadManualDmg(version, dmgPath, (percent, transferred, total) => {
+          publishState({
+            status: 'downloading',
+            percent,
+            transferredBytes: transferred,
+            totalBytes: total,
+            version,
+          });
         })
           .then(() => {
             adhocDmgPath = dmgPath;
@@ -282,8 +385,8 @@ export const registerAutoUpdate = ({
             logger.info('[update] DMG downloaded to tmp', { dmgPath });
             publishState({ status: 'downloaded', version });
           })
-          .catch((error: unknown) => {
-            logger.warn('[update] DMG download failed', { error });
+          .catch(() => {
+            logger.warn('[update] DMG download failed');
             // Back to available so the user can retry.
             publishState({ status: 'available', version });
           });
@@ -294,13 +397,19 @@ export const registerAutoUpdate = ({
         version: currentState.version,
         mode: shouldRunDevUpdate ? 'dev' : 'packaged',
       });
-      void updater.downloadUpdate().catch((error: unknown) => {
-        logger.warn('[update] download failed', { error });
-        publishState({
-          status: 'error',
-          message: error instanceof Error ? error.message : 'download_failed',
+      updateOperationInFlight = true;
+      void (
+        updateSources
+          ? updateSources.downloadUpdate()
+          : updater.downloadUpdate()
+      )
+        .catch(() => {
+          logger.warn('[update] download failed');
+          publishState({ status: 'error', message: 'download_failed' });
+        })
+        .finally(() => {
+          updateOperationInFlight = false;
         });
-      });
       return true;
     }
 
@@ -334,9 +443,7 @@ export const registerAutoUpdate = ({
   registerGetStateHandler(async () => currentState);
   registerInstallHandler(async () => installUpdate());
   registerCheckHandler(async () => {
-    void updater.checkForUpdates().catch((error: unknown) => {
-      logger.warn('[update] manual check failed', { error });
-    });
+    void checkForUpdates().catch(() => undefined);
   });
 
   if (isDev && !shouldRunDevUpdate) {
@@ -359,7 +466,10 @@ export const registerAutoUpdate = ({
 
   if (shouldRunDevUpdate) {
     if (devAppVersion?.trim()) {
-      setAppVersion(devAppVersion.trim(), updater as UpdaterVersionOverrideTarget);
+      setAppVersion(
+        devAppVersion.trim(),
+        updater as UpdaterVersionOverrideTarget
+      );
     }
     updater.forceDevUpdateConfig = true;
     logger.info('[update] dev mode enabled');
@@ -379,17 +489,29 @@ export const registerAutoUpdate = ({
         : undefined;
     // Store the resolved ZIP URL so ad-hoc mode can derive the DMG URL later.
     const files =
-      typeof info === 'object' && info && 'files' in info && Array.isArray((info as Record<string, unknown>).files)
-        ? (info as Record<string, unknown>).files as Array<Record<string, unknown>>
+      typeof info === 'object' &&
+      info &&
+      'files' in info &&
+      Array.isArray((info as Record<string, unknown>).files)
+        ? ((info as Record<string, unknown>).files as Array<
+            Record<string, unknown>
+          >)
         : null;
-    if (files && files.length > 0 && typeof files[0].url === 'string') {
-      const rawDmgUrl = (files[0].url as string).replace(/\.zip$/, '.dmg');
-      if (updateDownloadUrl) {
+    const architectureFile = files?.find(
+      file =>
+        typeof file.url === 'string' &&
+        file.url.includes(`-mac-${runtimeArch}.zip`)
+    );
+    const selectedFile = architectureFile ?? files?.[0];
+    if (selectedFile && typeof selectedFile.url === 'string') {
+      const rawDmgUrl = selectedFile.url.replace(/\.zip$/, '.dmg');
+      const feedBase = fallbackFeedUrl ?? updateDownloadUrl;
+      if (feedBase) {
         try {
-          const feedBase = updateDownloadUrl.endsWith('/')
-            ? updateDownloadUrl
-            : `${updateDownloadUrl}/`;
-          availableDmgUrl = new URL(rawDmgUrl, feedBase).href;
+          const normalizedFeedBase = feedBase.endsWith('/')
+            ? feedBase
+            : `${feedBase}/`;
+          availableDmgUrl = new URL(rawDmgUrl, normalizedFeedBase).href;
         } catch {
           availableDmgUrl = rawDmgUrl;
         }
@@ -405,12 +527,17 @@ export const registerAutoUpdate = ({
       if (existingPath) {
         adhocDmgPath = existingPath;
         publishState({ status: 'downloaded', version });
-        logger.info('[update] update already cached, skipping download', { version });
+        logger.info('[update] update already cached, skipping download', {
+          version,
+        });
         return;
       }
       // Cache is stale — file was deleted (e.g., macOS cleaned TMPDIR).
       clearCachedDownloadVersion();
-      logger.info('[update] cached version file missing, clearing stale cache', { version });
+      logger.info(
+        '[update] cached version file missing, clearing stale cache',
+        { version }
+      );
       // Fall through to available so the user can re-download.
     }
     // Fallback: DMG may exist on disk from a previous run even if cache is missing.
@@ -420,7 +547,10 @@ export const registerAutoUpdate = ({
         adhocDmgPath = existingPath;
         setCachedDownloadVersion(version);
         publishState({ status: 'downloaded', version });
-        logger.info('[update] DMG found on disk, skipping download', { path: existingPath, version });
+        logger.info('[update] DMG found on disk, skipping download', {
+          path: existingPath,
+          version,
+        });
         return;
       }
     }
@@ -469,15 +599,22 @@ export const registerAutoUpdate = ({
   });
 
   updater.on('error', (error: unknown) => {
+    if (updateOperationInFlight) {
+      logger.warn('[update] provider request failed during failover');
+      return;
+    }
     if (currentState.status === 'downloaded') {
       logger.warn('[update] updater error ignored after download', { error });
       return;
     }
     // In available state, ignore updater noise to keep badge visible for retry.
     if (currentState.status === 'available') {
-      logger.warn('[update] updater error ignored (available state kept for retry)', {
-        error,
-      });
+      logger.warn(
+        '[update] updater error ignored (available state kept for retry)',
+        {
+          error,
+        }
+      );
       return;
     }
     publishState({
@@ -500,9 +637,7 @@ export const registerAutoUpdate = ({
   });
 
   schedule(() => {
-    void updater.checkForUpdates().catch((error: unknown) => {
-      logger.warn('[update] check failed', { error });
-    });
+    void checkForUpdates().catch(() => undefined);
   }, checkDelayMs);
 
   return {

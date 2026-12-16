@@ -32,6 +32,18 @@ export interface UploadPlan {
   };
 }
 
+/** Blocks a production mirror unless both Mac architectures and Windows exist. */
+export const assertCompleteReleaseUploadPlan = (plan: UploadPlan): void => {
+  if (
+    plan.missing.length > 0 ||
+    !plan.windows ||
+    !plan.mac.some(manifest => manifest.arch === 'arm64') ||
+    !plan.mac.some(manifest => manifest.arch === 'x64')
+  ) {
+    throw new Error('release_artifacts_incomplete');
+  }
+};
+
 /** 校验安装包、原生冒烟、后端/更新配置和实际更新摘要，不能只信文件名。 */
 const prepareWindows = async (
   root: string,

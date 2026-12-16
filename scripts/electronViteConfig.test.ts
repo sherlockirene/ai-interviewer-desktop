@@ -50,6 +50,16 @@ describe('electron.vite.config', () => {
     expect(hasUpdateUrl).toBe(true);
   });
 
+  it('defaults packaged updates to the official GitHub Release provider', async () => {
+    const { default: config } = await import('../electron.vite.config');
+    const injected = (injectPluginMock.mock.calls as unknown[][])
+      .map(call => call[0] as Record<string, unknown>)
+      .find(call => 'ELECTRON_UPDATE_PROVIDER' in call);
+
+    expect(injected).toMatchObject({ ELECTRON_UPDATE_PROVIDER: 'github' });
+    expect(config).toBeDefined();
+  });
+
   it('prebundles document parser dependencies before the first import', async () => {
     const { default: config } = await import('../electron.vite.config');
     const include = (config as any).renderer.optimizeDeps.include as string[];
