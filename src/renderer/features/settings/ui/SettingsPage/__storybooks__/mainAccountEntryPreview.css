@@ -1,0 +1,10 @@
+/* 中文：预览布局限定在 Story 根节点，正式页面不加载本样式。 */
+.main-account-preview { height: 100dvh; min-height: 540px; color: #e4e4e7; background: #262629; }
+.main-account-preview-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: 100%; padding: 12px; gap: 16px; }
+.main-account-preview [data-testid="replay-list"] { border-radius: 10px; padding-top: 12px; background: #222225; }
+.main-account-preview-detail { min-width: 0; overflow: auto; padding: 12px 8px; }
+/* 中文：完整账户信息复用正式组件；仅限制阅读宽度，保留登录、刷新和高级会话操作。 */
+@media (max-width: 760px) {
+  .main-account-preview-layout { grid-template-columns: 210px minmax(0, 1fr); padding: 8px; gap: 8px; }
+  .main-account-preview-detail { padding: 8px 0; }
+}

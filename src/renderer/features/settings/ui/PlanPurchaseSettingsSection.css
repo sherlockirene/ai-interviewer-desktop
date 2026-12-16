@@ -1,0 +1,549 @@
+/* 中文：账户套餐区沿用设置页表面、边框和单一主题强调色。 */
+.account-plan-purchase {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  margin-top: 24px;
+  padding-bottom: 24px;
+  color: var(--ui-text-primary);
+}
+
+.account-plan-purchase__heading,
+.account-plan-purchase__title,
+.account-plan-purchase__method,
+.account-plan-purchase__order,
+.account-plan-purchase__order-actions,
+.account-plan-purchase__plan-heading,
+.account-plan-purchase__title-row,
+.account-plan-purchase__identity,
+.account-plan-purchase__quota,
+.account-plan-purchase__points,
+.account-plan-purchase__validity,
+.account-plan-purchase__primary,
+.account-plan-purchase__features li,
+.account-plan-purchase__footer {
+  display: flex;
+  align-items: center;
+}
+
+.account-plan-purchase__heading {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.account-plan-purchase__title {
+  gap: 8px;
+}
+
+.account-plan-purchase__title svg {
+  color: var(--ui-action);
+}
+
+.account-plan-purchase__title h2 {
+  margin: 0;
+  font-size: var(--ui-font-size-14px);
+  font-weight: 650;
+}
+
+.account-plan-purchase__heading p {
+  margin: 5px 0 0 25px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-12px);
+}
+
+.account-plan-purchase__method {
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-plan-purchase__method svg {
+  color: var(--ui-action);
+}
+
+.account-plan-purchase__plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+
+.account-plan-purchase__plan {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  min-height: 322px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 18px 18px 16px;
+  border: 1px solid
+    color-mix(in srgb, var(--ui-text-primary) 16%, var(--ui-border));
+  border-radius: 16px;
+  background: linear-gradient(
+      148deg,
+      color-mix(in srgb, var(--ui-text-primary) 7%, transparent),
+      color-mix(in srgb, var(--ui-text-primary) 1%, transparent) 42%,
+      transparent 74%
+    ), color-mix(in srgb, var(--ui-surface-raised) 90%, var(--ui-surface-base));
+  -webkit-backdrop-filter: blur(15px) saturate(116%);
+  backdrop-filter: blur(15px) saturate(116%);
+  box-shadow: inset 0 1px 0
+    color-mix(in srgb, var(--ui-text-primary) 14%, transparent),
+    var(--ui-panel-shadow);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms
+    ease, box-shadow 180ms ease;
+}
+
+.account-plan-purchase__particles {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  opacity: 1;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.account-plan-purchase__particles canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.account-plan-purchase__plan > :not(.account-plan-purchase__particles) {
+  position: relative;
+  z-index: 1;
+}
+
+.account-plan-purchase__plan.is-current {
+  border-color: color-mix(in srgb, var(--ui-action) 48%, var(--ui-border));
+  box-shadow: inset 0 1px 0
+    color-mix(in srgb, var(--ui-text-primary) 18%, transparent),
+    var(--ui-panel-shadow);
+}
+
+.account-plan-purchase__plan-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 4px;
+}
+
+.account-plan-purchase__title-row {
+  min-width: 0;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.account-plan-purchase__identity {
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-plan-purchase__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+}
+
+.account-plan-purchase__icon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.account-plan-purchase__icon svg {
+  color: var(--ui-text-secondary);
+}
+
+.account-plan-purchase__identity h3 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--ui-font-size-14px);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-plan-purchase__current {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-action) 12%, transparent);
+  color: var(--ui-action);
+  font-size: var(--ui-font-size-10px);
+}
+
+.account-plan-purchase__summary {
+  display: -webkit-box;
+  width: 100%;
+  min-height: 28px;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.account-plan-purchase__price {
+  min-width: 0;
+  margin-top: 17px;
+  overflow: hidden;
+}
+
+.account-plan-purchase__price strong {
+  display: block;
+  overflow: hidden;
+  color: var(--ui-text-primary);
+  font-size: clamp(
+    var(--ui-font-size-36px),
+    calc(3.4vw * var(--ui-font-scale)),
+    var(--ui-font-size-42px)
+  );
+  font-variant-numeric: tabular-nums;
+  font-weight: 720;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-plan-purchase__quota {
+  min-width: 0;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  color: var(--ui-text-secondary);
+}
+
+.account-plan-purchase__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.account-plan-purchase__points {
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.account-plan-purchase__points strong {
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-13px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 620;
+}
+
+.account-plan-purchase__points small {
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-plan-purchase__validity {
+  gap: 4px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-10px);
+  white-space: nowrap;
+}
+
+.account-plan-purchase__validity svg {
+  flex: 0 0 auto;
+}
+
+.account-plan-purchase__features {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+}
+
+.account-plan-purchase__features li {
+  gap: 6px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+  line-height: 1.4;
+}
+
+.account-plan-purchase__features li.is-primary {
+  color: var(--ui-text-primary);
+}
+
+.account-plan-purchase__features li.is-secondary {
+  padding-left: 4px;
+  opacity: 0.88;
+}
+
+.account-plan-purchase__features svg {
+  flex: 0 0 auto;
+  color: var(--ui-action);
+}
+
+.account-plan-purchase__benefit-branch {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  margin-left: 1px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--ui-text-secondary) 55%, transparent);
+  border-left: 1px solid
+    color-mix(in srgb, var(--ui-text-secondary) 55%, transparent);
+  border-bottom-left-radius: 4px;
+}
+
+.account-plan-purchase__primary,
+.account-plan-purchase__secondary {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ui-text-primary);
+  font: inherit;
+  font-size: var(--ui-font-size-12px);
+  cursor: pointer;
+}
+
+.account-plan-purchase__primary {
+  width: 100%;
+  min-height: 36px;
+  flex: 0 0 auto;
+  gap: 7px;
+  margin-top: 17px;
+  padding: 0 10px;
+  border-color: color-mix(in srgb, var(--ui-action) 38%, var(--ui-border));
+  border-radius: 9px;
+  background: var(--ui-action);
+  color: var(--ui-action-foreground);
+  font-size: var(--ui-font-size-11px);
+  font-weight: 620;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow
+    140ms ease;
+}
+
+.account-plan-purchase__primary:hover:not(:disabled),
+.account-plan-purchase__secondary:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ui-action) 70%, var(--ui-border));
+  background: color-mix(in srgb, var(--ui-action) 13%, transparent);
+}
+
+.account-plan-purchase__primary:hover:not(:disabled),
+.account-plan-purchase__primary:focus-visible {
+  border-color: var(--ui-action-hover);
+  background: var(--ui-action-hover);
+}
+
+.account-plan-purchase__primary:hover:not(:disabled) {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ui-action) 12%, transparent);
+}
+
+.account-plan-purchase__secondary:disabled,
+.account-plan-purchase__text-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.account-plan-purchase__primary:disabled {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-secondary);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.account-plan-purchase__primary.is-downgrade:disabled {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-secondary);
+  box-shadow: none;
+}
+
+.account-plan-purchase__order {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-surface-card);
+}
+
+.account-plan-purchase__order--pending {
+  border-color: color-mix(
+    in srgb,
+    var(--ui-status-warning) 44%,
+    var(--ui-border)
+  );
+}
+
+.account-plan-purchase__order--approved {
+  border-color: color-mix(
+    in srgb,
+    var(--ui-status-success) 42%,
+    var(--ui-border)
+  );
+}
+
+.account-plan-purchase__order-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.account-plan-purchase__order-copy strong {
+  font-size: var(--ui-font-size-12px);
+}
+
+.account-plan-purchase__order-copy span,
+.account-plan-purchase__order-copy small {
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-plan-purchase__order--pending
+  .account-plan-purchase__order-copy
+  strong {
+  color: var(--ui-status-warning);
+}
+
+.account-plan-purchase__order--approved
+  .account-plan-purchase__order-copy
+  strong {
+  color: var(--ui-status-success);
+}
+
+.account-plan-purchase__order-actions {
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.account-plan-purchase__text-button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-action);
+  font: inherit;
+  font-size: var(--ui-font-size-11px);
+  cursor: pointer;
+}
+
+.account-plan-purchase__text-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ui-action) 8%, transparent);
+}
+
+.account-plan-purchase__feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--ui-status-error-border);
+  border-radius: 9px;
+  background: var(--ui-status-error-surface);
+  color: var(--ui-status-error);
+  font-size: var(--ui-font-size-12px);
+}
+
+.account-plan-purchase__feedback button {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.account-plan-purchase__empty {
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-12px);
+}
+
+.account-plan-purchase__footer {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 14px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+@media (max-width: 880px) {
+  .account-plan-purchase__plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .account-plan-purchase__heading,
+  .account-plan-purchase__order {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-plan-purchase__plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-plan-purchase__plan {
+    min-height: 0;
+  }
+
+  .account-plan-purchase__order-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (hover: hover) {
+  .account-plan-purchase__plan:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(
+      in srgb,
+      var(--ui-text-primary) 30%,
+      var(--ui-border)
+    );
+    box-shadow: inset 0 1px 0
+      color-mix(in srgb, var(--ui-text-primary) 20%, transparent), 0 18px 38px
+      color-mix(in srgb, var(--ui-surface-base) 18%, transparent);
+  }
+
+  .account-plan-purchase__plan:hover .account-plan-purchase__particles {
+    opacity: 1;
+    filter: brightness(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-plan-purchase__plan,
+  .account-plan-purchase__particles,
+  .account-plan-purchase__primary {
+    transition: none;
+  }
+}

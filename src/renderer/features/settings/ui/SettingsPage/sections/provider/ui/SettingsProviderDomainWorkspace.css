@@ -1,0 +1,71 @@
+/* 中文：能力域分页按可用宽度排布；同排卡片自然等高，底部操作对齐。 */
+.settings-service-workspace {
+  container: ai-services / inline-size;
+}
+.settings-service-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+.settings-service-tabs button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 12px;
+  color: var(--ui-text-secondary);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: var(--ui-font-size-12px);
+  text-align: left;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms
+    ease;
+}
+.settings-service-tabs button[aria-selected="true"] {
+  color: var(--ui-action);
+  border-color: var(--ui-selected-border);
+  background: var(--ui-selected-surface);
+}
+.settings-service-tabs button:hover {
+  color: var(--ui-text-primary);
+  background-color: var(--ui-neutral-hover);
+}
+.settings-service-tabs button[aria-selected="true"]:hover {
+  color: var(--ui-action);
+  background-color: var(--ui-selected-surface);
+}
+.settings-service-tabs button:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 1px;
+}
+.settings-service-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-service-panel[hidden] {
+  display: none;
+}
+.settings-service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  align-items: stretch;
+  gap: 12px;
+  padding: 4px 8px 10px;
+}
+@container ai-services (max-width: 360px) {
+  .settings-service-tabs button {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-service-tabs button {
+    transition: none;
+  }
+}

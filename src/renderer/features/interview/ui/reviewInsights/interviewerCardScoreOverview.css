@@ -1,0 +1,10 @@
+/* 中文：按评分概览自身宽度复用面试者模式的主雷达 + 右侧三图布局。 */
+.interviewer-score-overview-container {
+  min-width: 0;
+  container-name: candidate-card-ready interviewer-score-overview;
+  container-type: inline-size;
+}
+
+[data-interviewer-score-overview] {
+  min-width: 0;
+}

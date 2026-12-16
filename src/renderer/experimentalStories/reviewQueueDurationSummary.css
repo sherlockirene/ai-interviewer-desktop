@@ -1,0 +1,192 @@
+/* 中文：仅控制预计时长实验摘要，避免依赖未生成的 Tailwind 任意断点类。 */
+[data-review-queue-summary-experiment] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: start;
+  column-gap: clamp(32px, 2vw, 40px);
+  row-gap: 16px;
+}
+
+[data-duration-share-legend] {
+  display: grid;
+  grid-template-columns: repeat(
+      var(--review-queue-duration-columns),
+      minmax(0, 1fr)
+    );
+  column-gap: 12px;
+  row-gap: 8px;
+}
+
+[data-duration-share-item] {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ui-surface-raised) 56%, transparent);
+}
+
+[data-duration-share-content] {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  align-items: center;
+  gap: 4px 8px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+[data-duration-share-label] {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+[data-duration-share-label-text] {
+  min-width: 0;
+  margin-left: auto;
+}
+
+[data-duration-share-values] {
+  display: contents;
+}
+
+[data-duration-share-minutes] {
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: start;
+}
+
+[data-duration-share-percent] {
+  grid-row: 2;
+  grid-column: 2;
+  justify-self: end;
+}
+
+[data-review-queue-summary-metrics] {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.9fr) minmax(480px, 1.8fr);
+  column-gap: clamp(24px, 2.2vw, 36px);
+  align-items: start;
+  flex: none;
+  width: 100%;
+  max-width: none;
+}
+
+[data-review-queue-status] {
+  width: auto;
+  max-width: none;
+}
+
+[data-review-queue-duration] {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+
+[data-review-queue-summary-actions] {
+  display: flex;
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  justify-self: end;
+  align-self: end;
+  width: max-content;
+  max-width: 100%;
+  margin-left: 0;
+}
+
+[data-review-queue-summary-actions] [data-review-entry-actions] {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 84px;
+  height: 84px;
+}
+
+[data-review-queue-summary-actions] [data-review-entry-buttons] {
+  position: relative;
+  inset: auto;
+  width: max-content;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  transform: none;
+  translate: none;
+}
+
+[data-review-queue-summary-actions] [data-practice-entry] {
+  width: auto;
+  max-width: 100%;
+}
+
+[data-review-queue-summary-actions] [data-consolidation-success] {
+  width: max-content;
+  max-width: 100%;
+}
+
+[data-review-queue-summary-actions] [data-resumable-review-notice] {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: max-content;
+  max-width: 100%;
+  text-align: right;
+}
+
+@media (max-width: 1180px) {
+  [data-review-queue-summary-experiment] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-review-queue-summary-metrics] {
+    grid-template-columns: minmax(290px, 0.9fr) minmax(0, 1.8fr);
+  }
+
+  [data-review-queue-summary-actions] {
+    align-self: end;
+  }
+}
+
+@media (max-width: 840px) {
+  [data-review-queue-summary-metrics] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-review-queue-status],
+  [data-review-queue-duration] {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  [data-duration-share-legend] {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 3px;
+  }
+
+  [data-duration-share-item] {
+    flex: 0 0 108px;
+  }
+
+  [data-review-queue-summary-actions] [data-review-entry-buttons] {
+    align-items: flex-end;
+    flex-direction: column;
+  }
+
+  [data-review-queue-summary-actions] [data-review-entry-actions] {
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  [data-review-queue-summary-actions] [data-resumable-review-notice] {
+    position: static;
+  }
+}

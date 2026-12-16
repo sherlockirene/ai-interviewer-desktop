@@ -1,0 +1,501 @@
+/* 中文：单题与整轮复盘各自保持一张清晰的一级报告卡片。 */
+section[data-card-review-card],
+section[data-session-review-card] {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0;
+  /* `hidden` creates a nearer scroll container and prevents the child header
+     from sticking to the page's actual review scroll area. `clip` preserves
+     rounded-edge clipping without changing sticky positioning. */
+  overflow: clip;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px
+    color-mix(in srgb, var(--ui-text-primary) 5%, transparent);
+}
+
+section[data-card-review-card] {
+  border-color: var(--ui-review-area-single-border);
+  background: var(--ui-review-area-single-surface);
+}
+
+section[data-session-review-card] {
+  border-color: var(--ui-review-area-session-border);
+  background: var(--ui-review-area-session-surface);
+}
+
+[data-card-review-card] > section,
+[data-session-review-card] > section {
+  padding: 0;
+  border: 0;
+}
+
+[data-replay-card-review-section] > div.mt-2,
+[data-replay-session-review-section] > div.mt-2 {
+  margin-top: 0;
+}
+
+/* 中文：只对正式一级复盘卡启用内容间距，独立组件预览保持原状。 */
+[data-card-review-card] [data-review-insight-surface],
+[data-session-review-card] [data-review-insight-surface] {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 24px 28px;
+}
+
+/* 中文：面试官整轮报告使用专用根节点，也需提供标题外扩所依赖的内容安全区。 */
+[data-session-review-card] [data-interviewer-session-review] {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 24px 28px;
+}
+
+[data-card-review-card] [data-review-insight-surface] > *,
+[data-session-review-card] [data-review-insight-surface] > * {
+  margin-block: 0;
+}
+
+/* 中文：标题优先展示复盘对象，视角作为轻量标签，不再重复竖线强调。 */
+[data-card-review-card] header[data-review-section-header],
+[data-session-review-card] header[data-review-section-header] {
+  box-sizing: border-box;
+  margin: 0 -24px;
+  padding: 18px 24px 16px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 72%, transparent);
+  border-radius: 17px 17px 0 0;
+  box-shadow: none;
+}
+
+[data-card-review-card] header[data-review-section-header] {
+  background-color: var(--ui-review-area-single-surface);
+}
+
+[data-session-review-card] header[data-review-section-header] {
+  background-color: var(--ui-review-area-session-surface);
+}
+
+/* 中文：完整度环与按钮独立成右侧工具区；统一环尺寸与线宽，避免数字贴边。 */
+[data-review-section-header]
+  [data-review-section-completeness]
+  .candidate-card-ready-completeness {
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  flex-basis: 52px;
+  font-size: var(--ui-font-size-11px);
+}
+
+[data-review-section-header]
+  [data-review-section-completeness]
+  [data-completeness-ring]
+  circle {
+  stroke-width: 2.25;
+}
+
+[data-review-section-header]
+  [data-review-section-completeness]
+  .candidate-card-ready-completeness__value {
+  font-size: var(--ui-font-size-11px);
+  line-height: 1;
+}
+
+/* 中文：复盘标题始终贴齐内容视口顶沿，接替已离场的 QA 搜索栏。 */
+[data-testid="main-screen-shell"] [data-review-section-header] {
+  top: 0;
+}
+
+[data-card-review-card] [data-review-section-header] > div:first-child,
+[data-session-review-card] [data-review-section-header] > div:first-child {
+  min-width: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+
+[data-card-review-card]
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child,
+[data-session-review-card]
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child {
+  gap: 8px;
+}
+
+[data-card-review-card]
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child
+  > span:first-of-type,
+[data-session-review-card]
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child
+  > span:first-of-type {
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 72%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-surface-raised) 72%, transparent);
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+}
+
+[data-card-review-card]
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child
+  > span[aria-hidden="true"],
+[data-session-review-card]
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child
+  > span[aria-hidden="true"] {
+  display: none;
+}
+
+[data-card-review-card] [data-review-section-header] h3,
+[data-session-review-card] [data-review-section-header] h3 {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+[data-card-review-card] [data-review-section-header] > div:first-child > p,
+[data-session-review-card] [data-review-section-header] > div:first-child > p {
+  max-width: 76ch;
+  margin-top: 7px;
+  overflow: visible;
+  color: var(--ui-text-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.5;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+/* 中文：结论是阅读入口；单题用主题色浅染，整轮沿用中性报告表面。 */
+[data-card-review-card] p[data-review-narrative-summary],
+[data-session-review-card] p[data-review-narrative-summary] {
+  max-width: 76ch;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: color-mix(
+    in srgb,
+    var(--ui-action) 7%,
+    var(--ui-review-area-single-surface)
+  );
+  color: var(--ui-text-primary);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+[data-session-review-card] p[data-review-narrative-summary] {
+  background: color-mix(
+    in srgb,
+    var(--ui-action) 5%,
+    var(--ui-review-area-session-surface)
+  );
+}
+
+/* 中文：来源使用轻量元数据行与色点表达，不再占用卡片边框。 */
+[data-card-review-card] aside[data-review-provenance],
+[data-session-review-card] aside[data-review-provenance] {
+  align-items: center;
+  gap: 6px 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+}
+
+[data-card-review-card] [data-review-provenance] > span,
+[data-session-review-card] [data-review-provenance] > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-card-review-card] [data-review-provenance] > span::before,
+[data-session-review-card] [data-review-provenance] > span::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ui-action);
+  content: "";
+}
+
+[data-card-review-card] [data-review-provenance] > span + span::before,
+[data-session-review-card] [data-review-provenance] > span + span::before {
+  background: var(--ui-text-subtle);
+}
+
+/* 中文：题目理解用柔和内容面承载，减少边框与左右分割线叠加。 */
+[data-card-review-card] section[data-candidate-review-context] {
+  gap: 12px 24px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: color-mix(
+    in srgb,
+    var(--ui-surface-raised) 54%,
+    var(--ui-review-area-single-surface)
+  );
+}
+
+[data-card-review-card] [data-candidate-review-context] > div:nth-child(2) {
+  padding-left: 0;
+  border-left: 0;
+}
+
+[data-card-review-card] [data-result-completeness] {
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-card-review-card] [data-candidate-dimension-workspace] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-card-review-card] [data-candidate-dimension-workspace] > div > div {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* 中文：图表标题、说明和绘图区归属同一面板，且保留原图例与色值。 */
+[data-card-review-card] [data-single-card-overview] {
+  margin-top: 18px;
+  gap: 14px;
+}
+
+[data-card-review-card] section[data-single-card-chart],
+[data-session-review-card] section[data-session-report-chart] {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 82%, transparent);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+[data-card-review-card] section[data-single-card-chart] {
+  background: color-mix(
+    in srgb,
+    var(--ui-chart-wash) 26%,
+    var(--ui-review-area-single-surface)
+  );
+}
+
+[data-session-review-card] section[data-session-report-chart] {
+  background: color-mix(
+    in srgb,
+    var(--ui-chart-wash) 26%,
+    var(--ui-review-area-session-surface)
+  );
+}
+
+[data-card-review-card] [data-single-card-chart] h4,
+[data-session-review-card] [data-session-report-chart] h4 {
+  font-size: var(--text-base);
+  font-weight: 650;
+}
+
+[data-card-review-card] [data-single-card-chart] [data-chart-description],
+[data-session-review-card]
+  [data-session-report-chart]
+  [data-chart-description] {
+  max-width: 72ch;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+[data-card-review-card] [data-single-card-chart] [data-review-chart-content],
+[data-session-review-card]
+  [data-session-report-chart]
+  [data-review-chart-content] {
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-session-review-card]
+  [data-session-report-chart][data-floating-chart-panel]
+  [data-floating-chart-title],
+[data-session-review-card]
+  [data-session-report-chart][data-floating-chart-panel]
+  [data-floating-chart-description] {
+  position: static;
+  inset: auto;
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  pointer-events: auto;
+}
+
+[data-session-review-card]
+  [data-session-report-chart][data-floating-chart-panel]
+  [data-floating-chart-description] {
+  margin-top: 3px;
+}
+
+[data-card-review-card] [data-single-card-radar-stage] [data-radar-float] {
+  border-color: color-mix(in srgb, var(--ui-border) 76%, transparent);
+  border-radius: 9px;
+  background: color-mix(
+    in srgb,
+    var(--ui-review-area-single-surface) 92%,
+    transparent
+  );
+  box-shadow: 0 2px 8px
+    color-mix(in srgb, var(--ui-text-primary) 5%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* 中文：整轮大章节使用留白和单条分隔，避免内容卡与横线重复堆叠。 */
+[data-session-review-card] [data-session-report-overview],
+[data-session-review-card] [data-session-question-report],
+[data-session-review-card] [data-session-dimension-report],
+[data-session-review-card] [data-session-study-plan] {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--ui-border) 68%, transparent);
+}
+
+[data-session-review-card] [data-review-insight-surface] > section[aria-label] {
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 68%, transparent);
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-session-review-card]
+  [data-review-insight-surface]
+  > section[aria-label]
+  > div {
+  padding: 12px 14px;
+  border-color: color-mix(in srgb, var(--ui-border) 60%, transparent);
+}
+
+[data-session-aggregate-insight] {
+  min-height: 0;
+  padding: 12px 12px 12px 16px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 64%, transparent);
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-session-capability-diagnosis] {
+  border-color: color-mix(in srgb, var(--ui-action) 30%, var(--ui-border));
+  border-left: 3px solid var(--ui-action);
+  border-radius: 14px;
+  background: color-mix(
+    in srgb,
+    var(--ui-review-diagnosis-surface) 70%,
+    var(--ui-review-area-session-surface)
+  );
+}
+
+[data-session-capability-diagnosis] > section {
+  border-color: color-mix(in srgb, var(--ui-border) 52%, transparent);
+  border-radius: 10px;
+  background: color-mix(
+    in srgb,
+    var(--ui-review-area-session-surface) 86%,
+    transparent
+  );
+}
+
+[data-session-capability-diagnosis] > section > div {
+  border-color: color-mix(in srgb, var(--ui-border) 42%, transparent);
+  background: transparent;
+}
+
+[data-session-report-conclusions] > article {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-session-report-conclusions] > article + article {
+  border-left: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent);
+}
+
+@media (max-width: 960px) {
+  [data-card-review-card] [data-review-insight-surface],
+  [data-session-review-card] [data-review-insight-surface],
+  [data-session-review-card] [data-interviewer-session-review] {
+    padding-inline: 16px;
+  }
+
+  [data-card-review-card] header[data-review-section-header],
+  [data-session-review-card] header[data-review-section-header] {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-card-review-card] [data-review-insight-surface],
+  [data-session-review-card] [data-review-insight-surface] {
+    padding-inline: 12px;
+  }
+
+  [data-card-review-card] header[data-review-section-header],
+  [data-session-review-card] header[data-review-section-header] {
+    margin-inline: -12px;
+    padding: 14px 12px;
+  }
+
+  [data-session-review-card]
+    [data-session-report-conclusions]
+    > article
+    + article {
+    padding-top: 14px;
+    border-top: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-card-review-card] [data-review-insight-surface],
+  [data-session-review-card] [data-review-insight-surface],
+  [data-session-review-card] [data-interviewer-session-review] {
+    padding-inline: 12px;
+  }
+
+  [data-card-review-card] header[data-review-section-header],
+  [data-session-review-card] header[data-review-section-header] {
+    margin-inline: -12px;
+    padding: 14px 12px;
+  }
+
+  [data-session-report-conclusions] > article + article {
+    padding-top: 14px;
+    border-top: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent);
+    border-left: 0;
+  }
+}

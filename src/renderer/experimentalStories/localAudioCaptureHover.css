@@ -1,0 +1,131 @@
+/* 中文：音频设备 hover 体验实验，样式仅作用于实验 Story。 */
+.local-audio-hover-prototype {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 52px 36px;
+  background: var(--ui-surface-base);
+  color: var(--ui-text-primary);
+}
+
+.lahp-frame {
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+.lahp-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.lahp-editor {
+  overflow: visible;
+  padding: 22px 24px 18px;
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  background: var(--ui-surface-card);
+}
+
+.lahp-question-label,
+.lahp-answer-label {
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.lahp-question {
+  margin: 8px 0 23px;
+  color: var(--ui-text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.lahp-answer {
+  min-height: 100px;
+  padding: 14px 15px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 78%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ui-surface-base) 46%, transparent);
+}
+
+.lahp-answer p {
+  margin: 7px 0 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
+.lahp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.lahp-audio-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.lahp-audio-tools > span:first-child {
+  white-space: nowrap;
+}
+
+.lahp-status {
+  color: var(--ui-text-subtle);
+  white-space: nowrap;
+}
+
+.lahp-status[data-enabled="true"] {
+  color: var(--ui-status-success);
+}
+
+.lahp-start-button {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-primary);
+  font: inherit;
+  font-size: var(--text-xs);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.lahp-start-button:hover {
+  border-color: color-mix(in srgb, var(--ui-border) 72%, var(--ui-text-primary));
+  background: var(--ui-surface-raised);
+}
+
+.lahp-instruction {
+  margin: 13px 2px 0;
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 640px) {
+  .local-audio-hover-prototype {
+    padding: 30px 18px;
+  }
+
+  .lahp-editor {
+    padding: 18px 16px 15px;
+  }
+
+  .lahp-toolbar {
+    align-items: flex-start;
+  }
+
+  .lahp-status {
+    display: none;
+  }
+}

@@ -1,0 +1,435 @@
+/** 中文：正式能力卡片的统一主题与控件外观。 */
+.capability-catalog {
+  position: relative;
+}
+
+.capability-catalog__caret {
+  display: none;
+}
+
+.capability-catalog:has(select) > .capability-catalog__caret {
+  display: block;
+  position: absolute;
+  bottom: 9px;
+  right: 10px;
+  pointer-events: none;
+  color: var(--ui-text-subtle);
+}
+
+.capability-deployment__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.capability-deployment__summary > span {
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-11px);
+  white-space: nowrap;
+}
+
+.capability-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: var(--ui-surface-card);
+  color: var(--ui-text-primary);
+}
+
+.capability-card[data-selected="true"] {
+  border-color: var(--ui-selected-border);
+  background: var(--ui-selected-surface);
+}
+
+.capability-card__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.capability-card__identity {
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.capability-card__identity h3 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--ui-font-size-14px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.capability-card__identity p {
+  margin: 3px 0 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.capability-card__selection-slot {
+  min-width: 84px;
+  height: 32px;
+}
+
+.capability-select {
+  display: inline-flex;
+  width: 84px;
+  height: 32px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--ui-border);
+  border-radius: 7px;
+  color: var(--ui-text-secondary);
+  background: var(--ui-surface-raised);
+  font-size: var(--ui-font-size-12px);
+  white-space: nowrap;
+}
+
+.capability-select[aria-pressed="true"] {
+  color: var(--ui-action);
+  border-color: var(--ui-selected-border);
+  background: var(--ui-selected-surface);
+}
+
+.capability-card__source {
+  display: flex;
+  align-items: center;
+  min-height: 25px;
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.capability-source-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 23px;
+  padding: 0 7px;
+  font-size: var(--ui-font-size-10px);
+  font-weight: 500;
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  color: var(--ui-text-secondary);
+}
+
+.capability-source-badge[data-source="local"] {
+  color: var(--ui-status-success);
+  border-color: var(--ui-status-success-border);
+  background: var(--ui-status-success-surface);
+}
+
+.capability-source-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: var(--ui-surface-input);
+}
+
+.capability-source-switch button {
+  min-height: 21px;
+  padding: 0 8px;
+  font-size: var(--ui-font-size-10px);
+  color: var(--ui-text-subtle);
+  border-radius: 4px;
+}
+
+.capability-source-switch button[aria-pressed="true"] {
+  background: var(--ui-selected-surface);
+  color: var(--ui-action);
+}
+
+.capability-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.capability-field {
+  display: flex;
+  align-items: end;
+  gap: 7px;
+  min-width: 0;
+}
+
+.capability-field__control {
+  min-width: 0;
+  flex: 1;
+}
+
+.capability-field__label,
+.capability-field__control label > span,
+.capability-field__control > div > span {
+  display: block;
+  margin: 0 0 6px;
+  font-size: var(--ui-font-size-11px);
+  color: var(--ui-text-secondary);
+}
+
+.capability-field__control label {
+  margin: 0;
+  gap: 0;
+}
+
+.capability-control,
+.capability-field .ui-field {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid var(--ui-input-border);
+  border-radius: 7px;
+  background: var(--ui-surface-input);
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-12px);
+}
+
+select.capability-control,
+.capability-field select.ui-field {
+  appearance: none;
+  padding-right: 30px;
+}
+
+.capability-choice {
+  position: relative;
+}
+
+.capability-choice > svg {
+  position: absolute;
+  right: 10px;
+  top: 9px;
+  color: var(--ui-text-subtle);
+  pointer-events: none;
+}
+
+.capability-field__value {
+  margin: 0;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-size: var(--ui-font-size-12px);
+  color: var(--ui-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.capability-field__actions,
+.capability-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.capability-card button:focus-visible,
+.capability-card select:focus-visible,
+.capability-card summary:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+
+.capability-card button:disabled,
+.capability-card select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.capability-status {
+  min-width: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.capability-status__line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.capability-status__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ui-text-subtle);
+  flex-shrink: 0;
+}
+
+.capability-status[data-tone="success"] .capability-status__dot {
+  background: var(--ui-status-success);
+}
+
+.capability-status[data-tone="warning"] {
+  color: var(--ui-status-warning);
+}
+
+.capability-status[data-tone="warning"] .capability-status__dot {
+  background: var(--ui-status-warning);
+}
+
+.capability-status__details {
+  margin-top: 7px;
+  color: var(--ui-text-secondary);
+}
+
+.capability-status__details summary {
+  cursor: pointer;
+}
+
+.capability-status__details p {
+  margin: 7px 0 0;
+  line-height: 1.7;
+}
+
+.capability-deployment {
+  display: grid;
+  gap: 11px;
+}
+
+.capability-deployment__progress {
+  display: grid;
+  gap: 7px;
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-10px);
+  font-variant-numeric: tabular-nums;
+}
+
+.capability-deployment progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+}
+
+.capability-deployment progress::-webkit-progress-bar {
+  background: var(--ui-border);
+}
+
+.capability-deployment progress::-webkit-progress-value {
+  background: var(--ui-action);
+}
+
+.capability-deployment__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-11px);
+}
+
+.capability-deployment[data-phase="paused"] progress::-webkit-progress-value {
+  background: var(--ui-status-warning);
+}
+
+.capability-authorization {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.capability-voice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 7px;
+}
+
+.capability-voice__status {
+  grid-column: 1 / -1;
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-10px);
+}
+
+.capability-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.capability-card__meta {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.capability-footnote {
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-10px);
+}
+
+.capability-menu {
+  position: relative;
+}
+
+.capability-menu__panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 5px);
+  z-index: 40;
+  min-width: 170px;
+  padding: 5px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-surface-popover);
+  box-shadow: var(--ui-panel-shadow);
+}
+
+.capability-menu__panel button {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+/* 能力卡片使用中性透明材质；选择不依赖主题色描边。 */
+.capability-card {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  align-content: start;
+  column-gap: 10px;
+  border-color: color-mix(in srgb, var(--ui-border) 76%, transparent);
+  background: color-mix(in srgb, var(--ui-surface-card) 68%, transparent);
+  backdrop-filter: blur(22px) saturate(115%);
+  -webkit-backdrop-filter: blur(22px) saturate(115%);
+  box-shadow: inset 0 1px 0 var(--ui-capability-dark-edge);
+}
+.capability-card[tabindex] { cursor: pointer; }
+.capability-card:focus { outline: none; }
+.capability-card:focus-visible { outline: 2px solid color-mix(in srgb, var(--ui-text-primary) 65%, transparent); outline-offset: 3px; }
+.capability-card:has([aria-expanded='true']) { z-index: 20; }
+.capability-card[data-selected='true'] { border-color: color-mix(in srgb, var(--ui-text-primary) 22%, transparent); background: color-mix(in srgb, var(--ui-surface-card) 82%, var(--ui-text-primary)); box-shadow: inset 0 1px 0 var(--ui-capability-dark-edge-active), 0 5px 18px var(--ui-capability-dark-shadow); }
+:is(:root:not(.dark), [data-ui-theme][data-theme-mode='light']) .capability-card { background: var(--ui-capability-light-surface); border-color: var(--ui-capability-light-border); box-shadow: inset 0 1px 0 var(--ui-capability-light-edge); }
+:is(:root:not(.dark), [data-ui-theme][data-theme-mode='light']) .capability-card[data-selected='true'] { background: var(--ui-capability-light-active); border-color: var(--ui-capability-light-border-active); box-shadow: inset 0 1px 0 var(--ui-capability-light-edge-active), 0 6px 20px var(--ui-capability-light-shadow); }
+[data-ui-theme][data-theme-mode='dark'] .capability-card { border-color: color-mix(in srgb, var(--ui-border) 76%, transparent); background: color-mix(in srgb, var(--ui-surface-card) 68%, transparent); box-shadow: inset 0 1px 0 var(--ui-capability-dark-edge); }
+[data-ui-theme][data-theme-mode='dark'] .capability-card[data-selected='true'] { border-color: color-mix(in srgb, var(--ui-text-primary) 22%, transparent); background: color-mix(in srgb, var(--ui-surface-card) 82%, var(--ui-text-primary)); box-shadow: inset 0 1px 0 var(--ui-capability-dark-edge-active), 0 5px 18px var(--ui-capability-dark-shadow); }
+.capability-card__header { grid-column: 1; display: block; min-height: 0; }
+.capability-card__identity { padding: 0; }
+.capability-card__identity h3 { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.capability-card__brand { width: 26px; height: 26px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; background: var(--ui-capability-brand-surface); color: var(--ui-capability-brand-ink); font-size: 14px; font-weight: 600; overflow: hidden; }
+.capability-card__brand img { width: 20px; height: 20px; object-fit: contain; }
+.capability-card__brand[data-fallback]::before { content: attr(data-fallback); }
+.capability-card__source { grid-column: 2; grid-row: 1; margin: 0; min-height: 26px; white-space: nowrap; }
+.capability-card__body { grid-column: 1 / -1; margin-top: 20px; }
+.capability-card__footer, .capability-card > .capability-status, .capability-card > .capability-footnote { grid-column: 1 / -1; }
+.capability-choice-picker button[aria-haspopup='listbox'], .capability-catalog button[aria-haspopup='listbox'] { height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; transition: background-color 140ms ease; }
+.capability-choice-picker button[aria-haspopup='listbox']:hover, .capability-choice-picker button[aria-expanded='true'], .capability-catalog button[aria-haspopup='listbox']:hover, .capability-catalog button[aria-expanded='true'] { background: color-mix(in srgb, var(--ui-text-primary) 6%, transparent); }
+.capability-choice-picker [role='listbox'], .capability-catalog [data-testid='provider-model-popover'] { padding: 5px; border-color: color-mix(in srgb, var(--ui-text-primary) 16%, transparent); border-radius: 10px; background: var(--ui-surface-popover); box-shadow: 0 10px 28px var(--ui-capability-picker-shadow); }
+.capability-choice-picker [role='option'], .capability-catalog [role='option'] { min-height: 32px; padding: 7px 9px; border-radius: 7px; }
+@media (prefers-reduced-transparency: reduce) { .capability-card { background: var(--ui-surface-card); backdrop-filter: none; -webkit-backdrop-filter: none; } .capability-card[data-selected='true'] { background: var(--ui-surface-raised); } :is(:root:not(.dark), [data-ui-theme][data-theme-mode='light']) .capability-card { background: var(--ui-capability-light-opaque); } :is(:root:not(.dark), [data-ui-theme][data-theme-mode='light']) .capability-card[data-selected='true'] { background: var(--ui-capability-light-opaque-active); } }

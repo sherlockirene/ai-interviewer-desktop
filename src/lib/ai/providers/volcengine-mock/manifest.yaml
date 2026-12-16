@@ -1,0 +1,28 @@
+domains: [ai]
+sourceCapabilities: { byok: false, server: true }
+runtimeDefaults:
+  baseUrl: http://localhost:8788/mock/volcengine/api/v3
+  model: doubao-mock
+  defaultModels: [doubao-mock]
+capabilityDefaults:
+  protocolFamily: openai-compatible
+  request: { structuredOutput: json_object, runtimeContextWindowConfigurable: false }
+validationAdapter:
+  validate: { type: ai }
+  listModels: { supported: true, endpoint: /models, authScheme: bearer, modelResolver: openai }
+  validateModel: { supported: true, strategy: model_list }
+  modelListRequired: true
+requestPolicy:
+  endpoint: /chat/completions
+  byokApiKeyRequired: true
+  stream: { supported: true, param: stream }
+  serverBinding: { supported: true, snapshotField: mockServerBaseUrl }
+  response_format: { supported: false }
+errorMapper:
+  401: provider_not_configured
+  403: permission_denied
+  429: retryable
+  default: retryable
+fallbackPolicy: { retryable: true, retryAfterHeader: Retry-After, fallbackToDefault: false }
+ui:
+  displayName: 火山引擎 Mock（开发环境）

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dock Timeline Layout Comparison</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1e1e2e; color: #cdd6f4; font-family: system-ui, sans-serif; padding: 40px 60px; }
+  h1 { font-size: 20px; margin-bottom: 32px; color: #a6e3a1; }
+  .row { margin-bottom: 48px; }
+  .row h2 { font-size: 14px; color: #89b4fa; margin-bottom: 12px; }
+  .row h2 span { color: #585b70; font-weight: normal; font-size: 12px; margin-left: 8px; }
+  .timeline-container {
+    background: #181825;
+    border-radius: 12px;
+    padding: 20px 32px;
+  }
+  /* Current: justify-between + px-2 */
+  .current {
+    display: flex; align-items: center; justify-content: space-between; padding: 0 8px; height: 32px;
+  }
+  .current .node-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .current .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.1); }
+  .current .dot.active { box-shadow: 0 0 8px rgba(34,211,238,0.6); }
+  .current .label { font-size: 9px; font-weight: 600; color: rgba(34,211,238,0.8); }
+
+  /* A: gap-2 justify-center */
+  .option-a {
+    display: flex; align-items: center; justify-content: center; gap: 12px; height: 32px;
+  }
+  .option-a .node-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .option-a .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.1); }
+  .option-a .dot.active { box-shadow: 0 0 8px rgba(34,211,238,0.6); }
+  .option-a .label { font-size: 9px; font-weight: 600; color: rgba(34,211,238,0.8); }
+
+  /* B: justify-between + px-1 + inset shrink */
+  .option-b-track {
+    display: flex; align-items: center; justify-content: space-between; padding: 0 4px; height: 32px;
+    margin: 0 16px;
+  }
+  .option-b .node-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .option-b .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.1); }
+  .option-b .dot.active { box-shadow: 0 0 8px rgba(34,211,238,0.6); }
+  .option-b .label { font-size: 9px; font-weight: 600; color: rgba(34,211,238,0.8); }
+
+  .dot { transition: transform 150ms ease-out; cursor: pointer; }
+  .dot:hover { transform: scale(1.8); }
+  .dot:hover + .dot { transform: scale(1.5); }
+</style>
+</head>
+<body>
+
+<h1>Dock Timeline 节点间距对比</h1>
+
+<div class="row">
+  <h2>当前方案（justify-between + px-2）<span>— 节点被均匀拉开</span></h2>
+  <div class="timeline-container">
+    <div class="current">
+      <div class="node-wrap"><div class="dot" style="background:rgba(16,185,129,0.95)"></div></div>
+      <div class="node-wrap"><div class="dot active" style="background:rgba(34,211,238,0.95)"></div><div class="label">Q2</div></div>
+      <div class="node-wrap"><div class="dot" style="background:rgba(244,63,94,0.95)"></div></div>
+      <div class="node-wrap"><div class="dot" style="background:rgba(113,113,122,0.5)"></div></div>
+      <div class="node-wrap"><div class="dot" style="background:rgba(113,113,122,0.5)"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>方案 A（gap-2 + justify-center）<span>— 节点紧凑居中</span></h2>
+  <div class="timeline-container">
+    <div class="option-a">
+      <div class="node-wrap"><div class="dot" style="background:rgba(16,185,129,0.95)"></div></div>
+      <div class="node-wrap"><div class="dot active" style="background:rgba(34,211,238,0.95)"></div><div class="label">Q2</div></div>
+      <div class="node-wrap"><div class="dot" style="background:rgba(244,63,94,0.95)"></div></div>
+      <div class="node-wrap"><div class="dot" style="background:rgba(113,113,122,0.5)"></div></div>
+      <div class="node-wrap"><div class="dot" style="background:rgba(113,113,122,0.5)"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>方案 B（justify-between + 更窄边距）<span>— 均匀分布但更紧凑</span></h2>
+  <div class="timeline-container">
+    <div class="option-b">
+      <div class="option-b-track">
+        <div class="node-wrap"><div class="dot" style="background:rgba(16,185,129,0.95)"></div></div>
+        <div class="node-wrap"><div class="dot active" style="background:rgba(34,211,238,0.95)"></div><div class="label">Q2</div></div>
+        <div class="node-wrap"><div class="dot" style="background:rgba(244,63,94,0.95)"></div></div>
+        <div class="node-wrap"><div class="dot" style="background:rgba(113,113,122,0.5)"></div></div>
+        <div class="node-wrap"><div class="dot" style="background:rgba(113,113,122,0.5)"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

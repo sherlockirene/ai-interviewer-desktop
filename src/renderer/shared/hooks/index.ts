@@ -1,0 +1,1 @@
+export { useResolutionScale } from './useResolutionScale';

@@ -1,0 +1,81 @@
+// 中文：共享文档展示故事的独立文案夹具，不依赖任一业务命名空间。
+import type { DocumentImportStatusText } from '../DocumentImportStatus';
+
+/** 中文：状态故事使用的完整文案，通过 props 注入共享组件。 */
+export const documentImportStoryText: DocumentImportStatusText = {
+  phase: {
+    idle: '待导入',
+    validating: '正在检查文件',
+    parsing: '正在解析文档',
+    waiting_ocr: '等待确认 OCR',
+    ocr: '正在识别页面',
+    preview: '文档已就绪',
+    partial: '部分页面需要处理',
+    failed: '导入失败',
+    cancelled: '导入已取消',
+    paused: '已暂停',
+  },
+  pages: (completed, total) => `${completed} / ${total} 页`,
+  failedPages: pages => `失败页：${pages.join('、')}`,
+  layoutWarning: pages =>
+    `第 ${pages.join('、')} 页的识别内容请检查完整性和顺序。`,
+  layoutWarningMany: count => `${count} 页的识别内容需要核对。`,
+  ocrRoute: (provider, source) => `${provider} · ${source}`,
+  ocrConfigure: '请先在设置中选择 OCR 服务，再继续。',
+  pausedDescription: {
+    parsing: '继续后会从头重新解析文件。',
+    ocr: '继续后只会识别尚未完成的页面。',
+  },
+  source: {
+    local: '本地',
+    byok: 'BYOK',
+    server: '服务端',
+  },
+  pageDetails: {
+    heading: '逐页解析',
+    kind: {
+      text: '文字页',
+      scan: '扫描页',
+      mixed: '图文混合页',
+      blank: '空白页',
+    },
+    status: {
+      complete: '已提取文字',
+      pending: '待识别',
+      processing: '识别中',
+      failed: '识别失败',
+      skipped: '已跳过',
+    },
+    pageNumber: page => String(page).padStart(2, '0'),
+    target: pages => `识别范围 · 第 ${pages.join('、')} 页`,
+    targetMany: count => `待识别 ${count} 页`,
+    modelLabel: '模型',
+    modelUnavailable: '未选择',
+    confirmOcr: pages => `确认并识别第 ${pages.join('、')} 页`,
+    confirmOcrMany: count => `确认并识别 ${count} 页`,
+    startOcr: pages => `开始识别第 ${pages.join('、')} 页`,
+    startOcrMany: count => `开始识别 ${count} 页`,
+    consent: {
+      local: '在本机离线识别，不会上传页面。',
+      byok: '确认后会将待识别的完整页面发送给所选服务，供应商可能收费。',
+      server: '确认后会将待识别的完整页面发送至平台服务，并从账户余额扣费。',
+    },
+    processingSummary: '只识别仍待处理的页面。',
+  },
+  cancel: '取消导入',
+  pausing: '当前页完成后暂停…',
+  pause: '暂停导入',
+  resume: '继续导入',
+  remove: '移除文件',
+  retry: '重试导入',
+  acceptPartial: '接受部分结果',
+  continueOcr: '继续 OCR',
+  encoding: '文本编码',
+  utf8: 'UTF-8',
+  gb18030: 'GB18030',
+  pageOcr: {
+    pageRangeLabel: '需要重新识别的页码',
+    pageRangePlaceholder: '例如：1, 3-5',
+    action: '重新识别所选页面',
+  },
+};

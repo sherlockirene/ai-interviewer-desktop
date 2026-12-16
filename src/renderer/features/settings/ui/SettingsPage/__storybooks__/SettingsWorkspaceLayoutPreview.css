@@ -1,0 +1,67 @@
+/* 中文：只调整 Storybook 中正式组件的布局，视觉确认前不影响正式设置页。 */
+.settings-layout-preview {
+  --settings-form-width: 800px;
+  --settings-services-width: 1200px;
+  height: 100dvh;
+  max-width: 100%;
+  background: #28282c;
+}
+.settings-layout-preview .settings-workspace {
+  height: 100%;
+}
+.settings-layout-preview .settings-workspace-content {
+  padding: 28px 32px 48px;
+  scrollbar-gutter: stable;
+}
+.settings-layout-preview .settings-section-frame {
+  width: 100%;
+  max-width: var(--settings-form-width);
+  overflow: visible;
+}
+.settings-layout-preview [data-settings-section-frame="provider"] {
+  max-width: var(--settings-services-width);
+}
+.settings-layout-preview [data-testid="settings-billing-section"] {
+  width: 100%;
+  max-width: var(--settings-form-width);
+}
+/* 中文：网格内保留描边/焦点环空间，单卡按内容高度排列。 */
+.settings-layout-preview .settings-service-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 16px;
+  padding: 4px;
+}
+.settings-layout-preview .settings-service-cards > * {
+  min-width: 0;
+}
+/* 中文：添加入口与展开表单共同限宽，不改变凭据弹窗尺寸。 */
+.settings-layout-preview [data-settings-section-frame="provider"] div:has(> [data-testid="byok-add-toggle"]),
+.settings-layout-preview [data-testid="byok-add-form"] {
+  max-width: 720px;
+}
+.settings-layout-preview [data-settings-section-frame="provider"] [data-testid="byok-add-form"] > label {
+  max-width: 352px;
+}
+.settings-layout-preview [data-settings-section-frame="provider"] [data-testid="byok-add-form"] > .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.settings-layout-preview [data-settings-section-frame="provider"] div:has(> label > select) {
+  max-width: 720px;
+}
+@container settings-content (max-width: 600px) {
+  .settings-layout-preview [data-settings-section-frame] .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-layout-preview [data-settings-section-frame="provider"] [data-testid="byok-add-form"] > label {
+    max-width: none;
+  }
+  .settings-layout-preview [data-settings-section-frame="provider"] [data-testid="byok-add-form"] > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .settings-layout-preview .settings-workspace-content {
+    padding: 20px 16px 40px;
+  }
+}

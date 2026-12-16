@@ -1,0 +1,54 @@
+/* 中文：仅在独立视觉实验中调整首页与输入区。 */
+.interview-home-refinement [data-testid="interview-empty-guide"] {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+.interview-home-refinement [data-testid="interview-empty-guide"] [class^="empty-guide-soul-"] {
+  opacity: .18;
+}
+.interview-home-refinement [data-testid="main-shell-pending-lane"] {
+  width: calc(100% - 32px);
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.interview-home-refinement [data-testid="pending-question-textarea"]:focus-visible {
+  background: transparent;
+}
+.interview-home-refinement [data-testid="pending-question-card"]:has([data-testid="pending-question-textarea"]:focus-visible) {
+  outline: 1px solid var(--ui-action);
+  outline-offset: 1px;
+}
+/* 中文：面试中将输入区悬浮于正文上方；首页继续使用常规布局。 */
+.interview-home-refinement [data-testid="pending-question-textarea"] { min-height: 48px; }
+.interview-home-refinement [data-testid="pending-question-card"] {
+  background: color-mix(in srgb, var(--ui-surface-raised) 88%, transparent);
+  border-color: color-mix(in srgb, var(--ui-text-secondary) 35%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: none;
+}
+.interview-home-refinement:not(:has([data-testid="interview-empty-guide"])) [data-testid="main-shell-content-scroll"] {
+  padding-bottom: 0;
+}
+.interview-home-refinement:not(:has([data-testid="interview-empty-guide"])) [data-testid="main-shell-content-scroll"]:has(+ [data-testid="main-shell-pending-lane"]) {
+  min-height: 0;
+}
+.interview-home-refinement:not(:has([data-testid="interview-empty-guide"])) div:has(> [data-testid="main-shell-pending-lane"]) { position: relative; }
+.interview-home-refinement:not(:has([data-testid="interview-empty-guide"])) [data-testid="main-shell-pending-lane"] {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.interview-home-refinement:not(:has([data-testid="interview-empty-guide"])) [data-testid="main-shell-pending-lane"]::before { display: none; }
+
+/* 中文：独立占位跟随输入区高度，避免末尾内容被浮层遮挡。 */
+.interview-home-refinement:not(:has([data-testid="interview-empty-guide"])) [data-testid="replay-scroll-area"]::after {
+  content: '';
+  display: block;
+  flex: none;
+  height: calc(var(--preview-composer-height, 120px) + 28px);
+}

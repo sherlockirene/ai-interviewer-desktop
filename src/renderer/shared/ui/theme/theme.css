@@ -1,0 +1,422 @@
+/* 唯一配色色表：文档默认与隔离预览共用，不在组件内定义回退颜色。 */
+/* 色样只表示可选主题色，不作为状态提示色。 */
+[data-theme-swatch="mint"] {
+  background: #53b69a;
+}
+[data-theme-swatch="blue"] {
+  background: #6c9be0;
+}
+[data-theme-swatch="violet"] {
+  background: #ad92d4;
+}
+:root,
+[data-ui-theme] {
+  --radius: 0.625rem;
+  --ui-mask-opaque: #000;
+  --ui-assistant-shadow: rgb(0 0 0 / 20%);
+  --ui-capability-dark-edge: rgb(255 255 255 / 5%);
+  --ui-capability-dark-edge-active: rgb(255 255 255 / 15%);
+  --ui-capability-dark-shadow: rgb(0 0 0 / 12%);
+  --ui-capability-light-surface: rgb(234 238 243 / 55%);
+  --ui-capability-light-border: rgb(110 122 140 / 14%);
+  --ui-capability-light-edge: rgb(255 255 255 / 65%);
+  --ui-capability-light-active: rgb(255 255 255 / 92%);
+  --ui-capability-light-border-active: rgb(110 122 140 / 24%);
+  --ui-capability-light-edge-active: rgb(255 255 255 / 100%);
+  --ui-capability-light-shadow: rgb(51 65 85 / 9%);
+  --ui-capability-brand-surface: #f4f4f4;
+  --ui-capability-brand-ink: #30343a;
+  --ui-capability-picker-shadow: rgb(0 0 0 / 18%);
+  --ui-capability-light-opaque: #eef1f5;
+  --ui-capability-light-opaque-active: #fff;
+  --ui-motion-control: 120ms;
+  --ui-motion-panel: 180ms;
+  --ui-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+  --primary: var(--ui-action);
+  --primary-foreground: var(--ui-action-foreground);
+  --ring: var(--ui-action);
+  --ui-surface-card: var(--card);
+  --ui-surface-base: var(--background);
+  --ui-surface-raised: var(--secondary);
+  --ui-surface-popover: var(--popover);
+  /* 单题与整轮复盘共用可切换的中性表面角色，避免组件私有配色。 */
+  --ui-review-area-single-surface: var(--ui-surface-card);
+  --ui-review-area-single-border: var(--ui-border);
+  --ui-review-area-session-surface: var(--ui-surface-raised);
+  --ui-review-area-session-border: var(--ui-border);
+  --ui-review-diagnosis-surface: var(--ui-surface-raised);
+  --ui-review-diagnosis-border: var(--ui-border);
+  --ui-review-diagnosis-action-surface: transparent;
+  --ui-review-diagnosis-action-border: transparent;
+  --ui-text-primary: var(--foreground);
+  --ui-text-secondary: var(--muted-foreground);
+  --ui-border: var(--border);
+  --ui-neutral-hover: var(--accent);
+  --sidebar: var(--ui-surface-sidebar);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--ui-action);
+  --sidebar-primary-foreground: var(--ui-action-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ui-action);
+  --ui-selected-surface: color-mix(in srgb, var(--ui-action) 10%, var(--card));
+  --ui-selected-border: color-mix(in srgb, var(--ui-action) 42%, var(--border));
+  /* 成功提示不随操作主题色变化；授权状态与选中状态保持独立。 */
+  --ui-status-success-surface: color-mix(
+    in srgb,
+    var(--ui-status-success) 10%,
+    var(--card)
+  );
+  --ui-status-success-border: color-mix(
+    in srgb,
+    var(--ui-status-success) 35%,
+    var(--border)
+  );
+  --ui-status-warning-surface: color-mix(
+    in srgb,
+    var(--ui-status-warning) 8%,
+    var(--card)
+  );
+  --ui-status-warning-border: color-mix(
+    in srgb,
+    var(--ui-status-warning) 35%,
+    var(--border)
+  );
+  --ui-status-error-surface: color-mix(
+    in srgb,
+    var(--ui-status-error) 8%,
+    var(--card)
+  );
+  /* 信息与错误的边界独立于选中状态，避免主题色改变状态含义。 */
+  --ui-status-error-border: color-mix(
+    in srgb,
+    var(--ui-status-error) 35%,
+    var(--border)
+  );
+  --ui-status-info-surface: color-mix(
+    in srgb,
+    var(--ui-status-info) 8%,
+    var(--card)
+  );
+  --ui-status-info-border: color-mix(
+    in srgb,
+    var(--ui-status-info) 35%,
+    var(--border)
+  );
+  /* 分类色供复习阶段和维度辨识使用，不冒充成功或操作状态。 */
+  --ui-series-3-surface: color-mix(in srgb, var(--chart-3) 8%, var(--card));
+  --ui-series-3-border: color-mix(in srgb, var(--chart-3) 35%, var(--border));
+  --ui-series-6-surface: color-mix(in srgb, var(--chart-6) 8%, var(--card));
+  --ui-series-6-border: color-mix(in srgb, var(--chart-6) 35%, var(--border));
+  --ui-series-7-surface: color-mix(in srgb, var(--chart-7) 8%, var(--card));
+  --ui-series-7-border: color-mix(in srgb, var(--chart-7) 35%, var(--border));
+  --ui-action-hover: color-mix(in srgb, var(--ui-action) 88%, var(--foreground));
+  --ui-action-pressed: color-mix(
+    in srgb,
+    var(--ui-action) 80%,
+    var(--foreground)
+  );
+  --ui-overlay: rgb(16 16 20 / 48%);
+  --ui-panel-shadow: 0 8px 24px rgb(16 16 20 / 12%);
+  /* 框架阴影保留原有几何尺寸，颜色只由主题角色决定。 */
+  --ui-shadow-ink: 16 16 20;
+  --ui-shadow-2xs: 0 1px rgb(var(--ui-shadow-ink) / 5%);
+  --ui-shadow-xs: 0 1px 2px 0 rgb(var(--ui-shadow-ink) / 5%);
+  --ui-shadow-sm: 0 1px 3px 0 rgb(var(--ui-shadow-ink) / 10%), 0 1px 2px -1px
+    rgb(var(--ui-shadow-ink) / 10%);
+  --ui-shadow-md: 0 4px 6px -1px rgb(var(--ui-shadow-ink) / 10%), 0 2px 4px -2px
+    rgb(var(--ui-shadow-ink) / 10%);
+  --ui-shadow-lg: 0 10px 15px -3px rgb(var(--ui-shadow-ink) / 10%), 0 4px 6px
+    -4px rgb(var(--ui-shadow-ink) / 10%);
+  --ui-shadow-xl: 0 20px 25px -5px rgb(var(--ui-shadow-ink) / 10%), 0 8px 10px
+    -6px rgb(var(--ui-shadow-ink) / 10%);
+  --ui-shadow-2xl: 0 25px 50px -12px rgb(var(--ui-shadow-ink) / 25%);
+  color: var(--foreground);
+  background: var(--background);
+  accent-color: var(--ui-action);
+}
+
+/* 表面、文字与状态按明暗定义，状态不跟随主题色变化。 */
+:root:not(.dark),
+[data-ui-theme][data-theme-mode="light"] {
+  /* 浅色星群角色：深墨中心、蓝青紫分类、冷色光场，独立于业务状态色。 */
+  --ui-cloud-paper-ink: #283447;
+  --ui-cloud-paper-tone: #566b83;
+  --ui-cloud-paper-emphasis: #285bb2;
+  --ui-cloud-paper-teal: #24758b;
+  --ui-cloud-paper-violet: #7652ad;
+  --ui-cloud-paper-line: #819ac3;
+  --ui-cloud-paper-wash: #c7dbfa;
+  --ui-cloud-paper-lavender: #e0d3f7;
+  /* 词云专属视觉色：装饰与分类独立于操作主题和业务状态。 */
+  --ui-cloud-base: #f4f8fd;
+  /* 自然云团跟随全局主题：浅色墨色字与轻染色，深色独立调整浓度。 */
+  --ui-cloud-editorial-surface: var(--ui-surface-card);
+  --ui-cloud-editorial-tone: color-mix(in srgb, var(--ui-action) 82%, var(--ui-text-primary));
+  --ui-cloud-editorial-wash: color-mix(in srgb, var(--ui-action) 15%, var(--ui-surface-card));
+  /* 文字艺术明暗分别配色，分类色不复用业务状态。 */
+  --ui-cloud-art-primary: color-mix(in srgb, var(--ui-action) 80%, var(--ui-cloud-blue));
+  --ui-cloud-art-secondary: color-mix(in srgb, var(--ui-action) 25%, var(--ui-cloud-teal));
+  --ui-cloud-art-wash: color-mix(in srgb, var(--ui-action) 12%, var(--ui-surface-card));
+  --ui-cloud-ink: #253a52;
+  --ui-cloud-blue: #325ea6;
+  --ui-cloud-teal: #287068;
+  --ui-cloud-violet: #7255a6;
+  --ui-cloud-glow-teal: #c8e8df;
+  --ui-cloud-glow-blue: #d3e2f7;
+  --ui-cloud-glow-violet: #e5dcf5;
+  --ui-action: #246b55;
+  --ui-action-foreground: #fcfcfd;
+  --chart-1: #246b55;
+  --chart-2: #285fc4;
+  --chart-3: #7045b5;
+  --chart-4: #845411;
+  --chart-5: #b4313d;
+  /* 补强原因与高优先级是分类辨识，不合并为警告和后续排期。 */
+  --chart-6: #a04c17;
+  --chart-7: #963f8c;
+  color-scheme: light;
+  /* 明亮工作台以轻灰承托内容；内区不再用重灰铺满正文卡片。 */
+  --background: #f4f5f7;
+  --foreground: #252830;
+  --card: #fcfcfd;
+  --card-foreground: #252830;
+  --popover: #fcfcfd;
+  --popover-foreground: #252830;
+  --secondary: #f0f1f4;
+  --secondary-foreground: #252830;
+  --muted: #f0f1f4;
+  --muted-foreground: #555b67;
+  --accent: #e9ebf0;
+  --accent-foreground: #252830;
+  --border: #dce0e7;
+  --input: #8b8e97;
+  --ui-surface-input: #f8f9fb;
+  --ui-surface-sidebar: #eef0f3;
+  --ui-text-subtle: #656c78;
+  --ui-review-area-single-surface: #fcfcfd;
+  --ui-review-area-single-border: #c9ced6;
+  --ui-review-area-session-surface: #eaedf1;
+  --ui-review-area-session-border: #c4cad3;
+  --ui-review-diagnosis-surface: #e1e4e9;
+  --ui-review-diagnosis-border: #c1c7d0;
+  /* 字段保持可辨边界；悬停加深而非追加第二圈轮廓。 */
+  --ui-input-border: #8b8e97;
+  --ui-input-border-hover: #727985;
+  --ui-control-track: #858590;
+  --ui-control-thumb: #fcfcfd;
+  --ui-status-success: #286348;
+  --ui-status-warning: #845411;
+  --ui-status-error: #b4313d;
+  --ui-status-info: #235d78;
+  /* 图表网格、区域铺底与热力梯度；与正文/状态色分工，不在 options 中复制色值。 */
+  --ui-chart-grid: #dedee5;
+  --ui-chart-wash: #f6f6f8;
+  --ui-chart-info-wash: #edf3f7;
+  --ui-chart-heat-low: #e8eff4;
+  --ui-chart-heat-mid: #89afc4;
+  --ui-chart-heat-high: #4d8298;
+  /* Canvas 波形颜色包含绘制透明度，浏览器直接提供实际 RGBA，不在业务组件复制调色板。 */
+  --ui-waveform-rail: rgba(101, 101, 112, 0.3);
+  --ui-waveform-pending: rgba(35, 93, 120, 0.75);
+  --ui-waveform-stable: rgba(40, 99, 72, 0.85);
+  --ui-waveform-live: rgba(35, 93, 120, 0.95);
+  --ui-waveform-drop: rgba(132, 84, 17, 0.9);
+  --ui-waveform-tighten: rgba(40, 99, 72, 0.9);
+  --ui-waveform-separator: rgba(252, 252, 253, 0.35);
+  --ui-waveform-envelope-top: rgba(35, 93, 120, 0.45);
+  --ui-waveform-envelope-mid: rgba(35, 93, 120, 0.25);
+  --ui-waveform-envelope-low: rgba(35, 93, 120, 0.06);
+  --ui-waveform-envelope-end: rgba(35, 93, 120, 0);
+  --ui-waveform-stable-marker: rgba(40, 99, 72, 0.35);
+  --ui-plan-pro: #235d78;
+  --ui-plan-max: #835711;
+  --destructive: #b4313d;
+  --destructive-foreground: #fcfcfd;
+}
+
+.dark,
+[data-ui-theme][data-theme-mode="dark"] {
+  /* 深色词云使用墨蓝背景和清亮文字，而非浅色文字的透明版本。 */
+  --ui-cloud-base: #141e2e;
+  --ui-cloud-editorial-surface: var(--ui-surface-card);
+  --ui-cloud-editorial-tone: color-mix(in srgb, var(--ui-action) 85%, var(--ui-text-primary));
+  --ui-cloud-editorial-wash: color-mix(in srgb, var(--ui-action) 22%, var(--ui-surface-card));
+  --ui-cloud-art-primary: color-mix(in srgb, var(--ui-action) 35%, var(--ui-cloud-blue));
+  --ui-cloud-art-secondary: color-mix(in srgb, var(--ui-action) 15%, var(--ui-cloud-teal));
+  --ui-cloud-art-wash: color-mix(in srgb, var(--ui-action) 17%, var(--ui-surface-card));
+  --ui-cloud-ink: #edf4ff;
+  --ui-cloud-blue: #a3c8ff;
+  --ui-cloud-teal: #91ded0;
+  --ui-cloud-violet: #cfb5f2;
+  --ui-cloud-glow-teal: #22564f;
+  --ui-cloud-glow-blue: #2b4674;
+  --ui-cloud-glow-violet: #47365e;
+  --ui-action: #8dcbb5;
+  --ui-action-foreground: #15251f;
+  --chart-1: #8dcbb5;
+  --chart-2: #9bbaff;
+  --chart-3: #c8aff3;
+  --chart-4: #e2c18b;
+  --chart-5: #f0a7ad;
+  --chart-6: #e9b18b;
+  --chart-7: #d6a3cf;
+  color-scheme: dark;
+  /* 深色使用相邻炭灰层级，浮层适度抬升，避免内区亮成灰色盒子。 */
+  --background: #191b20;
+  --foreground: #eceef3;
+  --card: #22252b;
+  --card-foreground: #eceef3;
+  --popover: #2b2e35;
+  --popover-foreground: #eceef3;
+  --secondary: #2b2e36;
+  --secondary-foreground: #eceef3;
+  --muted: #2b2e36;
+  --muted-foreground: #b8beca;
+  --accent: #343842;
+  --accent-foreground: #eceef3;
+  --border: #383d48;
+  --input: #6d7380;
+  --ui-surface-input: #1d2026;
+  --ui-surface-sidebar: #1e2127;
+  --ui-text-subtle: #a0a7b5;
+  --ui-review-area-single-surface: #22252b;
+  --ui-review-area-single-border: #3b4048;
+  --ui-review-area-session-surface: #292d34;
+  --ui-review-area-session-border: #464b54;
+  --ui-review-diagnosis-surface: #30343b;
+  --ui-review-diagnosis-border: #484d56;
+  --ui-input-border: #6d7380;
+  --ui-input-border-hover: #878e9c;
+  --ui-control-track: #74747f;
+  --ui-control-thumb: #eeeef2;
+  --ui-status-success: #9acdaf;
+  --ui-status-warning: #e2c18b;
+  --ui-status-error: #f0a7ad;
+  --ui-status-info: #94cfe5;
+  --ui-chart-grid: #37373f;
+  --ui-chart-wash: #28282e;
+  --ui-chart-info-wash: #242f36;
+  --ui-chart-heat-low: #232327;
+  --ui-chart-heat-mid: #375d72;
+  --ui-chart-heat-high: #5b96ad;
+  --ui-waveform-rail: rgba(116, 116, 127, 0.3);
+  --ui-waveform-pending: rgba(148, 207, 229, 0.75);
+  --ui-waveform-stable: rgba(154, 205, 175, 0.85);
+  --ui-waveform-live: rgba(148, 207, 229, 0.95);
+  --ui-waveform-drop: rgba(226, 193, 139, 0.9);
+  --ui-waveform-tighten: rgba(154, 205, 175, 0.9);
+  --ui-waveform-separator: rgba(32, 32, 35, 0.35);
+  --ui-waveform-envelope-top: rgba(148, 207, 229, 0.45);
+  --ui-waveform-envelope-mid: rgba(148, 207, 229, 0.25);
+  --ui-waveform-envelope-low: rgba(148, 207, 229, 0.06);
+  --ui-waveform-envelope-end: rgba(148, 207, 229, 0);
+  --ui-waveform-stable-marker: rgba(154, 205, 175, 0.35);
+  --ui-plan-pro: #94cfe5;
+  --ui-plan-max: #e3c17b;
+  --destructive: #f0a7ad;
+  --destructive-foreground: #242429;
+}
+
+/* 套餐身份不是告警状态；在消费节点派生配对底色，支持隔离预览继承主题。 */
+[data-plan-tier] {
+  --ui-plan-tone: var(--ui-text-secondary);
+  --ui-plan-surface: color-mix(in srgb, var(--ui-plan-tone) 8%, var(--card));
+  --ui-plan-border: color-mix(in srgb, var(--ui-plan-tone) 35%, var(--border));
+}
+[data-plan-tier="pro"] {
+  --ui-plan-tone: var(--ui-plan-pro);
+}
+[data-plan-tier="max"] {
+  --ui-plan-tone: var(--ui-plan-max);
+}
+
+/* 操作主题色独立定义，不复用中性 accent 或状态色。 */
+[data-ui-theme][data-theme-mode="light"][data-theme-accent="mint"] {
+  --ui-action: #246b55;
+  --ui-action-foreground: #fcfcfd;
+}
+[data-ui-theme][data-theme-mode="light"][data-theme-accent="blue"] {
+  --ui-action: #285fc4;
+  --ui-action-foreground: #fcfcfd;
+}
+[data-ui-theme][data-theme-mode="light"][data-theme-accent="violet"] {
+  --ui-action: #7045b5;
+  --ui-action-foreground: #fcfcfd;
+}
+[data-ui-theme][data-theme-mode="dark"][data-theme-accent="mint"] {
+  --ui-action: #8dcbb5;
+  --ui-action-foreground: #15251f;
+}
+[data-ui-theme][data-theme-mode="dark"][data-theme-accent="blue"] {
+  --ui-action: #9bbaff;
+  --ui-action-foreground: #182238;
+}
+[data-ui-theme][data-theme-mode="dark"][data-theme-accent="violet"] {
+  --ui-action: #c8aff3;
+  --ui-action-foreground: #271b39;
+}
+
+@theme inline {
+  --shadow-2xs: var(--ui-shadow-2xs);
+  --shadow-xs: var(--ui-shadow-xs);
+  --shadow-sm: var(--ui-shadow-sm);
+  --shadow-md: var(--ui-shadow-md);
+  --shadow-lg: var(--ui-shadow-lg);
+  --shadow-xl: var(--ui-shadow-xl);
+  --shadow-2xl: var(--ui-shadow-2xl);
+  --color-ui-action: var(--ui-action);
+  --color-ui-action-foreground: var(--ui-action-foreground);
+  --color-ui-text-subtle: var(--ui-text-subtle);
+  --color-ui-surface-input: var(--ui-surface-input);
+  --color-ui-status-success: var(--ui-status-success);
+  --color-ui-status-warning: var(--ui-status-warning);
+  --color-ui-status-error: var(--ui-status-error);
+}
+
+/* 只统一表现反馈，不延迟回调或业务状态清理。 */
+[data-ui-theme] :is(button, input, select) {
+  transition-duration: var(--ui-motion-control);
+  transition-timing-function: var(--ui-motion-easing);
+}
+[data-ui-theme] button:not(.ui-field):not(.ui-field-shell button):focus-visible,
+[data-ui-theme] input[type="range"]:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 3px;
+}
+
+/* 节点与手柄在已填充和未填充轨道上都保持辨识度。 */
+[data-ui-theme] .parameter-step-node span {
+  background: var(--ui-action-foreground);
+}
+[data-ui-theme] .parameter-step-slider::-webkit-slider-thumb {
+  border: 1px solid var(--ui-surface-card);
+}
+[data-ui-theme] .parameter-step-slider::-moz-range-thumb {
+  border: 1px solid var(--ui-surface-card);
+}
+
+/* 弹层仅淡入；关闭仍立即清理，不增加等待定时器。 */
+[data-ui-theme] :is(dialog, .notification-surface) {
+  animation: ui-panel-enter var(--ui-motion-panel) var(--ui-motion-easing);
+}
+@keyframes ui-panel-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 用户减少动态效果时不保留装饰位移，且不影响范围外旧页面。 */
+@media (prefers-reduced-motion: reduce) {
+  [data-ui-theme] *,
+  [data-ui-theme] *::before,
+  [data-ui-theme] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

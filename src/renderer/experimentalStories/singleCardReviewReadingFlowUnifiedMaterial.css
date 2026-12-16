@@ -1,0 +1,73 @@
+/* 中文：统一所有内层卡片的主题表面，只用发丝边界和极轻阴影塑造质感。 */
+
+[data-ui-theme][data-theme-mode="light"]
+  .single-card-review-reading-flow[data-reading-palette="unified-polished"] {
+  --reading-surface: var(--ui-surface-raised);
+  --reading-border: color-mix(in srgb, var(--ui-border) 88%, transparent);
+  --reading-material-shadow: var(--ui-shadow-xs);
+  --reading-material-highlight: color-mix(
+    in srgb,
+    var(--ui-surface-base) 48%,
+    transparent
+  );
+}
+
+[data-ui-theme][data-theme-mode="dark"]
+  .single-card-review-reading-flow[data-reading-palette="unified-polished"] {
+  --reading-surface: var(--ui-surface-raised);
+  --reading-border: color-mix(in srgb, var(--ui-border) 88%, transparent);
+  --reading-material-shadow: var(--ui-shadow-xs);
+  --reading-material-highlight: color-mix(
+    in srgb,
+    var(--ui-text-primary) 5%,
+    transparent
+  );
+}
+
+.single-card-review-reading-flow[data-reading-palette="unified-polished"]
+  .single-card-review-reading-flow__pane,
+.single-card-review-reading-flow[data-reading-palette="unified-polished"]
+  [data-single-card-chart],
+.single-card-review-reading-flow[data-reading-palette="unified-polished"]
+  .candidate-review-diagnosis-copy__entry {
+  background-color: var(--reading-surface);
+  border-color: var(--reading-border);
+  box-shadow: var(--reading-material-shadow), inset 0 1px 0
+    var(--reading-material-highlight);
+}
+
+/* 中文：三环各占等分列并沿卡片宽度均匀排开，容器变窄时同步收缩。 */
+.single-card-review-reading-flow[data-reading-palette="unified-polished"]
+  .reading-flow-radar__metrics {
+  --reading-insight-ring-size: clamp(144px, 30cqw, 176px);
+  --reading-insight-ring-gap: clamp(16px, 3cqw, 32px);
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: stretch;
+  column-gap: var(--reading-insight-ring-gap);
+}
+
+.single-card-review-reading-flow[data-reading-palette="unified-polished"]
+  .reading-flow-radar__metrics
+  .reading-flow-metric-ring__trigger {
+  width: min(100%, var(--reading-insight-ring-size));
+  justify-self: center;
+}
+
+@container reading-inspector (max-width: 420px) {
+  .single-card-review-reading-flow[data-reading-palette="unified-polished"]
+    .reading-flow-radar__metrics {
+    --reading-insight-ring-size: clamp(96px, 27cqw, 120px);
+    --reading-insight-ring-gap: clamp(8px, 2cqw, 14px);
+  }
+}
+
+@container reading-inspector (max-width: 280px) {
+  .single-card-review-reading-flow[data-reading-palette="unified-polished"]
+    .reading-flow-radar__metrics {
+    --reading-insight-ring-size: 112px;
+    --reading-insight-ring-gap: 0px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}

@@ -1,0 +1,806 @@
+/* 中文：仅作用于订阅实验 Story；复用正式设置页框架与主题变量。 */
+.desktop-subscription-preview {
+  width: 100vw;
+  height: 100dvh;
+  min-height: 640px;
+  overflow: hidden;
+  color: var(--ui-text-primary);
+  background: var(--ui-surface-base);
+  font-family: var(--ui-font-family, "Inter", "PingFang SC", sans-serif);
+}
+
+.desktop-subscription-preview .settings-workspace-content {
+  padding-top: 34px;
+}
+
+.desktop-subscription-preview .settings-workspace-content > h1 {
+  max-width: 1100px;
+  margin-bottom: 24px;
+}
+
+.desktop-subscription-preview
+  .settings-workspace-content
+  > [data-testid="settings-billing-section"] {
+  max-width: 1100px;
+}
+
+.desktop-subscription-page {
+  display: grid;
+  width: min(100%, 1100px);
+  gap: 24px;
+  padding-bottom: 28px;
+}
+
+.desktop-subscription-section__title h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.desktop-subscription-secondary,
+.desktop-subscription-danger {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-surface-input);
+  color: var(--ui-text-secondary);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.desktop-subscription-secondary:hover {
+  border-color: color-mix(in srgb, var(--ui-action) 40%, var(--ui-border));
+  color: var(--ui-text-primary);
+}
+
+.desktop-subscription-section {
+  position: relative;
+  min-width: 0;
+}
+
+.desktop-subscription-section__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 13px;
+}
+
+.desktop-subscription-section__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.desktop-subscription-section__title svg {
+  color: var(--ui-action);
+}
+
+.desktop-subscription-section__heading p {
+  margin: 5px 0 0 25px;
+  color: var(--ui-text-secondary);
+  font-size: 11px;
+}
+
+.desktop-subscription-cycle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+}
+
+.desktop-subscription-current {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+  margin-bottom: 14px;
+  padding: 11px 15px;
+  border: 1px solid color-mix(in srgb, var(--ui-action) 26%, var(--ui-border));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ui-action) 6%, var(--ui-surface-card));
+}
+
+.desktop-subscription-current__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ui-action) 14%, transparent);
+  color: var(--ui-action);
+}
+
+.desktop-subscription-current__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.desktop-subscription-current__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.desktop-subscription-current__title strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.desktop-subscription-current__title span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ui-status-success, var(--ui-action));
+  font-size: 10px;
+}
+
+.desktop-subscription-current__title span.is-muted {
+  color: var(--ui-status-warning, #d6aa66);
+}
+
+.desktop-subscription-current__title i,
+.desktop-subscription-waiting i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.desktop-subscription-current__body p {
+  margin: 4px 0 0;
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+}
+
+.desktop-subscription-text-action {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-action);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.desktop-subscription-text-action:hover {
+  background: color-mix(in srgb, var(--ui-action) 9%, transparent);
+}
+
+.desktop-subscription-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+
+.desktop-subscription-plan {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 326px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 15px 16px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: var(--ui-surface-card);
+}
+
+.desktop-subscription-plan.is-featured {
+  border-color: color-mix(in srgb, var(--ui-action) 58%, var(--ui-border));
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--ui-action) 9%, var(--ui-surface-card)),
+    var(--ui-surface-card) 54%
+  );
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ui-action) 10%, transparent)
+    inset;
+}
+
+.desktop-subscription-recommend {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 5px 9px 5px 11px;
+  border-bottom-left-radius: 8px;
+  background: color-mix(in srgb, var(--ui-action) 17%, var(--ui-surface-card));
+  color: var(--ui-action);
+  font-size: 9px;
+}
+
+.desktop-subscription-plan__top {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.desktop-subscription-plan__glyph {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ui-text-secondary) 12%, transparent);
+  color: var(--ui-text-secondary);
+}
+
+.desktop-subscription-plan__glyph.glyph-pro {
+  background: color-mix(in srgb, var(--ui-action) 15%, transparent);
+  color: var(--ui-action);
+}
+
+.desktop-subscription-plan__glyph.glyph-max {
+  background: color-mix(in srgb, #d4ad67 13%, transparent);
+  color: #d4ad67;
+}
+
+.desktop-subscription-plan__current {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 72px;
+  color: var(--ui-action);
+  font-size: 9px;
+}
+
+.desktop-subscription-plan h3 {
+  margin: 14px 0 0;
+  color: var(--ui-text-primary);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.desktop-subscription-plan__summary {
+  min-height: 28px;
+  margin: 5px 0 0;
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.desktop-subscription-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 13px;
+}
+
+.desktop-subscription-price strong {
+  color: var(--ui-text-primary);
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  line-height: 1;
+}
+
+.desktop-subscription-price span {
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+}
+
+.desktop-subscription-points {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+}
+
+.desktop-subscription-points strong {
+  color: var(--ui-text-primary);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.desktop-subscription-plan ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 13px;
+  padding: 0;
+  list-style: none;
+}
+
+.desktop-subscription-plan li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.desktop-subscription-plan li svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--ui-action);
+}
+
+.desktop-subscription-plan__button {
+  display: flex;
+  width: 100%;
+  min-height: 35px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: auto;
+  border: 1px solid color-mix(in srgb, var(--ui-action) 40%, var(--ui-border));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ui-action) 7%, transparent);
+  color: var(--ui-action);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms
+    ease;
+}
+
+.desktop-subscription-plan__button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--ui-action);
+  background: color-mix(in srgb, var(--ui-action) 14%, transparent);
+}
+
+.desktop-subscription-plan__button.is-current {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ui-action) 11%, transparent);
+  cursor: default;
+}
+
+.desktop-subscription-plan__button:disabled {
+  opacity: 0.88;
+}
+
+.desktop-subscription-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+}
+
+.desktop-subscription-footer > svg {
+  flex: 0 0 auto;
+  color: var(--ui-action);
+}
+
+.desktop-subscription-footer span {
+  flex: 1;
+}
+
+.desktop-subscription-footer button {
+  padding: 4px 0 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-action);
+  font: inherit;
+  cursor: pointer;
+}
+
+.desktop-subscription-renewal {
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: 11px;
+  background: var(--ui-surface-card);
+}
+
+.desktop-subscription-renewal__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 18px 12px;
+}
+
+.desktop-subscription-renewal__heading h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.desktop-subscription-renewal__heading p {
+  margin: 5px 0 0;
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+}
+
+.desktop-subscription-renewal__rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 18px;
+}
+
+.desktop-subscription-renewal__rows > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ui-border);
+}
+
+.desktop-subscription-renewal__rows dt {
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+}
+
+.desktop-subscription-renewal__rows dd {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: 10px;
+  text-align: right;
+}
+
+.desktop-subscription-renewal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 45px;
+  padding: 8px 18px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.desktop-subscription-renewal__footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ui-text-secondary);
+  font-size: 9px;
+}
+
+.desktop-subscription-renewal__footer > span svg {
+  flex: 0 0 auto;
+  color: var(--ui-text-secondary);
+}
+
+.desktop-subscription-renewal__footer button {
+  flex: 0 0 auto;
+  padding: 5px 2px 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-text-secondary);
+  font: inherit;
+  font-size: 9px;
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.desktop-subscription-renewal__footer button:hover {
+  color: var(--ui-status-error, #db7376);
+  opacity: 1;
+}
+
+.desktop-subscription-dialog-backdrop {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ui-surface-base) 66%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.desktop-subscription-cancel {
+  width: min(410px, calc(100% - 32px));
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--ui-border);
+  border-radius: 15px;
+  background: var(--ui-surface-card);
+  color: var(--ui-text-primary);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.desktop-subscription-cancel__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, #d4ad67 12%, transparent);
+  color: #d4ad67;
+}
+
+.desktop-subscription-cancel h2 {
+  margin: 15px 0 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.desktop-subscription-cancel p {
+  margin: 8px 0 0;
+  color: var(--ui-text-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.desktop-subscription-cancel p strong {
+  color: var(--ui-text-primary);
+  font-weight: 600;
+}
+
+.desktop-subscription-cancel__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.desktop-subscription-danger {
+  border-color: color-mix(
+    in srgb,
+    var(--ui-status-error, #db7376) 35%,
+    transparent
+  );
+  background: color-mix(
+    in srgb,
+    var(--ui-status-error, #db7376) 10%,
+    transparent
+  );
+  color: var(--ui-status-error, #db7376);
+}
+
+.desktop-subscription-danger:hover {
+  background: color-mix(
+    in srgb,
+    var(--ui-status-error, #db7376) 16%,
+    transparent
+  );
+}
+
+.desktop-subscription-checkout {
+  margin-top: 15px;
+}
+
+.desktop-subscription-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-text-secondary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.desktop-subscription-back:hover {
+  color: var(--ui-text-primary);
+}
+
+.desktop-subscription-checkout__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  gap: 18px;
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: var(--ui-surface-card);
+}
+
+.desktop-subscription-checkout__summary {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 5px 7px;
+}
+
+.desktop-subscription-checkout__kicker {
+  color: var(--ui-action);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.desktop-subscription-checkout__summary h3 {
+  margin: 10px 0 0;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.desktop-subscription-checkout__summary > p {
+  margin: 6px 0 14px;
+  color: var(--ui-text-secondary);
+  font-size: 11px;
+}
+
+.desktop-subscription-order-line,
+.desktop-subscription-order-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--ui-text-secondary);
+  font-size: 11px;
+}
+
+.desktop-subscription-order-line strong {
+  color: var(--ui-text-primary);
+  font-weight: 550;
+}
+
+.desktop-subscription-order-total {
+  margin-top: 8px;
+  border: 0;
+}
+
+.desktop-subscription-order-total strong {
+  color: var(--ui-text-primary);
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.desktop-subscription-order-total small {
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+  font-weight: 450;
+}
+
+.desktop-subscription-secure-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+}
+
+.desktop-subscription-checkout__payment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 280px;
+  padding: 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-surface-base);
+}
+
+.desktop-subscription-qr-frame {
+  position: relative;
+  display: grid;
+  width: 150px;
+  height: 150px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #f8faf9;
+}
+
+.desktop-subscription-qr-frame > svg {
+  width: 124px;
+  height: 124px;
+  fill: #111820;
+  shape-rendering: crispEdges;
+}
+
+.desktop-subscription-alipay-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff;
+  border-radius: 7px;
+  background: #1989ff;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.desktop-subscription-checkout__payment > strong {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.desktop-subscription-checkout__payment > span,
+.desktop-subscription-checkout__payment > small {
+  color: var(--ui-text-secondary);
+  font-size: 9px;
+}
+
+.desktop-subscription-waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ui-status-warning, #d6aa66);
+  font-size: 10px;
+}
+
+.desktop-subscription-checkout__terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding-top: 11px;
+  color: var(--ui-text-secondary);
+  font-size: 9px;
+}
+
+.desktop-subscription-preview button:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+
+@media (max-width: 920px) {
+  .desktop-subscription-plans {
+    grid-template-columns: 1fr;
+  }
+
+  .desktop-subscription-plan {
+    min-height: 0;
+  }
+
+  .desktop-subscription-checkout__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .desktop-subscription-renewal__rows {
+    grid-template-columns: 1fr;
+  }
+
+  .desktop-subscription-renewal__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .desktop-subscription-current {
+    align-items: flex-start;
+  }
+
+  .desktop-subscription-current__title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-subscription-plan__button {
+    transition: none;
+  }
+}

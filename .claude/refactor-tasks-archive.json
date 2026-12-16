@@ -1,0 +1,632 @@
+{
+  "version": "1.0.0",
+  "description": "AI Prompt Assembly Refactor - 已归档任务",
+  "archivedAt": "2026-03-18",
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "重构消息结构（缓存优化）",
+      "description": "将Prompt重构为标准的Messages数组格式，固定内容前置，提升缓存命中率",
+      "order": 1,
+      "status": "completed",
+      "steps": [
+        {
+          "id": "p1-s1",
+          "phase": "phase-1",
+          "name": "更新类型定义 - AiQuestionInput支持messages",
+          "description": "在AiQuestionInput类型中添加可选的messages字段，支持多轮对话格式",
+          "testFile": "src/lib/ai/__test__/types.test.ts (新建)",
+          "implFile": "src/lib/ai/types.ts",
+          "testCommand": "npm test -- src/lib/ai/__test__/types.test.ts",
+          "validation": [
+            "AiQuestionInput包含可选messages字段",
+            "AiMessage类型正确定义",
+            "类型编译通过"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [],
+          "status": "completed",
+          "completedAt": "2026-03-17T07:06:17.098Z"
+        },
+        {
+          "id": "p1-s2",
+          "phase": "phase-1",
+          "name": "重构aiPromptPolicy - 分离system和user",
+          "description": "将buildStructuredAnswerPrompt拆分为buildSystemPrompt和buildUserPrompt，格式要求移至system",
+          "testFile": "src/lib/ai/__test__/aiPromptPolicy.test.ts",
+          "implFile": "src/lib/ai/aiPromptPolicy.ts",
+          "testCommand": "npm test -- src/lib/ai/__test__/aiPromptPolicy.test.ts",
+          "validation": [
+            "新增buildSystemPrompt函数，包含格式要求",
+            "新增buildUserPrompt函数，包含context+question",
+            "buildStructuredAnswerPrompt保持向后兼容或标记废弃",
+            "格式要求位于system部分，缓存友好",
+            "所有现有测试通过或更新"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p1-s1"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T07:55:08.195Z"
+        },
+        {
+          "id": "p1-s3",
+          "phase": "phase-1",
+          "name": "重构aiRequestEnvelope - 多message结构",
+          "description": "将normalizedMessages改为多message结构：system+user分离",
+          "testFile": "src/lib/ai/__test__/aiRequestEnvelope.test.ts",
+          "implFile": "src/lib/ai/aiRequestEnvelope.ts",
+          "testCommand": "npm test -- src/lib/ai/__test__/aiRequestEnvelope.test.ts",
+          "validation": [
+            "normalizedMessages包含role=system和role=user两条消息",
+            "system消息包含systemPrompt+格式要求",
+            "user消息包含context+question",
+            "renderedPrompt保持向后兼容",
+            "所有测试通过"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p1-s2"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T08:01:23.710Z"
+        },
+        {
+          "id": "p1-s4",
+          "phase": "phase-1",
+          "name": "集成测试 - 端到端验证",
+          "description": "验证完整流程：DefaultContextAssembler -> aiPromptPolicy -> aiRequestEnvelope",
+          "testFile": "src/lib/ai/context/__test__/ContextAssembler.test.ts",
+          "testCommand": "npm test -- src/lib/ai/context/__test__/ContextAssembler.test.ts",
+          "validation": [
+            "DefaultContextAssembler与新的message结构兼容",
+            "短期记忆正确传递到user消息",
+            "长期记忆正确传递到user消息",
+            "system消息不包含动态内容"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p1-s3"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T08:36:18.746Z"
+        },
+        {
+          "id": "p1-s5",
+          "phase": "phase-1",
+          "name": "Provider适配器验证",
+          "description": "验证各AI Provider正确接收新的message结构",
+          "testFiles": [
+            "src/lib/ai/providers/__test__/OpenAiProvider.test.ts",
+            "src/lib/ai/providers/__test__/AnthropicProvider.test.ts",
+            "src/lib/ai/providers/__test__/OllamaProvider.test.ts"
+          ],
+          "validation": [
+            "OpenAI Provider正确处理multi-message",
+            "Claude Provider正确处理multi-message",
+            "Ollama Provider正确处理或fallback",
+            "所有Provider测试通过"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p1-s4"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T09:21:44.171Z"
+        }
+      ],
+      "completedAt": "2026-03-17T09:21:44.171Z"
+    },
+    {
+      "id": "phase-2",
+      "name": "短期记忆Messages化（可选增强）",
+      "description": "将短期记忆从文本格式(Q1/A1)改为标准messages数组格式，更符合行业惯例",
+      "order": 2,
+      "status": "completed",
+      "steps": [
+        {
+          "id": "p2-s1",
+          "phase": "phase-2",
+          "name": "扩展ContextAssembler接口",
+          "description": "在ContextAssembler中添加assembleAsMessages方法",
+          "testFile": "src/lib/memory/context/__test__/DefaultContextAssembler.test.ts",
+          "implFile": "src/lib/memory/context/DefaultContextAssembler.ts",
+          "testCommand": "npm test -- src/lib/memory/context/__test__/DefaultContextAssembler.test.ts",
+          "validation": [
+            "新增assembleAsMessages方法返回AiMessage[]",
+            "短期记忆条目转为user/assistant message对",
+            "assemble方法保持向后兼容",
+            "测试覆盖新方法和旧方法"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p1-s5"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T09:53:20.508Z"
+        },
+        {
+          "id": "p2-s2",
+          "phase": "phase-2",
+          "name": "更新aiRequestEnvelope支持messages注入",
+          "description": "让aiRequestEnvelope能接收messages数组并合并到normalizedMessages",
+          "testFile": "src/lib/ai/__test__/aiRequestEnvelope.test.ts",
+          "implFile": "src/lib/ai/aiRequestEnvelope.ts",
+          "testCommand": "npm test -- src/lib/ai/__test__/aiRequestEnvelope.test.ts",
+          "validation": [
+            "支持传入messagesOverride作为短期记忆",
+            "messagesOverride正确插入到user消息之前",
+            "保持system消息不变"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p2-s1"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T11:19:50.954Z"
+        },
+        {
+          "id": "p2-s3",
+          "phase": "phase-2",
+          "name": "端到端集成测试",
+          "description": "验证完整的短期记忆messages化流程",
+          "testFile": "src/renderer/application/flows/ai/__test__/aiRequestExecution.test.ts",
+          "testCommand": "npm test -- src/renderer/application/flows/ai/__test__/aiRequestExecution.test.ts",
+          "validation": [
+            "executeAiRequest正确使用assembleAsMessages",
+            "短期记忆正确传递给AI Provider",
+            "流式输出正常工作"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p2-s2"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T11:54:52.056Z"
+        }
+      ],
+      "completedAt": "2026-03-17T11:54:52.057Z"
+    },
+    {
+      "id": "phase-3",
+      "name": "Claude Prefill支持（可选增强）",
+      "description": "支持Claude的assistant prefill技术，强制JSON/特定格式输出",
+      "order": 3,
+      "status": "completed",
+      "steps": [
+        {
+          "id": "p3-s1",
+          "phase": "phase-3",
+          "name": "添加Prefill策略支持",
+          "description": "在aiPromptPolicy中添加buildPrefillPrompt方法",
+          "testFile": "src/lib/ai/__test__/aiPromptPolicy.test.ts",
+          "implFile": "src/lib/ai/aiPromptPolicy.ts",
+          "testCommand": "npm test -- src/lib/ai/__test__/aiPromptPolicy.test.ts",
+          "validation": [
+            "新增buildPrefillPrompt函数",
+            "返回assistant角色的prefill内容",
+            "仅对Claude Provider生效"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p2-s3"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T12:06:37.519Z"
+        },
+        {
+          "id": "p3-s2",
+          "phase": "phase-3",
+          "name": "AnthropicProvider集成Prefill",
+          "description": "在AnthropicProvider中支持prefill消息",
+          "testFile": "src/lib/ai/providers/__test__/AnthropicProvider.test.ts",
+          "implFile": "src/lib/ai/providers/AnthropicProvider.ts",
+          "testCommand": "npm test -- src/lib/ai/providers/__test__/AnthropicProvider.test.ts",
+          "validation": [
+            "检测到prefill时添加assistant消息",
+            "输出格式符合预期",
+            "不影响非prefill请求"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p3-s1"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T12:15:29.122Z"
+        }
+      ],
+      "completedAt": "2026-03-17T12:15:29.123Z"
+    },
+    {
+      "id": "phase-4",
+      "name": "Ollama /api/chat 迁移（缓存优化）",
+      "description": "将Ollama从/api/generate迁移到/api/chat，支持标准messages格式，与其他Provider保持一致",
+      "order": 4,
+      "status": "completed",
+      "steps": [
+        {
+          "id": "p4-s1",
+          "phase": "phase-4",
+          "name": "新增Ollama Chat API类型定义",
+          "description": "为/api/chat端点添加类型定义和基础数据结构（TDD：先写测试）",
+          "testFile": "src/lib/ai/providers/ollama/__test__/ollamaChatTypes.test.ts",
+          "implFile": "src/lib/ai/providers/ollama/ollamaChatTypes.ts",
+          "testCommand": "pnpm test -- src/lib/ai/providers/ollama/__test__/ollamaChatTypes.test.ts",
+          "validation": [
+            "定义OllamaChatRequest类型，包含messages数组",
+            "定义OllamaChatResponse类型，包含message对象",
+            "定义OllamaChatMessage类型（role/content）",
+            "所有类型编译通过"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [],
+          "status": "completed",
+          "completedAt": "2026-03-17T16:48:31.960Z"
+        },
+        {
+          "id": "p4-s2",
+          "phase": "phase-4",
+          "name": "实现buildOllamaChatMessages",
+          "description": "从AiProviderRequest构建Ollama /api/chat的messages数组（TDD：先写测试）",
+          "testFile": "src/lib/ai/providers/ollama/__test__/buildOllamaChatMessages.test.ts",
+          "implFile": "src/lib/ai/providers/ollama/ollamaChatBuilder.ts",
+          "testCommand": "pnpm test -- src/lib/ai/providers/ollama/__test__/buildOllamaChatMessages.test.ts",
+          "validation": [
+            "优先使用normalizedMessages（新格式）",
+            "支持system/user/assistant角色",
+            "fallback到renderedPrompt作为单条user消息",
+            "处理空messages情况"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p4-s1"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T16:54:14.246Z"
+        },
+        {
+          "id": "p4-s3",
+          "phase": "phase-4",
+          "name": "实现请求体和URL构建函数",
+          "description": "新增buildOllamaChatRequestBody和buildOllamaChatRequestUrl（TDD：先写测试）",
+          "testFile": "src/lib/ai/providers/ollama/__test__/ollamaChatRequest.test.ts",
+          "implFile": "src/lib/ai/providers/ollama/ollamaChatRequest.ts",
+          "testCommand": "pnpm test -- src/lib/ai/providers/ollama/__test__/ollamaChatRequest.test.ts",
+          "validation": [
+            "buildOllamaChatRequestBody返回正确结构：model/messages/stream/format",
+            "buildOllamaChatRequestUrl返回/api/chat端点",
+            "支持query参数注入",
+            "stream参数正确传递"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [
+            "p4-s2"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T16:57:08.742Z"
+        },
+        {
+          "id": "p4-s4",
+          "phase": "phase-4",
+          "name": "实现响应解析适配器",
+          "description": "新增readOllamaChatResponsePayload等解析函数（TDD：先写测试）",
+          "testFile": "src/lib/ai/providers/ollama/__test__/ollamaChatResponse.test.ts",
+          "implFile": "src/lib/ai/providers/ollama/ollamaChatResponse.ts",
+          "testCommand": "pnpm test -- src/lib/ai/providers/ollama/__test__/ollamaChatResponse.test.ts",
+          "validation": [
+            "readOllamaChatResponsePayload从message.content读取内容",
+            "处理streaming和非streaming响应",
+            "正确处理reasoning_content字段",
+            "错误响应正确处理"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p4-s3"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T17:01:43.826Z"
+        },
+        {
+          "id": "p4-s5",
+          "phase": "phase-4",
+          "name": "OllamaProvider切换到/api/chat",
+          "description": "修改OllamaProvider使用新的chat API函数（集成测试驱动）",
+          "testFile": "src/lib/ai/providers/__test__/OllamaProvider.test.ts",
+          "implFile": "src/lib/ai/providers/ollama/OllamaProvider.ts",
+          "testCommand": "pnpm test -- src/lib/ai/providers/__test__/OllamaProvider.test.ts",
+          "validation": [
+            "generateAnswer调用/api/chat端点",
+            "generateAnswerStream调用/api/chat端点",
+            "请求体使用messages数组格式",
+            "响应从message.content解析",
+            "流式解析正常工作"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p4-s4"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T17:10:06.678Z"
+        },
+        {
+          "id": "p4-s6",
+          "phase": "phase-4",
+          "name": "废弃旧API并添加回退机制",
+          "description": "标记旧函数为@deprecated，保留fallback能力，更新manifest",
+          "testFile": "src/lib/ai/providers/ollama/__test__/ollamaBackwardCompat.test.ts",
+          "implFile": "src/lib/ai/providers/ollama/ollamaProvider.parse.ts, ollamaProvider.io.ts",
+          "testCommand": "pnpm test -- src/lib/ai/providers/ollama/__test__/ollamaBackwardCompat.test.ts",
+          "validation": [
+            "旧函数标记@deprecated",
+            "保留/api/generate函数以备回退",
+            "更新manifest的requestPolicy.endpoint为/api/chat",
+            "验证所有Provider测试通过"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p4-s5"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T17:15:55.700Z"
+        },
+        {
+          "id": "p4-s7",
+          "phase": "phase-4",
+          "name": "端到端集成验证",
+          "description": "验证Ollama与其他Provider行为一致，支持cache-friendly格式",
+          "testFile": "src/lib/ai/__test__/aiProviderIntegration.test.ts",
+          "testCommand": "pnpm test -- src/lib/ai/__test__/aiProviderIntegration.test.ts && pnpm test --run --silent 2>&1 | tail -5",
+          "validation": [
+            "Ollama与OpenAI/Anthropic使用相同的messages格式",
+            "normalizedMessages正确传递到Ollama",
+            "所有AI Provider测试通过",
+            "typecheck和lint通过"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [
+            "p4-s6"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T17:17:00.786Z"
+        }
+      ]
+    },
+    {
+      "id": "phase-5",
+      "name": "提词器板块功能（Teleprompter Panel）",
+      "description": "添加提词器板块，支持标准模式（卡片右侧）和专注模式（覆盖答案区），含自动滚动功能",
+      "order": 5,
+      "status": "completed",
+      "steps": [
+        {
+          "id": "p5-s1",
+          "phase": "phase-5",
+          "name": "TDD: SettingsStore 提词器设置类型和默认配置",
+          "description": "添加 TeleprompterSettings 类型到 settingsStore.types.ts，以及默认配置到 settingsStoreDefaults.ts",
+          "testFile": "src/renderer/store/settings/__test__/settingsStore.teleprompter.test.ts",
+          "implFile": "src/renderer/store/settings/settingsStore.types.ts, settingsStoreDefaults.ts",
+          "testCommand": "pnpm test -- src/renderer/store/settings/__test__/settingsStore.teleprompter.test.ts",
+          "validation": [
+            "TeleprompterSettings 类型定义完整（enabled, width, fontSize, lineHeight, autoScroll, scrollSpeed, focusMode）",
+            "默认配置：enabled=false, width=280, fontSize='base', lineHeight='comfortable', autoScroll=false, scrollSpeed=5, focusMode=false",
+            "settingsStoreDefaults.ts 添加 TELEPROMPTER_SETTINGS",
+            "测试覆盖类型检查和默认值"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:13:14.385Z"
+        },
+        {
+          "id": "p5-s2",
+          "phase": "phase-5",
+          "name": "TDD: SettingsStore Actions 和 useTeleprompterSettings Hook",
+          "description": "实现提词器设置的 Actions 和自定义 Hook，支持状态持久化",
+          "testFile": "src/renderer/features/interview/ui/answerArea/teleprompter/__test__/useTeleprompterSettings.test.ts",
+          "implFile": "src/renderer/features/interview/ui/answerArea/teleprompter/useTeleprompterSettings.ts",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/answerArea/teleprompter/__test__/useTeleprompterSettings.test.ts",
+          "validation": [
+            "useTeleprompterSettings hook 返回当前设置和所有 setter 函数",
+            "setTeleprompterEnabled, setTeleprompterWidth, setTeleprompterFontSize, setTeleprompterLineHeight, setTeleprompterAutoScroll, setTeleprompterScrollSpeed, setTeleprompterFocusMode 全部可用",
+            "设置变更自动持久化到本地存储",
+            "Hook 测试覆盖所有 setter 函数"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p5-s1"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:22:31.184Z"
+        },
+        {
+          "id": "p5-s3",
+          "phase": "phase-5",
+          "name": "TDD: TeleprompterPanel 核心组件（标准模式）",
+          "description": "实现提词器面板核心组件，支持标准模式（显示在卡片右侧），窄列居中布局，垂直滚动",
+          "testFile": "src/renderer/features/interview/ui/answerArea/teleprompter/__test__/TeleprompterPanel.behavior.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/answerArea/teleprompter/TeleprompterPanel.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/answerArea/teleprompter/__test__/TeleprompterPanel.behavior.test.tsx",
+          "validation": [
+            "组件接收 answer: AnswerPayload 作为 props",
+            "渲染 Summary + Key Points + Explanation + Reasoning 全部内容",
+            "内容居中显示，宽度根据 settings.width 动态设置（200-400px）",
+            "支持垂直滚动浏览",
+            "应用 fontSize 和 lineHeight 设置",
+            "标准模式下不遮挡问题和答案区"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p5-s2"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:26:23.005Z"
+        },
+        {
+          "id": "p5-s4",
+          "phase": "phase-5",
+          "name": "TDD: TeleprompterSettings 设置面板组件",
+          "description": "实现设置面板 Dropdown 组件，包含宽度滑块、字体大小选择、行高选择、自动滚动开关和速度滑块",
+          "testFile": "src/renderer/features/interview/ui/answerArea/teleprompter/__test__/TeleprompterSettings.behavior.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/answerArea/teleprompter/TeleprompterSettings.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/answerArea/teleprompter/__test__/TeleprompterSettings.behavior.test.tsx",
+          "validation": [
+            "宽度滑块：范围 200-400px，步进 20px",
+            "字体大小：小(sm)/中(base)/大(lg) 三档按钮",
+            "行高：紧凑(compact)/舒适(comfortable)/宽松(relaxed) 三档",
+            "自动滚动：开关控制",
+            "滚动速度：范围 1-10 滑块（仅自动滚动开启时可用）",
+            "设置变更实时生效",
+            "测试覆盖所有控件交互"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p5-s2"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:28:56.902Z"
+        },
+        {
+          "id": "p5-s5",
+          "phase": "phase-5",
+          "name": "TDD: TeleprompterViewToggle 视图切换和专注模式",
+          "description": "实现视图切换按钮组（标准视图/提词器视图/专注模式），专注模式覆盖问题答案区但不影响pending question",
+          "testFile": "src/renderer/features/interview/ui/answerArea/teleprompter/__test__/TeleprompterViewToggle.behavior.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/answerArea/teleprompter/TeleprompterViewToggle.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/answerArea/teleprompter/__test__/TeleprompterViewToggle.behavior.test.tsx",
+          "validation": [
+            "三个视图按钮：标准视图、提词器、专注模式",
+            "点击切换当前视图状态",
+            "标准视图：显示原有 AnswerArea，隐藏提词器",
+            "提词器视图：在答案卡片右侧显示提词器面板",
+            "专注模式：提词器覆盖问题答案区（CardViewport区域），pending question 区域保持可见",
+            "支持 Ctrl/Cmd + T 快捷键切换"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p5-s3",
+            "p5-s4"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:32:00.052Z"
+        },
+        {
+          "id": "p5-s6",
+          "phase": "phase-5",
+          "name": "TDD: 自动滚动功能实现",
+          "description": "实现提词器自动滚动功能，可调节速度，支持暂停/继续",
+          "testFile": "src/renderer/features/interview/ui/answerArea/teleprompter/__test__/useTeleprompterAutoScroll.test.ts",
+          "implFile": "src/renderer/features/interview/ui/answerArea/teleprompter/useTeleprompterAutoScroll.ts",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/answerArea/teleprompter/__test__/useTeleprompterAutoScroll.test.ts",
+          "validation": [
+            "useTeleprompterAutoScroll hook 管理滚动状态和速度",
+            "autoScroll=true 时自动向上滚动内容",
+            "scrollSpeed 1-10 对应不同滚动速度（1最慢，10最快）",
+            "支持手动滚动时暂停自动滚动",
+            "鼠标悬停时暂停，移出后继续",
+            "滚动到底部自动停止"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p5-s3"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:36:58.216Z"
+        },
+        {
+          "id": "p5-s7",
+          "phase": "phase-5",
+          "name": "集成：AnswerAreaResult 集成提词器",
+          "description": "将提词器组件集成到 AnswerAreaResult，根据视图状态渲染不同布局",
+          "testFile": "src/renderer/features/interview/ui/answerArea/__test__/AnswerArea.teleprompter.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/answerArea/AnswerAreaResult.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/answerArea/__test__/AnswerArea.teleprompter.test.tsx",
+          "validation": [
+            "AnswerAreaResult 集成 TeleprompterViewToggle",
+            "标准视图：显示原有内容",
+            "提词器视图：原有内容 + 右侧提词器面板（使用 Split 布局）",
+            "专注模式：提词器覆盖 CardViewport 区域",
+            "pending question 区域在所有模式下保持可见",
+            "切换视图不丢失答案内容"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p5-s5",
+            "p5-s6"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:45:41.516Z"
+        },
+        {
+          "id": "p5-s8",
+          "phase": "phase-5",
+          "name": "TDD: InterviewOverlay 布局适配",
+          "description": "修改 InterviewOverlay 支持提词器专注模式，确保专注模式下 pending question 区域正常显示",
+          "testFile": "src/renderer/features/interview/ui/interviewOverlay/__test__/InterviewOverlay.teleprompter.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/InterviewOverlay.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/interviewOverlay/__test__/InterviewOverlay.teleprompter.test.tsx",
+          "validation": [
+            "InterviewOverlay 传递 teleprompter 状态给子组件",
+            "专注模式下提词器覆盖 CardViewport",
+            "pending question 区域在专注模式下保持可见",
+            "StatusBar 在所有模式下可见"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p5-s7"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:56:25.183Z"
+        },
+        {
+          "id": "p5-s9",
+          "phase": "phase-5",
+          "name": "Storybook 和视觉验证",
+          "description": "创建 Storybook stories，验证所有视图模式和交互",
+          "testFile": "src/renderer/features/interview/ui/answerArea/teleprompter/__storybooks__/TeleprompterPanel.stories.tsx",
+          "implFile": "N/A（Storybook文件）",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/answerArea/teleprompter/__storybooks__/TeleprompterPanel.stories.tsx",
+          "validation": [
+            "Story: 标准视图",
+            "Story: 提词器视图（标准模式）",
+            "Story: 专注模式",
+            "Story: 自动滚动中",
+            "Story: 不同宽度设置（200px, 280px, 400px）",
+            "Story: 不同字体大小"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p5-s7"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T18:58:53.037Z"
+        },
+        {
+          "id": "p5-s10",
+          "phase": "phase-5",
+          "name": "端到端集成验证",
+          "description": "完整端到端测试：Settings -> AnswerArea -> Teleprompter -> InterviewOverlay",
+          "testFile": "src/renderer/features/interview/ui/__test__/Interview.teleprompter.e2e.test.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/__test__/Interview.teleprompter.e2e.test.tsx && pnpm test --run --silent 2>&1 | tail -10",
+          "validation": [
+            "设置变更实时反映到提词器",
+            "视图切换正常工作",
+            "自动滚动功能正常",
+            "专注模式不影响 pending question",
+            "所有现有测试仍然通过",
+            "TypeScript 类型检查通过",
+            "Lint 检查通过"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p5-s8",
+            "p5-s9"
+          ],
+          "status": "completed",
+          "completedAt": "2026-03-17T19:06:22.639Z"
+        }
+      ],
+      "completedAt": "2026-03-17T19:06:22.640Z"
+    }
+  ]
+}

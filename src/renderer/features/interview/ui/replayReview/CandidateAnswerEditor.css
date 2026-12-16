@@ -1,0 +1,193 @@
+/* 中文：普通复盘继续沿用原生 textarea 的尺寸和交互。 */
+[data-ui-theme]
+  [data-candidate-answer-editor][data-candidate-answer-variant="standard"]
+  textarea.ui-field {
+  field-sizing: content;
+  min-height: 2lh;
+  max-height: 18rem;
+  overflow-y: auto;
+  resize: none;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+[data-ui-theme]
+  [data-candidate-answer-editor][data-candidate-answer-variant="standard"]
+  textarea.ui-field:hover:not(:disabled) {
+  border-color: transparent;
+}
+
+[data-ui-theme]
+  [data-candidate-answer-editor][data-candidate-answer-variant="standard"]
+  textarea.ui-field:focus:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ui-neutral-hover) 28%, transparent);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--ui-action) 42%, transparent);
+}
+
+/* 中文：专注练习复用确认过的整页答题布局与正文材质。 */
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"] {
+  gap: 0.8rem;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  .practice-answer-editor__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 1.25rem;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  .practice-answer-editor__heading
+  h3 {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  .practice-answer-editor__heading
+  > span {
+  color: var(--ui-text-subtle);
+  font-size: 11px;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  .practice-answer-editor__controls {
+  padding-inline: 0;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  [data-practice-speech-controls] {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  [data-practice-speech-controls]
+  > div:first-child
+  > div:nth-child(2)
+  > p {
+  display: none;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  [data-practice-speech-controls]
+  > div:first-child
+  > div:nth-child(2)
+  > strong {
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  [data-candidate-answer-surface] {
+  position: relative;
+  min-height: clamp(19rem, 43vh, 28rem);
+  border: 1px solid color-mix(in srgb, var(--ui-border) 62%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ui-surface-raised) 58%, transparent);
+  padding: 1.5rem 1.5rem .75rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  [data-candidate-answer-surface]:focus-within {
+  border-color: color-mix(in srgb, var(--ui-action) 40%, var(--ui-border));
+  background: color-mix(in srgb, var(--ui-surface-raised) 76%, transparent);
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  .practice-answer-editor__input {
+  min-height: 15rem;
+  outline: none;
+  color: var(--ui-text-primary);
+  caret-color: var(--ui-action);
+  font-size: clamp(15px, 1.12vw, 17px);
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  .practice-answer-editor__input:empty::before {
+  color: var(--ui-text-subtle);
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  [data-practice-partial-transcript] {
+  border-bottom: 1px dashed
+    color-mix(in srgb, var(--ui-action) 78%, transparent);
+  color: var(--ui-text-secondary);
+  font-style: italic;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+[data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+  [data-practice-partial-caret] {
+  display: inline-block;
+  width: 1px;
+  height: 1.05em;
+  margin-left: 2px;
+  background: var(--ui-action);
+  vertical-align: -0.12em;
+  animation: candidate-answer-caret-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes candidate-answer-caret-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 760px) {
+  [data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+    [data-candidate-answer-surface] {
+    min-height: 16rem;
+    padding-inline: 1rem;
+  }
+
+  [data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+    .practice-answer-editor__heading {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-candidate-answer-editor][data-candidate-answer-variant="practice"]
+    [data-practice-partial-caret] {
+    animation: none;
+  }
+}
+
+/* 专注作答：输入、保存状态和语音操作共享同一表面。 */
+[data-candidate-answer-variant="practice"] [data-candidate-answer-surface] {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(25rem, 52vh, 34rem);
+  padding: 1.5rem 1.5rem 1rem;
+}
+[data-candidate-answer-variant="practice"] .practice-answer-editor__save {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: var(--ui-text-subtle);
+  font-size: 11px;
+}
+[data-candidate-answer-variant="practice"] .practice-answer-editor__input {
+  flex: 1;
+  min-height: 18rem;
+  padding-right: 9rem;
+}
+[data-candidate-answer-variant="practice"] .practice-answer-editor__controls { padding: 0; margin-top: auto; }

@@ -1,0 +1,32 @@
+/* 中文：仅用于跨平台工具栏的实验画布。 */
+.window-toolbar-preview { display:flex; flex-direction:column; height:100vh; min-height:0; color:var(--ui-text-primary); background:var(--ui-surface-base); }
+.window-toolbar-preview__bar { height:40px; flex:none; display:flex; align-items:center; gap:12px; padding:0 8px 0 16px; background:var(--ui-surface-base); position:relative; z-index:100; }
+.window-toolbar-preview__traffic { display:flex; gap:8px; align-items:center; width:64px; flex:none; }
+.window-toolbar-preview__traffic i { display:block; width:12px; height:12px; border-radius:50%; }
+.window-toolbar-preview__traffic i:nth-child(1) { background:#ff5f57; }
+.window-toolbar-preview__traffic i:nth-child(2) { background:#febc2e; }
+.window-toolbar-preview__traffic i:nth-child(3) { background:#28c840; }
+.window-toolbar-preview__brand { display:flex; align-items:center; gap:7px; flex:none; font-size:12px; color:var(--ui-text-secondary); }
+.window-toolbar-preview__brand span { width:18px; height:18px; display:grid; place-items:center; border-radius:5px; background:var(--ui-action); color:var(--ui-surface-base); font-size:11px; font-weight:700; }
+.window-toolbar-preview__title { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; color:var(--ui-text-secondary); }
+.window-toolbar-preview__actions,.window-toolbar-preview__windows { display:flex; align-items:center; gap:2px; flex:none; }
+.window-toolbar-preview__actions button,.window-toolbar-preview__windows button { position:relative; display:grid; place-items:center; height:30px; width:34px; padding:0; border:0; border-radius:6px; color:var(--ui-text-secondary); background:transparent; cursor:pointer; }
+.window-toolbar-preview__actions button:hover,.window-toolbar-preview__windows button:hover { background:var(--ui-neutral-hover); color:var(--ui-text-primary); }
+.window-toolbar-preview__actions button[aria-pressed="true"] { color:var(--ui-action); background:var(--ui-neutral-hover); }
+.window-toolbar-preview__badge { position:absolute; top:0; right:0; min-width:13px; height:13px; padding:0 2px; display:grid; place-items:center; border-radius:9px; background:var(--ui-action); color:var(--ui-surface-base); font-size:9px; }
+.window-toolbar-preview__windows { border-left:1px solid var(--ui-border); margin-left:5px; padding-left:6px; }
+.window-toolbar-preview__windows button { width:40px; }
+.window-toolbar-preview__appearance { position:relative; }
+.window-toolbar-preview__popover { position:absolute; top:38px; right:0; width:190px; padding:14px; border:1px solid var(--ui-border); border-radius:10px; background:var(--ui-surface-raised); box-shadow:0 8px 24px #0003; font-size:12px; }
+.window-toolbar-preview__popover div { display:flex; justify-content:space-between; gap:12px; }
+.window-toolbar-preview__popover input { width:100%; margin:12px 0 0; accent-color:var(--ui-action); }
+.window-toolbar-preview__content { position:relative; flex:1; min-height:0; overflow:hidden; }
+.window-toolbar-preview__content [data-testid="quick-controls"] { display:none; }
+@media (max-width:600px) { .window-toolbar-preview__bar { gap:5px; padding-left:8px; } .window-toolbar-preview__brand { font-size:0; } .window-toolbar-preview__windows button { width:28px; } }
+/* 中文：实验工具栏占用高度后，正式画布在剩余视口内布局。 */
+.window-toolbar-preview__content .h-screen { height:100%; width:100%; }
+.window-toolbar-preview__content > div { height:100%; }
+.window-toolbar-preview__content .h-screen { height:100% !important; width:100% !important; }
+
+/* 中文：工具栏已提供窗口顶部空间，收紧主界面原有标题栏预留。 */
+.window-toolbar-preview [data-testid="main-screen-shell"] > .flex.min-h-0.flex-1 { padding-top:4px !important; margin-top:0; }

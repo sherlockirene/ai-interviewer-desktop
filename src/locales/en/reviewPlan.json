@@ -1,0 +1,1329 @@
+{
+  "page": {
+    "loading": "Restoring review plan…",
+    "empty": "No review plan yet",
+    "emptyDescription": "Choose a training direction from a session review to create your first plan.",
+    "emptyAction": "Return to interviews and choose a direction",
+    "errorAction": "Reload",
+    "loadError": {
+      "load_failed": {
+        "title": "Review plan failed to load",
+        "description": "Plan data is temporarily unavailable. Reload and try again."
+      },
+      "review_plan_policy_invalid": {
+        "title": "Review plan policy data is corrupted",
+        "description": "Stage policy data is corrupted; the app will not continue with the old rules. Reload and try again."
+      },
+      "review_plan_policy_version_unsupported": {
+        "title": "Review plan policy version is unsupported",
+        "description": "The current stage policy version is unsupported. Reload and try again."
+      }
+    }
+  },
+  "pageShell": {
+    "title": "Review plan",
+    "description": "Review atomic cards on schedule and build a record of real growth.",
+    "back": "Back to interviews",
+    "backToOverview": "Back to review plan",
+    "adjustmentTitle": "Generating a plan adjustment candidate…",
+    "adjustmentDescription": "The current plan will not change until validation is complete."
+  },
+  "sidebar": {
+    "title": "Review plans",
+    "subtitle": "Plan library and training progress",
+    "searchLabel": "Search review plans",
+    "searchPlaceholder": "Search plans",
+    "create": "Create plan",
+    "bulk": "Bulk actions",
+    "exitBulk": "Exit bulk mode",
+    "settings": "Settings",
+    "clearSelectAll": "Clear select all",
+    "selectAll": "Select all",
+    "selectByGroup": "Select by group",
+    "selected": "Selected",
+    "noSearchResult": "No matching plans",
+    "noSearchResultDescription": "Adjust the keywords or clear the search to see all plans.",
+    "clearSearch": "Clear search",
+    "empty": "No review plans yet",
+    "emptyDescription": "Create a plan and its training progress will stay up to date here."
+  },
+  "deleteDialog": {
+    "ariaLabel": "Permanently delete review plan",
+    "title": "Permanently delete “{{planTitle}}”",
+    "closeLabel": "Cancel plan deletion",
+    "deletionBoundary": "The plan structure, stages, card assignments, and dedicated AI workflows will be permanently deleted and cannot be recovered.",
+    "retainedFacts": "Cards, answer history, audio, card reviews, and memory states will be retained for use in other plans and card details.",
+    "cancel": "Cancel",
+    "deleting": "Deleting…",
+    "confirm": "Permanently delete plan"
+  },
+  "fsrsHybridSchedule": {
+    "sectionTitle": "Formal practice and hybrid scheduling",
+    "scheduleReference": "New card · standard-intensity reference",
+    "referenceBoundary": "Later intervals adapt to memory state · not a direct conversion from plan length",
+    "reinforcementLabel": "End of this queue · once only",
+    "reinforcementDueUnchanged": "Does not change the formal due date",
+    "pipeline": {
+      "seedTitle": "New card enters",
+      "seedDetail": "No memory state yet",
+      "memoryTitle": "Read memory state",
+      "memoryDetail": "Difficulty / stability / due time",
+      "queueTitle": "Enter due queue",
+      "queueDetail": "Sort by reason, due time, and priority",
+      "answerTitle": "Answer",
+      "answerDetail": "Recall and answer",
+      "revealTitle": "Reveal",
+      "revealDetail": "Compare with the answer"
+    },
+    "rating": {
+      "againTitle": "Again",
+      "againAction": "Add one rescue practice this round",
+      "againDetail": "Earliest formal schedule",
+      "hardTitle": "Hard",
+      "hardAction": "No extra practice this round",
+      "hardDetail": "Shorter formal interval",
+      "goodTitle": "Good",
+      "goodAction": "No extra practice this round",
+      "goodDetail": "Consolidate on the standard interval",
+      "easyTitle": "Easy",
+      "easyAction": "No extra practice this round",
+      "easyDetail": "Significantly longer interval"
+    },
+    "decisionTitle": "Self-rating",
+    "decisionDetail": "Sets the formal schedule",
+    "completedTitle": "D0",
+    "completedDetail": "Completed now",
+    "writeTitle": "Write formal schedule",
+    "writeDetail": "Update memory state and next due time"
+  },
+  "fsrsStageLifecycle": {
+    "sectionTitle": "Stage focus and plan lifecycle",
+    "stageCriteria": "Stage success criteria",
+    "allSatisfied": "All satisfied?",
+    "notSatisfied": "Not met",
+    "satisfied": "Met",
+    "hasNextStage": "Is there a next stage?",
+    "nextStage": "Unlock next stage",
+    "nextStageDetail": "New stage cards enter the formal queue",
+    "consolidation": "Enter memory consolidation",
+    "consolidationDetail": "Main stages complete · plan remains active",
+    "consolidationWait": "Wait for formal due date",
+    "consolidationWaitDetail": "No more main stages are unlocked",
+    "dueAgain": "Card due · return to formal queue",
+    "keepWaiting": "Before the end date · keep waiting",
+    "planDecision": "End-date decision",
+    "planDecisionDetail": "Complete or extend?",
+    "complete": "Complete plan",
+    "completeDetail": "Stop contributing to the formal queue",
+    "extend": "Extend plan",
+    "extendDetail": "Create a new version to continue consolidation",
+    "configuredCriteria": "Each stage evaluates only the criteria configured for the plan",
+    "allMainCompleted": "All main stages met",
+    "rescheduleWithFsrs": "Return to the queue on the FSRS schedule",
+    "remainingMainStage": "Main stages remain",
+    "reachPlanEndDate": "Reach the plan end date",
+    "criterion": {
+      "attempts": "Practice count",
+      "streak": "Mastery streak",
+      "score": "Average AI score",
+      "due": "Due completion rate",
+      "coverage": "Coverage"
+    },
+    "stageProgressTitle": "Stage progression"
+  },
+  "fsrsFlow": {
+    "aria": "FSRS hybrid scheduling and plan-stage flow: formal practice uses four self-rating levels to calculate daily scheduling, Again adds one rescue practice this round, and met stages unlock the next stage or consolidation before the user completes or extends the plan.",
+    "memoryTitle": "Possible memory states (not a fixed one-way flow)",
+    "memoryBoundary": "The formal schedule depends on current memory, plan intensity, and this self-rating",
+    "memory": {
+      "new": "New",
+      "learning": "Learning",
+      "review": "Review",
+      "relearning": "Relearning"
+    }
+  },
+  "ui": {
+    "diagnosisCard": {
+      "ai": "AI analysis (AI diagnosis)",
+      "aggregate": "Aggregated calculation",
+      "collapse": "Collapse",
+      "expand": "Show {{count}} more",
+      "scheduler": "FSRS schedule",
+      "user": "User record",
+      "suggestedDirection": "Suggested direction: {{action}}"
+    },
+    "diagnoses": {
+      "description": "Aggregate practice, self-ratings, AI, and scheduling evidence to identify what is most worth keeping or correcting.",
+      "empty": "Cross-practice diagnoses appear after practice produces usable evidence.",
+      "title": "Current diagnoses",
+      "pending": "AI insight is generating; aggregated diagnoses and review flow remain available.",
+      "partial": "The model analyzed only part of the evidence; usable insights are retained. Try a stronger model to retry.",
+      "failed": "AI insight generation failed; aggregated diagnoses remain valid and can be regenerated.",
+      "retry": "Regenerate AI insights"
+    },
+    "reinforcement": {
+      "title": "Choose cards for extra reinforcement",
+      "close": "Close extra-reinforcement selection",
+      "description": "The system prioritizes weak, uncovered, or self-rating-misaligned cards; this practice records growth without changing the formal FSRS due time.",
+      "recommended": "Suggested reinforcement",
+      "manual": "Can choose manually",
+      "add": "Add",
+      "remove": "Remove",
+      "confirm": "Start reinforcement",
+      "order": "Selection order is the practice order",
+      "count": "{{selected}} / {{total}} cards selected",
+      "empty": "Select at least one card.",
+      "aiScore": "AI {{score}}"
+    },
+    "actionReminder": {
+      "ariaLabel": "Review action reminder",
+      "close": "Handle review reminder later",
+      "later": "Handle later",
+      "resumeTitle": "Continue unfinished review",
+      "examResumeTitle": "Continue mock exam",
+      "examResumeDescription": "An unfinished mock exam was found and will resume where you left off; mock exams cannot be restarted here.",
+      "aheadResumeTitle": "Continue later review",
+      "aheadResumeDescription": "You started a later-stage review; this round resumes from where you stopped without reordering completed cards.",
+      "aheadReadyTitle": "Start later review early",
+      "aheadReadyDescription": "Today's suggested cards are complete; {{count}} later-stage cards are ready early, estimated at {{minutes}} minutes.",
+      "resumeWithReadyDescription": "The previous answer can continue; {{count}} more cards are ready and will be placed after this queue.",
+      "resumeDraftDescription": "The previous answer can continue from the original card and saved draft.",
+      "resume": "Continue previous review",
+      "continueExam": "Continue mock exam",
+      "restart": "Restart today's review",
+      "restartAhead": "Restart later review",
+      "readyTitle": "Today's review is ready",
+      "dueTitle": "The next card is ready",
+      "readyDescription": "{{count}} cards are ready now, estimated at {{minutes}} minutes.",
+      "examReadyTitle": "Start mock exam",
+      "examReadyDescription": "This mock exam will randomize {{count}} plan cards and settle them together, estimated at {{minutes}} minutes.",
+      "start": "Start today's review",
+      "startExam": "Start mock exam"
+    },
+    "scheduleExplanation": {
+      "title": "How FSRS schedules each card",
+      "summary": "This diagram starts with the current answer and explains how four self-ratings create the formal schedule, how one rescue practice returns to the queue tail, and how met stages unlock the next stage or consolidation.",
+      "source": "FSRS schedule · local rule calculation",
+      "boundaryTitle": "Important boundaries",
+      "expand": "Show diagram",
+      "collapse": "Hide diagram",
+      "boundaryNotes": [
+        "D0 is the completion time of this formal review; D+1 through D+8 are reference points for a first new card at standard intensity and are not scaled by plan length.",
+        "Again adds one rescue practice to the current queue tail; it keeps the practice evidence without changing the formal due time again.",
+        "AI scores do not calculate due times; they only support growth curves, diagnoses, and stage conditions.",
+        "Extra reinforcement keeps answers, audio, self-ratings, and AI reviews without changing the formal FSRS schedule.",
+        "The queue and future load refresh when the app opens, a formal review completes, or the next scheduled time arrives.",
+        "After all main stages are met, the plan enters consolidation; at the end date you choose whether to complete or extend it."
+      ]
+    },
+    "futureLoad": {
+      "aria": "Confirmed due and predicted introduction load for the next seven days",
+      "calculatingTitle": "Building future load",
+      "confirmedCards": "Confirmed due {{count}}",
+      "confirmedLegend": "Confirmed due",
+      "emptyCards": "No predicted cards",
+      "forecast": "Dynamic forecast",
+      "minutesLegend": "Estimated minutes",
+      "minuteUnit": " min",
+      "status": {
+        "calculating": "Calculating",
+        "ready": "Dynamic forecast",
+        "unavailable": "Unavailable"
+      },
+      "minutes": "{{count}} minutes",
+      "predictedCards": "Predicted introduction {{count}}",
+      "predictedLegend": "Predicted introduction",
+      "refreshTitle": "Forecast updates",
+      "unavailableTitle": "Future load unavailable"
+    },
+    "queueCard": {
+      "recommendToday": "Suggested today",
+      "recommendAhead": "Can review early"
+    },
+    "queueGroups": {
+      "countDescription": "{{count}} · {{description}}",
+      "empty": "No cards"
+    },
+    "scheduleCountdown": {
+      "missingCompletedSchedule": "This completion has no FSRS schedule",
+      "nextReviewCountdown": "Next suggested review: {{schedule}} · {{time}} remaining",
+      "readyAgainNow": "Due again now",
+      "readyCountdown": "Ready in {{time}}",
+      "readyNow": "Ready now",
+      "waitingForFsrs": "Waiting for FSRS schedule",
+      "days": "{{days}} days {{time}}"
+    },
+    "overview": {
+      "archive": "Archive plan",
+      "currentPlan": "Current review plan",
+      "pause": "Pause plan",
+      "complete": "Complete plan",
+      "delete": "Delete plan",
+      "planWindow": "Plan window",
+      "resume": "Resume plan",
+      "restore": "Restore archived plan",
+      "switchPlan": "Switch plan",
+      "activePlans": "Active plans",
+      "archivedPlans": "Archived plans",
+      "distanceToGoal": "Distance to goal",
+      "scheduleRemainingChartAria": "Distance to goal: {{remaining}} of {{duration}} days",
+      "dailyInvestment": "Daily investment",
+      "trainingScope": "Training scope"
+    },
+    "overviewStatus": {
+      "partial": "Some data is still available",
+      "retry": "Regenerate AI insights",
+      "unavailable": "The current data is unavailable"
+    },
+    "actionCenter": {
+      "aiAria": "AI score from the latest review",
+      "aiScore": "AI score",
+      "fresh": "Just saved",
+      "memory": "FSRS phase",
+      "memoryMetrics": "Stability & difficulty",
+      "nextReview": "Next formal review",
+      "intervalTitle": "Review interval",
+      "unavailable": "No state transition",
+      "recent": "Latest review",
+      "selfRating": "Self-rating",
+      "stageImpact": "Stage impact",
+      "stageProgressAria": "{{stage}} · stage progress {{percent}}%",
+      "baseline": "Baseline",
+      "delta": "Change",
+      "scoreRange": "0 to 100",
+      "totalScore": "Total score",
+      "baselineComparison": "Baseline comparison",
+      "dimensionProfile": "Five dimensions",
+      "dimensionComparison": "By-dimension comparison",
+      "dimensionOutline": "Score profile",
+      "unavailableDimensions": "Score dimensions unavailable",
+      "missing": "Unavailable",
+      "current": "This review",
+      "reviewBefore": "Before",
+      "reviewAfter": "After",
+      "memoryStageNote": "FSRS scheduling phase, not a mastery score",
+      "next": "Next",
+      "reviewInterval": "Interval: {{days}} {{unit}}",
+      "reviewIntervalScale": "Review interval {{value}} days, on a 0 to {{max}} day scale",
+      "intervalRange": "0–{{days}} {{unit}}",
+      "reviewIntervalLabel": "Review interval",
+      "dayUnit": "day",
+      "daysUnit": "days",
+      "currentScore": "Current score",
+      "ratingDirectionStart": "Needs review",
+      "ratingDirectionEnd": "More fluent",
+      "stability": "Stability",
+      "difficulty": "Difficulty (1–10)",
+      "difficultyShort": "Difficulty",
+      "difficultyScale": "10",
+      "days": "days",
+      "conditions": "Stage criteria",
+      "criteriaSatisfied": "Satisfied",
+      "criteriaPending": "Pending",
+      "memoryAria": "{{metric}}: before {{before}}, after {{after}}",
+      "practiceMode": {
+        "scheduled": "Formal review",
+        "reinforcement": "Extra practice",
+        "consolidation": "Consolidation practice",
+        "exam": "Mock exam"
+      }
+    },
+    "queuePanel": {
+      "completed": "Practice history",
+      "completedDescription": "Shows practice that has already happened.",
+      "completedAction": "Create review plan",
+      "description": "Cards that are formally due should be reviewed now. Cards needing reinforcement in the current stage may be reviewed early even before their FSRS due time; the original schedule is preserved.",
+      "emptyGroup": "No cards right now",
+      "formalQueue": "Plan review queue",
+      "later": "Later schedule",
+      "laterDescription": "Not due in FSRS yet; only the next suggested time is shown.",
+      "completedQueue": "Today's review is complete",
+      "emptyQueue": "Nothing scheduled today",
+      "now": "Review now",
+      "nowDescription": "Due now or ready for immediate practice in the current stage.",
+      "ahead": "Review early",
+      "aheadDescription": "Later plan cards that can be practiced ahead of schedule.",
+      "source": "FSRS and stage tasks",
+      "title": "Today's plan",
+      "formalQueueAria": "Today's formal review queue composition",
+      "statusTitle": "Queue composition",
+      "statusAria": "Today's review queue composition",
+      "statusAriaCount": "{{label}}, {{count}} cards total",
+      "cardCountUnit": "cards",
+      "durationTitle": "Estimated answer time",
+      "durationAria": "Estimated answer time for each card in the current review queue",
+      "durationFlowAria": "Estimated answer-time allocation for {{count}} cards; {{minutes}} minutes total",
+      "durationFlowEmpty": "No cards ready to review",
+      "durationFlowItem": "{{index}} · {{minutes}} min",
+      "durationFlowItemTooltip": "{{title}}<br/>Estimated answer time: {{minutes}} minutes; {{share}}% of this round",
+      "durationFlowCumulativeTooltip": "Cumulative estimate: {{minutes}} min",
+      "durationFlowCenterUnit": "min",
+      "durationFlowRangeLabel": "{{start}}-{{end}} cards",
+      "durationFlowRangeTooltip": "Cards {{start}}-{{end}}, {{count}} total<br/>Estimated answer time: {{minutes}} min; {{share}}% of this round",
+      "durationFlowRowMinutes": "{{minutes}} min",
+      "emptyReady": "No cards ready to review",
+      "legacyWorkload": "{{count}} cards · about {{minutes}} minutes",
+      "completedAt": "Completed {{value}}",
+      "currentMemory": "Current memory: {{value}}",
+      "estimatedDuration": "About {{minutes}} minutes",
+      "selfRating": "Self-rating: {{value}}",
+      "currentRound": "This round: {{count}} cards · about {{minutes}} minutes"
+    },
+    "practiceRating": {
+      "title": "How did this review feel?",
+      "explanation": "Choose the option closest to your actual recall. The system will use it to schedule the next review.",
+      "submit": "Save and next",
+      "saving": "Saving…",
+      "saveFailed": "Could not save. Please try again.",
+      "waitingReview": "AI review is still generating. Please wait; you can save and continue when it is ready.",
+      "emptyTitle": "There is no answer yet",
+      "emptyDetail": "Answering later will not change the schedule. Marking it unmastered will bring the next review sooner.",
+      "postpone": "Answer later",
+      "unmastered": "Mark unmastered and continue",
+      "audioOnly": "The answer audio was kept. You can still self-rate, but text is needed to generate an AI review.",
+      "options": {
+        "again": { "label": "Again", "detail": "Barely recalled" },
+        "hard": { "label": "Hard", "detail": "Recalled with effort" },
+        "good": { "label": "Good", "detail": "Mostly complete" },
+        "easy": { "label": "Easy", "detail": "Fluent and accurate" }
+      }
+    },
+    "completeness": {
+      "blocked": "Critical gaps remain; review cannot start until they are filled.",
+      "complete": "The plan structure is complete and ready for the current stages and schedule.",
+      "regenerate": "Regenerate plan",
+      "usable": "The plan can run, but some content can still be completed.",
+      "title": "Structure completeness {{percentage}}%",
+      "blockedTitle": "Structure completeness {{percentage}}% · not executable",
+      "missing": "Missing: {{labels}}"
+    },
+    "report": {
+      "aggregate": "Computed aggregate",
+      "description": "Review overall plan performance first, then decide how to move forward today.",
+      "empty": "Progress, score trends, and memory states will appear here after you create a plan and complete practice.",
+      "memoryAria": "FSRS memory-state distribution for the current plan",
+      "memoryEmpty": "No memory states yet",
+      "reportTitle": "Plan performance",
+      "scheduler": "FSRS scheduling",
+      "totalCards": "cards",
+      "trendAria": "Recent real AI score changes"
+    },
+    "stages": {
+      "active": "Active",
+      "completed": "Completed",
+      "completionPolicyFallback": "All criteria for the current stage are met",
+      "criteria": "Promotion criteria",
+      "currentDetail": "Current stage breakdown",
+      "description": "Baseline check → focused practice → mock exam; completing the exam completes the plan.",
+      "empty": "The training path will appear here after you create a plan.",
+      "examResultDetails": "View exam result",
+      "failedCards": "Cards not passed",
+      "nextGate": "Next gate",
+      "pending": "Locked",
+      "pendingCriterion": "Not met yet",
+      "source": "AI plan · deterministic progression",
+      "title": "Training path",
+      "criterionProgress": "{{label}} progress",
+      "plannedWindow": "Suggested {{window}} · {{status}}"
+    },
+    "queueEntryActions": {
+      "continueDraft": "Continue this review",
+      "continueAhead": "Continue later review",
+      "startAhead": "Start later review early",
+      "restart": "Restart today's review",
+      "restartAhead": "Restart later review",
+      "start": "Start review",
+      "continueToday": "Continue today's review",
+      "continueExam": "Continue mock exam",
+      "consolidation": "Start consolidation practice",
+      "continueConsolidation": "Continue consolidation practice",
+      "completedQueue": "Today's review is complete",
+      "waitingQueue": "Waiting for the next due card",
+      "emptyQueue": "Nothing scheduled today",
+      "resumableExam": "An unfinished mock exam was found and will resume where you left off.",
+      "resumableAnswer": "An unfinished answer was found and will resume where you left off."
+    },
+    "todayActivity": {
+      "title": "Practice history",
+      "description": "Records completed practice and does not represent cards that still need review.",
+      "empty": "No practice completed today.",
+      "resultLegend": "Practice self-ratings",
+      "resultOrder": "Each row is ordered left to right by time",
+      "cardCount": "{{count}} cards",
+      "practiceCount": "{{count}} practices",
+      "progressedCriteria": "Advanced {{count}} criteria",
+      "result": "Attempt {{index}}: {{label}}",
+      "practiceTimes": "{{count}} times",
+      "resultTone": {
+        "mastery": "Mastered",
+        "easy": "Easy",
+        "hard": "Hard",
+        "again": "Again"
+      }
+    },
+    "practiceSession": {
+      "loading": "Loading review card…",
+      "missing": "This review card is temporarily unavailable. Return to the plan overview and choose it again.",
+      "speechPending": "Voice practice will be enabled after the remaining business integration is complete."
+    },
+    "legacy": {
+      "adjustmentRecovery": {
+        "status": {
+          "conflict": {
+            "title": "Plan version updated",
+            "safety": "The current version was not overwritten; the old patch will not be forced through.",
+            "actionLabel": "Generate again from the latest version"
+          },
+          "rejected": {
+            "title": "Current plan retained",
+            "safety": "The candidate version was not applied; the adjustment record remains available.",
+            "actionLabel": "Re-evaluate adjustment"
+          },
+          "request_timeout": {
+            "title": "Adjustment generation timed out",
+            "safety": "The current plan remains available; no version was created or overwritten.",
+            "actionLabel": "Retry adjustment generation"
+          },
+          "recovering": {
+            "title": "Restoring adjustment flow",
+            "safety": "The business plan remains available; operations will not repeat until recovery completes."
+          },
+          "checkpoint_error": {
+            "title": "Adjustment flow needs recovery",
+            "safety": "The business plan is unchanged; the execution cursor will be rebuilt from the current version.",
+            "actionLabel": "Restore adjustment flow"
+          },
+          "error": {
+            "title": "Adjustment unavailable",
+            "safety": "The current plan remains available; no candidate change was applied.",
+            "actionLabel": "Retry adjustment generation"
+          }
+        }
+      },
+      "adjustmentSummary": {
+        "applied": "Applied automatically",
+        "approvalRequired": "Waiting for your confirmation",
+        "back": "Back to plan overview",
+        "changeCount": "{{count}} changes",
+        "major": "Major adjustment",
+        "minor": "Minor adjustment",
+        "decision": "Final decision",
+        "evidence": "Practice evidence",
+        "proposal": "AI adjustment proposal",
+        "validation": "Rule validation",
+        "version": "Plan version",
+        "status": {
+          "applied": "Applied automatically",
+          "approval_required": "Waiting for your confirmation",
+          "rejected": "Current plan retained",
+          "conflict": "Plan version updated",
+          "request_timeout": "Adjustment generation timed out",
+          "recovering": "Restoring adjustment flow",
+          "checkpoint_error": "Adjustment flow needs recovery",
+          "error": "Adjustment unavailable"
+        }
+      },
+      "changeApproval": {
+        "approve": "Approve and apply",
+        "currentVersion": "Current {{version}} remains active",
+        "decisionDescription": "The current plan is not rewritten before confirmation; approval creates a new immutable version.",
+        "reject": "Keep current plan"
+      },
+      "cardSelection": {
+        "addCard": "Add",
+        "cardCount": "{{selected}} / {{total}} cards selected for this round",
+        "description": "Only cards with a valid single-card review in this round are listed.",
+        "noSelectedCards": "Select at least one valid card from this round.",
+        "questionOrder": "Question {{order}}",
+        "removeCard": "Remove",
+        "title": "Cards for this review round"
+      },
+      "destinationDialog": {
+        "ariaLabel": "Choose where to place the review direction",
+        "cancel": "Cancel",
+        "closeLabel": "Close review-direction destination selection",
+        "confirm": "Confirm and continue",
+        "createDescription": "Generate a complete training plan separately; you can adjust the goal and intensity afterward.",
+        "createTitle": "Create new plan",
+        "directionLabel": "Selected direction",
+        "existingDescription": "Add this direction as a candidate adjustment to a maintained plan.",
+        "existingTitle": "Add to existing plan",
+        "majorChangeNotice": "An adjustment proposal is generated first; major changes require confirmation again.",
+        "noMutationNotice": "No plan is created or changed before confirmation.",
+        "refreshPlans": "Refresh plan list",
+        "recommended": "Recommended",
+        "title": "Where should this direction go?",
+        "versionConflict": "This plan has a newer version. Refresh and confirm again to avoid overwriting current content."
+      },
+      "trainingSettings": {
+        "derivedDailyMinutes": "Suggested daily time: about {{minutes}} minutes",
+        "derivedDailyMinutesPending": "Suggested daily time will be calculated from card count",
+        "durationDays": "Duration",
+        "intensity": "Training intensity",
+        "intensive": "Intensive",
+        "light": "Light",
+        "standard": "Standard",
+        "title": "Training settings"
+      },
+      "directionSection": {
+        "cardCount": "{{count}} related cards",
+        "directionCount": "{{count}} available directions",
+        "description": "Choose a worthwhile training direction first, then decide whether to create or join a plan.",
+        "emptyAction": "Recommend from card pool",
+        "emptyPlaceholder": "No direction is available right now; completed review reports are retained.",
+        "expectedOutcome": "Expected improvement",
+        "focusDimensions": "Focus dimensions",
+        "loadingCount": "Preparing directions",
+        "manualCreate": "Create a review plan manually",
+        "regenerate": "Regenerate directions",
+        "sectionTitle": "Start with these suggested directions",
+        "selectDirection": "Choose this direction",
+        "priority": {
+          "high": "Top recommendation",
+          "low": "Optional addition",
+          "medium": "Suggested improvement"
+        },
+        "statusMessage": {
+          "empty": "There is not enough evidence to recommend a review direction yet.",
+          "error": "Direction generation failed; the full-round review report is unaffected.",
+          "loading": "Summarizing review directions from valid evidence.",
+          "partial": "Some direction details are missing; use the valid results or regenerate.",
+          "stale": "The review content changed; regenerate directions before creating a plan."
+        },
+        "status": {
+          "empty": "No suggestions",
+          "error": "Generation failed",
+          "loading": "Generating",
+          "partial": "Incomplete result",
+          "stale": "Suggestion expired"
+        }
+      },
+      "generationOverlay": {
+        "ariaLabel": "Generating review plan",
+        "closeLabel": "Cannot close while generating",
+        "cancelLabel": "Cancel generation",
+        "missingLabel": "Completing",
+        "title": "Create review plan",
+        "cancelling": "Cancelling…",
+        "status": {
+          "failed": {
+            "title": "Plan generation incomplete",
+            "description": "The draft is retained; return and try again."
+          },
+          "generating": {
+            "title": "Generating complete review plan",
+            "description": "Organizing selected cards into executable training stages."
+          },
+          "queued": {
+            "title": "Preparing this round's evidence",
+            "description": "Freezing the direction, cards, and training constraints."
+          },
+          "repairing": {
+            "title": "Completing missing plan items",
+            "description": "The first result failed completeness validation; a serial repair is running."
+          },
+          "succeeded": {
+            "title": "Plan generated",
+            "description": "Opening the review plan overview."
+          },
+          "validating": {
+            "title": "Validating plan structure",
+            "description": "Checking stages, card assignments, and calculable completion criteria."
+          },
+          "cancelled": {
+            "title": "Plan generation cancelled",
+            "description": "The draft is retained; adjust it and try again."
+          }
+        }
+      },
+      "directionsContainer": {
+        "sourceLabel": "From this round's review",
+        "provenanceLabel": "Full-round review suggestions",
+        "provenanceExplanation": "Directions come directly from this round's training stages and single-card evidence.",
+        "saveFailed": "The review direction could not be saved right now. Try again later.",
+        "cancelled": "Generation was cancelled; the current draft is retained and can be adjusted.",
+        "versionConflict": "The target plan was updated; refresh and confirm again.",
+        "generationFailed": "Complete plan generation failed; the direction suggestions and existing plans are retained.",
+        "cancelFailed": "Generation could not be cancelled right now. Try again later."
+      },
+      "growth": {
+        "ariaTrend": "Entry baseline, AI scores, and self-rating growth curve for this card",
+        "cardGrowth": "Card Growth",
+        "noScore": "No valid AI scores yet. Switch historical answers below to generate an AI review.",
+        "pause": "Pause review",
+        "back": "Back to review overview",
+        "detail": "Card detail",
+        "practice": "Focused review",
+        "scoreGrowth": "Practice growth trend",
+        "singleScore": "Only one valid AI score is available; a trend is not available yet.",
+        "trendExplanation": "AI scores, self-rating changes, and the entry baseline use separate visual semantics; missing records are not invented.",
+        "title": "Card growth details",
+        "baseline": "Entry baseline",
+        "attemptCount": "Total practices",
+        "aiCoverage": "AI review coverage",
+        "latestScore": "Latest valid score",
+        "scoreRemainder": "Remaining score points",
+        "nextReview": "Next review",
+        "missing": "Unavailable",
+        "unscheduled": "Not scheduled",
+        "ariaActivity": "Calendar of actual practice dates and the next scheduled review",
+        "ariaCoverage": "Share of practices with a valid AI review",
+        "ariaLatestScore": "Latest valid AI review score: {{score}}",
+        "activityEmpty": "No practice dates yet",
+        "practiceRhythm": "Practice rhythm",
+        "practiceDay": "Practice day",
+        "practiceDays": "{{count}} active days · last 16 weeks",
+        "coverageCovered": "Reviewed",
+        "coveragePending": "Pending",
+        "partialScores": "Some practices have no valid AI score; the trend shows {{count}} real data points.",
+        "attemptCountValue": "{{count}} practices",
+        "remainingMinutes": "About {{minutes}} minutes remaining",
+        "practicedCount": "{{count}} practices completed",
+        "chart": {
+          "aiScore": "AI score",
+          "baseline": "Entry baseline",
+          "explanation": "The yellow dashed line is the entry baseline; the blue line is the AI score history; the purple step line is the four-level self-rating, which is not equivalent to the AI score.",
+          "selfRating": "Self-rating",
+          "scoreValue": "{{value}} points",
+          "seriesValue": "{{series}} · {{label}}"
+        },
+        "selfRating": {
+          "1": "Again",
+          "2": "Hard",
+          "3": "Good",
+          "4": "Easy"
+        }
+      },
+      "practiceAttemptDetails": {
+        "details": "Practice details",
+        "generateReview": "Generate AI review",
+        "retryReview": "Regenerate AI review",
+        "cancelReview": "Cancel AI review",
+        "reviewFailedGuide": "Regenerate to get a more complete review record and growth analysis; you can also continue with self-rating only."
+      },
+      "practiceCard": {
+        "attemptTimeline": "Answer history",
+        "attemptTimelinePosition": "Historical answer {current}/{total}",
+        "attemptTimelinePreview": "Answer record",
+        "answerTitle": "Your answer",
+        "answerPlaceholder": "Type your answer or start speaking.",
+        "viewport": "Focused review question card"
+      },
+      "practiceReveal": {
+        "review": "Generate this AI review too",
+        "revealGuide": "When ready, compare with the reference answer",
+        "reveal": "View reference answer",
+        "missingAnswer": "Enter an answer to generate an AI review",
+        "saving": "Saving…",
+        "saveFailed": "Could not prepare your answer. Please try again."
+      },
+      "practiceSpeech": {
+        "stopped": "Answering stopped",
+        "autoAnswer": "Automatic voice input",
+        "listening": "Listening, start speaking",
+        "reading": "Reading the question, start answering at any time",
+        "ready": "Start when you are ready",
+        "unavailable": "Microphone unavailable",
+        "microphone": "Microphone",
+        "microphoneSettings": "Microphone settings",
+        "chooseMicrophone": "Choose microphone",
+        "level": "Microphone input level",
+        "startAnswer": "Start voice input",
+        "stopAnswer": "Stop voice input",
+        "stoppingAnswer": "Ending voice input…",
+        "device": "Review input device",
+        "mode": {
+          "continuous_session": "Live transcription",
+          "buffered_submit": "Record then transcribe"
+        },
+        "explanation": {
+          "continuous_session": "The recognition session stays active until you stop; final text and audio are saved then.",
+          "buffered_submit": "Record and accumulate local audio first, then submit it for recognition."
+        },
+        "continuousAction": {
+          "idle": "Start live transcription",
+          "capturing": "Stop live transcription",
+          "stopped": "Restart live transcription",
+          "unavailable": "Voice unavailable",
+          "error": "Retry live transcription"
+        },
+        "bufferedAction": {
+          "idle": "Start recording",
+          "capturing": "End this recording",
+          "stopped": "Continue recording",
+          "unavailable": "Recording unavailable",
+          "error": "Retry recording"
+        },
+        "submit": "Submit for transcription",
+        "retryRecognition": "Retry transcription",
+        "recognizing": "Transcribing",
+        "segmentUnit": "segments",
+        "noDevice": "No usable input device detected",
+        "selectDevice": "Select input device",
+        "retryAvailability": "Detect again"
+      },
+      "practicePage": {
+        "saving": "Saving…",
+        "back": "Back to review overview",
+        "remaining": "About {{minutes}} minutes remaining"
+      },
+      "workspaceSidebar": {
+        "collapseGroup": "Collapse {{group}}",
+        "expandGroup": "View all {{group}}",
+        "cancelSelection": "Cancel selection {{title}}",
+        "selectItem": "Select {{title}}",
+        "generatingSelection": "Bulk selection is unavailable until plan generation completes",
+        "retryPlan": "Regenerate plan",
+        "restorePlan": "Restore plan",
+        "archivePlan": "Archive plan",
+        "deletePlan": "Delete plan",
+        "retryItem": "Regenerate {{title}}",
+        "restoreItem": "Restore {{title}}",
+        "archiveItem": "Archive {{title}}",
+        "deleteItem": "Delete {{title}}",
+        "viewAll": "View all {{count}} plans",
+        "previousPage": "Previous page",
+        "nextPage": "Next page"
+      },
+      "workspaceShell": {
+        "expandSidebar": "Expand plan sidebar",
+        "collapseSidebar": "Collapse plan sidebar",
+        "returnToInterview": "Back to interviews"
+      }
+    }
+  },
+  "model": {
+    "queue": {
+      "currentRound": "This round: {{count}} cards · about {{minutes}} minutes",
+      "missingCardTitle": "Question content unavailable",
+      "memory": {
+        "new": "New",
+        "learning": "Learning",
+        "review": "Review",
+        "relearning": "Relearning"
+      },
+      "memoryStage": {
+        "new": "New card",
+        "learning": "Learning stage",
+        "review": "Review stage",
+        "relearning": "Relearning stage"
+      },
+      "rating": {
+        "again": "Again",
+        "hard": "Hard",
+        "good": "Good",
+        "easy": "Easy"
+      },
+      "reason": {
+        "overdue": "Overdue",
+        "due": "Due now",
+        "near_due": "Due later",
+        "stage_priority": "Stage reinforcement",
+        "new_card": "First review",
+        "exam_failed": "Mock exam failed",
+        "nearDue": "Due later",
+        "scheduled": "Later schedule",
+        "examFailed": "Mock exam failed",
+        "stagePriority": "Stage reinforcement",
+        "newCard": "First review"
+      },
+      "schedule": {
+        "examFailedNow": "Mock exam failed · ready now",
+        "overdue": "Past the suggested review time",
+        "now": "Ready now",
+        "recommendedAt": "Suggested review time {{time}}",
+        "stageNowFormal": "Stage task ready · formal schedule {{time}}",
+        "todayAt": "Today {{time}}",
+        "currentStageNewCard": "New card in the current stage",
+        "nextStageExposure": "Early exposure to a later stage",
+        "later": "Later",
+        "nextReviewWaiting": "Next review time is waiting for FSRS",
+        "nextAt": "Next {{time}}",
+        "missingFsrs": "This completion record has no FSRS schedule, so the next review time is unavailable.",
+        "dueAgain": "This card is due again and can be reviewed now.",
+        "completedAfterRating": "After {{rating}}, ",
+        "fsrsScheduled": "FSRS scheduled the next review for {{time}}.",
+        "stageLabel": "Stage {{order}} · {{title}}",
+        "unlinkedStage": "No linked stage"
+      },
+      "arrangement": {
+        "examFailed": "This card failed the mock exam and returned to focused reinforcement; this reinforcement does not change its FSRS schedule.",
+        "overdueMultiple": "This card is overdue in {{titles}} across {{count}} review plans by {{days}} days. Complete it once to update all related plans without repeating the review.",
+        "planTitle": "\"{{title}}\"",
+        "planTitleSeparator": ", ",
+        "overdueSingle": "This card is from the {{title}} review plan and is {{days}} days past its suggested review time. One completion updates every plan that references it.",
+        "overdueGeneric": "This card is {{days}} days past its suggested review time. One completion updates every plan that references it.",
+        "due": "This card has reached its FSRS suggested review time and is ready to consolidate now.",
+        "future": "This card's formal review time is in the future, so it stays in the later schedule instead of entering the current review early.",
+        "stagePriorityScheduled": "The stage task is ready; the FSRS schedule remains {{schedule}} and is not changed by early reinforcement.",
+        "stagePriorityAt": "at {{time}}",
+        "stagePriorityOriginal": "the original schedule",
+        "nearDue": "This card is due later today. It stays scheduled without taking over the current practice.",
+        "scheduled": "This card's formal review time is in the future, so it stays in the later schedule instead of entering the current review early.",
+        "newCard": "This card belongs to the current training stage and has no memory state yet.",
+        "fallback": "There are few due tasks, so the remaining budget introduces cards from later stages early."
+      },
+      "summary": {
+        "overdue": "Handle {{count}} overdue cards first",
+        "noOverdue": "There are no overdue cards",
+        "fsrs": "then schedule consolidation by FSRS due time",
+        "stageExposure": "use the remaining budget to introduce {{count}} later-stage cards",
+        "noStageExposure": "do not add later-stage cards",
+        "deferred": "{{count}} candidate cards are deferred by the daily workload limit",
+        "separator": ", ",
+        "suffix": "."
+      }
+    },
+    "workspace": {
+      "group": {
+        "active": "In progress",
+        "paused": "Paused",
+        "completed": "Completed",
+        "archived": "Archived"
+      },
+      "status": {
+        "active": "In progress",
+        "paused": "Paused",
+        "completed": "Completed",
+        "archived": "Archived",
+        "generating": "Generating",
+        "generation_failed": "Generation failed",
+        "generation_cancelled": "Generation cancelled",
+        "generationFailed": "Generation failed",
+        "generationCancelled": "Generation cancelled",
+        "viewable": "Viewable"
+      },
+      "updatedJustNow": "Updated just now",
+      "updatedMinutes": "Updated {{count}} minutes ago",
+      "updatedHours": "Updated {{count}} hours ago",
+      "updatedDays": "Updated {{count}} days ago",
+      "fallbackTitle": "Review plan {{id}}",
+      "progress": "{{stages}} training stages · {{cards}} cards",
+      "generationFailedProgress": "Inputs retained; regenerate to try again",
+      "preparingProgress": "Preparing the plan structure",
+      "searchResult": "{{count}} plans found"
+    },
+    "overview": {
+      "status": {
+        "active": "In progress",
+        "paused": "Paused",
+        "completed": "Completed",
+        "archived": "Archived",
+        "generating": "Generating",
+        "generation_failed": "Generation failed",
+        "generation_cancelled": "Generation cancelled",
+        "generationFailed": "Generation failed",
+        "generationCancelled": "Generation cancelled"
+      },
+      "intensity": {
+        "light": "Light",
+        "standard": "Standard",
+        "intensive": "Intensive"
+      },
+      "range": "{{start}}—{{end}} ({{days}} days)",
+      "remaining": "{{days}} days remaining",
+      "ended": "Plan period ended",
+      "dailyBudget": "{{minutes}} minutes/day",
+      "cardCount": "{{count}} cards",
+      "noData": "Unavailable",
+      "intensitySummary": "{{intensity}} intensity · about {{minutes}} minutes/day",
+      "allStagesCompleted": "All stages completed",
+      "allStageGoalsMet": "All stage goals met",
+      "stage": "Stage {{order}} · {{title}}",
+      "noExecutableStage": "No executable stage yet",
+      "metricCardCoverage": "Card coverage",
+      "metricCardCoverageExplanation": "{{practiced}} of {{total}} plan cards have a completed practice.",
+      "metricCardCoverageEmpty": "No cards are in this plan yet; coverage starts after cards are added.",
+      "metricStageTarget": "Stage goals met",
+      "metricStageTargetTrainingPath": "Calculated from the current training path's real unlock conditions.",
+      "metricStageTargetRules": "Aggregated from each stage's calculable success conditions.",
+      "metricStageTargetEmpty": "There are no calculable stage requirements yet.",
+      "metricTodayCompletion": "Today's schedule completion",
+      "metricTodayCompletionExplanation": "{{total}} unique cards were scheduled or practiced today; {{completed}} are complete, including due cards, new cards, and early exposure.",
+      "metricTodayEmpty": "No cards were scheduled or completed today.",
+      "metricAiCoverage": "AI review coverage",
+      "metricAiCoverageExplanation": "{{completed}} completed practices include {{reviewed}} usable AI reviews.",
+      "metricAiEmpty": "Starts after the first practice with an AI review.",
+      "recentAiTitle": "Recent AI scores",
+      "recentAiCoverage": "{{count}} real AI scores",
+      "noPracticeScores": "No practice scores yet",
+      "recentAiExplanation": "Only real AI scores are connected; missing practice data is not filled in.",
+      "memoryDistributionTitle": "Memory state distribution",
+      "memoryDistributionExplanation": "Determined by FSRS scheduling; plan cards without a state appear as new.",
+      "queuePausedArchived": "The plan is archived; restoring it returns to the previous state and recalculates the schedule.",
+      "queuePaused": "The plan is paused; today's queue will be regenerated when it resumes.",
+      "queueNextLater": "No cards need immediate review; the next card is ready {{time}}.",
+      "queueEmpty": "No cards are due right now. Start a consolidation round; new FSRS schedules will enter the later queue automatically.",
+      "statusWithAttempts": "{{count}} completed practices recorded; entries without an AI review stay out of the growth curve.",
+      "statusFreshPlan": "This is a newly created real plan structure; growth, diagnosis, and scheduling appear as practice records arrive."
+    },
+    "futureLoad": {
+      "tomorrow": "Tomorrow",
+      "futureDate": "Future date",
+      "title": "Load for the next 7 days",
+      "explanation": "Solid tasks come from saved FSRS due times; predicted introductions use the current stage, card priority, and daily budget.",
+      "nextReview": "Expected {{day}}",
+      "noNextReview": "No confirmed future due tasks",
+      "refreshExplanation": "After a formal review, plan recovery, or a new due time, the system recalculates from the latest memory state.",
+      "dailyBudget": "Daily budget",
+      "dailyBudgetValue": "{{minutes}} minutes",
+      "dailyBudgetExplanation": "Limits the total investment in confirmed tasks and predicted introductions each day.",
+      "confirmedDue": "Confirmed due in 7 days",
+      "confirmedDueValue": "{{count}} card reviews",
+      "confirmedDueExplanation": "Counts only tasks that already have an FSRS due time.",
+      "activeStage": "Pending in current stage",
+      "activeStageValue": "{{count}} cards",
+      "activeStageExplanation": "Predicts first practice from stage priority and remaining daily time.",
+      "lockedStage": "Later locked stage · {{stages}}",
+      "lockedCards": "{{count}} cards",
+      "lockedExplanation": "Dates are not invented for {{count}} locked cards; they enter the forecast after all earlier stages are met.",
+      "overBudget": "{{minutes}} minutes over budget",
+      "missingCardTitle": "Question content unavailable"
+    },
+    "completion": {
+      "selfRatingMissing": "Not self-rated",
+      "aiScore": "AI score {{score}}",
+      "mode": {
+        "scheduled": "Formal review",
+        "reinforcement": "Extra reinforcement · FSRS unchanged",
+        "consolidation": "Consolidation practice · FSRS unchanged",
+        "exam": "Mock exam · FSRS unchanged"
+      },
+      "memoryUpdated": "Memory state updated to {{state}}",
+      "memoryTransition": "{{before}} → {{after}}",
+      "memoryMissing": "No memory state generated yet",
+      "nextReviewUnchanged": "Keep the formal schedule unchanged",
+      "nextReviewExam": "The training path decides the next step after the exam is settled",
+      "nextReviewMissing": "Next review has not been scheduled",
+      "stageConsolidation": "Consolidation practice · training path unchanged",
+      "stageProgress": "{{title}}: {{satisfied}} / {{total}} conditions met",
+      "stageMissing": "This practice is not linked to a calculable stage",
+      "completedAt": "{{date}}"
+    },
+    "stages": {
+      "priority": {
+        "high": "High priority",
+        "medium": "Medium priority",
+        "low": "Low priority"
+      },
+      "criterion": {
+        "minimum_attempts": "Effective practices",
+        "card_coverage": "Card coverage",
+        "rating_streak": "Mastery streak",
+        "ai_score_threshold": "AI score",
+        "due_completion_rate": "Due completion rate",
+        "minimumAttempts": "Effective practices",
+        "cardCoverage": "Card coverage",
+        "ratingStreak": "Mastery streak",
+        "aiScoreThreshold": "AI score",
+        "dueCompletionRate": "Due completion rate"
+      },
+      "policy": {
+        "weak_card_rate": "Low-mastery cards",
+        "spaced_recall_coverage": "Spaced recall",
+        "due_completion": "Due-card completion",
+        "risk_card_pass": "Risk-card pass",
+        "risk_cards_passed": "Risk-card pass",
+        "coverage": "Coverage",
+        "mastery": "Mastery",
+        "weakCardRate": "Low-mastery cards",
+        "spacedRecallCoverage": "Spaced recall",
+        "dueCompletion": "Due-card completion",
+        "riskCardPass": "Risk-card pass"
+      },
+      "sourceSystem": "System strategy",
+      "sourceAi": "AI plan",
+      "value": {
+        "score": "{{value}} points",
+        "count": "{{value}} practices",
+        "cards": "{{value}} cards"
+      },
+      "rating": {
+        "again": "Again",
+        "hard": "Hard",
+        "good": "Good",
+        "easy": "Easy"
+      },
+      "explanation": {
+        "minimumAttempts": "Completed {{current}} / {{target}} valid practices",
+        "ratingStreak": "{{current}} / {{target}} consecutive ratings of {{rating}} or higher",
+        "aiScoreThreshold": "Average AI score {{score}} / {{target}}; review coverage {{covered}}% / {{required}}%",
+        "dueCompletion": "Due-card completion {{current}}% / {{target}}%",
+        "cardCoverage": "Plan-card coverage {{current}}% / {{target}}%"
+      },
+      "policyExplanation": {
+        "coverage": "Practice coverage {{current}}% / {{target}}%",
+        "mastery": "Average mastery {{current}} / {{target}}",
+        "weakCardRate": "Low-mastery cards {{current}}% / {{target}}%",
+        "spacedRecall": "Spaced-recall coverage {{current}}% / {{target}}%",
+        "riskCards": "High-risk cards remaining: {{count}}",
+        "dueCompletion": "Due-card completion {{current}}% / {{target}}%"
+      },
+      "recommendation": "Focus reinforcement: {{cards}} cards · {{days}} days remaining · {{daily}} cards/day (about {{minutes}} minutes)",
+      "pendingProgress": "Not unlocked · {{satisfied}} / {{total}} completion conditions",
+      "completedProgress": "{{satisfied}} / {{total}} completion conditions met",
+      "timingBefore": "Suggested window has not started",
+      "timingAfter": "Suggested window passed; progress can continue",
+      "timingWithin": "Within the suggested window",
+      "examFailed": "The last mock exam was not passed",
+      "examDetail": "{{passed}} / {{total}} cards passed ({{rate}}%); {{highPassed}} / {{highTotal}} high-priority cards passed; {{failed}} failed cards still need reinforcement.",
+      "progress": "{{satisfied}} / {{total}} conditions met",
+      "noProgress": "This stage has no calculable success conditions",
+      "missingCardTitle": "Question content unavailable",
+      "scopeAll": "Promotion conditions evaluate all plan cards",
+      "scopeStage": "Promotion conditions evaluate the stage focus cards",
+      "scopeCurrent": "Promotion conditions evaluate this stage's cards",
+      "entryAfter": "Enter after all conditions in “{{title}}” are met",
+      "entryActivated": "Enter after the plan is activated",
+      "completionExam": "All {{count}} conditions must be met to unlock the mock exam",
+      "completionAll": "All {{count}} conditions must be met",
+      "detailMissing": "Question content unavailable for {{count}} cards"
+    },
+    "diagnosis": {
+      "rating": {
+        "again": "Again",
+        "hard": "Hard",
+        "good": "Good",
+        "easy": "Easy"
+      },
+      "confidence": {
+        "high": "High confidence",
+        "medium": "Medium confidence",
+        "low": "Low confidence"
+      },
+      "missingCardTitle": "Question content unavailable",
+      "aiEvidence": "AI evidence reference",
+      "missingRatingPath": "Self-rating history unavailable",
+      "partialOutput": "Partially usable output",
+      "completeOutput": "Structurally complete output",
+      "coverage": "{{covered}}/{{required}} signals covered",
+      "inputCoverage": "{{includedCards}}/{{availableCards}} cards and {{includedAttempts}}/{{availableAttempts}} practices included",
+      "selectionPriority": "Historical practices sampled by priority",
+      "selectionBudget": "Limited by the input budget",
+      "selectionBoth": "Priority sampling with an input budget limit",
+      "separator": " · ",
+      "ratingArrow": " → ",
+      "repeatedTitle": "{{count}} cards remain difficult after repeated practice",
+      "repeatedDetail": "These cards were rated “Again” or “Hard” in both of their latest formal reviews. Return to the evidence and answer structure before consolidating again.",
+      "deterministic": {
+        "progressTitle": "Practice evidence is building",
+        "progressDetail": "This plan version has {{count}} completed practices. The diagnosis will continue to update as new self-ratings, AI reviews, and schedule data arrive.",
+        "aiCoverageTitle": "Not enough AI reviews to assess trends",
+        "aiCoverageDetail": "Only {{coverage}}% of completed practices have a usable AI review. Self-ratings and scheduling remain available, but capability trends are harder to interpret.",
+        "aiScoreDeclineTitle": "Recent AI scores have dropped",
+        "aiScoreDeclineDetail": "The latest two-practice average is {{decline}} points below the previous two. Check for evidence or structure that may be missing from recent answers.",
+        "planOverdueTitle": "The plan is past its original schedule",
+        "planOverdueDetail": "The plan has run for {{elapsed}} days, beyond its original {{duration}}-day schedule. Finish the current plan before deciding whether to extend or adjust it.",
+        "planOverdueDetailWithCards": "The plan has run for {{elapsed}} days, beyond its original {{duration}}-day schedule, with {{overdue}} overdue cards. Finish the current plan before deciding whether to extend or adjust it.",
+        "queueOverloadTitle": "Today's workload triggered deferral protection",
+        "queueOverloadDetail": "{{count}} candidate cards exceeded today's time budget. Their order is preserved in upcoming queues.",
+        "stageStagnationTitle": "The active stage has had no recent practice",
+        "stageStagnationDetail": "The active stage has had no new completed practice for {{days}} days. Resume with a card from this stage."
+      }
+    },
+    "delete": {
+      "workflowError": "A generation or adjustment workflow is still running. Wait for it to finish or cancel it before deleting the plan.",
+      "genericError": "The plan could not be deleted. Existing cards and growth records were not changed; try again later."
+    },
+    "generation": {
+      "defaultTitle": "Generating a review plan",
+      "defaultGoal": "Build an executable training structure from the confirmed direction."
+    },
+    "speech": {
+      "detecting": "Checking voice capability…",
+      "recorded": "Recorded",
+      "startFailed": "Voice practice could not start. Check permission and the input device.",
+      "stopFailed": "Recording could not stop. Try again.",
+      "recognitionFailed": "Speech recognition failed. Try again."
+    },
+    "legacy": {
+      "cardGrowth": {
+        "nextReview": "{{month}}/{{day}} {{time}}",
+        "first": "First",
+        "latest": "Latest",
+        "attempt": "Attempt {{index}}",
+        "coverage": "{{ready}} / {{total}} practices"
+      },
+      "practiceSession": {
+        "historicalAttempt": "Attempt {{index}} · {{date}}",
+        "referenceVersion": "Reference answer v{{version}}",
+        "selfRating": "Self-rating: {{rating}}",
+        "noSelfRating": "Not self-rated",
+        "sourcePlan": "Source plan: {{planId}}",
+        "freePractice": "Free practice",
+        "answerAttempt": "Answer {{index}}",
+        "noHistory": "No historical answer",
+        "currentPlan": "Current plan: {{planId}}",
+        "draftSaved": "Draft saved automatically",
+        "sourceInterview": "Source interview: {{sessionId}}",
+        "standaloneCard": "Standalone review card",
+        "answerRequired": "Enter an answer to generate an AI review",
+        "stageRequirement": "This stage includes an AI-score goal; saving without it is allowed, but this practice will not advance that condition.",
+        "readOnlyDetail": "Read-only card detail; start from extra reinforcement for more practice.",
+        "draftProgress": "The answer draft saves automatically; after completion, continue in today's queue order."
+      },
+      "action": {
+        "archivedTitle": "Plan archived",
+        "archivedDetail": "Restoring it returns to the archived state and regenerates the schedule from the latest memory state.",
+        "restore": "Restore plan",
+        "pausedTitle": "Plan paused",
+        "pausedDetail": "After restoring the plan, the schedule is regenerated from the latest memory state.",
+        "examTitle": "Start mock exam",
+        "examDetail": "This round randomizes {{count}} plan cards and settles them together.",
+        "examAction": "Start mock exam",
+        "aheadTitle": "Start later review early",
+        "todayTitle": "Continue today's review",
+        "aheadDetail": "{{count}} cards are ready for early review, estimated at {{minutes}} minutes.",
+        "todayDetail": "{{count}} cards are ready to practice now, estimated at {{minutes}} minutes.",
+        "aheadAction": "Start later review",
+        "continueAction": "Continue next card",
+        "completedTitle": "Mock exam passed",
+        "completedDetail": "The training path is complete; start a consolidation round without changing the FSRS schedule.",
+        "consolidation": "Start consolidation practice",
+        "waitingTitle": "No immediate task in the current stage",
+        "waitingWithNext": "No cards are immediately available in the current stage; start consolidation without changing the stage or FSRS schedule. The next card will be ready at {{time}}.",
+        "waitingStageTitle": "Waiting for current-stage review",
+        "waitingStageWithNext": "No cards are immediately available in the current stage; the next card will be ready at {{time}}.",
+        "noSuggestedTitle": "No suggested card right now",
+        "noSuggestedDetail": "The next card will be due at {{time}}; you can start consolidation now.",
+        "waitingDetail": "No cards are immediately available in the current stage; start consolidation without changing the stage or FSRS schedule.",
+        "waitingStageDetail": "No cards are immediately available in the current stage; new stage tasks will enter the current review when they appear.",
+        "noDueTitle": "No cards due now",
+        "noDueDetail": "No cards are immediately available; start consolidation now, and new FSRS schedules will enter the later queue automatically."
+      },
+      "adjustment": {
+        "unknown": "Unknown",
+        "priority": "Card priority",
+        "stage": "Card stage",
+        "targetStage": "Target stage",
+        "remedialStage": "Short-term remedial stage",
+        "unassigned": "Unassigned",
+        "remedialSummary": "{{title}} · {{days}} days · {{cards}} cards",
+        "newCardIntent": "New-card intent",
+        "mainStages": "Main training stages",
+        "stageCount": "{{count}} stages",
+        "planGoal": "Plan goal",
+        "planDuration": "Plan duration",
+        "days": "{{count}} days",
+        "dailyInvestment": "Daily investment",
+        "minutes": "{{count}} minutes",
+        "intensity": "Review intensity",
+        "version": "v{{version}}",
+        "candidateVersion": "Candidate v{{version}}",
+        "evidence": "Persisted plan diagnosis evidence",
+        "proposal": "AI plan adjustment proposal",
+        "validation": "Client reference and change-level rules",
+        "approval": "Waiting for your confirmation",
+        "applied": "New immutable version is active",
+        "retained": "Original plan remains active",
+        "conflict": "A new plan version already exists; this candidate was not applied to the current plan.",
+        "checkpointTitle": "Adjustment unavailable",
+        "checkpointSummary": "This adjustment did not produce an applicable plan patch; the original plan is unchanged.",
+        "checkpointEvidence": "Persisted practice diagnosis evidence",
+        "checkpointProposal": "AI adjustment proposal incomplete",
+        "checkpointValidation": "No applicable patch produced",
+        "stopped": "The adjustment task stopped ({{errorCode}}); you can resume or generate again."
+      },
+      "generationDisplay": {
+        "fallback": "AI generation failed; a system fallback plan was created. You can generate again.",
+        "failed": "Regeneration failed; the original plan is still available. Try again later.",
+        "persistenceFailed": "The plan candidate was generated, but the final version was not saved. Try again.",
+        "cancelled": "Generation was cancelled; the current version is unchanged. Adjust and try again.",
+        "inProgress": "The plan is regenerating; the current version remains available for review."
+      },
+      "generationOverview": {
+        "waitingStructure": "Waiting for structure completion",
+        "entryAfterValidation": "Enter after the plan passes key validation",
+        "entryAfterPrevious": "Enter after the previous stage is complete",
+        "notExecutable": "The current candidate is not executable",
+        "currentUnavailable": "Not calculable yet",
+        "targetAfterStructure": "Calculated after the structure is complete",
+        "explanation": "This condition comes from the latest candidate plan; the current version is not active yet.",
+        "persistenceFailed": "Result not saved",
+        "persistenceFailedDetail": "The plan structure was generated, but the final version was not saved. Keep the current content and retry to finish saving.",
+        "system": "System strategy",
+        "ai": "AI planning",
+        "missing": "Candidate plan is missing: {{labels}}",
+        "failed": "Generation failed",
+        "cancelled": "Generation cancelled",
+        "generating": "Generating",
+        "intensityWaiting": "Waiting for plan structure",
+        "waitingRegeneration": "Waiting to regenerate",
+        "retryAdjustment": "Adjust and try again",
+        "validating": "Validating training stages",
+        "cancelledCompleteness": "Generation was cancelled; the direction and card selection are still kept.",
+        "noStructureCompleteness": "No valid plan structure was produced; the direction and card selection are still kept.",
+        "calculatingCompleteness": "The complete plan is generating; it will be validated and become reviewable when ready.",
+        "notExecutableTitle": "Plan is not executable yet",
+        "generatingTitle": "Generating training schedule",
+        "blockedDetail": "Keep the current direction and card selection, adjust them, and generate again to start reviewing.",
+        "generatingDetail": "After AI returns a complete validated structure, the system will create today's schedule.",
+        "cancelledSchedule": "Generation was cancelled; adjust the direction and generate the complete plan again.",
+        "noExecutableSchedule": "No executable schedule is available; generate the complete plan again first.",
+        "generatingSchedule": "After the plan is generated, cards will be scheduled from stage focus and memory state.",
+        "growthTitle": "Recent growth",
+        "growthCoverage": "Starts recording after the plan is generated",
+        "growthExplanation": "Only AI scores from real practice are shown.",
+        "memoryTitle": "Memory-state distribution",
+        "memoryExplanation": "The scheduler produces this after the first review.",
+        "queueFailed": "Today's queue appears only after regeneration succeeds and passes key validation.",
+        "queueReady": "Today's queue appears after the plan is generated and passes key validation.",
+        "unassigned": "Unassigned: {{cards}}.",
+        "statusMissing": "Plan is still missing: {{missing}}. {{unassigned}}",
+        "generatingStatus": "AI is generating the complete plan. You can leave this page; the task state will be preserved."
+      },
+      "library": {
+        "actions": {
+          "pause": "Pause",
+          "resume": "Resume",
+          "archive": "Archive",
+          "restore": "Restore",
+          "delete": "Delete"
+        }
+      },
+      "trainingPath": {
+        "stage": {
+          "baseline": {
+            "title": "Baseline check",
+            "objective": "Answer every plan card once to identify cards that need reinforcement."
+          },
+          "stabilize": {
+            "title": "Focused reinforcement",
+            "objective": "Clear cards rated Again in the latest two practices and bring marked high-priority cards and the overall pass rate to the target."
+          },
+          "transfer": {
+            "title": "Mock exam",
+            "objective": "Answer plan cards in random order and settle them together; passing completes the plan."
+          }
+        },
+        "baselineLabel": "First answer",
+        "countComplete": "{{completed}} / {{total}} completed",
+        "baselineTarget": "All complete",
+        "baselineExplanation": "Enter focused reinforcement after every plan card has one valid answer.",
+        "againLabel": "Again-card reinforcement",
+        "againProgress": "{{completed}} / {{total}} cards reinforced · {{percent}}% · {{remaining}} left",
+        "againEmpty": "No cards need reinforcement · cleared",
+        "againTarget": "Reinforce all",
+        "againExplanation": "Cards rated Again in the latest two practices must be reinforced first.",
+        "againExplanationWithExam": "Cards rated Again in the latest two practices must be reinforced first; cards that failed the mock exam also join the reinforcement set before another exam.",
+        "highPriorityLabel": "High-priority cards passed (plan marker)",
+        "highPriorityProgress": "{{passed}} / {{total}} cards passed · {{percent}}% · {{remaining}} left",
+        "highPriorityNoCards": "This plan has no marked high-priority cards",
+        "allPassed": "All passed",
+        "noExtraPass": "No extra pass required",
+        "highPriorityExplanation": "High priority comes from the plan marker, not the self-rating Hard; Hard usually remains at risk until the final mastery snapshot passes.",
+        "highPriorityNoCardsExplanation": "This plan has no marked high-priority cards, so no extra pass requirement is added.",
+        "overallLabel": "Overall pass rate",
+        "overallProgress": "{{passed}} / {{total}} cards passed · current {{rate}} · {{remaining}} left",
+        "rateTarget": "Reach {{rate}}",
+        "overallExplanation": "Calculated as passed cards divided by all plan cards.",
+        "examRateLabel": "Exam pass rate",
+        "examProgress": "{{passed}} / {{total}} cards · {{rate}}",
+        "examNotTaken": "Not examined yet · 0 / {{count}} cards · 0%",
+        "examRateExplanation": "The mock exam settles the cumulative pass rate for all plan cards together.",
+        "examHighPriorityExplanation": "High priority comes from the plan marker, not the self-rating Hard; exam status starts from zero and is calculated from cumulative exam results.",
+        "system": "System strategy"
+      }
+    }
+  }
+}

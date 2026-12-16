@@ -1,0 +1,1150 @@
+{
+  "capabilityFallback": {
+    "title": "文本模型故障切换",
+    "description": "当前文本模型不可用时，按已配置服务商顺序尝试已验证且可用的备用模型。原有选择不会改变。",
+    "automatic": "自动使用备用文本模型",
+    "cloud": "允许从本地模型切换至云端",
+    "cloudDescription": "开启后，面试问题、回答和上下文可能发送至备用云服务商。请先确认其数据处理方式。"
+  },
+  "capabilityCards": {
+    "sttExecution": {
+      "unary": "单次请求",
+      "streaming": "流式会话",
+      "local_session": "本地会话"
+    },
+    "sttBilling": {
+      "per_request": "平台按请求计费",
+      "per_session_duration": "平台按会话时长计费"
+    },
+    "verified": "上次验证通过",
+    "unverified": "待验证",
+    "validate": "验证",
+    "liveServiceUnavailable": "实时检测：无法验证所选服务",
+    "liveModelMissing": "实时检测：未找到所选模型",
+    "providerLastVerified": "服务商历史验证",
+    "bindingLastVerified": "最近验证通过",
+    "select": "选择",
+    "selected": "已选择",
+    "source": "来源",
+    "more": "更多操作",
+    "modelPlaceholder": "选择模型",
+    "searchPlaceholder": "搜索模型",
+    "noResults": "没有匹配的模型",
+    "details": "查看原因",
+    "actionFailed": "操作失败，请重试",
+    "pending": "正在处理…"
+  },
+  "localModels": {
+    "title": "选择需要下载的本地模型",
+    "description": "免费本机运行，下载后可离线使用。按需选择，稍后也能在设置中管理。",
+    "later": "暂不下载",
+    "confirm": "下载所选模型",
+    "model": "模型",
+    "ocrModel": "截图识字模型",
+    "selectionSummary": "已选 {{count}} 项 · 预计下载 {{size}}",
+    "capabilities": {
+      "ocr": "截图识字",
+      "ocrDescription": "把截图里的题目转换成可编辑文字。",
+      "stt": "语音转文字",
+      "sttDescription": "把说出的回答转换成可编辑文字。",
+      "tts": "题目朗读",
+      "ttsDescription": "复习和考试时，自动朗读当前题目。"
+    },
+    "download": "下载并部署",
+    "downloadModel": "下载并部署 {{name}}",
+    "deployHint": "部署后即可选择",
+    "retryHint": "可重试下载",
+    "runtimeUnavailable": "此平台暂不支持运行该模型",
+    "pause": "暂停",
+    "resume": "继续",
+    "cancel": "取消",
+    "delete": "删除",
+    "retry": "重试",
+    "retryModel": "重试下载 {{name}}",
+    "tasks": "模型下载",
+    "statusIndicator": "本地模型下载：{{count}} 项进行中；{{name}} 已完成 {{percent}}%。",
+    "progressLabel": "{{name}} 模型下载进度",
+    "sizeProgress": "{{downloaded}} / {{total}}",
+    "pauseModel": "暂停下载 {{name}}",
+    "resumeModel": "继续下载 {{name}}",
+    "cancelModel": "取消下载 {{name}}",
+    "deleteModel": "删除 {{name}} 模型",
+    "error": "模型下载失败，可在设置中重试。",
+    "deleteError": "本地模型删除失败，请重试。",
+    "unavailable": "当前平台不支持部署",
+    "phases": {
+      "missing": "未部署",
+      "queued": "等待下载",
+      "downloading": "下载中",
+      "paused": "已暂停",
+      "verifying": "校验并部署中",
+      "deleting": "正在删除模型",
+      "ready": "已部署 · 离线可用",
+      "failed": "部署失败"
+    }
+  },
+  "theme": {
+    "appearance": "外观",
+    "accent": "主题色",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统",
+    "mint": "薄荷绿",
+    "blue": "蓝色",
+    "violet": "紫色"
+  },
+  "typography": {
+    "title": "界面字体",
+    "description": "仅影响界面文字；代码与快捷键保持等宽字体。",
+    "scale": {
+      "title": "界面字号",
+      "description": "只调整界面文字比例；页面留白和控件间距不随比例放大。",
+      "compact": "较小",
+      "standard": "标准",
+      "large": "较大",
+      "sliderLabel": "界面字号比例",
+      "current": "当前比例",
+      "currentValue": "当前界面字号",
+      "value": "{{value}}%",
+      "reset": "恢复默认"
+    },
+    "systemDefault": "系统默认",
+    "changeFont": "当前字体：{{font}}，更改字体",
+    "installedFonts": "已安装字体",
+    "fontCount": "{{count}} 个",
+    "searchLabel": "搜索已安装字体",
+    "searchPlaceholder": "搜索字体名称",
+    "loading": "正在读取系统字体…",
+    "readErrorTitle": "暂时无法读取字体列表",
+    "readErrorDescription": "可继续使用系统默认字体，检查权限后重试。",
+    "useSystemDefault": "使用系统默认字体",
+    "retry": "重试",
+    "noInstalledFonts": "没有读取到字体，可继续使用系统默认字体。",
+    "noSearchResults": "没有找到匹配的字体",
+    "installHint": "新字体请先安装到系统，再刷新列表。",
+    "refresh": "刷新字体列表",
+    "systemSample": "跟随系统外观",
+    "sample": "Aa 中文清晰度 0123"
+  },
+  "title": "设置",
+  "numericControls": {
+    "invalidRange": "允许范围 {{min}}–{{max}}，步长 {{step}}；无效值不会保存。",
+    "invalidMin": "至少 {{min}}，步长 {{step}}；无效值不会保存。",
+    "invalidMax": "最多 {{max}}，步长 {{step}}；无效值不会保存。",
+    "invalidStep": "请输入步长为 {{step}} 的有效数值。"
+  },
+  "language": {
+    "label": "语言",
+    "auto": "跟随系统",
+    "zh": "简体中文",
+    "en": "English"
+  },
+  "shortcuts": {
+    "errors": {
+      "contextFailed": "快捷键录制暂不可用，请重新打开设置后重试。",
+      "saveFailed": "快捷键保存失败，原设置未更改，请重试。",
+      "registrationFailed": "快捷键已保存，但系统注册失败。请检查是否被其他应用占用，或重新录制。",
+      "invalid": "无法识别这组快捷键，请重新录制。",
+      "typingConflict": "请添加 Command 或 Ctrl，避免与日常打字冲突。",
+      "globalModifierRequired": "全局快捷键请添加 Command 或 Ctrl。"
+    },
+    "title": "\u952E\u76D8\u5FEB\u6377\u952E",
+    "restoreDefaults": "\u6062\u590D\u9ED8\u8BA4",
+    "action": "\u52A8\u4F5C",
+    "localShortcut": "\u5C40\u90E8\u5FEB\u6377\u952E",
+    "globalShortcut": "\u5168\u5C40\u5FEB\u6377\u952E",
+    "loading": "\u52A0\u8F7D\u5FEB\u6377\u952E...",
+    "scopeLocal": "\u5C40\u90E8",
+    "scopeGlobal": "\u5168\u5C40",
+    "recording": "\u5F55\u5236\u4E2D...",
+    "notAvailable": "\u2014",
+    "recordPlaceholder": "\u70B9\u51FB\u5F55\u5236",
+    "actions": {
+      "window.toggleVisibility": {
+        "label": "\u5207\u6362\u60AC\u6D6E\u7A97",
+        "description": "\u5728\u901A\u8BDD\u4E2D\u663E\u793A\u6216\u9690\u85CF\u9762\u8BD5\u60AC\u6D6E\u7A97"
+      },
+      "window.toggleAlwaysOnTop": {
+        "label": "\u7A97\u53E3\u7F6E\u9876",
+        "description": "\u5C06\u9762\u8BD5\u7A97\u53E3\u59CB\u7EC8\u4FDD\u6301\u5728\u5176\u4ED6\u5E94\u7528\u4E4B\u4E0A"
+      },
+      "capture.screenshot": {
+        "label": "\u622A\u56FE\u6355\u83B7",
+        "description": "\u6355\u83B7\u5C4F\u5E55\u5185\u5BB9\u4F9B AI \u5206\u6790"
+      },
+      "stt.toggleRecording": {
+        "label": "\u5207\u6362\u5F55\u97F3",
+        "description": "\u5F00\u59CB\u6216\u505C\u6B62\u8BED\u97F3\u8F6C\u6587\u5B57\u5F55\u5236"
+      },
+      "ai.send": {
+        "label": "\u53D1\u9001\u81F3 AI",
+        "description": "\u5C06\u5F53\u524D\u95EE\u9898\u53D1\u9001\u7ED9 AI \u83B7\u53D6\u56DE\u7B54"
+      },
+      "ai.regenerate": {
+        "label": "\u91CD\u65B0\u751F\u6210\u56DE\u7B54",
+        "description": "\u4E3A\u5F53\u524D\u95EE\u9898\u8BF7\u6C42\u65B0\u7684 AI \u56DE\u7B54"
+      },
+      "prompter.toggleMode": {
+        "label": "\u5207\u6362\u89C6\u56FE\u6A21\u5F0F",
+        "description": "\u5728\u6807\u51C6\u3001\u63D0\u8BCD\u5668\u3001\u4E13\u6CE8\u6A21\u5F0F\u4E4B\u95F4\u5FAA\u73AF\u5207\u6362"
+      },
+      "app.openSettings": {
+        "label": "\u6253\u5F00\u8BBE\u7F6E",
+        "description": "\u6253\u5F00\u8BBE\u7F6E\u9762\u677F"
+      },
+      "window.increaseOpacity": {
+        "label": "\u589E\u52A0\u4E0D\u900F\u660E\u5EA6",
+        "description": "\u4F7F\u60AC\u6D6E\u5C42\u66F4\u52A0\u4E0D\u900F\u660E"
+      },
+      "window.decreaseOpacity": {
+        "label": "\u51CF\u5C11\u4E0D\u900F\u660E\u5EA6",
+        "description": "\u4F7F\u60AC\u6D6E\u5C42\u66F4\u52A0\u900F\u660E"
+      },
+      "session.create": {
+        "label": "\u65B0\u5EFA\u9762\u8BD5\u4F1A\u8BDD",
+        "description": "\u521B\u5EFA\u4E00\u4E2A\u65B0\u7684\u9762\u8BD5\u4F1A\u8BDD"
+      }
+    }
+  },
+  "uiControlPanel": {
+    "heading": "界面控制",
+    "description": "调整悬浮层行为，不影响面试视图。",
+    "opacity": {
+      "label": "悬浮层透明度",
+      "hint": "较低数值可让面试时悬浮层更低干扰。"
+    },
+    "language": {
+      "title": "语言"
+    },
+    "alwaysOnTop": {
+      "title": "始终置顶",
+      "description": "让悬浮层保持在其他窗口之上。"
+    },
+    "shortcut": {
+      "title": "悬浮层快捷键",
+      "hint": "显示 / 隐藏",
+      "description": "在通话中可通过快捷键快速切换悬浮层。"
+    },
+    "aria": {
+      "opacity": "悬浮层透明度"
+    }
+  },
+  "behaviorToggles": {
+    "heading": "行为设置",
+    "description": "为每次面试会话选择默认行为。",
+    "longTermMemory": {
+      "title": "启用长期记忆",
+      "description": "回答前检索已选知识资料；面试记录需手动加入后才会参与检索。"
+    },
+    "autoSend": {
+      "title": "自动发送已定稿问题",
+      "description": "关闭自动 AI 请求以保留手动控制。",
+      "silenceLabel": "对方说完后等待（毫秒）"
+    }
+  },
+  "providerKeyInputList": {
+    "heading": "提供方设置",
+    "description": "为每个提供方保存 API Key，默认隐藏显示。",
+    "warning": "使用前至少需要验证一个提供方。",
+    "placeholder": "输入 API Key",
+    "toggleVisibility": {
+      "show": "显示",
+      "hide": "隐藏"
+    },
+    "validate": {
+      "label": "验证",
+      "aria": "验证提供方密钥"
+    },
+    "statusLabel": {
+      "unset": "未设置",
+      "set": "已验证",
+      "error": "错误",
+      "validating": "验证中"
+    },
+    "mask": {
+      "empty": "未保存密钥",
+      "prefix": "****"
+    },
+    "aria": {
+      "show": "显示 API Key",
+      "hide": "隐藏 API Key"
+    }
+  },
+  "page": {
+    "progressive": {
+      "voiceDescription": "设置何时提交语音，以及如何处理采集到的声音。",
+      "presetHeading": "识别预设",
+      "presetDescription": "按录音环境选择，需要时再调整专业参数。",
+      "voiceLabels": {
+        "silenceLabel": "停顿后提交（毫秒）",
+        "sentenceWindowLabel": "每段音频最长（秒）",
+        "sentenceMinSpeechMsLabel": "最短有效语音（毫秒）",
+        "vadEngineLabel": "语音检测方式",
+        "sentenceTrimLeadingSilenceLabel": "去掉开头的静音",
+        "vadCompactEnabledLabel": "压缩说话中的静音"
+      },
+      "voiceHeading": "识别行为",
+      "professionalHeading": "专业调优",
+      "emptyKnowledgeBase": "暂时没有知识库，可以在下方导入资料。"
+    },
+    "workspace": {
+      "back": "返回",
+      "credentialManager": {
+        "title": "凭据管理",
+        "hint": "集中管理已保存的 BYOK 凭据；Server 服务由账户提供。",
+        "empty": "当前档案没有已保存的 BYOK 凭据。",
+        "edit": "编辑",
+        "remove": "移除",
+        "close": "关闭",
+        "removeConfirm": "移除这份凭据及其关联的 BYOK 服务？其他凭据和 Server 服务不会被移除。",
+        "removeFailed": "无法移除这份凭据，请重试。"
+      },
+      "general": "通用与外观",
+      "provider": "AI 服务",
+      "behavior": "语音与采集",
+      "memory": "面试与记忆",
+      "shortcut": "快捷键",
+      "diagnostics": "高级与诊断",
+      "account": "账户与计费",
+      "search": "查找设置分类",
+      "emptySearch": "没有匹配的分类",
+      "resizeNavigation": "调整设置分类栏宽度"
+    },
+    "title": "设置",
+    "description": "在开始面试前配置服务提供方与默认行为。",
+    "sectionNav": {
+      "heading": "分区",
+      "all": "全部"
+    },
+    "providerSettings": {
+      "heading": "提供方设置",
+      "description": "验证可用提供方并选择当前启用项。",
+      "available": {
+        "heading": "可用提供方",
+        "description": "为每项服务选择已验证的提供方。",
+        "sections": {
+          "text": {
+            "title": "文本模型",
+            "empty": "暂无文本提供方。请通过“添加 BYOK”验证并添加服务。",
+            "typeLabel": "文本模型"
+          },
+          "embedding": {
+            "title": "Embedding 提供方",
+            "empty": "暂无 Embedding 提供方。请通过“添加 BYOK”验证并添加服务。",
+            "typeLabel": "Embedding"
+          },
+          "stt": {
+            "title": "语音转文本",
+            "empty": "暂无 STT 提供方。请通过“添加 BYOK”验证并添加服务。",
+            "typeLabel": "STT"
+          },
+          "tts": {
+            "title": "文本转语音",
+            "empty": "暂无可用的语音合成服务。",
+            "typeLabel": "TTS"
+          },
+          "ocr": {
+            "title": "OCR",
+            "empty": "暂无 OCR 提供方。请通过“添加 BYOK”验证并添加服务。",
+            "typeLabel": "OCR"
+          }
+        },
+        "tts": {
+          "voice": "音色",
+          "refresh": "检查可用性",
+          "usageHint": "使用入口：在复习页点击“开始复习”或“开始考试”，答案揭晓前会自动朗读题目。可在题目页面开启或关闭自动朗读，语音随卡片保存。",
+          "preview": "试听音色",
+          "refreshModels": "刷新模型",
+          "officialPreview": "试听官方样音",
+          "previewStop": "停止试听",
+          "previewBusy": "正在生成试听语音…",
+          "previewError": "试听生成失败，请重试。",
+          "previewPlaybackError": "语音已生成，但播放失败，请检查音频输出后重试。",
+          "previewPlaying": "正在试听音色",
+          "previewHint": "可先试听当前音色，再选择此服务。",
+          "localDescription": "本地 · 免费 · 离线",
+          "localVoices": {
+            "3": "中文音色一",
+            "46": "中文音色二",
+            "0": "英文音色"
+          },
+          "status": {
+            "ready": "已就绪",
+            "loading": "正在检查可用性…",
+            "local_missing": "本地语音资源尚未就绪。",
+            "models_missing": "没有可用的语音模型，请选择已保存的凭据或加载模型列表。",
+            "unavailable": "该语音服务暂不可用。"
+          }
+        },
+        "status": "可用",
+        "local": "本地",
+        "selected": "已选择",
+        "select": "选择",
+        "revalidate": "重新验证",
+        "delete": "删除",
+        "modelLabel": "模型",
+        "modelPlaceholder": "请选择模型（必选）",
+        "modelSearchPlaceholder": "搜索模型",
+        "modelSearchNoResults": "没有匹配的模型。",
+        "modelRequiredHint": "必须先选择模型，才能发起 AI 请求。",
+        "sttSwitchLockedHint": "当前 STT 正在使用中，请先停止录音再切换提供方。",
+        "remove": "移除",
+        "removePending": "正在移除…",
+        "removeFailed": "BYOK 凭据移除失败，请重试。",
+        "removeByokHint": "移除仅删除 BYOK 配置。Server 能力来自后端同步，客户端不可删除。",
+        "removeByokConfirm": "将删除该提供方的全部本地 BYOK 密钥。Server 能力会保留，且不可在客户端删除。是否继续？",
+        "byokKeyLabel": "密钥",
+        "byokKeyEmpty": "没有已保存密钥",
+        "byokKeyCopy": "复制密钥",
+        "byokKeyDelete": "删除",
+        "ocrTesseractLabel": "本地 Tesseract（内置）",
+        "ocrRuntimeUnavailable": "当前平台的 OCR 运行库不可用，请更新应用或使用其他本地引擎。",
+        "ocrDescription": "在本机离线识别截图，无需 API 密钥。",
+        "profileLabel": "BYOK Profile",
+        "profilePlaceholder": "选择 Profile",
+        "profileCreate": "新增",
+        "profileRename": "重命名",
+        "profileDelete": "删除",
+        "profileSave": "保存",
+        "profileCancel": "取消",
+        "profileNameInput": "Profile 名称",
+        "profileHint": "每个 Profile 存储独立的 BYOK 密钥集。",
+        "profileDeleteConfirm": "删除该 BYOK Profile 及其下所有密钥？此操作不可撤销。",
+        "profileErrorMessages": {
+          "invalid_args": "Profile 名称不合法。",
+          "not_found": "未找到 Profile。",
+          "io_error": "更新 Profile 失败，请重试。",
+          "credential_storage_unavailable": "系统安全存储当前不可用，已保存凭据无法读取，因此凭据操作已停用。请解锁当前系统用户的安全存储后重试；macOS 上请确认登录钥匙串已解锁。",
+          "credential_read_failed": "读取已保存凭据失败，请重新打开设置后重试。"
+        },
+        "addByokHeading": "添加 BYOK",
+        "addCredential": "添加凭据",
+        "credentialSummary": "服务凭据",
+        "credentialCount": "已保存 {{count}} 份",
+        "credentialCountUnavailable": "数量暂不可用",
+        "addByokExpand": "展开",
+        "addByokCollapse": "收起",
+        "addByokDescription": "先验证，再将凭据加密保存到当前 Profile。",
+        "addByokProviderLabel": "提供方",
+        "addByokProviderPlaceholder": "选择提供方",
+        "addByokProviderOptions": {
+          "openai": "OpenAI",
+          "deepseek": "DeepSeek",
+          "ollama": "Ollama",
+          "volcengine": "火山引擎",
+          "tencent-asr": "腾讯 ASR",
+          "aliyun": "阿里云 DashScope",
+          "aliyun-mock": "阿里云 Mock"
+        },
+        "addByokLabelInput": "别名（可选）",
+        "addByokLabels": {
+          "openai_api_key": "OpenAI API Key",
+          "openai_base_url": "OpenAI Base URL（可选）",
+          "ollama_api_key": "Ollama API Key（可选）",
+          "ollama_base_url": "Ollama Base URL",
+          "volcengine_api_key": "火山引擎 API Key",
+          "volcengine_base_url": "火山引擎 Base URL",
+          "tencent_app_id": "腾讯云 AppID",
+          "tencent_secret_id": "腾讯 SecretId",
+          "tencent_secret_key": "腾讯 SecretKey",
+          "aliyun_api_key": "阿里云 API Key",
+          "aliyun_base_url": "阿里云 Base URL（可选）",
+          "aliyun-mock_api_key": "阿里云 Mock API Key",
+          "aliyun-mock_base_url": "阿里云 Mock Base URL",
+          "deepseek_api_key": "DeepSeek API Key"
+        },
+        "addByokSubmit": "验证并保存 BYOK",
+        "addByokUpdateSubmit": "验证并更新凭据",
+        "addByokEditCancel": "取消编辑",
+        "editCredential": "编辑 BYOK 凭据",
+        "editCredentialLoading": "正在读取已保存的凭据…",
+        "editCredentialLoadFailed": "无法读取这份凭据，请关闭弹窗后重试。",
+        "showSecret": "显示",
+        "hideSecret": "隐藏",
+        "addByokStatusIdle": "未验证",
+        "addByokStatusValidating": "验证中",
+        "addByokStatusSuccess": "已保存",
+        "addByokStatusError": "验证失败",
+        "addByokErrorMessages": {
+          "provider_not_configured": "缺少或无效的凭据字段。",
+          "credential_storage_unavailable": "服务验证已成功，但系统安全存储当前不可用，凭据没有保存。请从已登录的桌面会话启动应用，并解锁系统安全存储后重试。",
+          "credential_save_failed": "服务验证已成功，但写入凭据失败。请重试；如果仍失败，请检查应用日志。",
+          "retryable": "网络或服务不可用，请稍后重试。",
+          "fatal": "验证时发生未知错误。",
+          "permission_denied": "权限不足。",
+          "openai_key_invalid": "OpenAI Key 无效。",
+          "openai_org_mismatch": "OpenAI 组织或项目权限不匹配。",
+          "tencent_secret_id_not_found": "腾讯 SecretId 不存在。",
+          "tencent_secret_key_invalid": "腾讯 SecretKey 无效。",
+          "tencent_clock_skew": "本机系统时间不正确。",
+          "tencent_auth_failed": "腾讯鉴权失败。",
+          "saved_credential_unavailable": "当前凭据档案中找不到已保存的凭据，请切换到对应档案后重试。",
+          "already_exists": "凭据记录已存在，请重试。"
+        },
+        "lastValidated": "最近验证",
+        "authStatusLabel": "macOS 授权状态",
+        "authStatusRefresh": "刷新状态",
+        "authStatusRequestAccess": "请求授权",
+        "authStatusOpenSettings": "打开系统设置",
+        "authStatusCheck": "检查权限",
+        "authStatusNeedsAccess": "需要语音识别权限。",
+        "authStatusStateMessages": {
+          "denied": "语音识别权限已被拒绝，请打开系统设置。",
+          "restricted": "语音识别权限受系统限制。",
+          "unknown": "无法读取语音识别权限状态。"
+        },
+        "authStatusErrorMessages": {
+          "speech_request_failed": "无法请求语音识别授权。",
+          "speech_helper_unavailable": "语音辅助服务不可用。",
+          "speech_settings_open_failed": "无法打开语音设置。"
+        },
+        "authStatusValues": {
+          "unknown": "未知",
+          "authorized": "已授权",
+          "denied": "已拒绝",
+          "restricted": "受限",
+          "not_determined": "未决定"
+        },
+        "invalidReasons": {
+          "service_unreachable": "无法连接此服务，请确认服务已启动及地址正确，然后重新验证。",
+          "catalog_refresh_failed": "无法获取此服务的模型列表，请检查连接或服务地址，然后重新验证。",
+          "catalog_empty": "此服务暂时没有此类可用模型，请检查服务中的模型后重新验证。",
+          "credentials_missing": "此服务缺少必要凭据，请编辑凭据后重新验证。",
+          "model_missing": "此服务尚未配置模型，请选择模型。",
+          "model_unavailable": "此模型已不再可用，请检查服务中的模型后重新验证。",
+          "server_capability_removed": "此服务已不再由服务端提供。",
+          "validation_required": "此服务需要重新验证后才能使用。",
+          "validation_failed": "提供方验证失败，请检查凭据或连接后重新验证。"
+        },
+        "modelErrorMessages": {
+          "invalid_ai_result": "模型返回了无效的验证结果。",
+          "provider_not_configured": "当前 Ollama 服务未找到该模型。",
+          "provider_source_not_selected": "当前提供方的来源、凭据或模型配置不完整，请检查后重试。",
+          "retryable": "Ollama 暂不可用，请稍后重试。",
+          "timeout": "Ollama 请求超时，请稍后重试。",
+          "fatal": "验证模型时发生未知错误。",
+          "permission_denied": "Ollama 拒绝了请求。",
+          "credential_storage_unavailable": "系统安全存储当前不可用，请检查当前用户会话后重试。",
+          "credential_save_failed": "服务验证已通过，但凭据未能保存。"
+        },
+        "taskLayout": {
+          "heading": "任务例外",
+          "help": "只需调整不同于默认的任务",
+          "interview": "实时面试",
+          "documents": "资料提取",
+          "review": "复盘与复习",
+          "simulation": "模拟面试",
+          "expand": "展开跟随默认的任务",
+          "collapse": "收起跟随默认的任务",
+          "toggle": "{{title}}：{{action}}",
+          "count": "{{count}} 项跟随默认",
+          "editTask": "编辑{{task}}",
+          "resetTask": "恢复{{task}}为默认",
+          "reset": "恢复默认",
+          "customized": "已自定义",
+          "inherited": "跟随默认"
+        },
+        "taskParameters": {
+          "defaults": "默认参数",
+          "edit": "编辑默认",
+          "custom": "自定义",
+          "source": "思考来源",
+          "customWindow": "自定义上下文上限",
+          "inheritGeneration": "跟随默认生成上限",
+          "modelDefaultEffort": "模型默认强度",
+          "globalPresetHelp": "快捷档位仅用于快速选择，不代表模型上限。",
+          "done": "完成",
+          "defaultReasoning": "默认思考方式",
+          "title": "模型参数",
+          "reasoning": "思考",
+          "inherit": "跟随默认",
+          "model_default": "模型默认",
+          "enabled": "开启",
+          "disabled": "关闭",
+          "low": "低",
+          "medium": "中",
+          "high": "高",
+          "max": "最高",
+          "unknown": "能力未知",
+          "unsupported": "不支持思考",
+          "fixedOn": "固定开启",
+          "fixedOff": "固定关闭",
+          "effort": "思考强度",
+          "budgetControlledEffort": "由预算控制",
+          "budget": "思考预算 Token",
+          "advanced": "高级参数",
+          "close": "关闭",
+          "reset": "恢复默认参数",
+          "unapplied": "部分已保存参数不受此模型支持，未应用。",
+          "loading": "正在读取模型能力",
+          "error": "模型能力读取失败，按服务商默认使用",
+          "summary": "{{reasoning}} · {{tokens}} Token"
+        },
+        "taskModelOverrides": {
+          "globalPresetHelp": "快捷档位仅用于快速选择，不代表模型上限。",
+          "heading": "高级",
+          "description": "在保持使用当前提供方的同时，为特定 AI 任务覆盖模型选择。",
+          "expand": "展开",
+          "collapse": "收起",
+          "inherit": "跟随当前能力模型",
+          "custom": "自定义模型",
+          "modelSettings": "模型设置",
+          "resourceSettings": "最大生成 Token",
+          "automaticBudget": "跟随默认",
+          "customBudget": "自定义",
+          "contextWindow": "高级：本次请求上下文限制（留空自动）",
+          "maxGeneration": "生成上限",
+          "defaultBudget": "默认最大生成 Token",
+          "effectiveBudget": "有效上限",
+          "budgetRange": "允许范围：{{min}}–{{max}} Token（整数）",
+          "globalBudgetRange": "快捷档位不是模型上限；也可输入正整数。各任务默认使用此额度，请求时按所选模型能力限制。",
+          "sliderTokens": "{{value}} Token",
+          "answerBudget": "正文可用 {{value}} Token",
+          "insufficientAnswerBudget": "正文仅剩 {{value}} Token，无法正常生成回答；请降低思考预算或提高生成上限。",
+          "sliderStepsHelp": "滑块使用倍增档位；精确额度可在数字框输入。",
+          "modelContextCapacity": "上下文上限 · {{value}}",
+          "modelOutputCapacity": "输出上限 · {{value}}",
+          "automaticWindowLimit": "自动 · 可用上限 {{value}} Token",
+          "configuredWindowLimit": "本次窗口 · {{value}} Token",
+          "unknownCapacity": "未知",
+          "inheritedBudget": "跟随默认：{{value}} Token",
+          "runtimeContextMemoryHelp": "运行窗口随请求自动调整。",
+          "budgetUnavailable": "没有可用的自定义范围，请先调整生成额度和上下文窗口。",
+          "budgetMinimum": "至少 {{min}} Token（整数）；模型上限未知",
+          "invalidBudget": "请输入允许范围内的整数；当前值未保存。",
+          "windowConflict": "当前自定义窗口无法容纳默认生成额度，请先调大窗口或清空以恢复自动。",
+          "unsupportedBudget": "该模型尚不支持可验证的总生成上限，请选择支持的模型。",
+          "clampedBudget": "已按模型能力限制调整有效值，原设置保持不变。",
+          "budgetHelp": "思考与回答合计的生成上限；不保证内容完整。",
+          "modelCapabilityUnknown": "模型窗口上限未知，将按本次输入估算运行窗口。",
+          "outputLimitUnknown": "模型输出上限未知，暂不提供任务数值编辑。",
+          "outputLimitUnknownExecutable": "模型输出上限未知，暂不提供任务数值编辑；当前生成预算仍生效。",
+          "modelUnavailable": "此任务模型在当前提供方来源下不可用，请重新选择模型或改为跟随默认。",
+          "runtimeContextApplied": "上下文窗口会在请求时传给当前提供方。",
+          "clientBudgetOnly": "仅用于校验输入。",
+          "rows": {
+            "interview-answer": "实时回答",
+            "interview-context-resume": "简历提取",
+            "interview-context-job": "岗位提取",
+            "replay-card-review": "单卡复盘",
+            "replay-session-review": "整场复盘",
+            "review-plan-generation": "复习计划生成",
+            "review-plan-diagnosis": "复习计划诊断",
+            "review-plan-adjustment": "复习计划调整",
+            "interviewer-candidate-assessment": "面试官单题评分",
+            "interviewer-next-question-suggestion": "面试官下一题建议",
+            "interviewer-first-question": "面试官首题生成",
+            "mock-interview-question": "模拟面试出题",
+            "interviewer-session-review": "面试官整轮评价"
+          }
+        },
+        "providerModelErrorMessages": {
+          "openai": {
+            "provider_not_configured": "当前 OpenAI 凭据下该模型不可用。",
+            "retryable": "OpenAI 服务暂不可用，请稍后重试。",
+            "fatal": "验证 OpenAI 模型时发生未知错误。",
+            "permission_denied": "OpenAI 拒绝了请求。"
+          },
+          "ollama": {
+            "provider_not_configured": "当前 Ollama 服务未找到该模型。",
+            "retryable": "Ollama 暂不可用，请稍后重试。",
+            "fatal": "验证模型时发生未知错误。",
+            "permission_denied": "Ollama 拒绝了请求。"
+          },
+          "volcengine": {
+            "provider_not_configured": "当前火山引擎凭据下该模型不可用。",
+            "retryable": "火山引擎服务暂不可用，请稍后重试。",
+            "fatal": "验证火山引擎模型时发生未知错误。",
+            "permission_denied": "火山引擎拒绝了请求。"
+          },
+          "aliyun": {
+            "provider_not_configured": "当前阿里云凭据下该模型不可用。",
+            "retryable": "阿里云服务暂不可用，请稍后重试。",
+            "fatal": "验证阿里云模型时发生未知错误。",
+            "permission_denied": "阿里云拒绝了请求。"
+          },
+          "aliyun-mock": {
+            "provider_not_configured": "当前阿里云 Mock 凭据下该模型不可用。",
+            "retryable": "阿里云 Mock 服务暂不可用，请稍后重试。",
+            "fatal": "验证阿里云 Mock 模型时发生未知错误。",
+            "permission_denied": "阿里云 Mock 拒绝了请求。"
+          },
+          "deepseek": {
+            "provider_not_configured": "当前 DeepSeek 凭据下该模型不可用。",
+            "retryable": "DeepSeek 服务暂不可用，请稍后重试。",
+            "fatal": "验证 DeepSeek 模型时发生未知错误。",
+            "permission_denied": "DeepSeek 拒绝了请求。"
+          }
+        },
+        "providers": {
+          "openai": "OpenAI",
+          "openai-mock": "OpenAI Mock",
+          "claude": "Claude",
+          "claude-mock": "Claude Mock",
+          "aliyun": "阿里云 DashScope",
+          "aliyun-mock": "阿里云 Mock",
+          "ollama": "Ollama",
+          "volcengine": "火山引擎",
+          "volcengine-mock": "火山引擎 Mock",
+          "deepseek": "DeepSeek"
+        },
+        "embeddingProviders": {
+          "openai": "OpenAI",
+          "aliyun": "阿里云 DashScope",
+          "aliyun-mock": "阿里云 Mock",
+          "ollama": "Ollama"
+        },
+        "sttProviders": {
+          "macos": "macOS 语音",
+          "openai": "OpenAI Whisper",
+          "tencent-asr": "腾讯 ASR"
+        }
+      },
+      "validate": {
+        "heading": "验证 BYOK 提供方",
+        "description": "仅验证你自己的长期凭据。服务端托管提供方会在登录后自动同步。",
+        "sections": {
+          "text": {
+            "title": "文本模型",
+            "selectLabel": "提供方类型",
+            "selectPlaceholder": "请选择提供方",
+            "options": {
+              "openaiKey": "OpenAI（Key）",
+              "openaiUrl": "OpenAI（API / URL）",
+              "ollama": "Ollama（URL）"
+            },
+            "openai": {
+              "keyLabel": "OpenAI API Key",
+              "baseUrl": "OpenAI Base URL（可选）",
+              "model": "OpenAI 模型（可选）",
+              "validate": "验证"
+            },
+            "ollama": {
+              "baseUrl": "Ollama Base URL",
+              "apiKey": "Ollama API Key（可选）",
+              "validate": "验证"
+            }
+          },
+          "stt": {
+            "title": "语音转文本",
+            "selectLabel": "提供方类型",
+            "selectPlaceholder": "请选择提供方",
+            "options": {
+              "openai": "OpenAI Whisper",
+              "tencent-asr": "腾讯 ASR"
+            },
+            "note": "请输入你自己的长期凭据并验证后再启用该提供方。",
+            "serverManagedHint": "服务端托管提供方会在登录后自动同步，这里无需验证。",
+            "tencentSecretIdLabel": "腾讯 SecretId",
+            "tencentSecretKeyLabel": "腾讯 SecretKey",
+            "validate": "验证"
+          },
+          "ocr": {
+            "title": "OCR",
+            "selectLabel": "提供方类型",
+            "empty": "暂无可用 OCR 验证器。"
+          }
+        },
+        "status": {
+          "unset": "未验证",
+          "set": "已验证",
+          "error": "错误",
+          "validating": "验证中"
+        },
+        "validationMessage": {
+          "provider_not_configured": "缺少 Key 或 URL。",
+          "retryable": "服务暂不可用。",
+          "fatal": "发生未知错误。",
+          "permission_denied": "权限不足。"
+        }
+      }
+    },
+    "advanced": {
+      "heading": "高级设置",
+      "description": "在不改变 AI 工作流的前提下调优流式分段。",
+      "silenceLabel": "自动提交静默时长 (ms)",
+      "minCharsLabel": "自动提交最少字符数",
+      "sentenceWindowLabel": "腾讯句窗长度 (秒，最大 60)",
+      "sentenceTrimLeadingSilenceLabel": "发送前裁剪前导静默",
+      "sentenceMinSpeechMsLabel": "最短语音时长 (ms)",
+      "vadEngineLabel": "VAD 引擎",
+      "vadCompactEnabledLabel": "启用句中静默压缩",
+      "vadEngineOptions": {
+        "energy": "Energy（当前默认）",
+        "silero": "Silero VAD（实验性）"
+      },
+      "timeoutLabel": "AI 请求超时 (ms)",
+      "formatLabel": "问题清洗",
+      "formatOptions": {
+        "basic": "基础清洗（推荐）",
+        "structured": "结构化清洗（即将支持）"
+      },
+      "streamThrottle": {
+        "heading": "流式输出性能",
+        "description": "调整 AI 流式输出的性能和响应平衡",
+        "enabledLabel": "启用自适应节流",
+        "presets": {
+          "smooth": "流畅优先",
+          "balanced": "平衡模式",
+          "performance": "性能优先"
+        },
+        "contentIntervalLabel": "正文更新间隔",
+        "reasoningIntervalLabel": "推理更新间隔",
+        "helperText": "系统会根据最近收到的流式片段密度，将显示更新间隔从所选基础值向 100ms 调整。较小的基础值响应更快，但界面更新更频繁；较大的基础值显示更平稳，但延迟更高。"
+      },
+      "memory": {
+        "heading": "记忆配置",
+        "description": "调整短期历史与长期检索行为。",
+        "interviewContextToggle": {
+          "title": "启用面试上下文",
+          "description": "回答时使用已提取的简历与岗位信息；此开关不会启动提取。"
+        },
+        "shortTermToggle": {
+          "title": "启用短期记忆",
+          "description": "回答时会将当前会话中此前的问答摘要加入上下文。"
+        },
+        "missingEmbeddingAlert": "启用长期记忆前，请先选择 embedding 提供方与模型。",
+        "missingKnowledgeBaseAlert": "启用长期记忆前，请至少选择一个知识库。",
+        "shortTermCountLabel": "短期记忆上限",
+        "shortTermCountHelper": "设置每次回答参考的历史问答轮数，上限为 30 轮。",
+        "longTermTopKLabel": "长期检索深度",
+        "longTermTopKHelper": "最多带入 10 个相关片段，避免上下文过长。"
+      },
+      "sttTuningHeading": "STT 调优",
+      "sttTuningDescription": "微调语音转文本的采集与处理参数。",
+      "sttTuningResetButton": "重置为默认值",
+      "sttTuningPreset": {
+        "heading": "预设",
+        "customLabel": "自定义",
+        "options": {
+          "balanced": "均衡",
+          "noisy-room": "嘈杂环境",
+          "soft-voice": "轻柔语音",
+          "low-latency": "低延迟"
+        },
+        "resetStageButtons": {
+          "capture": "重置采集",
+          "windowing": "重置窗口",
+          "refine": "重置精炼",
+          "commitDiagnostics": "重置诊断"
+        }
+      },
+      "sttTuningStageStatus": {
+        "enabled": "已启用",
+        "disabled": "已禁用"
+      },
+      "sttTuningLabels": {
+        "energyGateEnabled": "能量门控",
+        "adaptiveGateEnabled": "自适应门控",
+        "windowingEnabled": "窗口化",
+        "sileroRefineEnabled": "Silero 精炼",
+        "captureWindowSec": "采集窗口（秒）",
+        "preRollMs": "预卷（毫秒）",
+        "hangoverMs": "静音后保留时长（毫秒）",
+        "mergeGapMs": "合并间隔（毫秒）",
+        "rightEdgeProtectionSec": "右边缘保护（秒）",
+        "minSpeechMs": "最小语音时长（毫秒）",
+        "eventDrivenEnabled": "事件驱动",
+        "fallbackIntervalSec": "回退间隔（秒）",
+        "refineSliceSec": "精炼切片（秒）",
+        "minUnrefinedSec": "最小未精炼（秒）",
+        "maxQueuePending": "最大排队数",
+        "degradeFailThreshold": "降级失败阈值",
+        "recoverProbeSec": "恢复探测（秒）",
+        "sendRefineWaitMs": "发送精炼等待（毫秒）",
+        "patchHighlightMs": "补丁高亮（毫秒）",
+        "showRefineDiagnostics": "显示精炼诊断"
+      },
+      "sttTuningGroupLabels": {
+        "capture": "采集",
+        "windowing": "窗口",
+        "refine": "精炼",
+        "commitDiagnostics": "提交诊断"
+      },
+      "sttTuningGroupDescriptions": {
+        "capture": "语音活动检测与音频采集设置。",
+        "windowing": "音频窗口化与分段参数。",
+        "refine": "语音精炼与后处理选项。",
+        "commitDiagnostics": "提交行为的诊断设置。"
+      },
+      "sttTuningLabelTooltips": {
+        "adaptiveGateEnabled": "根据环境噪声自动调整门控阈值。",
+        "minSpeechMs": "被视为有效语音的最小时长。",
+        "preRollMs": "语音检测前包含的音频。",
+        "hangoverMs": "检测到静音后继续保留这段时间的尾部音频，避免句尾被截断。",
+        "mergeGapMs": "合并语音段的最大间隔。",
+        "captureWindowSec": "采集缓冲窗口的时长。",
+        "rightEdgeProtectionSec": "采集末尾防止截断的缓冲。",
+        "eventDrivenEnabled": "使用事件驱动采集而非轮询。",
+        "fallbackIntervalSec": "事件驱动失败时的回退轮询间隔。",
+        "refineSliceSec": "精炼处理的切片时长。",
+        "minUnrefinedSec": "处理前的最小未精炼音频。",
+        "maxQueuePending": "精炼队列中的最大待处理项。",
+        "degradeFailThreshold": "降级质量前的失败次数。",
+        "recoverProbeSec": "降级后探测恢复的间隔。",
+        "sendRefineWaitMs": "发送精炼前的等待时间。",
+        "patchHighlightMs": "UI 中补丁高亮的时长。",
+        "showRefineDiagnostics": "显示精炼诊断信息。"
+      }
+    },
+    "knowledgeBase": {
+      "heading": "Memory",
+      "description": "配置记忆行为并管理可检索知识库。",
+      "memorySection": {
+        "heading": "记忆设置",
+        "description": "配置记忆开关和面试上下文控制。",
+        "interviewContextToggle": {
+          "title": "启用面试上下文",
+          "description": "回答时使用已提取的简历与岗位信息；此开关不会启动提取。"
+        }
+      },
+      "listHeading": "知识资料",
+      "listHelper": "选择参与检索的资料，可随时调整。",
+      "nameLabel": "名称",
+      "sourceLabel": "来源",
+      "searchLabel": "用于检索",
+      "deleteLabel": "移除",
+      "sourceTable": {
+        "parseTime": "解析",
+        "ocrTime": "OCR 耗时",
+        "chunkTime": "分块耗时",
+        "indexTime": "入库耗时",
+        "fileSize": "文件大小",
+        "collectionTime": "集合初始化",
+        "legacySource": "历史资料（未归属）",
+        "discardText": "放弃修改",
+        "embeddingFailed": "Embedding 生成失败，请检查所选服务后重试。",
+        "vectorStoreFailed": "向量存储失败，请检查本地存储服务后重试。",
+        "indexFailed": "入库未完成，可重试失败分块。",
+        "partialUsage": "部分已报告",
+        "more": "查看更多列",
+        "less": "收起详情列",
+        "chunks": "分块",
+        "date": "入库时间",
+        "characters": "字符",
+        "pages": "页数",
+        "embeddingTime": "向量化",
+        "writeTime": "写入",
+        "usage": "Embedding 用量",
+        "rename": "编辑",
+        "deleteTitle": "删除知识资料？",
+        "deleteDescription": "删除后无法恢复。重新导入需要再次进行向量化，根据所选模型可能产生费用。",
+        "close": "关闭",
+        "cancel": "取消",
+        "indexUsing": "入库使用",
+        "page": "页",
+        "fullscreen": "全屏编辑正文",
+        "body": "文档正文",
+        "editorTitle": "编辑正文",
+        "restructure": "保存后会重新分析文档结构，再进行入库。",
+        "saveText": "保存正文",
+        "richBody": "富文本正文",
+        "heading": "标题",
+        "bold": "粗体",
+        "italic": "斜体",
+        "bulletList": "项目列表",
+        "orderedList": "编号列表",
+        "codeBlock": "代码块",
+        "sourceFallback": "此文档包含暂不支持的格式，已切换为源码编辑以保留内容。",
+        "sourceBody": "正文源码"
+      },
+      "sourceLabels": {
+        "interview": "面试",
+        "file": "导入文件"
+      },
+      "importHeading": "导入资料",
+      "importHelper": "添加文件后自动解析，确认后开始入库。",
+      "importNameLabel": "知识库名称",
+      "importNamePlaceholder": "选填，未填写时自动命名",
+      "importButtonLabel": "选择文件并导入",
+      "startImportLabel": "开始导入",
+      "documentImport": {
+        "file": {
+          "dropzone": "将文件拖到这里，或",
+          "clickUpload": "选择文件",
+          "replaceFile": "更换文件",
+          "supportedFormats": "支持 PDF、DOCX、TXT、Markdown、PNG 和 JPEG；旧 DOC 请先转换。"
+        },
+        "destination": {
+          "label": "导入到",
+          "newKnowledgeBase": "为本批文件新建一个知识库",
+          "defaultKnowledgeBaseName": "导入的文档",
+          "targetLabel": "资料名称",
+          "selectedFilesHeading": "已选择的文件",
+          "queueHeading": "导入进度"
+        },
+        "status": {
+          "phase": {
+            "idle": "待导入",
+            "validating": "正在检查文件",
+            "parsing": "正在解析文档",
+            "waiting_ocr": "等待确认 OCR",
+            "ocr": "正在识别页面",
+            "preview": "文档已就绪",
+            "partial": "部分页面需要处理",
+            "failed": "导入失败",
+            "cancelled": "已取消导入",
+            "paused": "已暂停"
+          },
+          "pages": "{{completed}} / {{total}} 页",
+          "failedPages": "失败页：{{pages}}",
+          "ocrRoute": "{{provider}} · {{source}}",
+          "ocrConfigure": "请先在设置中确认 OCR 服务，再继续。",
+          "layoutWarning": "第 {{pages}} 页的识别内容请检查完整性和顺序。",
+          "layoutWarningMany": "{{count}} 页的识别内容需要核对。",
+          "pausedDescription": {
+            "parsing": "继续后会从头重新解析文件。",
+            "ocr": "继续后只会识别尚未完成的页面。"
+          },
+          "source": {
+            "local": "本地",
+            "byok": "自有凭据",
+            "server": "服务端"
+          },
+          "pageDetails": {
+            "heading": "逐页解析",
+            "kind": {
+              "text": "文字页",
+              "scan": "扫描页",
+              "mixed": "图文混合页",
+              "blank": "空白页"
+            },
+            "status": {
+              "complete": "已提取文字",
+              "pending": "待识别",
+              "processing": "识别中",
+              "failed": "识别失败",
+              "skipped": "已跳过"
+            },
+            "target": "识别范围 · 第 {{pages}} 页",
+            "targetMany": "待识别 {{count}} 页",
+            "modelLabel": "模型",
+            "modelUnavailable": "未选择",
+            "confirmOcr": "确认并识别第 {{pages}} 页",
+            "confirmOcrMany": "确认并识别 {{count}} 页",
+            "startOcr": "开始识别第 {{pages}} 页",
+            "startOcrMany": "开始识别 {{count}} 页",
+            "consent": {
+              "local": "在本机离线识别，不会上传页面。",
+              "byok": "确认后会将待识别的完整页面发送给所选服务，供应商可能收费。",
+              "server": "确认后会将待识别的完整页面发送至平台服务，并从账户余额扣费。"
+            },
+            "processingSummary": "只识别仍待处理的页面。"
+          },
+          "cancel": "取消解析",
+          "pausing": "当前页完成后暂停…",
+          "pause": "暂停导入",
+          "resume": "继续导入",
+          "remove": "移除文件",
+          "retry": "重试解析",
+          "acceptPartial": "接受部分结果",
+          "continueOcr": "继续 OCR",
+          "encoding": "文本编码",
+          "utf8": "UTF-8",
+          "gb18030": "GB18030",
+          "pageOcr": {
+            "pageRangeLabel": "需要重新识别的页码",
+            "pageRangePlaceholder": "例如：1, 3-5",
+            "action": "重新识别所选页面"
+          }
+        },
+        "preview": {
+          "heading": "正文预览",
+          "expand": "展开正文",
+          "collapse": "收起正文",
+          "confirm": "导入已就绪文件",
+          "billingNotice": "入库会将正文发送至所选服务，可能产生费用。",
+          "recheckModel": "重新检查模型",
+          "batchOcr": "确认识别所有等待的文件",
+          "modelUnavailable": "Embedding 模型不可用",
+          "characters": "{{count}} 个字符"
+        },
+        "job": {
+          "status": {
+            "awaiting_confirmation": "等待确认",
+            "indexing": "正在入库",
+            "paused": "已暂停入库",
+            "ready": "可检索",
+            "failed": "入库失败",
+            "cancelled": "已取消入库",
+            "interrupted": "已中断，可重试"
+          },
+          "progress": "已确认 {{acknowledged}} / {{total}} 个分块",
+          "retry": "重试失败分块",
+          "pause": "暂停入库",
+          "resume": "继续入库",
+          "preview": "查看正文",
+          "cancel": "取消入库"
+        }
+      },
+      "embeddingColumn": "嵌入模型",
+      "legacyLabel": "(旧版)",
+      "mismatchTooltip": "此知识库使用 {{provider}} 创建，请切换回对应模型",
+      "documentsSummary": "{{count}} 份文档 · {{characters}} 个字符 · {{chunks}} 个分块",
+      "expandDocuments": "查看文件详情",
+      "collapseDocuments": "收起文件详情",
+      "documentStats": {
+        "processingHeading": "处理耗时",
+        "pages": "{{count}} 页",
+        "fileSize": "{{size}}",
+        "ocrPages": "OCR {{count}} 页",
+        "parse": "解析 {{duration}} 毫秒",
+        "ocr": "OCR {{duration}} 毫秒",
+        "chunking": "分块 {{duration}} 毫秒",
+        "embedding": "向量化 {{duration}} 毫秒",
+        "collectionInitialization": "集合初始化 {{duration}} 毫秒",
+        "qdrant": "Qdrant 写入 {{duration}} 毫秒",
+        "indexing": "入库 {{duration}} 毫秒",
+        "embeddingUsage": "Embedding 用量：{{summary}}",
+        "embeddingUsageUnavailable": "Provider 未返回用量",
+        "historyUnavailable": "历史耗时未记录"
+      },
+      "compatibility": {
+        "heading": "知识库兼容性提示",
+        "description": "以下知识库使用其他 Embedding 模型创建，使用当前模型可能无法正常搜索。",
+        "switchBack": "如需使用以上知识库，请切回对应的 Embedding 模型，或使用当前模型重新生成。"
+      }
+    },
+    "diagnostics": {
+      "heading": "诊断",
+      "description": "配置诊断日志和排障工具。",
+      "toggleLabel": "诊断日志",
+      "toggleHelper": "启用后，详细诊断日志会写入控制台，并在可用时写入本地日志文件，可用于收集问题信息。",
+      "exportButtonLabel": "导出诊断日志"
+    },
+    "uiControlPanel": {
+      "heading": "界面控制",
+      "description": "调整浮层行为而不影响面试视图。"
+    },
+    "shortcuts": {
+      "heading": "快捷键",
+      "description": "配置键盘快捷键以便快速操作。"
+    },
+    "memory": {
+      "heading": "知识库"
+    },
+    "prompt": {
+      "heading": "系统提示词",
+      "description": "控制每次 AI 回答前的基础指令。",
+      "placeholder": "描述回答语气、行为预期或输出格式。题目及已启用的上下文由应用另行传入。",
+      "fullscreen": "全屏编辑系统提示词",
+      "editorTitle": "编辑系统提示词",
+      "close": "关闭",
+      "helper": "每次提问前都会附带这段文本。可保存简洁指令，或留空使用默认值。"
+    },
+    "nav": {
+      "interview": "面试",
+      "settings": "设置",
+      "about": "关于"
+    }
+  },
+  "quitConfirm": {
+    "title": "退出确认",
+    "description": "退出应用前显示确认对话框。",
+    "confirmBeforeQuit": "退出前确认"
+  },
+  "aria": {
+    "windowingGate": "句子窗口门控",
+    "refineSileroGate": "精炼 (Silero) 门控"
+  }
+}

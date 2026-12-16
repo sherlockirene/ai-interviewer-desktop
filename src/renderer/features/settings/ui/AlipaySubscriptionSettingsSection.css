@@ -1,0 +1,648 @@
+/* 中文：商用资质取得前仅用于开发/沙箱验收，暂不投入正式业务。 */
+/* 中文：正式账户订阅区复用设置页中性色和唯一强调色。 */
+.account-subscription {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  margin-top: 28px;
+  padding-bottom: 24px;
+  color: var(--ui-text-primary);
+}
+
+.account-subscription__heading,
+.account-subscription__title,
+.account-subscription__cycle,
+.account-subscription__current,
+.account-subscription__current-title,
+.account-subscription__notice,
+.account-subscription__footnote,
+.account-subscription__footnote button,
+.account-subscription__plan-top,
+.account-subscription__points,
+.account-subscription__plan li,
+.account-subscription__renewal header,
+.account-subscription__renewal footer,
+.account-subscription__renewal footer > span,
+.account-subscription__cancel-actions,
+.account-subscription__feedback,
+.account-subscription__pending {
+  display: flex;
+  align-items: center;
+}
+
+.account-subscription__heading {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.account-subscription__title {
+  gap: 8px;
+}
+
+.account-subscription__title svg {
+  color: var(--ui-action);
+}
+
+.account-subscription__title h2,
+.account-subscription__renewal h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.account-subscription__heading p,
+.account-subscription__renewal header p {
+  margin: 5px 0 0 25px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-12px);
+}
+
+.account-subscription__cycle {
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-subscription__empty,
+.account-subscription__loading {
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-12px);
+}
+
+.account-subscription__current {
+  min-height: 70px;
+  gap: 12px;
+  padding: 11px 15px;
+  border: 1px solid color-mix(in srgb, var(--ui-action) 28%, var(--ui-border));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ui-action) 5%, var(--ui-surface-card));
+}
+
+.account-subscription__current-icon,
+.account-subscription__plan-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ui-action) 13%, transparent);
+  color: var(--ui-action);
+}
+
+.account-subscription__current-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.account-subscription__current-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.account-subscription__current-title {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.account-subscription__current-title strong {
+  font-size: var(--ui-font-size-13px);
+  font-weight: 650;
+}
+
+.account-subscription__current-title span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ui-status-success, var(--ui-action));
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-subscription__current-title span.is-muted {
+  color: var(--ui-status-warning, #d6aa66);
+}
+
+.account-subscription__current-title i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.account-subscription__current-body p {
+  margin: 4px 0 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-subscription__text-action,
+.account-subscription__back {
+  flex: 0 0 auto;
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-action);
+  font: inherit;
+  font-size: var(--ui-font-size-12px);
+  cursor: pointer;
+}
+
+.account-subscription__text-action:hover,
+.account-subscription__back:hover {
+  background: color-mix(in srgb, var(--ui-action) 8%, transparent);
+}
+
+.account-subscription__plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+
+.account-subscription__plan {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 326px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 15px 16px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: var(--ui-surface-card);
+}
+
+.account-subscription__plan.is-featured {
+  border-color: color-mix(in srgb, var(--ui-action) 52%, var(--ui-border));
+}
+
+.account-subscription__recommended {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 5px 9px 5px 11px;
+  border-bottom-left-radius: 8px;
+  background: color-mix(in srgb, var(--ui-action) 14%, var(--ui-surface-card));
+  color: var(--ui-action);
+  font-size: var(--ui-font-size-10px);
+}
+
+.account-subscription__plan-top {
+  min-height: 32px;
+  justify-content: space-between;
+}
+
+.account-subscription__plan-icon {
+  width: 31px;
+  height: 31px;
+  background: color-mix(in srgb, var(--ui-text-secondary) 12%, transparent);
+  color: var(--ui-text-secondary);
+}
+
+.account-subscription__plan-icon.plan-pro {
+  background: color-mix(in srgb, var(--ui-action) 14%, transparent);
+  color: var(--ui-action);
+}
+
+.account-subscription__plan-icon.plan-max {
+  background: color-mix(
+    in srgb,
+    var(--ui-status-warning, #d6aa66) 13%,
+    transparent
+  );
+  color: var(--ui-status-warning, #d6aa66);
+}
+
+.account-subscription__current-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 72px;
+  color: var(--ui-action);
+  font-size: var(--ui-font-size-10px);
+}
+
+.account-subscription__plan h3 {
+  margin: 14px 0 0;
+  font-size: var(--ui-font-size-15px);
+  font-weight: 650;
+}
+
+.account-subscription__plan-summary {
+  min-height: 30px;
+  margin: 5px 0 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+  line-height: 1.5;
+}
+
+.account-subscription__price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 13px;
+}
+
+.account-subscription__price strong {
+  color: var(--ui-text-primary);
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+  line-height: 1;
+}
+
+.account-subscription__price span,
+.account-subscription__points,
+.account-subscription__plan li {
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-subscription__points {
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.account-subscription__points strong {
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-11px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.account-subscription__plan ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 13px;
+  padding: 0;
+  list-style: none;
+}
+
+.account-subscription__plan li {
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.45;
+}
+
+.account-subscription__plan li svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--ui-action);
+}
+
+.account-subscription__plan-button,
+.account-subscription__secondary,
+.account-subscription__danger {
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--ui-action) 38%, var(--ui-border));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ui-action) 7%, transparent);
+  color: var(--ui-action);
+  font: inherit;
+  font-size: var(--ui-font-size-12px);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-subscription__plan-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.account-subscription__plan-button:hover:not(:disabled),
+.account-subscription__secondary:hover:not(:disabled) {
+  border-color: var(--ui-action);
+  background: color-mix(in srgb, var(--ui-action) 13%, transparent);
+}
+
+.account-subscription__plan-button.is-current {
+  border-color: transparent;
+  cursor: default;
+}
+
+.account-subscription__plan-button:disabled,
+.account-subscription__secondary:disabled,
+.account-subscription__danger:disabled,
+.account-subscription__footnote button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.account-subscription__footnote {
+  gap: 8px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-subscription__footnote > svg {
+  flex: 0 0 auto;
+  color: var(--ui-action);
+}
+
+.account-subscription__footnote span {
+  flex: 1;
+}
+
+.account-subscription__footnote button {
+  flex: 0 0 auto;
+  gap: 5px;
+  padding: 4px 0 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.account-subscription__feedback,
+.account-subscription__notice,
+.account-subscription__pending {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 9px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-12px);
+}
+
+.account-subscription__feedback {
+  border-color: var(--ui-status-error-border, var(--ui-border));
+  color: var(--ui-status-error, var(--ui-text-secondary));
+}
+
+.account-subscription__feedback button,
+.account-subscription__pending button {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--ui-action);
+  font: inherit;
+  cursor: pointer;
+}
+
+.account-subscription__pending-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-subscription__notice {
+  justify-content: flex-start;
+  color: var(--ui-action);
+}
+
+.account-subscription__pending {
+  background: var(--ui-surface-card);
+}
+
+.account-subscription__pending > div:first-child {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+}
+
+.account-subscription__pending strong {
+  color: var(--ui-text-primary);
+}
+
+.account-subscription__pending small {
+  color: var(--ui-text-secondary);
+}
+
+.account-subscription__plan-note {
+  margin-top: 6px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-10px);
+  line-height: 1.4;
+}
+
+.account-subscription__upgrade-confirmation > p {
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-13px);
+  line-height: 1.6;
+}
+
+.account-subscription__upgrade-confirmation > p strong {
+  color: var(--ui-text-primary);
+}
+
+.account-subscription__upgrade-confirmation dl {
+  display: grid;
+  gap: 0;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.account-subscription__upgrade-confirmation dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--ui-border);
+}
+
+.account-subscription__upgrade-confirmation dt {
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-12px);
+}
+
+.account-subscription__upgrade-confirmation dd {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-12px);
+  font-weight: 600;
+  text-align: right;
+}
+
+.account-subscription__upgrade-confirmation
+  .account-subscription__upgrade-cycle-note {
+  margin-top: 10px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-subscription__renewal {
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: 11px;
+  background: var(--ui-surface-card);
+}
+
+.account-subscription__renewal header {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 18px 12px;
+}
+
+.account-subscription__renewal header p {
+  margin-left: 0;
+}
+
+.account-subscription__renewal dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 18px;
+}
+
+.account-subscription__renewal dl > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ui-border);
+}
+
+.account-subscription__renewal dt {
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.account-subscription__renewal dd {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-11px);
+  text-align: right;
+}
+
+.account-subscription__renewal footer {
+  min-height: 45px;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 18px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.account-subscription__renewal footer > span {
+  gap: 7px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-10px);
+}
+
+.account-subscription__renewal footer > span svg {
+  flex: 0 0 auto;
+}
+
+.account-subscription__renewal footer button {
+  flex: 0 0 auto;
+  padding: 5px 2px 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-text-secondary);
+  font: inherit;
+  font-size: var(--ui-font-size-10px);
+  opacity: 0.74;
+  cursor: pointer;
+}
+
+.account-subscription__renewal footer button:hover {
+  color: var(--ui-status-error, #db7376);
+  opacity: 1;
+}
+
+.account-subscription__cancel-copy p {
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-13px);
+  line-height: 1.65;
+}
+
+.account-subscription__cancel-copy p + p {
+  margin-top: 8px;
+}
+
+.account-subscription__cancel-copy strong {
+  color: var(--ui-text-primary);
+}
+
+.account-subscription__cancel-actions {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.account-subscription__secondary {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-input);
+  color: var(--ui-text-secondary);
+}
+
+.account-subscription__danger {
+  border-color: color-mix(
+    in srgb,
+    var(--ui-status-error, #db7376) 35%,
+    transparent
+  );
+  background: color-mix(
+    in srgb,
+    var(--ui-status-error, #db7376) 10%,
+    transparent
+  );
+  color: var(--ui-status-error, #db7376);
+}
+
+.account-subscription__danger:hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--ui-status-error, #db7376) 16%,
+    transparent
+  );
+}
+
+@media (max-width: 900px) {
+  .account-subscription__plans {
+    grid-template-columns: 1fr;
+  }
+
+  .account-subscription__plan {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .account-subscription__heading,
+  .account-subscription__renewal header,
+  .account-subscription__renewal footer,
+  .account-subscription__pending {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-subscription__pending-actions {
+    flex-wrap: wrap;
+  }
+
+  .account-subscription__renewal dl {
+    grid-template-columns: 1fr;
+  }
+
+  .account-subscription__renewal dl > div {
+    border-bottom: 1px solid var(--ui-border);
+  }
+
+  .account-subscription__footnote {
+    align-items: flex-start;
+  }
+}

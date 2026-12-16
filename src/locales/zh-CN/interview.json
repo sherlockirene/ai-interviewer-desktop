@@ -1,0 +1,1933 @@
+{
+  "regionCapture": {
+    "instruction": "拖动选择区域 · Esc 取消",
+    "cancel": "取消截图",
+    "error": "截图暂不可用，请按 Esc 取消后重试。"
+  },
+  "audioDeviceControl": {
+    "systemDefault": "系统默认",
+    "conflict": "双方使用同一输入设备会录到相同声音，无法区分，请更换其中一路。",
+    "usedByRemote": "已用于对方音频",
+    "usedByLocal": "已用于己方音频",
+    "title": "音频设备",
+    "remote": "对方",
+    "local": "己方",
+    "remoteLevel": "对方音频输入音量",
+    "localLevel": "己方音频输入音量",
+    "remoteAudio": "对方音频",
+    "localAudio": "己方音频",
+    "inputDevice": "输入设备",
+    "selectDevice": "请选择设备",
+    "refresh": "刷新音频设备",
+    "off": "关闭",
+    "attention": "音频来源需要处理"
+  },
+  "quickControls": {
+    "aria": {
+      "toggleCollapse": "收起快捷控制",
+      "toggleExpand": "展开快捷控制",
+      "audioSource": "选择音频来源",
+      "audioRefresh": "刷新音频设备",
+      "transparency": "调整透明度",
+      "pinOn": "取消置顶",
+      "pinOff": "置顶显示",
+      "sttStart": "开始 STT 监听",
+      "sttStop": "停止 STT 监听",
+      "sttCommit": "提交句窗到 STT"
+    },
+    "tooltip": {
+      "audioSource": "音频来源",
+      "stopToChangeDevice": "请先停止语音识别，再更换音频设备",
+      "audioRefresh": "刷新设备",
+      "transparency": "透明度",
+      "pin": "始终置顶",
+      "stt": "STT 控制"
+    },
+    "permission": {
+      "statusLabels": {
+        "checking": "检查中",
+        "needsVerification": "待验证",
+        "available": "已就绪",
+        "needsUserAction": "需要处理",
+        "unavailable": "不可用"
+      },
+      "checking": "正在检查音频来源权限",
+      "verificationRequired": "系统音频权限已授权，请重新检测音频来源",
+      "ready": "音频来源已就绪",
+      "microphoneRequired": "此音频来源需要麦克风权限",
+      "systemAudioRequired": "捕获系统音频需要屏幕录制权限",
+      "unavailable": "所选音频来源不可用",
+      "request": "允许授权",
+      "openSettings": "打开系统设置",
+      "retry": "重新检测",
+      "switchSource": "更换音频来源"
+    }
+  },
+  "statusBar": {
+    "ocr": { "available": "OCR 可用", "unavailable": "OCR 不可用，请在设置中部署或选择服务", "checking": "正在检查 OCR", "availableLabel": "OCR 可用", "unavailableLabel": "OCR 不可用", "checkingLabel": "OCR 检查中" },
+    "micLabel": {
+      "idle": "麦克风空闲",
+      "capturing": "麦克风采集中",
+      "error": "麦克风错误"
+    },
+    "sttLabel": {
+      "idle": "STT 空闲",
+      "capturing": "STT 采集中",
+      "error": "STT 错误"
+    },
+    "aiLabel": {
+      "idle": "AI 空闲",
+      "awaiting": "AI 等待中",
+      "generated": "AI 已生成",
+      "error": "AI 错误"
+    },
+    "hint": {
+      "label": "提示：← / → 切换卡片"
+    },
+    "token": {
+      "estimatedInput": "预估输入",
+      "estimatedOutput": "预估输出",
+      "actualInput": "输入",
+      "actualOutput": "输出"
+    },
+    "micPermission": {
+      "warning": "需要麦克风权限",
+      "action": "去授权"
+    },
+    "tooltip": {
+      "ok": "系统状态正常。",
+      "error": "一个或多个系统状态异常。",
+      "micPrefix": "麦克风",
+      "sttPrefix": "STT",
+      "aiPrefix": "AI",
+      "micDefault": "麦克风不可用。",
+      "memoryPrefix": "记忆",
+      "restartTour": "重新启动引导模式",
+      "cycleHints": "点击切换提示",
+      "reviewPlans": "进入复习计划"
+    },
+    "memory": {
+      "shortTerm": {
+        "on": "短期记忆已开启",
+        "off": "短期记忆已关闭"
+      },
+      "longTerm": {
+        "on": "长期记忆可用",
+        "off": "长期记忆已关闭",
+        "checking": "长期记忆状态未确认",
+        "error": "长期记忆不可用",
+        "errorDetail": "存储服务或向量检索暂不可用。",
+        "storageUnavailable": "Qdrant 存储服务不可用。",
+        "serviceUnavailable": "无法验证 Ollama 服务，请检查连接和凭据。",
+        "modelMissing": "Ollama 中未找到所选向量模型。",
+        "retrievalFailed": "最近一次长期记忆检索失败。",
+        "notConfigured": "尚未配置可用的向量模型。"
+      }
+    }
+  },
+  "main": {
+    "title": "",
+    "description": "",
+    "nav": {
+      "settings": "设置",
+      "about": "关于",
+      "reviewPlan": "复习计划"
+    },
+    "audio": {
+      "system": "系统音频",
+      "unknown": "未知设备"
+    },
+    "stt": {
+      "disabledHint": "请先在设置中配置 STT。"
+    },
+    "status": {
+      "permissionDenied": "麦克风权限被拒绝。",
+      "micRequestFailed": "请求麦克风权限失败。",
+      "micSettingsOpenFailed": "无法打开麦克风设置。",
+      "authRequired": "生成 AI 回答前需要先登录。",
+      "providerNotConfigured": "提供方未配置。",
+      "retryableError": "出现问题，请重试。",
+      "fatalError": "发生未知错误，请重启应用。"
+    },
+    "replayControls": {
+      "collapse": "收起面试列表",
+      "expand": "展开面试列表",
+      "create": "新建面试",
+      "updateAvailable": "更新可用",
+      "updateVersion": "v{{version}}",
+      "updateReady": "更新就绪",
+      "updatingUpdate": "更新中...",
+      "installUpdate": "安装更新",
+      "updateError": "更新失败",
+      "updateRetry": "重试",
+      "updateChecking": "检查中...",
+      "updateDownload": "下载更新",
+      "updateInstallHint": "点击安装后程序将退出，请将磁盘映像中的应用拖入应用程序文件夹。"
+    },
+    "modal": {
+      "settingsTitle": "设置",
+      "settingsAria": "设置对话框",
+      "aboutTitle": "关于",
+      "aboutAria": "关于对话框",
+      "close": "关闭对话框"
+    },
+    "header": {
+      "navigationItems": ["面试", "回放", "设置"]
+    }
+  },
+  "overlay": {
+    "cardSwitch": {
+      "previous": "上一张卡片",
+      "next": "下一张卡片",
+      "previousShort": "上一张",
+      "nextShort": "下一张",
+      "viewport": "卡片视图",
+      "timeline": "时间线",
+      "timelinePosition": "{current} / {total}",
+      "timelinePreview": "预览"
+    },
+    "empty": {
+      "title": "暂无卡片。",
+      "detail": "先输入问题并生成回答。",
+      "hint": "点击“生成回答”创建第一张卡片。",
+      "qaTitle": "从第一个问题开始",
+      "qaDetail": "在下方输入或粘贴问题并发送，回答卡片会显示在这里。"
+    },
+    "answerMissing": {
+      "label": "回答不可用。",
+      "detail": "该卡片尚未保存回答。"
+    },
+    "focusMode": {
+      "editQuestion": "编辑问题",
+      "regenerateAnswer": "重新生成回答",
+      "exitFocusMode": "退出专注模式",
+      "closeFocusMode": "关闭专注模式",
+      "cardIndex": "卡片 {{index}}"
+    },
+    "emptyCard": "空卡片",
+    "previousImage": "上一张图片",
+    "nextImage": "下一张图片"
+  },
+  "replayConfirmation": {
+    "close": "关闭",
+    "cancel": "取消",
+    "coverageIntervieweeTitle": "生成整轮复盘",
+    "coverageInterviewerTitle": "生成整轮评分",
+    "coverageDetail": "待补齐单卡结果 {missing} 张，另有 {text} 处文本缺口；直接生成可能影响准确性。",
+    "totalLabel": "总计",
+    "readyLabel": "已完成",
+    "missingLabel": "待补齐",
+    "missingQuestionLabel": "缺问题",
+    "missingAnswerLabel": "缺回答",
+    "audioBackedLabel": "有音频",
+    "unavailableAudioLabel": "无音频",
+    "completeMissing": "补齐后生成",
+    "generateDirectly": "直接生成",
+    "deleteTitle": "永久删除这张卡片？",
+    "deleteSummary": "将同时删除历次回答、音频、AI 复盘和记忆状态，删除后无法恢复。",
+    "questionLabel": "问题",
+    "deleteConfirm": "永久删除"
+  },
+  "replayReview": {
+    "candidateAnswer": {
+      "title": "实际回答",
+      "placeholder": "记录你在面试中实际说出的回答",
+      "autoSave": "编辑后自动保存",
+      "saving": "正在保存...",
+      "saved": "已自动保存",
+      "saveFailed": "自动保存失败，请继续编辑后重试"
+    },
+    "panel": {
+      "cardTitle": "单卡复盘",
+      "sessionTitle": "本轮复盘",
+      "empty": "暂无复盘结果",
+      "candidateAssessmentUnavailable": "未提供实际回答，只能生成考察意图和复习重点。",
+      "cardGenerating": "单卡复盘生成中...",
+      "sessionGenerating": "本轮复盘生成中...",
+      "cardFailed": "复盘生成失败",
+      "sessionFailed": "整场复盘生成失败",
+      "errorCode": "错误码",
+      "intent": "考察意图",
+      "focus": "复习重点",
+      "capabilities": "能力点",
+      "priority": "优先级",
+      "correctness": "回答判断",
+      "gap": "差距分析",
+      "themes": "能力主题",
+      "nextPlan": "下一步计划",
+      "unreviewedCards": "未复盘卡片",
+      "strengths": "亮点",
+      "weaknesses": "不足",
+      "advice": "改进建议",
+      "priorityCards": "优先复习卡片",
+      "cardAttemptFailed": "本次单卡复盘更新失败，已保留上一次结果。",
+      "sessionAttemptFailed": "本次整轮复盘更新失败，已保留上一次报告。"
+    },
+    "actions": {
+      "regenerateReview": "重新生成复盘",
+      "regenerateAssessment": "重新生成评分",
+      "regenerateSessionReview": "重新生成本轮复盘",
+      "retrySessionNarrative": "重试 AI 解读",
+      "regenerateSessionAssessment": "重新生成整轮评分",
+      "generating": "生成中...",
+      "cancelGenerating": "取消生成",
+      "retryReview": "重试",
+      "restoreReview": "返回上一次结果",
+      "restoreEmpty": "返回空态"
+    },
+    "progress": {
+      "intervieweeTitle": "正在生成整轮复盘",
+      "interviewerTitle": "正在生成整轮评分",
+      "intervieweeCards": "正在补齐本轮复盘",
+      "interviewerCards": "正在补齐本轮评分",
+      "intervieweeSession": "正在汇总本轮复盘",
+      "interviewerSession": "正在汇总本轮评分",
+      "transcribingAudio": "正在补齐缺失音频文本",
+      "transcribingDetail": "仅检查缺少问题或回答文本的卡片，已有文本不会重新转写。",
+      "reviewingDetail": "模型正在按顺序处理每张问题卡，已完成的结果会被保留。",
+      "generatingDetail": "所有单卡已处理完成，模型正在归纳整轮表现。",
+      "longRunning": "内容较多时可能需要几分钟，请保持应用开启。",
+      "details": "处理详情",
+      "hideDetails": "收起详情",
+      "currentStage": "当前阶段",
+      "completedCards": "已完成卡片",
+      "elapsed": "已运行",
+      "reviewingStage": "逐卡处理",
+      "generatingStage": "整轮汇总",
+      "transcribingStage": "缺失文本补齐",
+      "cancel": "取消任务",
+      "intervieweeSuccessTitle": "整轮复盘已生成",
+      "interviewerSuccessTitle": "整轮评分已生成",
+      "successDetail": "最新结果已写入当前会话，可以返回页面查看。",
+      "intervieweeErrorTitle": "整轮复盘生成失败",
+      "interviewerErrorTitle": "整轮评分生成失败",
+      "errorDetail": "已完成的单卡结果会被保留，你可以重试整轮任务。",
+      "errorFallback": "处理暂时失败，请稍后重试。",
+      "viewResult": "查看结果",
+      "retry": "重试",
+      "close": "关闭"
+    },
+    "display": {
+      "cardSection": "单卡复盘",
+      "sessionSection": "本轮复盘",
+      "intent": "考察意图",
+      "expectedCapabilities": "期望能力",
+      "reviewFocus": "复习重点",
+      "priority": "优先级",
+      "assessmentSection": "回答评价",
+      "correctness": "回答正确性",
+      "strengths": "回答优点",
+      "weaknesses": "回答不足",
+      "gapAnalysis": "差距分析",
+      "nextStepsSection": "后续改进",
+      "improvementAdvice": "改进建议",
+      "summarySection": "本轮复盘",
+      "overallSummary": "总体结论",
+      "capabilitiesSection": "能力主题",
+      "capabilityThemes": "能力主题",
+      "sessionAssessmentSection": "整体评价",
+      "sessionStrengths": "整体亮点",
+      "sessionWeaknesses": "整体不足",
+      "studyPlanSection": "复习计划",
+      "priorityCards": "优先复习卡片",
+      "nextStudyPlan": "下一步计划",
+      "unreviewedCardIds": "未复盘卡片"
+    },
+    "audioRecovery": {
+      "title": "待恢复音频",
+      "bind": "绑定到当前卡片",
+      "play": "播放待恢复音频",
+      "pause": "暂停待恢复音频",
+      "delete": "删除待恢复音频",
+      "question": "问题来源",
+      "candidateAnswer": "候选人回答来源",
+      "effectiveDuration": "有效",
+      "originalDuration": "原始",
+      "processingStatus": {
+        "processing": "处理中",
+        "ready": "已就绪",
+        "raw_fallback": "原始音频",
+        "error": "处理失败"
+      }
+    }
+  },
+  "reviewInsights": {
+    "sectionHeader": {
+      "candidate": {
+        "perspective": "面试者视角",
+        "card": "单题复盘",
+        "session": "整轮复盘报告"
+      },
+      "interviewer": {
+        "perspective": "面试官视角",
+        "card": "单题评分",
+        "session": "整轮评分报告"
+      },
+      "status": {
+        "empty": "暂无结果",
+        "error": "生成失败",
+        "generating": "生成中",
+        "partial": "结果不完整",
+        "stale": "结果已过期"
+      },
+      "priority": {
+        "high": "高优先级",
+        "medium": "中优先级",
+        "low": "低优先级"
+      },
+      "cardContext": "Q{{order}} · {{questionTitle}}",
+      "candidateSessionContext": "本轮共 {{total}} 题 · 已聚合 {{valid}} 题",
+      "interviewerSessionContext": "本轮共 {{total}} 题 · {{valid}} 题纳入评分"
+    },
+    "dimensions": {
+      "relevance": "切题度",
+      "reliability": "可靠性",
+      "coverage": "完整度",
+      "substantiation": "说服力",
+      "clarity": "清晰度"
+    },
+    "candidateSession": {
+      "scoreBand": {
+        "critical": "需要重点补强",
+        "partial": "基础可用",
+        "good": "表现良好",
+        "strong": "表现扎实"
+      },
+      "stability": {
+        "stable": "较稳定",
+        "mild": "轻微波动",
+        "volatile": "波动明显"
+      }
+    },
+    "surface": {
+      "status": {
+        "empty": "暂无可复盘回答",
+        "error": "生成失败",
+        "generating": "正在生成",
+        "partial": "评分不完整",
+        "ready": "",
+        "stale": "结果已过期"
+      },
+      "incomplete": {
+        "insightAdvice": "当前模型能力较弱，建议选择能力更强的模型重新生成。",
+        "insightTitle": "洞察完整度",
+        "scoringAdvice": "仅展示可验证内容，不补造缺失分值、图表或结论。"
+      }
+    },
+    "interviewerEmpty": {
+      "perspective": "面试官视角",
+      "card": "单题评分",
+      "session": "整轮评分",
+      "title": "还没有可展示的评分",
+      "cardDetail": "完成这道题的回答后，可以生成评分并查看评价依据。",
+      "sessionDetail": "完成面试后，可以生成整轮评分，查看能力表现。",
+      "hint": "原始回答和题目内容会继续保留"
+    },
+    "candidateState": {
+      "perspective": "面试者视角",
+      "scope": {
+        "card": {
+          "eyebrow": "单题复盘",
+          "emptyDetail": "先完成这道题的回答，再生成复盘。生成后会在这里显示重点、评分和改进建议。",
+          "emptyTitle": "还没有可展示的复盘",
+          "errorDetail": "这次请求没有返回可展示的复盘内容。可以检查模型连接后重试，原始回答不会被覆盖。",
+          "errorTitle": "这次没有生成可用复盘"
+        },
+        "session": {
+          "eyebrow": "本轮复盘",
+          "emptyDetail": "完成本轮面试后生成整轮复盘。系统会汇总已完成的单题结果和整体表现。",
+          "emptyTitle": "还没有可展示的本轮复盘",
+          "errorDetail": "这次请求没有返回可展示的本轮复盘内容。已完成的单题结果会继续保留，可以重试本轮任务。",
+          "errorTitle": "这次没有生成可用的本轮复盘"
+        }
+      },
+      "state": {
+        "empty": {
+          "hint": "当前没有可提交的复盘结果",
+          "status": "等待生成"
+        },
+        "error": {
+          "errorLabel": "请求详情",
+          "hint": "如果问题持续，建议切换更强的模型再试一次。",
+          "status": "生成失败"
+        }
+      },
+      "footer": "原始回答和题目内容会继续保留"
+    },
+    "candidateDimension": {
+      "action": "优先改进",
+      "evidence": "评分证据",
+      "gap": "关键缺口",
+      "rewrite": "维度短改写",
+      "strength": "值得保留"
+    },
+    "interviewerDimension": {
+      "scoreEvidence": "评分证据",
+      "positiveObservation": "正向观察",
+      "risk": "待验证风险",
+      "scoreRationale": "分数依据",
+      "followUp": "建议追问",
+      "missing": "暂缺"
+    },
+    "assessmentSignals": {
+      "decision": "AI 建议",
+      "risk": "待验证风险",
+      "signals": "能力证据信号",
+      "distributionTitle": "信号分布",
+      "total": "总数",
+      "signalDistribution": "按类别汇总当前回答提供的岗位能力信号数量。",
+      "signalCount": "{{count}} 项",
+      "emptySignals": "当前回答暂未形成可归类的岗位能力证据信号。",
+      "labels": {
+        "insufficient": "证据不足",
+        "mixed": "混合",
+        "negative": "负向",
+        "positive": "正向"
+      },
+      "decisions": {
+        "change_topic": "换题验证",
+        "follow_up": "继续追问",
+        "pass": "通过本题",
+        "risk": "标记风险"
+      }
+    },
+    "provenance": {
+      "aiCard": "AI 评价：维度分、证据与诊断",
+      "aiSession": "AI 解读：跨题结论与行动建议",
+      "aggregate": "跨题聚合：均值、趋势与覆盖率",
+      "localCard": "本地计算：总分、档位、贡献与完整度",
+      "localSession": "本地计算：总分、分布与质量检查"
+    },
+    "completeness": {
+      "high": "当前结果结构完整；若不满意，可尝试更强模型获得更深入精准的分析。",
+      "low": "结果存在明显缺失；建议更换更强模型获得更完整精准的结果。",
+      "medium": "结果基本完整，部分细节可能缺失；若不满意，可更换更强模型获得更完整精准的结果。",
+      "stale": "结果已过期，内容仍保留供参考，建议重新生成。",
+      "title": "洞察完整度"
+    },
+    "singleCard": {
+      "context": {
+        "capabilities": "期望能力",
+        "focus": "复习焦点",
+        "intent": "题目理解",
+        "summary": "复盘结论",
+        "priority": {
+          "high": "高优先级",
+          "medium": "中优先级",
+          "low": "低优先级"
+        }
+      },
+      "guidance": {
+        "answerStructure": "答题结构",
+        "improvedExample": "改写示例",
+        "mainGap": "关键缺口",
+        "priorityAction": "优先改进",
+        "scoreRationale": "为什么是这个结果",
+        "strongestPoint": "最值得保留"
+      },
+      "candidate": {
+        "activeGuidance": "改进建议",
+        "diagnosis": "维度诊断",
+        "dimensionMissing": "缺失",
+        "dimensionScope": "随维度切换",
+        "evidence": "诊断依据",
+        "fullRewrite": "完整改写",
+        "fullRewriteScope": "整题参考",
+        "globalFallback": "模型提供的全局分析（不归属于当前维度）",
+        "maintenance": "本维度已达到优秀档，暂无专项改进，建议保持当前表现。",
+        "shortRewrite": "维度短改写",
+        "writing": "回答改写"
+      },
+      "metrics": {
+        "contribution": "贡献",
+        "contributionDenominator": "/{{maximum}} 分",
+        "description": "点击维度，查看得分、证据与改进建议。",
+        "insightTitle": "维度洞察",
+        "inspector": "当前维度解读",
+        "maximum": "满分 100",
+        "noForecast": "理论上限，不是提分预测。",
+        "opportunity": "理论空间",
+        "opportunityDescription": "在 {{maximum}} 分上限中，当前已贡献 {{contribution}} 分，剩余理论空间 {{opportunity}} 分。{{disclaimer}}",
+        "opportunityPrefix": "{{dimension}}理论上还可释放约 ",
+        "interviewerOpportunity": "加权差值",
+        "interviewerOpportunityDescription": "按当前得分与维度权重折算，{{opportunity}} 分尚未计入当前总分；该数值不代表未来提分。",
+        "interviewerNoForecast": "由当前得分与权重计算的分差，不是未来提分预测。",
+        "interviewerGuidanceMissing": "当前维度的建议追问暂缺。",
+        "scale": "评分档位",
+        "score": "当前得分",
+        "scoreDenominator": "/100",
+        "scoreDescription": "{{dimension}}当前得分 {{score}}/100；颜色沿用原评分档位。",
+        "value": "改善价值",
+        "weight": "总分权重",
+        "weightBasis": "占总评分",
+        "weightCaption": "上限 {{maximum}} 分",
+        "weightDescription": "{{dimension}}占总评分 {{weight}}%；该维度最多贡献 {{maximum}} 分。权重是占比，不是完成进度。",
+        "weightPercent": "{{weight}}%"
+      },
+      "interviewer": {
+        "activeGuidance": "建议追问",
+        "nextQuestionTitle": "下一题草稿",
+        "signalLabels": {
+          "insufficient": "证据不足",
+          "mixed": "混合",
+          "negative": "负向",
+          "positive": "正向"
+        },
+        "missing": {
+          "overviewTitle": "结果概览暂不完整",
+          "overviewMessage": "模型未返回足够的维度分值，暂时无法可靠生成总分与概览图表。若不满意，可更换更强模型重新生成。",
+          "dimensionTitle": "维度评分依据暂不完整",
+          "dimensionMessage": "模型未完整返回该维度的评分依据与追问建议。若不满意，可更换更强模型重新生成。",
+          "decisionTitle": "决策信号暂不完整",
+          "decisionMessage": "模型未完整返回岗位能力信号、风险与决策建议。若不满意，可更换更强模型重新生成。"
+        }
+      },
+      "missing": {
+        "overviewTitle": "结果概览暂不完整",
+        "overviewMessage": "模型未返回足够的维度分值，暂时无法可靠生成总分与概览图表。若不满意，可更换更强模型重新生成。",
+        "candidateDimensionTitle": "维度洞察暂不完整",
+        "candidateDimensionMessage": "模型未完整返回该维度的证据、优缺点与改进建议。若不满意，可更换更强模型重新生成。",
+        "rewriteTitle": "完整改写暂缺",
+        "rewriteMessage": "模型未返回可用的完整改写。若不满意，可更换更强模型重新生成。",
+        "interviewerDimensionTitle": "维度评分依据暂不完整",
+        "interviewerDimensionMessage": "模型未完整返回该维度的评分依据与追问建议。若不满意，可更换更强模型重新生成。",
+        "decisionTitle": "决策信号暂不完整",
+        "decisionMessage": "模型未完整返回岗位能力信号、风险与决策建议。若不满意，可更换更强模型重新生成。"
+      },
+      "overview": {
+        "activeDimension": "当前关注",
+        "candidateModeDescription": "综合分数缺口与维度权重，定位最值得优先改善的能力。",
+        "candidateModeTitle": "改进杠杆",
+        "candidateLeveragePrefix": "当前最值得优先改善",
+        "candidateLeverageMiddle": "，补齐这一维度理论上可为总分释放约",
+        "candidateLeverageSuffix": "分提升空间。",
+        "candidateOpportunityTooltip": "理论总分空间",
+        "scoreGapAxis": "分数缺口",
+        "dimensionWeightAxis": "维度权重",
+        "contributionDescription": "右侧数值为“实际贡献 / 权重上限”；越接近上限，权重利用越充分。",
+        "contributionTitle": "加权贡献",
+        "exactDescription": "圆环长度表示 0–100 分；红色 <60、黄色 60–74、蓝色 75–89、绿色 90–100。",
+        "exactTitle": "精确分值",
+        "interviewerModeDescription": "汇总当前回答提供的正向、混合、负向与不足信号。",
+        "interviewerModeTitle": "岗位能力信号",
+        "contributionScore": "贡献分",
+        "improvementSpace": "提升空间",
+        "interviewerGuidance": "建议追问",
+        "interviewerGuidanceMissing": "当前维度的建议追问暂缺。",
+        "interviewerLeverageDescription": "按当前维度得分和权重展示对总分的加权差值，帮助优先核验关键项；不是提分预测。",
+        "interviewerLeverageTitle": "加权得分差",
+        "interviewerWeightedGapPrefix": "当前加权差值最大的是",
+        "interviewerWeightedGapMiddle": "，与权重上限相差约",
+        "interviewerWeightedGapSuffix": "分；这是当前评分的加权差值，不代表后续提分预测。",
+        "interviewerOpportunityTooltip": "当前加权差值",
+        "guidance": "改进建议",
+        "guidanceMissing": "当前维度的改进建议暂缺。",
+        "interviewerLeveragePrefix": "当前最值得优先核验",
+        "interviewerLeverageMiddle": "，该维度约有",
+        "interviewerLeverageSuffix": "分的总分证据空间尚未确认。",
+        "radarDescription": "形状反映能力均衡度；红色 <60、黄色 60–74、蓝色 75–89、绿色 90–100，点击维度查看证据与建议。",
+        "radarDimensionMissing": "暂缺",
+        "radarEmpty": "五维评分暂缺",
+        "radarTitle": "五维能力轮廓",
+        "totalScore": "单卡总分",
+        "totalScoreMissing": "暂缺",
+        "totalScoreMaximum": "/ 100",
+        "scoreBand": {
+          "gap": "存在关键缺口",
+          "partial": "部分命中",
+          "good": "表现良好",
+          "strong": "表现扎实"
+        },
+        "dimensionMissing": "缺失",
+        "weight": "权重",
+        "aria": {
+          "weightedContribution": "加权贡献",
+          "exactScore": "五维精确分值",
+          "improvementLeverage": "改进杠杆",
+          "interviewerScoreGap": "五维评分加权差值",
+          "signalDistribution": "岗位能力信号分布",
+          "radar": "五维回答质量雷达图"
+        }
+      }
+    },
+    "sessionReport": {
+      "dimension": {
+        "exactDescription": "同心环直接比较五维均分；环越完整表示该维度均分越高，不代表跨题稳定性。",
+        "exactTitle": "五维精确分值",
+        "exactAria": "整轮五维精确分值",
+        "weightedDescription": "贡献点表示该维度已获得分数与权重上限的关系，不是另一套评分。",
+        "weightedTitle": "加权贡献",
+        "weightedAria": "整轮五维加权贡献",
+        "selectAria": "选择复盘维度",
+        "score": "{{label}} · {{score}} 分"
+      },
+      "question": {
+        "totalDescription": "总分由同一套五维固定权重确定性计算；点击分值条切换题目。",
+        "totalTitle": "逐题总分",
+        "totalAria": "整轮逐题总分",
+        "heatmapDescription": "横向比较同一道题的五个维度，纵向比较同一维度在不同题目的表现；颜色越亮代表分数越高。",
+        "heatmapTitle": "题目 × 维度",
+        "heatmapAria": "整轮题目与维度热力图",
+        "selectAria": "选择题目",
+        "questionLabel": "第 {{order}} 题",
+        "currentQuestion": "当前题目",
+        "questionHeader": "第 {{order}} 题 · {{title}}"
+      },
+      "studyPlan": {
+        "focus": "重点：{{value}}",
+        "completion": "完成标准：{{value}}"
+      },
+      "nextQuestionCard": {
+        "status": {
+          "ready": "待确认",
+          "confirmed": "下一题已生成",
+          "generating": "正在生成下一题草稿",
+          "error": "下一题生成失败"
+        },
+        "difficulty": {
+          "label": "难度",
+          "advanced": "高级",
+          "basic": "基础",
+          "intermediate": "中级"
+        },
+        "section": {
+          "rationale": "为什么现在问",
+          "evaluationFocus": "考察重点",
+          "referenceAnswer": "参考答案",
+          "referenceSummary": "参考答案摘要",
+          "referenceKeyPoints": "参考答案要点",
+          "referenceExplanation": "参考答案解释"
+        },
+        "quality": {
+          "brief": "内容较简略",
+          "complete": "结构完整",
+          "missing": "关键内容缺失",
+          "summaryTooBrief": "摘要明显过短",
+          "keyPointCount": "仅包含 {{count}} 个参考答案要点",
+          "explanationTooBrief": "解释明显过短",
+          "explanationRepeatsSummary": "解释与摘要重复",
+          "advice": "可直接确认，也可追问或换题补充。"
+        }
+      }
+    }
+  },
+  "interviewerReview": {
+    "cardTitle": "单题评分",
+    "nextQuestionTitle": "下一题草稿",
+    "sessionTitle": "整轮评价",
+    "empty": "暂无面试官评价",
+    "assessmentGenerating": "单题评分生成中...",
+    "assessmentStale": "评分已过期",
+    "nextQuestionGenerating": "下一题生成中...",
+    "sessionGenerating": "整轮评价生成中...",
+    "sessionStale": "部分单题内容已变化，请重新生成",
+    "assessmentFailed": "单题评分生成失败",
+    "nextQuestionFailed": "下一题生成失败",
+    "sessionFailed": "整轮评价生成失败",
+    "errorCode": "错误码",
+    "confirmNextQuestion": "确认下一题",
+    "followUpNextQuestion": "追问",
+    "regenerateNextQuestion": "换题",
+    "retryNextQuestion": "重新生成题目",
+    "cancelNextQuestion": "取消换题",
+    "display": {
+      "assessmentSummarySection": "单题评分",
+      "summary": "单题结论",
+      "assessmentSection": "回答评价",
+      "correctness": "回答质量",
+      "score": "评分",
+      "suggestedDecision": "AI 建议",
+      "strengths": "优点",
+      "weaknesses": "不足",
+      "gapAnalysis": "差距分析",
+      "capabilitiesSection": "能力维度",
+      "capabilityScores": "能力评分",
+      "nextStepsSection": "追问建议",
+      "followUpAdvice": "建议追问",
+      "riskFlags": "风险标记",
+      "nextQuestionSection": "下一题草稿",
+      "questionText": "建议下一题",
+      "rationale": "推荐原因",
+      "referenceAnswerSection": "参考答案",
+      "referenceSummary": "参考答案摘要",
+      "referenceKeyPoints": "参考答案要点",
+      "referenceExplanation": "参考答案说明",
+      "sessionSummarySection": "整轮评价",
+      "overallSummary": "总体结论",
+      "hiringRecommendation": "录用建议",
+      "hiringRecommendationDetail": "建议说明",
+      "dimensionsSection": "维度评价",
+      "dimensionSummary": "维度评分",
+      "sessionAssessmentSection": "综合表现",
+      "nextRoundSection": "后续考察",
+      "nextRoundAdvice": "下一轮建议"
+    }
+  },
+  "cardActions": {
+    "actionsLabel": "卡片操作",
+    "copyCard": "复制卡片",
+    "generateReview": "生成复盘",
+    "regenerateReview": "重新生成复盘",
+    "generateAssessment": "生成评分",
+    "regenerateAssessment": "重新生成评分",
+    "generatingReview": "生成中...",
+    "deleteCard": "删除卡片",
+    "confirmTitle": "永久删除此卡片？",
+    "confirmBody": "此操作无法恢复。",
+    "cancel": "取消",
+    "confirmDelete": "永久删除",
+    "deleting": "删除中..."
+  },
+  "imageLightbox": {
+    "title": "图片预览",
+    "close": "关闭图片预览",
+    "previous": "上一张图片",
+    "next": "下一张图片",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "originalSize": "1:1",
+    "imageAlt": "第 {{index}} 张图片，共 {{total}} 张",
+    "openImage": "预览第 {{index}} 张图片",
+    "loading": "正在加载图片",
+    "loadFailed": "无法加载此图片"
+  },
+  "pendingQuestionPanel": {
+    "editor": {
+      "label": "可编辑待处理问题文本区",
+      "placeholder": "编辑或粘贴待处理问题...",
+      "initialQuestionPlaceholder": "输入或粘贴问题…",
+      "ariaLabel": "待处理问题输入",
+      "candidateAnswerDraftLabel": "候选人回答草稿",
+      "missingActiveCardHint": "请先创建或选择当前问题卡"
+    },
+    "actions": {
+      "getAnswer": "获取回答",
+      "clear": "清空",
+      "sendAiRequest": "发送 AI 请求",
+      "retryPreviousQuestion": "重试上一题",
+      "previousQuestionFailed": "上一题发送失败",
+      "discardFailedQuestion": "丢弃",
+      "automaticRetryUnavailable": "语音会话已结束；请丢弃此轮后重新提问。",
+      "automaticQuestionFallback": "语音提问",
+      "submitForAssessment": "提交并评分",
+      "commitAndSend": "提交并发送",
+      "screenshot": "截图",
+      "sttStart": "开始 STT",
+      "sttStop": "停止 STT",
+      "sttListening": "正在聆听",
+      "partialTranscriptLabel": "正在识别",
+      "directImage": "直接发送图片",
+      "selectModelFirst": "请先选择 AI 模型。",
+      "imageCapabilityUnsupported": "当前模型不支持图片输入，请使用 OCR 或选择支持读图的模型。",
+      "imageCapabilityUnknown": "尚未确认当前模型是否支持图片输入。",
+      "reasoningCapabilityUnsupported": "当前模型不支持深度思考。",
+      "reasoningCapabilityUnknown": "尚未确认当前模型的思考能力。",
+      "reasoningControlUnknown": "当前模型支持思考，但控制方式尚未确认。",
+      "capabilityChecking": "正在检查模型能力…",
+      "capabilityCheckFailed": "模型能力检查失败，可点击重试。",
+      "retryCapabilities": "重新检查模型能力",
+      "ocrThenAsk": "OCR 后提问",
+      "reasoningMode": "思考模式",
+      "reasoningCompact": "思考",
+      "reasoningFixedOn": "思考模式：固定开启",
+      "reasoningFixedOff": "思考模式：固定关闭",
+      "localAudioCapture": "捕获己方音频",
+      "localAudioDevice": "己方音频设备",
+      "localAudioNoDevice": "暂无可用设备",
+      "localAudioArmed": "己方音频待捕获",
+      "localAudioCapturing": "己方音频捕获中",
+      "localAudioInputDetected": "检测到音频输入",
+      "localAudioSelectDevice": "请选择本地麦克风",
+      "localAudioPermissionChecking": "正在检查麦克风权限",
+      "localAudioPermissionReady": "麦克风权限已就绪",
+      "localAudioPermissionRequired": "需要麦克风权限",
+      "localAudioPermissionUnavailable": "麦克风不可用",
+      "localAudioPermissionRequest": "请求麦克风权限",
+      "localAudioPermissionOpenSettings": "打开系统设置",
+      "localAudioPermissionRetry": "重新检测",
+      "localAudioPermissionSwitchSource": "更换音频来源",
+      "localAudioPermissionStatusLabels": {
+        "checking": "检查中",
+        "needsVerification": "待验证",
+        "available": "已就绪",
+        "needsUserAction": "需要处理",
+        "unavailable": "不可用"
+      },
+      "removeScreenshot": "移除截图",
+      "captureFailed": "截图失败",
+      "ocrProviderNotConfigured": "当前没有可用的 OCR 服务。请先在设置中选择服务；本地 OCR 需要先下载并部署。",
+      "ocrRecognitionFailed": "OCR 识别失败，请重试。",
+      "ocrEmptyResult": "截图成功，但未识别到文字。"
+    },
+    "transcript": {
+      "heading": "STT 实时转写浮层",
+      "shortcutHint": "←/→ 选择 • Enter 应用 • Esc 忽略",
+      "status": {
+        "capturing": "监听中",
+        "idle": "空闲",
+        "error": "错误"
+      }
+    },
+    "sttActions": {
+      "overwrite": "覆盖",
+      "merge": "合并",
+      "ignore": "忽略",
+      "undo": "撤销"
+    },
+    "sttCapture": {
+      "refineLabel": "Silero",
+      "refineRunning": "精炼中",
+      "refinePatched": "已补丁",
+      "refineDegraded": "降级",
+      "send": "发送",
+      "sending": "发送中",
+      "retry": "重试",
+      "autoCommitLabel": "静音后自动提交",
+      "autoQuestionLabel": "对方说完后自动提问",
+      "autoCommitShort": "自动",
+      "clearBuffer": "清除 STT 缓冲区",
+      "previewAudio": "预览 STT 音频",
+      "previewControls": "预览控制",
+      "debugRefine": "应用 Silero 补丁",
+      "previewShow": "显示预览",
+      "previewHide": "隐藏预览",
+      "detailsLabel": "详情",
+      "previewPlay": "播放",
+      "previewPause": "暂停",
+      "previewSeek": "预览位置",
+      "previewErrorRetryable": "预览不可用，请重试。",
+      "audioLamp": "音频指示灯",
+      "minimizeSttPanel": "最小化 STT 面板"
+    },
+    "modeSwitch": {
+      "label": "模式",
+      "direct": {
+        "label": "直发",
+        "hint": "直接发送图片给 AI"
+      },
+      "ocr": {
+        "label": "OCR",
+        "hint": "提取文字后向 AI 提问"
+      }
+    }
+  },
+  "questionArea": {
+    "heading": "问题",
+    "action": "重新生成回答",
+    "stop": "停止",
+    "edit": "编辑",
+    "done": "完成",
+    "helper": "双击可编辑问题。",
+    "aria": {
+      "questionInput": "可编辑问题文本",
+      "questionBubble": "面试问题"
+    },
+    "placeholder": {
+      "idle": "在此输入或粘贴问题。"
+    }
+  },
+  "answerArea": {
+    "summary": "摘要",
+    "keyPoints": "要点",
+    "reasoning": "思考过程",
+    "notSaved": "回答已生成，但尚未保存",
+    "qa": {
+      "requestingLabel": "正在准备回答",
+      "requestingDetail": "正在连接模型，收到内容后会逐步显示。",
+      "streamingLabel": "正在生成回答",
+      "streamingDetail": "内容正在整理中，可以先阅读已经出现的部分。",
+      "partialFailureLabel": "连接中断，已保留当前回答",
+      "partialFailureDetail": "已有内容仍然有效，可以直接阅读或重新生成完整回答。",
+      "memorySearchDegraded": "本次回答未使用长期记忆"
+    },
+    "stream": {
+      "starting": "正在连接模型...",
+      "streaming": "正在流式生成回答...",
+      "fallbackBatch": "流式降级，正在切换稳定模式完成。",
+      "waiting": "等待首个 token...",
+      "previewTitle": "实时结构化回答",
+      "previewSummaryEmpty": "摘要正在整理中。",
+      "previewKeyPointsEmpty": "要点正在整理中。",
+      "previewExplanationEmpty": "解释正在整理中。",
+      "fallbackHint": "模型流式已降级，最终内容将通过稳定模式返回。",
+      "field": {
+        "pending": "待生成",
+        "streaming": "生成中",
+        "done": "已完成"
+      },
+      "previewReasoningEmpty": "推理过程正在整理中。"
+    },
+    "error": {
+      "label": "生成回答失败。",
+      "detail": "请重试。"
+    },
+    "empty": {
+      "summary": "摘要将在此显示。",
+      "keyPoints": "要点将在此显示。"
+    },
+    "explanation": {
+      "heading": "解释",
+      "show": "展开",
+      "hide": "收起",
+      "placeholder": "暂时没有解释内容。"
+    },
+    "code": {
+      "fallbackLabel": "代码",
+      "copy": "复制",
+      "copied": "已复制",
+      "copyAria": "复制代码块"
+    }
+  },
+  "replayList": {
+    "liveGroup": "实时面试",
+    "mockGroup": "模拟面试",
+    "heading": "面试",
+    "collapse": "收起面试列表",
+    "expand": "展开面试列表",
+    "create": "新建面试",
+    "searchLabel": "搜索面试",
+    "searchPlaceholder": "搜索会话",
+    "empty": "暂无面试记录。",
+    "loadErrorTitle": "无法读取面试记录",
+    "loadErrorDescription": "暂时无法读取面试记录，请重试。",
+    "refreshError": "未能刷新会话列表，仍显示已加载的记录。",
+    "retry": "重试",
+    "bulk": {
+      "toggle": "切换选择模式",
+      "selectAll": "全选会话",
+      "clear": "清除选择",
+      "delete": "删除已选会话",
+      "cancel": "取消删除"
+    },
+    "menu": {
+      "delete": "删除会话"
+    },
+    "confirm": {
+      "single": "删除此会话？",
+      "multiplePrefix": "删除 ",
+      "multipleSuffix": " 个会话？",
+      "approve": "确认删除"
+    },
+    "mode": {
+      "label": "面试模式",
+      "interviewee": "面试者",
+      "interviewer": "面试官",
+      "intervieweeAria": "面试者模式",
+      "interviewerAria": "面试官模式",
+      "lockedHint": "停止语音识别后可切换模式"
+    }
+  },
+  "contextPanel": {
+    "documentImport": {
+      "replaceFile": "更换文件",
+      "supportedFormats": "支持 PDF、Word (.docx)、TXT、Markdown、PNG 和 JPEG；旧 .doc 请先转换。",
+      "phase": {
+        "idle": "待导入",
+        "validating": "正在检查文件",
+        "parsing": "正在解析文档",
+        "waiting_ocr": "等待确认 OCR",
+        "ocr": "正在识别页面",
+        "preview": "文档已就绪",
+        "partial": "部分页面需要处理",
+        "failed": "导入失败",
+        "cancelled": "导入已取消",
+        "paused": "已暂停"
+      },
+      "pages": "{{completed}} / {{total}} 页",
+      "failedPages": "失败页：{{pages}}",
+      "ocrRoute": "{{provider}} · {{source}}",
+      "ocrConfigure": "请在设置中选择并部署 OCR，然后继续。",
+      "layoutWarning": "第 {{pages}} 页的识别内容请检查完整性和顺序。",
+      "layoutWarningMany": "{{count}} 页的识别内容需要核对。",
+      "pausedDescription": {
+        "parsing": "继续后会从头重新解析文件。",
+        "ocr": "继续后只会识别尚未完成的页面。"
+      },
+      "source": {
+        "local": "本地",
+        "byok": "BYOK",
+        "server": "服务端"
+      },
+      "pageDetails": {
+        "heading": "逐页解析",
+        "kind": {
+          "text": "文字页",
+          "scan": "扫描页",
+          "mixed": "图文混合页",
+          "blank": "空白页"
+        },
+        "status": {
+          "complete": "已提取文字",
+          "pending": "待识别",
+          "processing": "识别中",
+          "failed": "识别失败",
+          "skipped": "已跳过"
+        },
+        "target": "识别范围 · 第 {{pages}} 页",
+        "targetMany": "待识别 {{count}} 页",
+        "modelLabel": "模型",
+        "modelUnavailable": "未选择",
+        "confirmOcr": "确认并识别第 {{pages}} 页",
+        "confirmOcrMany": "确认并识别 {{count}} 页",
+        "startOcr": "开始识别第 {{pages}} 页",
+        "startOcrMany": "开始识别 {{count}} 页",
+        "consent": {
+          "local": "在本机离线识别，不会上传页面。",
+          "byok": "确认后会将待识别的完整页面发送给所选服务，供应商可能收费。",
+          "server": "确认后会将待识别的完整页面发送至平台服务，并从账户余额扣费。"
+        },
+        "processingSummary": "只识别仍待处理的页面。"
+      },
+      "cancel": "取消导入",
+      "pausing": "当前页完成后暂停…",
+      "pause": "暂停导入",
+      "resume": "继续导入",
+      "remove": "移除文件",
+      "retry": "重试导入",
+      "acceptPartial": "接受部分结果",
+      "continueOcr": "继续 OCR",
+      "encoding": "文本编码",
+      "utf8": "UTF-8",
+      "gb18030": "GB18030",
+      "pageOcr": {
+        "pageRangeLabel": "需要重新识别的页码",
+        "pageRangePlaceholder": "例如：1, 3-5",
+        "action": "重新识别所选页面"
+      }
+    },
+    "disabled": {
+      "title": "面试上下文已禁用",
+      "description": "请在设置中启用此功能以使用智能上下文提取"
+    },
+    "expand": "展开更多",
+    "collapse": "收起内容",
+    "expandHint": "点击展开",
+    "collapseHint": "点击收起",
+    "unnamedInterview": "未命名面试",
+    "title": "面试上下文",
+    "input": {
+      "titleLabel": "面试标题",
+      "titlePlaceholder": "输入面试标题..."
+    },
+    "status": {
+      "resume": "简历",
+      "job": "岗位",
+      "extracted": "已提取",
+      "notExtracted": "未提取",
+      "extractFailed": "提取失败",
+      "pending": "待提取",
+      "notUploaded": "未上传",
+      "notSaved": "结果未保存",
+      "entityState": "{{entity}}{{state}}",
+      "firstTokenLatency": "首字延迟 {{value}}ms",
+      "firstTokenLatencySeconds": "首字延迟 {{value}} 秒",
+      "viewRaw": "查看原始输出",
+      "viewReadable": "查看整理内容"
+    },
+    "collapsed": {
+      "resume": {
+        "extracting": "简历提取中",
+        "failed": "简历提取失败",
+        "partial": "简历部分提取",
+        "notSaved": "简历结果未保存",
+        "extracted": "简历已提取",
+        "pending": "简历待提取",
+        "notExtracted": "简历未提取"
+      },
+      "job": {
+        "extracting": "岗位提取中",
+        "failed": "岗位提取失败",
+        "partial": "岗位部分提取",
+        "notSaved": "岗位结果未保存",
+        "extracted": "岗位已提取",
+        "pending": "岗位待提取",
+        "notExtracted": "岗位未提取"
+      }
+    },
+    "coreInfo": "核心信息",
+    "quality": {
+      "coreCompleteness": "核心字段完整度"
+    },
+    "resume": {
+      "title": "简历要点",
+      "cardTitle": "简历信息",
+      "uploadLabel": "候选人简历",
+      "empty": "暂无简历信息",
+      "emptyStructured": "暂无结构化简历内容",
+      "emptyDetails": "上传简历以查看详情",
+      "actions": {
+        "stop": "停止提取",
+        "reupload": "重新上传",
+        "edit": "编辑上下文",
+        "save": "保存修改",
+        "cancelEdit": "取消编辑",
+        "cancel": "取消",
+        "extract": "提取简历关键信息",
+        "clear": "清除"
+      },
+      "status": {
+        "extracting": "简历提取中",
+        "waiting": "等待响应...",
+        "parsing": "正在解析简历...",
+        "uploaded": "已上传",
+        "contentProvided": "简历内容已提供",
+        "partial": "部分提取",
+        "notSaved": "提取结果已生成，但尚未保存",
+        "originalContentRetained": "原始简历内容已保留",
+        "originalContentMissing": "尚未提供简历原文",
+        "partialHint": "当前内容可以使用，但部分字段未完成。建议切换更强的模型后重试。",
+        "errorTitle": "简历提取未完成",
+        "errorDetail": "可以重试，或返回上传页修改简历原始信息后再次提取。",
+        "errorActionRetry": "重试提取",
+        "errorActionEdit": "返回上传页修改原始信息",
+        "loadingTitle": "分析关键信息",
+        "loadingDetail": "提取教育经历、技能与项目经验，完成后可直接用于面试问答。",
+        "summaryLabel": "提取摘要",
+        "tokenEstimateLabel": "Token 用量预估",
+        "tokenEstimateDetail": "随内容增量更新",
+        "liveOutput": "实时输出",
+        "liveAnalysis": "实时分析",
+        "waitingEstimate": "等待预估"
+      },
+      "uploader": {
+        "title": "上传简历",
+        "disabled": "已禁用",
+        "disabledHint": "请在设置中启用此功能",
+        "dropzone": "拖拽文件到此处，或",
+        "clickUpload": "点击上传",
+        "supportedFormats": "支持 PDF、Word、TXT 格式",
+        "pasteLabel": "或粘贴文本",
+        "pastePlaceholder": "在此处粘贴简历内容..."
+      },
+      "uploaderLabel": "候选人简历",
+      "emptyHint": "上传简历以提取信息"
+    },
+    "job": {
+      "title": "岗位要求",
+      "cardTitle": "岗位信息",
+      "uploadLabel": "岗位描述",
+      "empty": "暂无岗位信息",
+      "emptyStructured": "暂无岗位结构化内容",
+      "emptyDetails": "选择岗位以查看详情",
+      "actions": {
+        "stop": "停止提取",
+        "reupload": "重新上传",
+        "edit": "编辑上下文",
+        "save": "保存修改",
+        "cancelEdit": "取消编辑",
+        "cancel": "取消",
+        "extract": "提取岗位关键信息",
+        "clear": "清除"
+      },
+      "status": {
+        "extracting": "岗位提取中",
+        "waiting": "等待响应...",
+        "parsing": "正在解析岗位...",
+        "uploaded": "已上传",
+        "contentProvided": "岗位内容已提供",
+        "partial": "部分提取",
+        "notSaved": "提取结果已生成，但尚未保存",
+        "originalContentRetained": "原始岗位内容已保留",
+        "originalContentMissing": "尚未提供岗位原文",
+        "partialHint": "当前内容可以使用，但部分字段未完成。建议切换更强的模型后重试。",
+        "errorTitle": "岗位提取未完成",
+        "errorDetail": "可以重试，或返回上传页修改岗位原始信息后再次提取。",
+        "errorActionRetry": "重试提取",
+        "errorActionEdit": "返回上传页修改原始信息",
+        "loadingTitle": "分析关键信息",
+        "loadingDetail": "提取岗位职责、技能要求与业务重点，完成后可用于匹配与复盘。",
+        "summaryLabel": "提取摘要",
+        "tokenEstimateLabel": "Token 用量预估",
+        "tokenEstimateDetail": "随内容增量更新",
+        "liveOutput": "实时输出",
+        "liveAnalysis": "实时分析",
+        "waitingEstimate": "等待预估"
+      },
+      "uploader": {
+        "title": "上传岗位",
+        "disabled": "已禁用",
+        "disabledHint": "请在设置中启用此功能",
+        "dropzone": "拖拽文件到此处，或",
+        "clickUpload": "点击上传",
+        "supportedFormats": "支持 PDF、Word、TXT 格式",
+        "pasteLabel": "或粘贴文本",
+        "pastePlaceholder": "在此处粘贴岗位内容..."
+      },
+      "uploaderLabel": "岗位描述",
+      "emptyHint": "上传岗位描述以提取信息"
+    }
+  },
+  "teleprompterSettingsPopup": {
+    "heading": "提词器设置",
+    "description": "配置提词器显示。",
+    "width": {
+      "label": "面板宽度",
+      "unit": "px"
+    },
+    "fontSize": {
+      "label": "字体大小",
+      "options": {
+        "sm": "小",
+        "base": "中",
+        "lg": "大"
+      }
+    },
+    "lineHeight": {
+      "label": "行高",
+      "options": {
+        "compact": "紧凑",
+        "comfortable": "适中",
+        "relaxed": "宽松"
+      }
+    },
+    "autoScroll": {
+      "label": "自动滚动"
+    },
+    "scrollSpeed": {
+      "label": "速度"
+    },
+    "repeatScroll": {
+      "label": "重复滚动"
+    },
+    "repeatDelay": {
+      "label": "停留时间",
+      "unit": "s"
+    },
+    "openSettings": "打开设置",
+    "closeSettings": "关闭设置"
+  },
+  "teleprompterPanel": {
+    "summary": "摘要",
+    "keyPoints": "要点",
+    "explanation": "解释",
+    "reasoning": "思考过程",
+    "empty": {
+      "summary": "摘要将在此显示。",
+      "keyPoints": "要点将在此显示。"
+    },
+    "code": {
+      "fallbackLabel": "代码",
+      "copy": "复制",
+      "copied": "已复制",
+      "copyAria": "复制代码块"
+    },
+    "closeAria": "关闭 (Esc)"
+  },
+  "teleprompterViewToggle": {
+    "title": "视图模式",
+    "viewModes": {
+      "standard": "标准",
+      "teleprompter": "提词器",
+      "focus": "专注"
+    },
+    "shortcutHint": "Ctrl+Shift+V"
+  },
+  "mockPreparation": {
+    "start": "开始模拟面试",
+    "starting": "正在准备题目…",
+    "title": "准备一场模拟面试",
+    "description": "提供简历和目标岗位，面试官会根据你的经历展开提问。",
+    "difficulty": "面试难度",
+    "difficultyDescription": "决定问题深度与追问方式",
+    "difficultySaveFailed": "难度保存失败，请重新选择。",
+    "requirements": "完成简历和岗位提取后可开始。",
+    "easy": "轻松",
+    "easyHint": "从容表达",
+    "standard": "标准",
+    "standardHint": "贴近真实",
+    "challenge": "挑战",
+    "challengeHint": "深入追问"
+  },
+  "emptyGuide": {
+    "mockCta": "模拟面试",
+    "title": "开启一次高质量面试。",
+    "subtitle": "实时转写 · 回答辅助 · 记忆系统",
+    "cta": "新建面试会话"
+  },
+  "tour": {
+    "modeSelect": {
+      "title": "选择使用模式",
+      "serverMode": "Server 模式",
+      "serverModeDesc": "无需管理 API Key，充值即用，按量计费",
+      "serverModeBadge": "推荐新手",
+      "byokMode": "BYOK 模式",
+      "byokModeDesc": "使用你自己的 API Key，免费直连 AI 服务商",
+      "byokBadge": "高级用户",
+      "skip": "稍后选择"
+    },
+    "steps": {
+      "step1Title": "面试列表",
+      "step1Desc": "这里显示你的所有面试会话。点击一个开始。",
+      "step2Title": "面试上下文",
+      "step2Desc": "粘贴简历和职位描述后，AI 会自动提取结构化信息。",
+      "step3Title": "问答卡片",
+      "step3Desc": "AI 会根据面试问题生成回答建议，包含摘要、要点和详细解释。",
+      "viewModeTitle": "视图模式",
+      "viewModeDesc": "在标准、提词器、专注模式之间切换。可使用快捷键循环切换。",
+      "standardModeTitle": "标准模式",
+      "standardModeDesc": "默认视图，左侧摘要+要点，右侧图片预览。",
+      "teleprompterModeTitle": "提词器模式",
+      "teleprompterModeDesc": "分屏布局，左侧标准内容，右侧提词器面板。",
+      "focusModeTitle": "专注模式",
+      "focusModeDesc": "全屏提词器，沉浸式阅读体验。",
+      "step4Title": "音频设备",
+      "step4Desc": "在这里选择对方和己方的音频输入设备。",
+      "step5Title": "透明度",
+      "step5Desc": "调整浮窗透明度，适应你的屏幕。",
+      "step6Title": "置顶窗口",
+      "step6Desc": "置顶窗口，保持在最上层。",
+      "step7Title": "语音输入",
+      "step7Desc": "点击 STT 开始语音转写。准备好后，点击“下一步”进入设置并配置服务。",
+      "hotkeyTitle": "快速隐藏",
+      "hotkeyDesc": "按下快捷键即可隐藏窗口，再按一次恢复显示。试试看！",
+      "hotkeyIdle": "按下快捷键即可隐藏窗口...",
+      "hotkeyHidden": "窗口已隐藏！再次按下快捷键即可显示。",
+      "hotkeyDone": "做得好！",
+      "skip": "跳过引导",
+      "next": "下一步",
+      "back": "上一步",
+      "stepCounter": "{{current}} / {{total}}"
+    },
+    "settingsTour": {
+      "serverLoginTitle": "登录账号",
+      "serverLoginDesc": "先登录账号，才能使用 Server 模式的 AI 服务。",
+      "serverProviderTitle": "选择服务提供商",
+      "serverProviderDesc": "在 Server 标签下选择你需要的 LLM 和 STT 服务提供商。",
+      "serverEmbeddingTitle": "Embedding 提供方",
+      "serverEmbeddingDesc": "配置 Embedding 提供方，用于知识库和语义搜索功能。",
+      "serverSttTitle": "语音转写设置",
+      "serverSttDesc": "选择语音转写引擎，macOS 内置已就绪，也可配置其他服务。",
+      "serverAudioTitle": "音频设备",
+      "serverAudioDesc": "检查音频输入设备是否正确选择，确保面试时能正常收音。",
+      "serverBillingTitle": "套餐与用量",
+      "serverBillingDesc": "查看当前套餐和 Token 用量，AI 调用按实际用量扣费。",
+      "byokApiKeyTitle": "配置 API Key",
+      "byokApiKeyDesc": "输入你的 LLM API Key，请求将直连 AI 服务商，不消耗平台点数。",
+      "byokEmbeddingTitle": "Embedding 提供方",
+      "byokEmbeddingDesc": "配置 Embedding 提供方，用于知识库和语义搜索功能。",
+      "byokSttTitle": "语音转写",
+      "byokSttDesc": "macOS 内置语音转写已就绪，也可以配置其他 STT 服务。",
+      "byokAudioTitle": "音频设备",
+      "byokAudioDesc": "检查音频输入设备是否正确选择，确保面试时能正常收音。",
+      "byokSecurityTitle": "安全存储",
+      "byokSecurityDesc": "你的 API Key 通过系统加密钥匙串安全存储，不会上传到任何服务器。",
+      "finish": "完成配置",
+      "byokAddToggleTitle": "添加提供方",
+      "byokAddToggleDesc": "点击「添加 BYOK」打开配置弹窗。BYOK 和本地服务无需登录。",
+      "byokAddFormTitle": "配置提供方",
+      "byokAddFormDesc": "选择提供方（推荐本地使用 Ollama — 请确保 Ollama 服务已启动），填写连接信息。",
+      "byokAddSubmitTitle": "验证并保存",
+      "byokAddSubmitDesc": "点击「验证并保存」验证连接。验证通过后，可在 AI 服务中选择该能力；验证失败时可修改后重试或继续引导。",
+      "serverSelectLlmTitle": "选择 LLM 提供方",
+      "serverSelectLlmDesc_empty": "暂无可用的 LLM 提供方。请登录以使用 Server 提供方，或跳过此步。",
+      "serverSelectLlmDesc_single": "选择此提供方作为 LLM 服务。",
+      "serverSelectLlmDesc_multi": "选择一个 Server 提供方作为 LLM 服务。",
+      "serverSelectEmbeddingTitle": "选择 Embedding 提供方",
+      "serverSelectEmbeddingDesc_empty": "暂无可用的 Embedding 提供方。请登录以使用 Server 提供方，或跳过此步。",
+      "serverSelectEmbeddingDesc_single": "选择此提供方作为 Embedding 服务。",
+      "serverSelectEmbeddingDesc_multi": "选择一个 Server 提供方作为 Embedding 服务。",
+      "serverSelectSttTitle": "选择 STT 提供方",
+      "serverSelectSttDesc_empty": "暂无可用的 STT 提供方。请登录以使用 Server 提供方，或跳过此步。",
+      "serverSelectSttDesc_single": "选择此提供方作为语音转写服务。",
+      "serverSelectSttDesc_multi": "选择一个 Server 提供方作为语音转写服务。",
+      "byokSelectLlmTitle": "选择 LLM 提供方",
+      "byokSelectLlmDesc_empty": "暂无可用的 LLM 提供方。请先添加 BYOK 配置，或跳过此步。",
+      "byokSelectLlmDesc_single": "选择此提供方作为 LLM 服务。",
+      "byokSelectLlmDesc_multi": "选择你已验证的 BYOK 提供方作为 LLM 服务。",
+      "byokSelectEmbeddingTitle": "选择 Embedding 提供方",
+      "byokSelectEmbeddingDesc_empty": "暂无可用的 Embedding 提供方。请先添加 BYOK 配置，或跳过此步。",
+      "byokSelectEmbeddingDesc_single": "选择此提供方作为 Embedding 服务。",
+      "byokSelectEmbeddingDesc_multi": "选择你已验证的 BYOK 提供方作为 Embedding 服务。",
+      "byokSelectSttTitle": "选择 STT 提供方",
+      "byokSelectSttDesc_empty": "暂无可用的 STT 提供方。请先添加 BYOK 配置，或跳过此步。",
+      "byokSelectSttDesc_single": "选择此提供方作为语音转写服务。",
+      "byokSelectSttDesc_multi": "选择你已验证的 BYOK 提供方作为语音转写服务。",
+      "serverLoginConfirmTitle": "确定跳过登录？",
+      "serverLoginConfirmDesc": "暂时跳过将继续介绍 AI 服务；使用 Server 能力前仍需登录，并按实际用量计费。",
+      "serverLoginConfirmBack": "返回登录",
+      "serverLoginConfirmSkip": "暂时跳过"
+    },
+    "validation": {
+      "sttNotStarted": "请先选择音频设备并启动 STT，确认无报错后再继续",
+      "notLoggedIn": "请先登录账号并确认余额充足",
+      "noApiKey": "请至少配置一个 LLM 的 API Key",
+      "selectSession": "请先点击左侧列表中的一个面试会话",
+      "clickSettings": "请点击上方的设置按钮打开设置页",
+      "nextTargetUnavailable": "下一步需要的界面当前不可见，请确认相关区域已展开后重试。"
+    },
+    "exitConfirm": {
+      "title": "引导已完成！",
+      "message": "你可以随时通过底部状态栏的引导按钮重新开始。",
+      "confirm": "开始使用",
+      "dontShowAgain": "下次启动不再显示",
+      "pointsGranted": "恭喜获得 {{amount}} 点体验金！当前余额：{{balance}} 点",
+      "pointsNotLoggedIn": "登录后即可领取 100 点体验金",
+      "pointsAlreadyClaimed": "您已领取过新手奖励，每位用户仅限一次"
+    }
+  },
+  "replayDetail": {
+    "placeholder": {
+      "title": "选择一个面试进行回看。",
+      "detail": "请从左侧列表选择一个会话。"
+    },
+    "header": {
+      "titleLabel": "面试标题",
+      "export": "导出",
+      "end": "结束面试",
+      "reviewSession": "复盘本轮",
+      "reviewingSession": "复盘中",
+      "cancelReview": "取消复盘"
+    },
+    "form": {
+      "description": "描述",
+      "interviewer": "面试官",
+      "tags": "标签",
+      "tagsHint": "用逗号分隔",
+      "toggleLabel": "详情",
+      "expand": "展开详情",
+      "collapse": "收起详情"
+    },
+    "search": {
+      "label": "搜索卡片",
+      "placeholder": "搜索卡片"
+    },
+    "viewport": {
+      "previous": "上一张卡片",
+      "next": "下一张卡片",
+      "previousShort": "上一张",
+      "nextShort": "下一张",
+      "label": "卡片视图"
+    },
+    "coverage": {
+      "intervieweeTitle": "补齐单卡复盘后再生成整轮复盘",
+      "interviewerTitle": "补齐单题评分后再生成整轮评价",
+      "summary": "本轮共有 {total} 张卡片，其中 {ready} 张已准备就绪，{missing} 张仍缺少结果。直接生成会忽略缺失卡片，可能影响准确性。",
+      "completeMissing": "先补齐缺失结果",
+      "generateDirectly": "使用已完成卡片生成",
+      "cancel": "取消"
+    },
+    "firstQuestion": {
+      "title": "创建第一道题",
+      "contextHint": "自动结合简历、岗位和已启用的知识库；没有可用上下文时，请补充一个方向。",
+      "directionLabel": "想重点考察什么？",
+      "directionPlaceholder": "可选，例如：C++20 协程、系统设计、项目取舍……",
+      "generate": "生成第一题",
+      "generating": "生成中",
+      "errorPrefix": "生成失败"
+    }
+  },
+  "sttNotifications": {
+    "fallbackApplied": "检测到当前设备原生语音识别不可用，已自动切换到{{provider}}。",
+    "loginRequired": "当前设备原生语音识别不可用，请登录后使用服务端 STT 功能。",
+    "loginAction": "去登录",
+    "noServerProvider": "当前设备原生语音识别不可用，且未检测到可用的服务端 STT。请登录并在设置中启用服务端 STT。",
+    "openSettingsAction": "打开设置",
+    "fallbackFailed": "已尝试自动切换到服务端 STT，但启动失败。请检查服务端 STT 配置后重试。",
+    "errorPrefix": "STT 错误：{{message}}",
+    "serverPricingError": "STT 服务端计费配置异常，请联系管理员修复费率配置。"
+  },
+  "aiNotifications": {
+    "usageReserved": "已预扣本次额度，正在生成答案。",
+    "usageSettled": "本次请求已完成结算。",
+    "usageSettlePending": "本次结算上报未确认，系统将稍后补报。",
+    "usageReconcilePending_one": "有 1 笔计费结果待对账，可能需要人工核对。",
+    "usageReconcilePending_other": "有 {{count}} 笔计费结果待对账，可能需要人工核对。",
+    "usageReconcileRecovered": "待对账计费结果已补报完成。",
+    "egressReportReconcileRecovered": "待对账的服务商审计报告已补报完成。",
+    "streamFallback": "流式响应不稳定，已自动切换稳定模式。",
+    "usageCancelUnconfirmed": "已请求取消，本次计费结果待确认。",
+    "memorySearchDegraded": "长期记忆暂不可用，本次回答未使用长期记忆。",
+    "errorTimeout": "请求超时，已保留部分内容",
+    "errorNetwork": "网络错误，请检查连接",
+    "errorCancelled": "请求已取消",
+    "errorProvider": "AI 服务错误: {{message}}",
+    "errorValidation": "响应格式无效",
+    "errorUnknown": "未知错误"
+  },
+  "replayAudioEvidence": {
+    "title": "音频证据",
+    "questionTitle": "问题音频证据",
+    "answerTitle": "回答音频证据",
+    "questionAudio": "问题音频",
+    "answerAudio": "回答音频",
+    "effective": "有效",
+    "removedSilence": "移除静音",
+    "vad": "语音活动检测：",
+    "vadEngine": {
+      "energy": "能量法",
+      "silero": "Silero"
+    },
+    "segmentUnit": "段",
+    "play": "播放",
+    "pause": "暂停",
+    "delete": "删除",
+    "expand": "展开",
+    "collapse": "折叠",
+    "transcribeQuestionSegment": "转写这段问题音频",
+    "transcribeAnswerSegment": "转写这段回答音频",
+    "applyQuestionSegment": "写入这段问题文本",
+    "applyAnswerSegment": "写入这段回答文本",
+    "restoreQuestionSegment": "恢复这段问题文本",
+    "restoreAnswerSegment": "恢复这段回答文本",
+    "retranscribeSegment": "重新调用语音识别",
+    "transcribeAllQuestions": "一键转写全部问题音频",
+    "transcribeAllAnswers": "一键转写全部回答音频",
+    "segmentTranscribed": "该片段已转写",
+    "allSegmentsTranscribed": "全部片段已转写",
+    "segmentApplied": "该片段已写入文本区",
+    "allSegmentsApplied": "全部片段已写入文本区",
+    "stopSttFirst": "请先停止实时语音识别",
+    "audioStillProcessing": "音频仍在处理中",
+    "transcriptionInProgress": "已有音频正在转写",
+    "cancelTranscription": "取消音频转写",
+    "transcribing": "转写中",
+    "retranscribing": "重新转写中",
+    "transcriptionFailed": "转写失败",
+    "transcriptionProviderMissing": "未配置可用的音频文件转写服务",
+    "retranscriptionFailed": "重新转写失败",
+    "transcriptionInterrupted": "转写已中断",
+    "transcriptPendingApply": "待写入",
+    "transcriptApplied": "已写入",
+    "generatedVoice": "AI 朗读",
+    "partyLabel": {
+      "local": "本机",
+      "remote": "对方"
+    },
+    "processingStatus": {
+      "processing": "处理中",
+      "ready": "已就绪",
+      "raw_fallback": "原始音频",
+      "error": "处理失败"
+    }
+  },
+  "sessionReview": {
+    "diagnosis": {
+      "keyMetrics": "关键指标",
+      "currentScore": "当前得分",
+      "weight": "权重",
+      "opportunity": "理论机会",
+      "rangeTitle": "稳定范围",
+      "stageTitle": "前后变化",
+      "aiInterpretation": "AI 解读",
+      "weightAria": "权重 {{value}}% / 总权重 100%",
+      "opportunityAria": "理论机会 {{value}} / {{maximum}} 分",
+      "pointsDenominator": "/{{value}}分",
+      "sample": "{{title}} {{score}} 分",
+      "distributionAria": "逐题得分：{{samples}}。最小 {{minimum}}，来源 {{minimumSource}}，四分位区间 {{lower}} 至 {{upper}}，平均 {{average}}，最大 {{maximum}}，来源 {{maximumSource}}，波动 {{volatility}}",
+      "minimum": "最低",
+      "maximum": "最高",
+      "unknownSource": "来源未知",
+      "average": "均值",
+      "stageAria": "前半段 {{before}}，后半段 {{after}}，{{change}}"
+    },
+    "currentFocus": "当前关注",
+    "metricsAria": "整轮关键指标",
+    "totalScoreSeriesTitle": "逐题总分",
+    "totalScoreSeriesDescription": "总分由同一套五维固定权重确定性计算；点击分值条切换题目。",
+    "coverage": "覆盖率",
+    "coverageDetail": "{{valid}} / {{total}} 题",
+    "coverageKpiDetail": "{{valid}} / {{total}} 题 · 未纳入 {{excluded}} 题",
+    "validQuestions": "有效题目",
+    "excludedQuestions": "{{count}} 题未纳入",
+    "sessionChange": "本轮变化",
+    "firstLastDifference": "首尾有效题分差",
+    "stability": "稳定性",
+    "standardDeviation": "标准差 {{value}}",
+    "currentStrength": "当前强项",
+    "currentStrengthScore": "{{value}} 分",
+    "currentPrefix": "当前：{{value}}",
+    "trendTitle": "逐题趋势",
+    "trendDescription": "按题目顺序观察本轮回答质量变化；题目不同，不等同于长期成长。",
+    "trendAria": "整轮{{dimension}}逐题趋势",
+    "leverageTitle": "改进杠杆",
+    "leverageDescription": "越靠右上越值得优先投入：同时考虑当前缺口与固定评分权重。",
+    "leverageAria": "整轮五维改进杠杆",
+    "priorityLeverage": "当前优先补强{{dimension}}：若补齐其主要缺口，理论改进空间约为 {{amount}} 个综合分。",
+    "overallConclusion": "整体结论",
+    "stableStrengths": "稳定优势",
+    "recurringGaps": "关键短板",
+    "listSeparator": "；",
+    "dimensionSeparator": "、",
+    "stageChangeBoundary": "{{conclusion}}；{{boundary}}。",
+    "volatility": "波动",
+    "capabilityView": {
+      "stability": "稳定性",
+      "change": "前后变化"
+    },
+    "capabilityStabilityDescription": "整轮均值与 P25–P75 常见范围；波动为跨题标准差，数值越小越稳定；有效样本 {{count}} 题，点击维度可联动诊断。",
+    "capabilityInsufficientDescription": "当前仅有 {{count}} 道有效题，先展示均值；样本不足，暂不计算稳定区间和前后变化。",
+    "capabilityInsufficient": "样本不足，暂不展示 P25–P75 和前后对比",
+    "capabilityChangeDescription": "前半轮与后半轮使用相同题序分组，只描述本轮回答结构变化。",
+    "capabilityStabilityAria": "整轮五维能力稳定性雷达图",
+    "capabilityChangeAria": "整轮五维能力前后变化雷达图",
+    "capabilityLevelTitle": "能力水平与稳定区间",
+    "distributionChartCaption": "点=整轮均分 · 区间=P25–P75 · 右侧=波动",
+    "strengthGap": "强弱差距",
+    "stabilityProfile": "稳定结构",
+    "momentum": "变化动量",
+    "priorityDirection": "优先方向",
+    "gapPoints": "相差 {{count}} 分",
+    "mostStable": "最稳定",
+    "riseFallCount": "{{rise}} 升 / {{fall}} 降",
+    "potentialGain": "潜在收益 +{{amount}} 综合分",
+    "insufficientValue": "样本不足",
+    "overallScore": "综合分",
+    "scoreBand": {
+      "critical": "需要重点补强",
+      "partial": "基础可用",
+      "good": "表现良好",
+      "strong": "表现扎实"
+    },
+    "lowerQuartileLegend": "多数回答低位（P25）",
+    "upperQuartileLegend": "多数回答高位（P75）",
+    "stabilityConclusion": "{{strongest}}是当前稳定优势；{{volatile}}波动最大；结合权重与缺口，优先补强{{priority}}",
+    "stageChangeTitle": "本轮前后段变化",
+    "stageChangeDescription": "灰点是前半段均分，彩色点是后半段均分，连接线表示变化方向与幅度。",
+    "stageChangeAria": "本轮前后段五维均分哑铃图",
+    "firstHalfAverage": "前半段均分",
+    "secondHalfAverage": "后半段均分",
+    "withinSessionChange": "本轮变化",
+    "stageChangeInsufficient": "有效题目少于 4 道，样本不足，暂不比较本轮前后段。",
+    "stageChangeConclusion": "后半段提升最大的是{{dimension}}（{{change}} 分）；下降维度：{{decline}}",
+    "noDecline": "无",
+    "currentDimensionDiagnosis": "当前维度诊断",
+    "points": "分",
+    "rangeAndSource": "稳定范围与极值来源",
+    "minimumShort": "最低",
+    "maximumShort": "最高",
+    "minimumSource": "低点来源",
+    "maximumSource": "高点来源",
+    "extremeQuestions": "最低出现在“{{minimum}}”，最高出现在“{{maximum}}”",
+    "changeAndAction": "本轮前后段与下一步动作",
+    "sessionAverage": "整轮均值",
+    "firstHalf": "前半轮",
+    "secondHalf": "后半轮",
+    "validSamples": "有效样本 {{count}} 题",
+    "secondHalfChange": "后半轮较前半轮 {{change}} 分",
+    "changeBoundary": "仅表示本轮前后变化，不代表长期成长",
+    "deterministicTrend": {
+      "title": "本轮客观趋势",
+      "aiTitle": "AI 补充解读",
+      "expand": "展开解读",
+      "collapse": "收起解读",
+      "aiBoundary": "仅供语义参考：这是整轮语义补充，不随当前维度切换；如有冲突，以上方分数轨迹为准",
+      "pattern": {
+        "unavailable": "当前没有可用于判断趋势的有效题目。",
+        "single": "仅有 1 道有效题，当前为 {{first}} 分，暂不能判断逐题趋势。",
+        "stable": "各题均为 {{first}} 分；末题较首题 {{change}} 分，波动值 {{volatility}}。",
+        "rising": "本轮总分从第 1 题 {{first}} 分持续升至第 {{lastOrder}} 题 {{last}} 分；末题较首题 {{change}} 分，波动值 {{volatility}}。",
+        "declining": "本轮总分从第 1 题 {{first}} 分持续降至第 {{lastOrder}} 题 {{last}} 分；末题较首题 {{change}} 分，波动值 {{volatility}}。",
+        "dipRecovery": "本轮总分从第 1 题 {{first}} 分开始，第 {{turningOrder}} 题下探至 {{turning}} 分，随后回升至第 {{lastOrder}} 题 {{last}} 分；末题较首题 {{change}} 分，波动值 {{volatility}}。",
+        "peakFallback": "本轮总分从第 1 题 {{first}} 分开始，第 {{turningOrder}} 题冲高至 {{turning}} 分，随后回落至第 {{lastOrder}} 题 {{last}} 分；末题较首题 {{change}} 分，波动值 {{volatility}}。",
+        "fluctuating": "本轮总分在 {{minimum}}–{{maximum}} 分之间多次波动，末题为 {{last}} 分；末题较首题 {{change}} 分，波动值 {{volatility}}。"
+      }
+    },
+    "questionReport": "逐题报告",
+    "questionReportDescription": "先找异常题，再核对该题的优势、缺口与复习重点。",
+    "currentQuestion": "当前题目",
+    "keep": "值得保留",
+    "gapAndFocus": "缺口与复习重点",
+    "dimensionDiagnosis": "维度诊断",
+    "dimensionDiagnosisDescription": "分数与贡献解释“表现如何”，跨题证据解释“为什么”和“下一步做什么”。",
+    "currentDimension": "当前维度",
+    "crossQuestionEvidence": "跨题代表证据",
+    "recurringGap": "反复缺口",
+    "nextAction": "下一步动作",
+    "studyPlan": "复习计划",
+    "studyPlanDescription": "先复习收益最高的卡片，再按三个阶段稳定输出；当前仅展示计划，不代替用户决策。",
+    "staleNotice": "结果已过期：单卡内容或复盘已经变化。旧报告仍可查看，重新生成后将更新聚合数据。",
+    "narrativeErrorTitle": "AI 解读生成失败，确定性报告仍可正常阅读",
+    "narrativeErrorDescription": "分数、趋势、稳定区间、改进杠杆和逐题数据均已保留；可使用右上角操作单独重试 AI 解读。",
+    "narrativeErrorSummary": "本轮数值报告已生成，AI 跨题解读暂时不可用。",
+    "qualitySummary": "报告洞察完整度 {{narrative}}%",
+    "sourceQuality": "单卡来源洞察 {{source}}%",
+    "qualitySuggestion": "当前结果可继续阅读；若希望更完整精准，建议更换能力更强的模型后重新生成。",
+    "missingDimensionSummary": "当前模型未返回该维度的跨题总结。",
+    "missingDimensionGap": "该维度的反复缺口暂缺。",
+    "missingDimensionAction": "如需更完整的维度诊断，建议更换能力更强的模型后重新生成。"
+  },
+  "interviewerSessionReview": {
+    "decisionReport": "整轮决策证据报告",
+    "overallScore": "整轮总分",
+    "validAssessments": "有效评分",
+    "coverage": "证据覆盖",
+    "coverageRate": "评分覆盖率",
+    "coverageRateAria": "有效评分题目占比环图",
+    "coverageQuestionCount": "{{valid}} / {{total}} 题",
+    "coverageRemaining": "尚未评分",
+    "coverageTooltip": "{{label}}：{{value}} 题",
+    "strongestDimension": "优势维度",
+    "primaryRisk": "首要风险",
+    "volatility": "最大波动",
+    "sourceInsightCoverage": "单题洞察覆盖",
+    "reportCompleteness": "AI 报告完整度",
+    "reportCompletenessSectionCount": "{{completed}} / {{expected}} 个部分",
+    "incompleteSections": "未完成区块",
+    "riskThemeCount": "项风险",
+    "riskSeverityDistributionAria": "高、中、低风险主题数量环图",
+    "incompleteModelAdvice": "部分分析暂缺；如需更完整、精准的结果，建议更换能力更强的模型。",
+    "missingAiSection": "当前模型未返回此部分内容。",
+    "missingEvidenceReferences": "当前结论缺少有效的题目证据引用。",
+    "capabilityTitle": "五维能力全景",
+    "capabilityDescription": "整轮均值与 P25–P75 常见范围；波动为跨题标准差，数值越小越稳定；有效样本 {{count}} 题。",
+    "capabilityAria": "面试官整轮五维评分雷达图",
+    "sessionAverage": "整轮均值",
+    "lowerQuartile": "P25 下界",
+    "upperQuartile": "P75 上界",
+    "signalBalanceTitle": "能力证据平衡",
+    "signalBalanceDescription": "蓝色右侧为支持题数，红色左侧为保留或风险题数；点击主题联动下方证据。",
+    "signalBalanceAria": "跨题能力主题正反证据平衡图",
+    "recommendationRationale": "建议依据",
+    "decisionDistribution": "单题建议分布",
+    "decisionDistributionDescription": "查看各类建议在有效题目中的数量分布。",
+    "decisionDistributionAria": "单题评分建议分布图",
+    "recommendation": {
+      "strong_yes": "强烈推荐",
+      "yes": "建议推进",
+      "mixed": "谨慎推进",
+      "no": "不建议推进",
+      "unknown": "证据不足"
+    },
+    "decision": {
+      "pass": "通过",
+      "follow_up": "需追问",
+      "change_topic": "换题",
+      "risk": "风险"
+    },
+    "competencyTitle": "跨题能力证据",
+    "competencyDescription": "围绕当前能力主题同时核对支持、保留意见和下一轮补证方向。",
+    "verdict": {
+      "strength": "稳定优势",
+      "mixed": "证据混合",
+      "risk": "主要风险",
+      "insufficient": "证据不足"
+    },
+    "supportEvidence": "支持证据",
+    "concernEvidence": "保留与风险证据",
+    "nextProbe": "下一轮核验方向",
+    "riskTitle": "风险结论与验证",
+    "riskDescription": "风险只作为待核验判断，必须保留来源与排除方式。",
+    "riskHeatmapTitle": "风险跨题分布",
+    "riskHeatmapDescription": "颜色表示风险严重度，空白表示该题没有被引用为该风险的证据。",
+    "riskHeatmapAria": "整轮风险主题跨题分布热力图",
+    "severity": { "high": "高风险", "medium": "中风险", "low": "低风险" },
+    "notCited": "未引用",
+    "verification": "验证方式",
+    "questionEvidenceTitle": "逐题评分与原始证据",
+    "questionEvidenceDescription": "先从趋势和热力图发现异常，再回查单题结论、能力信号和风险标签。",
+    "scoreTrendTitle": "单题总分趋势",
+    "scoreTrendDescription": "按实际题序展示固定权重总分；点击折线点可联动题目详情。",
+    "scoreTrendAria": "整轮单题总分趋势图",
+    "dimensionHeatmapTitle": "五维分数热力图",
+    "dimensionHeatmapDescription": "横向比较同题五维，纵向识别同一维度在不同题目的稳定性。",
+    "dimensionHeatmapAria": "单题五维评分热力图",
+    "nextRoundTitle": "下一轮考察计划",
+    "nextRoundDescription": "按决策缺口排序，给出可直接使用的问题和正反判据。",
+    "priority": "优先级 {{count}}",
+    "suggestedQuestion": "建议问题",
+    "positiveSignal": "正向判据",
+    "riskSignal": "风险判据"
+  },
+  "contextUsage": {
+    "historyDetail": "短期记忆",
+    "knowledgeDetail": "知识上下文",
+    "historyHint": "本次回答引用的近期对话",
+    "knowledgeHint": "本次回答引用的知识片段",
+    "unavailable": "此回答未记录上下文详情",
+    "empty": "本次没有使用此类上下文",
+    "round": "第 {{count}} 轮",
+    "source": "来源",
+    "page": "第 {{count}} 页",
+    "matchedSimilarity": "命中片段相似度",
+    "similarity": "相似度",
+
+    "interview": "面试上下文",
+    "noInterview": "未使用面试上下文",
+    "short": "短期 {{count}} 轮",
+    "knowledge": "知识 {{count}} 段",
+    "knowledgeStatus": { "disabled": "知识未启用", "not_configured": "未配置知识库", "empty": "知识未命中", "degraded": "知识检索失败", "budget_excluded": "知识未纳入上下文" },
+    "inputEstimate": "输入文本占比（估算）",
+    "system": "系统指令",
+    "question": "当前问题",
+    "shortTitle": "短期记忆",
+    "knowledgeTitle": "知识资料"
+  },
+  "display": {
+    "answerSummary": "回答摘要",
+    "summaryLabel": "摘要",
+    "keyPoints": "关键要点",
+    "keyPointsLabel": "要点",
+    "explanation": "详细说明",
+    "explanationLabel": "说明",
+    "reasoning": "推理过程",
+    "reasoningLabel": "思路",
+    "sttLabel": "STT",
+    "teleprompterFocusMode": "提词器专注模式",
+    "silero": "Silero",
+    "modelLabel": "模型",
+    "modelNameLabel": "模型名称",
+    "tokenUsage": "Token 用量",
+    "generationPerformance": "生成性能",
+    "generationInfo": "生成信息",
+    "otherInfo": "其他信息",
+    "tokenInput": "输入：",
+    "tokenOutput": "输出：",
+    "tokenText": "文本：",
+    "tokenImage": "图片：",
+    "tokenAudio": "音频：",
+    "tokenVideo": "视频：",
+    "tokenCached": "缓存：",
+    "tokenTotalDuration": "总耗时：",
+    "tokenFirstToken": "首 Token：",
+    "tokenLastDelta": "最后增量：",
+    "tokenDeltaCount": "增量计数：",
+    "tokenFallback": "降级：",
+    "tokenPromptTokens": "提示 Token：",
+    "details": "详情",
+    "hideDetails": "隐藏详情",
+    "showDetails": "显示详情",
+    "yes": "是",
+    "no": "否"
+  },
+  "dockTimeline": {
+    "debug": {
+      "title": "时间轴调试",
+      "freeze": "冻结",
+      "live": "实时",
+      "copy": "复制",
+      "freezeShortcut": "Shift+D 冻结",
+      "copyShortcut": "Shift+C 复制",
+      "copiedSnapshot": "已复制的时间轴调试快照"
+    }
+  },
+  "structuredEdit": {
+    "jsonInvalid": "JSON 格式无效"
+  },
+  "loading": {
+    "cards": "加载卡片中...",
+    "sessions": "加载会话中...",
+    "more": "加载更多中..."
+  },
+  "mockSession": {
+    "question": "面试问题",
+    "questionUsage": "出题用量",
+    "placeholder": "输入回答，或开始语音作答",
+    "submit": "提交回答",
+    "submitting": "正在准备下一题…",
+    "stopGeneration": "停止生成",
+    "retry": "重试",
+    "end": "结束面试",
+    "error": "操作失败，请检查网络或保存状态后重试。",
+    "repeatedQuestion": "模型重复生成了已问过的问题，回答已保存，请重试。",
+    "nextQuestionMissing": "回答已保存，但下一题未生成，请重试。",
+    "answerRequired": "请先作答，再进入下一题。",
+    "reviewUncertain": "本题复盘信息不足，暂时无法确定下一题。请补充回答或重试。"
+  },
+  "teleprompterAutoScroll": {
+    "status": {
+      "paused": "已暂停",
+      "playing": "滚动中",
+      "completed": "已完成"
+    }
+  }
+}

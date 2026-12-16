@@ -1,0 +1,210 @@
+/* 中文：状态栏内联模型进度和悬停详情，避免占用整行或遮挡正文。 */
+.local-model-download-status {
+  position: relative;
+  display: inline-flex;
+  min-inline-size: 0;
+  min-height: 22px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 -5px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--ui-text-secondary);
+  cursor: default;
+  outline: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.local-model-download-status:hover,
+.local-model-download-status:focus-visible,
+.local-model-download-status:focus-within {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-primary);
+}
+
+.local-model-download-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ui-text-secondary);
+}
+
+.local-model-download-mini-progress {
+  display: block;
+  width: 56px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(
+    in srgb,
+    var(--ui-text-subtle) 28%,
+    var(--ui-surface-card)
+  );
+}
+
+.local-model-download-mini-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ui-action);
+  transition: width 140ms linear;
+}
+
+.local-model-download-detail-progress::-webkit-progress-value,
+.local-model-download-detail-progress::-moz-progress-bar {
+  border-radius: inherit;
+  background: var(--ui-action);
+}
+
+.local-model-download-trigger {
+  display: inline-flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: default;
+  font: inherit;
+}
+
+.local-model-download-trigger:focus-visible {
+  outline: none;
+}
+
+.local-model-download-percent {
+  min-width: 25px;
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-10px);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.local-model-download-popover {
+  position: absolute;
+  z-index: 50;
+  bottom: calc(100% + 9px);
+  left: -5px;
+  width: min(304px, calc(100vw - 24px));
+  max-height: min(52vh, 360px);
+  overflow: auto;
+  padding: 11px;
+  border: 1px solid var(--ui-border);
+  border-radius: 9px;
+  background: var(--ui-surface-card);
+  box-shadow: var(--ui-panel-shadow, 0 8px 26px rgb(0 0 0 / 22%));
+  color: var(--ui-text-primary);
+  cursor: default;
+}
+
+.local-model-download-popover::after {
+  position: absolute;
+  bottom: -5px;
+  left: 17px;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-surface-card);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.local-model-download-popover-heading,
+.local-model-download-task-heading,
+.local-model-download-task-size,
+.local-model-download-task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.local-model-download-popover-heading {
+  padding: 0 1px 8px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+  font-weight: 600;
+}
+
+.local-model-download-task-list {
+  display: grid;
+  gap: 9px;
+}
+
+.local-model-download-task + .local-model-download-task {
+  padding-top: 9px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.local-model-download-task-heading strong {
+  overflow: hidden;
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-11px);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.local-model-download-task-heading > span {
+  flex: 0 0 auto;
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-10px);
+}
+
+.local-model-download-detail-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  margin: 8px 0 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(
+    in srgb,
+    var(--ui-text-subtle) 28%,
+    var(--ui-surface-card)
+  );
+}
+
+.local-model-download-detail-progress::-webkit-progress-bar {
+  border-radius: inherit;
+  background: color-mix(
+    in srgb,
+    var(--ui-text-subtle) 28%,
+    var(--ui-surface-card)
+  );
+}
+
+.local-model-download-task-size {
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-10px);
+  font-variant-numeric: tabular-nums;
+}
+
+.local-model-download-task-actions {
+  justify-content: flex-start;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ui-border);
+}
+
+@media (max-width: 640px) {
+  .local-model-download-mini-progress {
+    width: 42px;
+  }
+
+  .local-model-download-popover {
+    left: auto;
+    right: -5px;
+  }
+
+  .local-model-download-popover::after {
+    left: auto;
+    right: 17px;
+  }
+}

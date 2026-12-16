@@ -1,0 +1,109 @@
+/* Animated gradient border for the exit confirm card */
+.exit-confirm-glow {
+  position: relative;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    var(--ui-action),
+    var(--chart-1),
+    var(--chart-4),
+    var(--chart-3),
+    var(--ui-action)
+  );
+  background-size: 300% 300%;
+  animation: exit-gradient-rotate 4s ease infinite;
+}
+
+.exit-confirm-glow-inner {
+  background: var(--ui-surface-popover);
+  border-radius: 14px;
+  padding: 32px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.exit-confirm-glow-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 20% 20%,
+      color-mix(in srgb, var(--ui-action) 15%, transparent) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      color-mix(in srgb, var(--chart-4) 10%, transparent) 0%,
+      transparent 50%
+    );
+}
+
+@keyframes exit-gradient-rotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Sparkle particles inside the card */
+.exit-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--chart-4);
+  animation: exit-sparkle-float 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.exit-sparkle:nth-child(1) {
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+}
+.exit-sparkle:nth-child(2) {
+  top: 20%;
+  right: 20%;
+  animation-delay: 0.8s;
+  background: var(--chart-1);
+}
+.exit-sparkle:nth-child(3) {
+  bottom: 15%;
+  left: 30%;
+  animation-delay: 1.5s;
+  background: var(--chart-3);
+}
+.exit-sparkle:nth-child(4) {
+  top: 40%;
+  right: 10%;
+  animation-delay: 2.2s;
+}
+
+@keyframes exit-sparkle-float {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1);
+  }
+}
+
+/* Restart button spotlight — raised above exit confirm overlay with emerald glow */
+.tour-restart-highlight {
+  position: relative;
+  z-index: 10003;
+  color: var(--ui-action) !important;
+  border-radius: 4px;
+  box-shadow: 0 0 12px 4px color-mix(in srgb, var(--ui-action) 40%, transparent),
+    0 0 24px 8px color-mix(in srgb, var(--ui-action) 15%, transparent);
+}

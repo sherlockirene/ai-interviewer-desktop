@@ -1,0 +1,427 @@
+/* 中文：实验只重排正式复习组件，不改变状态、交互或业务行为。 */
+.review-practice-before-reveal [data-review-practice-titlebar] {
+  position: relative;
+  height: 3.5rem;
+  border-bottom-color: transparent;
+}
+
+.review-practice-before-reveal [data-review-practice-titlebar] > button {
+  font-size: 12px;
+}
+
+.review-practice-before-reveal
+  [data-review-practice-titlebar]
+  > div:nth-of-type(1)
+  p:first-child {
+  font-size: 13px;
+}
+
+.review-practice-before-reveal
+  [data-review-practice-titlebar]
+  > div:nth-of-type(1)
+  p:last-child {
+  font-size: 11px;
+}
+
+.review-practice-before-reveal
+  [data-review-practice-titlebar]
+  > div:last-child {
+  font-size: 11px;
+}
+
+.review-practice-before-reveal
+  [data-review-practice-titlebar]
+  [data-review-progress-counter] {
+  font-size: 13px;
+}
+
+.review-practice-before-reveal [data-review-practice-titlebar]::after,
+.review-practice-before-reveal [data-review-practice-titlebar]::before {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  content: "";
+}
+
+.review-practice-before-reveal [data-review-practice-titlebar]::after {
+  right: 0;
+  background: color-mix(in srgb, var(--ui-border) 72%, transparent);
+}
+
+.review-practice-before-reveal [data-review-practice-titlebar]::before {
+  z-index: 1;
+  width: 20%;
+  background: var(--ui-action);
+}
+
+.review-practice-before-reveal [data-review-practice-content] {
+  padding: clamp(2rem, 5vh, 4rem) clamp(1.5rem, 5vw, 5.5rem) 3rem;
+}
+
+.review-practice-before-reveal [data-review-practice-content] > div {
+  max-width: 96rem;
+  min-height: 100%;
+  justify-content: center;
+}
+
+.review-practice-before-reveal [data-review-practice-stage] {
+  margin-block: auto;
+}
+
+.review-practice-before-reveal [data-card-growth-detail] {
+  max-width: none;
+  margin-inline: auto;
+  padding-bottom: 1rem;
+}
+
+.review-practice-before-reveal [data-card-growth-detail] [data-practice-card] {
+  width: 100%;
+}
+
+.review-practice-before-reveal [data-card-viewport-surface] {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.review-practice-before-reveal [data-card-viewport-surface] > div:last-child {
+  min-height: 0;
+}
+
+.review-practice-before-reveal
+  [data-question-area-surface="qa-card"]
+  > div:first-child
+  > h2 {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.review-practice-before-reveal
+  [data-question-area-surface="qa-card"]
+  [data-question-area-content] {
+  margin-top: 0.65rem;
+  font-size: clamp(1.5rem, 1.9vw, 1.7rem);
+  line-height: 1.55;
+}
+
+.review-practice-before-reveal [data-question-area-content] > button {
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--ui-text-primary);
+}
+
+.review-practice-before-reveal
+  [data-candidate-answer-editor]
+  > div:first-child
+  h3 {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.review-practice-before-reveal
+  [data-candidate-answer-editor]
+  > div:first-child
+  > span {
+  font-size: 11px;
+}
+
+.review-practice-before-reveal [data-candidate-answer-audio-evidence] {
+  margin-top: 0.1rem;
+}
+
+.review-practice-before-reveal [data-practice-speech-controls] {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.review-practice-before-reveal
+  [data-practice-speech-controls]
+  > div:first-child
+  > div:nth-child(2)
+  > p {
+  display: none;
+}
+
+.review-practice-before-reveal
+  [data-practice-speech-controls]
+  > div:first-child
+  > div:nth-child(2)
+  > strong {
+  font-size: 12px;
+  color: var(--ui-text-secondary);
+}
+
+.review-practice-before-reveal
+  [data-practice-speech-controls]
+  > div:first-child
+  > span:first-child {
+  width: 1.75rem;
+  height: 1.75rem;
+  background: transparent;
+}
+
+.review-practice-before-reveal
+  [data-practice-speech-controls]
+  [data-practice-audio-device] {
+  min-width: 11rem;
+  border-color: var(--ui-border);
+  background: var(--ui-surface-raised);
+  font-size: 12px;
+}
+
+.review-practice-before-reveal
+  [data-candidate-answer-editor]
+  textarea.ui-field {
+  field-sizing: content;
+  min-height: clamp(20rem, 44vh, 32rem);
+  max-height: 54vh;
+  padding: 1.1rem 1.25rem;
+  border-color: transparent;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--ui-surface-raised) 28%, transparent);
+  box-shadow: none;
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.75;
+  resize: none;
+}
+
+.review-practice-before-reveal
+  [data-candidate-answer-editor]
+  textarea.ui-field:hover:not(:disabled),
+.review-practice-before-reveal
+  [data-candidate-answer-editor]
+  textarea.ui-field:focus:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ui-surface-raised) 42%, transparent);
+  box-shadow: none;
+}
+
+.review-practice-before-reveal [data-reveal-practice-reference] {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* 默认方案：问题先建立注意焦点，回答编辑区成为页面主舞台。 */
+.review-practice-before-reveal[data-practice-layout="question-first"]
+  [data-card-viewport-surface]
+  > div:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  gap: 0;
+}
+
+.review-practice-before-reveal[data-practice-layout="question-first"]
+  [data-question-area-surface="qa-card"] {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: 86rem;
+  padding: 0 0 1rem;
+}
+
+.review-practice-before-reveal[data-practice-layout="question-first"]
+  [data-candidate-answer-editor] {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  padding: 1.15rem 0 0;
+  gap: 0.8rem;
+}
+
+.review-practice-before-reveal[data-practice-layout="question-first"]
+  [data-practice-reveal-controls] {
+  grid-column: 1;
+  grid-row: 3;
+  padding: 1rem 0 0;
+  text-align: left;
+}
+
+.review-practice-before-reveal[data-practice-layout="question-first"]
+  [data-practice-reveal-controls]
+  > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  justify-items: stretch;
+  gap: 0.75rem 1.25rem;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.review-practice-before-reveal[data-practice-layout="question-first"]
+  [data-practice-reveal-controls]
+  > div:first-child
+  > p {
+  grid-column: 1;
+  margin: 0;
+  font-size: 12px;
+  color: var(--ui-text-subtle);
+  text-align: left;
+}
+
+.review-practice-before-reveal[data-practice-layout="question-first"]
+  [data-practice-reveal-primary] {
+  grid-column: 2;
+  width: auto;
+  margin-top: 0;
+  justify-content: flex-end;
+}
+
+.review-practice-before-reveal[data-practice-layout="question-first"]
+  [data-practice-review-option] {
+  grid-column: 3;
+  align-self: center;
+  margin-top: 0;
+  padding: 0;
+}
+
+/* 对照方案：保留用户之前看到的左题右答分栏构图。 */
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-card-viewport-surface]
+  > div:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  grid-template-rows: auto auto;
+  column-gap: 0;
+  row-gap: 0;
+}
+
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-question-area-surface="qa-card"] {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem 2.25rem 1.25rem 0;
+  border-right: 1px solid var(--ui-border);
+}
+
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-candidate-answer-editor] {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding: 1.25rem 0 0 2.25rem;
+}
+
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-candidate-answer-editor]
+  textarea.ui-field {
+  min-height: clamp(18rem, 38vh, 28rem);
+}
+
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-practice-reveal-controls] {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 1.25rem 0 0 2.25rem;
+  text-align: left;
+}
+
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-practice-reveal-controls]
+  > div:first-child {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 0.65rem 1.25rem;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-practice-reveal-controls]
+  > div:first-child
+  > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  color: var(--ui-text-subtle);
+  text-align: left;
+}
+
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-practice-reveal-primary] {
+  grid-column: 1;
+  width: auto;
+  margin-top: 0.1rem;
+  justify-content: flex-start;
+}
+
+.review-practice-before-reveal[data-practice-layout="split"]
+  [data-practice-review-option] {
+  grid-column: 2;
+  align-self: center;
+  margin-top: 0.1rem;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .review-practice-before-reveal [data-review-practice-content] {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  .review-practice-before-reveal [data-review-practice-content] > div {
+    max-width: 100%;
+  }
+
+  .review-practice-before-reveal[data-practice-layout="split"]
+    [data-card-viewport-surface]
+    > div:last-child {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .review-practice-before-reveal[data-practice-layout="split"]
+    [data-question-area-surface="qa-card"] {
+    padding: 0 0 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-border);
+  }
+
+  .review-practice-before-reveal[data-practice-layout="split"]
+    [data-candidate-answer-editor] {
+    padding: 0;
+  }
+
+  .review-practice-before-reveal
+    [data-candidate-answer-editor]
+    textarea.ui-field {
+    min-height: clamp(16rem, 42vh, 24rem);
+  }
+
+  .review-practice-before-reveal[data-practice-layout="split"]
+    [data-practice-reveal-controls] {
+    padding: 0;
+  }
+
+  .review-practice-before-reveal[data-practice-layout="question-first"]
+    [data-practice-reveal-controls]
+    > div:first-child {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .review-practice-before-reveal[data-practice-layout="question-first"]
+    [data-practice-reveal-controls]
+    > div:first-child
+    > p {
+    grid-column: 1 / -1;
+  }
+
+  .review-practice-before-reveal[data-practice-layout="question-first"]
+    [data-practice-review-option] {
+    grid-column: 1 / -1;
+  }
+}

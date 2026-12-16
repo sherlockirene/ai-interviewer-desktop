@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG 架构详解 - 写入与搜索数据流</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f1117; color: #e1e4e8; line-height: 1.6; padding: 2rem; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.5rem; color: #58a6ff; }
+  h2 { font-size: 1.4rem; margin: 2rem 0 1rem; color: #79c0ff; border-bottom: 1px solid #21262d; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; color: #d2a8ff; }
+  .subtitle { color: #8b949e; margin-bottom: 2rem; }
+  .flow-container { display: flex; flex-direction: column; gap: 1.5rem; margin: 1.5rem 0; }
+  .flow-step { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 1.2rem 1.5rem; position: relative; transition: all 0.2s; }
+  .flow-step:hover { border-color: #58a6ff; box-shadow: 0 0 20px rgba(88,166,255,0.1); }
+  .flow-step.active { border-color: #3fb950; background: #0d1117; }
+  .step-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+  .step-number { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+  .step-number.blue { background: #1f6feb33; color: #58a6ff; border: 1px solid #1f6feb; }
+  .step-number.green { background: #23863633; color: #3fb950; border: 1px solid #238636; }
+  .step-number.purple { background: #8957e533; color: #d2a8ff; border: 1px solid #8957e5; }
+  .step-number.orange { background: #d29922aa; color: #f0c000; border: 1px solid #d29922; }
+  .step-number.red { background: #f8514933; color: #ff7b72; border: 1px solid #f85149; }
+  .step-title { font-weight: 600; font-size: 1rem; }
+  .step-desc { color: #8b949e; font-size: 0.9rem; margin-left: 2.5rem; }
+  .step-file { display: inline-block; background: #1f6feb22; color: #58a6ff; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-family: monospace; margin-top: 0.5rem; margin-left: 2.5rem; }
+  .arrow { text-align: center; color: #484f58; font-size: 1.2rem; position: relative; }
+  .arrow::before { content: ""; position: absolute; left: 50%; top: -0.8rem; width: 2px; height: 1.6rem; background: #30363d; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+  @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+  .col-header { font-weight: 600; margin-bottom: 0.8rem; padding: 0.5rem 0.8rem; border-radius: 6px; }
+  .col-header.write { background: #1f6feb22; color: #58a6ff; }
+  .col-header.search { background: #23863622; color: #3fb950; }
+  .mini-step { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; }
+  .mini-step:last-child { margin-bottom: 0; }
+  .mini-step-title { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .mini-step-desc { color: #8b949e; font-size: 0.82rem; }
+  .mini-file { font-family: monospace; font-size: 0.75rem; color: #58a6ff; opacity: 0.8; }
+  .code-block { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 1rem; font-family: monospace; font-size: 0.85rem; overflow-x: auto; margin: 1rem 0; color: #c9d1d9; }
+  .code-block .comment { color: #8b949e; }
+  .code-block .keyword { color: #ff7b72; }
+  .code-block .string { color: #a5d6ff; }
+  .code-block .func { color: #d2a8ff; }
+  .code-block .type { color: #79c0ff; }
+  .highlight-box { background: #d2992215; border: 1px solid #d2992244; border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .highlight-box .label { color: #f0c000; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .problem-box { background: #f8514915; border: 1px solid #f8514944; border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .problem-box .label { color: #ff7b72; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .solution-box { background: #23863615; border: 1px solid #23863644; border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .solution-box .label { color: #3fb950; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { padding: 0.6rem 0.8rem; border: 1px solid #21262d; text-align: left; font-size: 0.85rem; }
+  th { background: #161b22; color: #79c0ff; font-weight: 600; }
+  td { background: #0d1117; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
+  .tag.blue { background: #1f6feb33; color: #58a6ff; }
+  .tag.green { background: #23863633; color: #3fb950; }
+  .tag.purple { background: #8957e533; color: #d2a8ff; }
+  .tag.orange { background: #d29922aa; color: #f0c000; }
+  .diagram { background: #0d1117; border: 1px solid #21262d; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.82rem; line-height: 1.8; overflow-x: auto; white-space: pre; color: #c9d1d9; }
+  .diagram .box { color: #58a6ff; }
+  .diagram .arrow-char { color: #484f58; }
+  .diagram .data { color: #3fb950; }
+  .diagram .warn { color: #d29922; }
+  .diagram .err { color: #f85149; }
+  .section-divider { height: 1px; background: linear-gradient(to right, transparent, #30363d, transparent); margin: 3rem 0; }
+  .nav { position: fixed; top: 1rem; right: 1rem; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.8rem; z-index: 100; }
+  .nav a { color: #58a6ff; text-decoration: none; display: block; padding: 2px 0; }
+  .nav a:hover { text-decoration: underline; }
+  .collection-demo { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+  .collection-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1rem; flex: 1; min-width: 200px; }
+  .collection-card h4 { font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .collection-card .name { font-family: monospace; font-size: 0.8rem; color: #58a6ff; background: #1f6feb15; padding: 4px 8px; border-radius: 4px; display: inline-block; margin-bottom: 0.5rem; }
+  .collection-card .meta { font-size: 0.78rem; color: #8b949e; }
+  .toast { background: #161b22; border: 1px solid #d29922; border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; display: flex; align-items: flex-start; gap: 0.8rem; }
+  .toast .icon { font-size: 1.2rem; flex-shrink: 0; }
+  .toast .msg { font-size: 0.85rem; color: #e1e4e8; }
+  .toast .msg strong { color: #f0c000; }
+</style>
+</head>
+<body>
+
+<h1>RAG 架构详解</h1>
+<p class="subtitle">写入与搜索数据流的完整可视化说明</p>
+
+<nav class="nav">
+  <a href="#overview">全局概览</a>
+  <a href="#write-flow">写入流程</a>
+  <a href="#search-flow">搜索流程</a>
+  <a href="#billing">计费机制</a>
+  <a href="#problem">维度问题</a>
+  <a href="#solution">优化方案</a>
+</nav>
+
+<!-- ==================== 全局概览 ==================== -->
+<h2 id="overview">一、全局概览</h2>
+<p>RAG (Retrieval-Augmented Generation) 系统负责两件事：<strong>记住</strong>和<strong>回忆</strong>。</p>
+
+<div class="diagram"><span class="box">┌─────────────────────────────────────────────────────────────────┐</span>
+<span class="box">│</span>                    <span class="data">AI 面试助手 RAG 系统</span>                        <span class="box">│</span>
+<span class="box">│</span>                                                                 <span class="box">│</span>
+<span class="box">│</span>   <span class="box">┌──────────┐</span>    <span class="box">┌──────────────┐</span>    <span class="box">┌──────────────┐</span>    <span class="box">│</span>
+<span class="box">│</span>   <span class="data">用户操作</span> <span class="arrow-char">──────▶</span> <span class="data">Embedding</span>    <span class="arrow-char">──────▶</span> <span class="data">Qdrant 向量库</span> <span class="box">│</span>
+<span class="box">│</span>   <span class="box">└──────────┘</span>    <span class="box">└──────────────┘</span>    <span class="box">└──────┬───────┘</span>    <span class="box">│</span>
+<span class="box">│</span>        <span class="warn">写入</span>: 导入文件/导出会话                <span class="arrow-char">│</span>               <span class="box">│</span>
+<span class="box">│</span>        <span class="data">搜索</span>: AI 回答时自动检索 <span class="arrow-char">◀─────────────┘</span>               <span class="box">│</span>
+<span class="box">└─────────────────────────────────────────────────────────────────┘</span></div>
+
+<div class="highlight-box">
+  <div class="label">核心概念</div>
+  <p><strong>Embedding</strong> = 把文字变成数字向量（如 "你好" → [0.12, -0.34, 0.56, ...]），让计算机能计算"语义相似度"</p>
+  <p><strong>向量数据库 (Qdrant)</strong> = 存储这些数字向量的仓库，支持"找最相似的 N 条"</p>
+  <p><strong>RAG</strong> = 先搜出相关记忆，再把记忆喂给 AI，让 AI 基于记忆回答</p>
+</div>
+
+<!-- ==================== 写入流程 ==================== -->
+<div class="section-divider"></div>
+<h2 id="write-flow">二、写入流程（记住）</h2>
+<p>用户的知识通过两条路径写入向量数据库：</p>
+
+<div class="two-col">
+  <div>
+    <div class="col-header write">路径 A：导入文件</div>
+    <div class="flow-container">
+      <div class="flow-step">
+        <div class="step-header"><div class="step-number blue">1</div><div class="step-title">用户在设置页选择文件</div></div>
+        <div class="step-desc">选择 .txt 文件 + 命名知识库</div>
+        <div class="step-file">SettingsKnowledgeBaseSection.tsx</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-header"><div class="step-number blue">2</div><div class="step-title">按双换行分块</div></div>
+        <div class="step-desc">文件内容按空行切分成多个 chunk</div>
+        <div class="step-file">MemoryWriteService.ts → splitIntoChunks()</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-header"><div class="step-number green">3</div><div class="step-title">逐块生成 Embedding</div></div>
+        <div class="step-desc">每个 chunk 调用 embedding provider 变成向量</div>
+        <div class="step-file">LangChainMemoryProvider.write()</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-header"><div class="step-number purple">4</div><div class="step-title">写入 Qdrant</div></div>
+        <div class="step-desc">向量 + 元数据 (knowledgeBaseId, source, tags) 一起存入</div>
+        <div class="step-file">createVectorStore.ts → addDocuments()</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="col-header write">路径 B：导出会话到知识库</div>
+    <div class="flow-container">
+      <div class="flow-step">
+        <div class="step-header"><div class="step-number blue">1</div><div class="step-title">用户点击"导出到知识库"</div></div>
+        <div class="step-desc">在回放页面选择一个面试会话</div>
+        <div class="step-file">InterviewReplayService.ts</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-header"><div class="step-number blue">2</div><div class="step-title">提取所有卡片</div></div>
+        <div class="step-desc">每张卡片 = 一个问题 + 回答摘要 + 关键点</div>
+        <div class="step-file">replayMemoryExportService.ts</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-header"><div class="step-number green">3</div><div class="step-title">格式化 + 生成 Embedding</div></div>
+        <div class="step-desc">"Question: ...\nSummary: ...\nKey Points: ..." → 向量</div>
+        <div class="step-file">MemoryWriteService.ts → buildSessionEntries()</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-header"><div class="step-number purple">4</div><div class="step-title">写入 Qdrant</div></div>
+        <div class="step-desc">存入 interview 知识库，带 sessionId 标记</div>
+        <div class="step-file">LangChainMemoryProvider.write()</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block"><span class="comment">// 写入时每条记录的结构</span>
+{
+  <span class="string">pageContent</span>: <span class="string">"Question: 请介绍一下自己\nSummary: 候选人具有5年经验..."</span>,
+  <span class="keyword">metadata</span>: {
+    <span class="string">id</span>: <span class="string">"session-abc-card-123"</span>,
+    <span class="string">kind</span>: <span class="string">"summary"</span>,
+    <span class="string">source</span>: <span class="string">"interview:session-abc"</span>,
+    <span class="string">tags</span>: [<span class="string">"技术面"</span>, <span class="string">"算法"</span>],
+    <span class="string">knowledgeBaseId</span>: <span class="string">"interview"</span>,  <span class="comment">// ← 关键：标记属于哪个知识库</span>
+    <span class="string">createdAt</span>: <span class="string">"2026-05-27T10:00:00Z"</span>
+  }
+}</div>
+
+<!-- ==================== 搜索流程 ==================== -->
+<div class="section-divider"></div>
+<h2 id="search-flow">三、搜索流程（回忆）</h2>
+<p>当用户提问时，系统自动搜索相关记忆并注入 AI prompt。</p>
+
+<div class="flow-container">
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number blue">1</div><div class="step-title">用户提问（或 STT 识别出问题）</div></div>
+    <div class="step-desc">"候选人对分布式系统有什么经验？"</div>
+    <div class="step-file">interviewCoordinator.ts → handleAiRequest()</div>
+  </div>
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number blue">2</div><div class="step-title">读取记忆配置</div></div>
+    <div class="step-desc">shortTermEnabled? longTermEnabled? topK? 知识库列表?</div>
+    <div class="step-file">interviewState.ts → MemoryConfig</div>
+  </div>
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number green">3</div><div class="step-title">短期记忆：从最近 N 张卡片提取</div></div>
+    <div class="step-desc">取最近 3 张卡片的 Q&A 作为上下文（不需要 embedding）</div>
+    <div class="step-file">buildShortTermEntries() → contextSectionFormatter.ts</div>
+  </div>
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number green">4</div><div class="step-title">长期记忆：问题 → Embedding → 向量搜索</div></div>
+    <div class="step-desc">问题文本 → embedding provider → 得到向量 → 在 Qdrant 中找 topK 最相似的</div>
+    <div class="step-file">LangChainMemoryProvider.search() → similaritySearchByVector()</div>
+  </div>
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number purple">5</div><div class="step-title">知识库过滤</div></div>
+    <div class="step-desc">只返回用户启用了的知识库的数据（通过 Qdrant filter 实现）</div>
+    <div class="step-file">buildKnowledgeBaseVectorFilter() → filter.must: [{key: "metadata.knowledgeBaseId"}]</div>
+  </div>
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number purple">6</div><div class="step-title">组装 Prompt</div></div>
+    <div class="step-desc">把短期记忆 + 长期记忆 + 当前问题拼成完整 prompt 发给 AI</div>
+    <div class="step-file">DefaultContextAssembler.ts → assembleAsMessages()</div>
+  </div>
+</div>
+
+<div class="code-block"><span class="comment">// 最终发给 AI 的消息结构</span>
+[
+  { <span class="string">role</span>: <span class="string">"user"</span>,      <span class="string">content</span>: <span class="string">"之前问过什么？"</span> },         <span class="comment">// 短期记忆 Q1</span>
+  { <span class="string">role</span>: <span class="string">"assistant"</span>, <span class="string">content</span>: <span class="string">"之前回答了..."</span> },         <span class="comment">// 短期记忆 A1</span>
+  { <span class="string">role</span>: <span class="string">"user"</span>,      <span class="string">content</span>: <span class="string">"Memory context:\n..."</span> },  <span class="comment">// 长期记忆（向量搜索结果）</span>
+  { <span class="string">role</span>: <span class="string">"user"</span>,      <span class="string">content</span>: <span class="string">"候选人对分布式系统有什么经验？"</span> }  <span class="comment">// 当前问题</span>
+]</div>
+
+<!-- ==================== 计费机制 ==================== -->
+<div class="section-divider"></div>
+<h2 id="billing">四、计费机制</h2>
+
+<table>
+  <tr><th>操作</th><th>计费方式</th><th>存储位置</th><th>说明</th></tr>
+  <tr>
+    <td>Embedding 生成</td>
+    <td><span class="tag green">服务端计量</span></td>
+    <td>Control Plane (reserve → authorize → report → settle)</td>
+    <td>server 模式下经过完整 4 阶段生命周期</td>
+  </tr>
+  <tr>
+    <td>Embedding 生成 (BYOK)</td>
+    <td><span class="tag orange">不计量</span></td>
+    <td>用户自有 API Key</td>
+    <td>BYOK 用户自行承担成本</td>
+  </tr>
+  <tr>
+    <td>STT 语音识别</td>
+    <td><span class="tag blue">本地计数</span></td>
+    <td>localStorage (per session)</td>
+    <td>记录 attempts + seconds，支持 pending 机制</td>
+  </tr>
+</table>
+
+<!-- ==================== 维度问题 ==================== -->
+<div class="section-divider"></div>
+<h2 id="problem">五、当前问题：Embedding 维度未隔离</h2>
+
+<div class="problem-box">
+  <div class="label">问题场景</div>
+  <p>1. 用户用 <strong>OpenAI</strong> (1536 维) 导入了知识库文件 → Qdrant 集合存储了 1536 维向量</p>
+  <p>2. 用户切换到 <strong>Ollama</strong> (768 维) → 新向量是 768 维</p>
+  <p>3. Qdrant 集合维度不匹配 → <strong>静默失败</strong>，搜索返回空或报错</p>
+  <p>4. 用户不知道为什么知识库"不工作了"</p>
+</div>
+
+<div class="code-block"><span class="comment">// 当前代码 — 没有维度声明，没有维度校验</span>
+<span class="comment">// createVectorStore.ts</span>
+<span class="keyword">const</span> store = <span class="keyword">await</span> QdrantVectorStore.<span class="func">fromExistingCollection</span>(embeddings, {
+  url: <span class="string">"http://localhost:6333"</span>,
+  collectionName: <span class="string">"ai-interviewer-memory"</span>,  <span class="comment">// ← 固定名称，所有 provider 共用</span>
+  <span class="comment">// 没有 collectionConfig，没有维度声明</span>
+});</div>
+
+<!-- ==================== 优化方案 ==================== -->
+<div class="section-divider"></div>
+<h2 id="solution">六、优化方案：按 Provider 隔离集合</h2>
+
+<div class="solution-box">
+  <div class="label">核心思路</div>
+  <p><strong>每个 Embedding Provider 使用独立的 Qdrant 集合</strong>，集合名包含 provider ID，用户在设置页看到的名称和集合名一致。</p>
+  <p>不同 provider 的向量天然不会混在一起，无需删除任何数据。</p>
+</div>
+
+<h3>6.1 集合命名规则</h3>
+
+<div class="collection-demo">
+  <div class="collection-card">
+    <h4>OpenAI</h4>
+    <div class="name">ai-interviewer-memory-openai</div>
+    <div class="meta">1536 维 · text-embedding-ada-002</div>
+  </div>
+  <div class="collection-card">
+    <h4>Ollama</h4>
+    <div class="name">ai-interviewer-memory-ollama-a3f2</div>
+    <div class="meta">768 维 · nomic-embed-text</div>
+  </div>
+  <div class="collection-card">
+    <h4>Aliyun</h4>
+    <div class="name">ai-interviewer-memory-aliyun</div>
+    <div class="meta">1536 维 · text-embedding-v2</div>
+  </div>
+</div>
+
+<div class="code-block"><span class="comment">// 集合名生成逻辑</span>
+<span class="keyword">function</span> <span class="func">resolveCollectionName</span>(providerId: <span class="type">string</span>, model?: <span class="type">string</span>): <span class="type">string</span> {
+  <span class="keyword">const</span> base = <span class="string">"ai-interviewer-memory"</span>;
+  <span class="keyword">if</span> (!model) <span class="keyword">return</span> <span class="string">`${base}-${providerId}`</span>;
+  <span class="comment">// 同一 provider 不同模型可能有不同维度，加短 hash 区分</span>
+  <span class="keyword">const</span> hash = <span class="func">simpleHash</span>(model).<span class="func">slice</span>(0, 4);
+  <span class="keyword">return</span> <span class="string">`${base}-${providerId}-${hash}`</span>;
+}</div>
+
+<h3>6.2 Provider 切换时的行为</h3>
+
+<div class="flow-container">
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number blue">1</div><div class="step-title">用户在设置页切换 Embedding Provider</div></div>
+    <div class="step-desc">从 OpenAI 切换到 Ollama</div>
+  </div>
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number green">2</div><div class="step-title">系统自动切换到新集合</div></div>
+    <div class="step-desc">新写入和搜索都使用 ai-interviewer-memory-ollama-a3f2</div>
+  </div>
+  <div class="flow-step">
+    <div class="step-header"><div class="step-number orange">3</div><div class="step-title">Toast 提示</div></div>
+    <div class="step-desc">告知用户旧数据仍在，切回即可使用</div>
+  </div>
+</div>
+
+<div class="toast">
+  <div class="icon">&#9888;</div>
+  <div class="msg">
+    已切换到 <strong>Ollama</strong> 嵌入模型。之前使用 <strong>OpenAI</strong> 导入的知识库数据仍保留在 OpenAI 专属集合中，切回 OpenAI 即可继续使用。
+  </div>
+</div>
+
+<h3>6.3 数据流对比</h3>
+
+<div class="two-col">
+  <div>
+    <div class="col-header write">优化前（共用集合）</div>
+    <div class="mini-step">
+      <div class="mini-step-title">OpenAI 写入</div>
+      <div class="mini-step-desc">1536 维向量 → <span class="mini-file">ai-interviewer-memory</span></div>
+    </div>
+    <div class="mini-step">
+      <div class="mini-step-title">切换到 Ollama</div>
+      <div class="mini-step-desc">768 维向量 → <span class="mini-file">ai-interviewer-memory</span> <span style="color:#ff7b72">❌ 维度冲突</span></div>
+    </div>
+    <div class="mini-step">
+      <div class="mini-step-title">搜索</div>
+      <div class="mini-step-desc">768 维查询 → 搜 1536 维集合 → <span style="color:#ff7b72">静默失败</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="col-header search">优化后（按 Provider 隔离）</div>
+    <div class="mini-step">
+      <div class="mini-step-title">OpenAI 写入</div>
+      <div class="mini-step-desc">1536 维向量 → <span class="mini-file">ai-interviewer-memory-openai</span></div>
+    </div>
+    <div class="mini-step">
+      <div class="mini-step-title">切换到 Ollama</div>
+      <div class="mini-step-desc">768 维向量 → <span class="mini-file">ai-interviewer-memory-ollama-a3f2</span> <span style="color:#3fb950">✓ 自动隔离</span></div>
+    </div>
+    <div class="mini-step">
+      <div class="mini-step-title">搜索</div>
+      <div class="mini-step-desc">768 维查询 → 搜 ollama 集合 → <span style="color:#3fb950">✓ 维度匹配</span></div>
+    </div>
+  </div>
+</div>
+
+<h3>6.4 改动文件清单</h3>
+
+<table>
+  <tr><th>文件</th><th>改动</th><th>复杂度</th></tr>
+  <tr>
+    <td><code>createVectorStore.ts</code></td>
+    <td>接收 providerId + model 参数，动态生成集合名</td>
+    <td><span class="tag green">低</span></td>
+  </tr>
+  <tr>
+    <td><code>createEmbeddingProvider.ts</code></td>
+    <td>resolveEmbeddingProvider 返回值增加 providerId/model</td>
+    <td><span class="tag green">低</span></td>
+  </tr>
+  <tr>
+    <td><code>memoryRuntime.ts</code></td>
+    <td>createMemoryRuntimeDeps 传递 providerId 到 createVectorStore</td>
+    <td><span class="tag green">低</span></td>
+  </tr>
+  <tr>
+    <td><code>interviewRuntime.ts</code></td>
+    <td>settings sync 中切换 provider 时触发 toast 通知</td>
+    <td><span class="tag blue">中</span></td>
+  </tr>
+  <tr>
+    <td>测试文件</td>
+    <td>更新 createVectorStore.test.ts 等相关测试</td>
+    <td><span class="tag green">低</span></td>
+  </tr>
+</table>
+
+<h3>6.5 不做的事</h3>
+
+<table>
+  <tr><th>不做的事</th><th>原因</th></tr>
+  <tr><td>删除旧集合</td><td>用户消耗额度写入的数据不能丢</td></tr>
+  <tr><td>迁移旧数据</td><td>不同维度的向量无法互相转换</td></tr>
+  <tr><td>显示维度数字给用户</td><td>用户不需要理解 768-dim vs 1536-dim</td></tr>
+  <tr><td>自动重建集合</td><td>集合由 Qdrant 自动管理，fromExistingCollection 已处理</td></tr>
+</table>
+
+</body>
+</html>

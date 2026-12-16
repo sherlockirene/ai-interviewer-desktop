@@ -1,0 +1,204 @@
+/* 复习评分使用与 Pending 输入区一致的半透明材质。 */
+.practice-rating-dock {
+  margin-top: 12px;
+}
+.practice-rating-dock__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 136px;
+  align-items: center;
+  gap: 12px;
+}
+.practice-rating-dock__options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.practice-rating-dock__option {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 72px;
+  justify-content: center;
+  align-items: stretch;
+  padding: 0 8px;
+  border: 1px solid
+    color-mix(in srgb, var(--ui-text-secondary) 40%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ui-surface-raised) 66%, transparent);
+  color: var(--ui-text-primary);
+  box-shadow: inset 0 1px
+    color-mix(in srgb, var(--ui-text-primary) 8%, transparent),
+    var(--ui-shadow-sm);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow
+    160ms ease, transform 160ms ease;
+}
+.practice-rating-dock__option:hover:not(:disabled):not([aria-pressed="true"]) {
+  border-color: color-mix(in srgb, var(--ui-text-secondary) 65%, transparent);
+  background: color-mix(in srgb, var(--ui-neutral-hover) 76%, transparent);
+  transform: translateY(-2px);
+}
+.practice-rating-dock__option[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--ui-action) 68%, transparent);
+  background: color-mix(in srgb, color-mix(in srgb, var(--ui-action) 18%, var(--ui-surface-raised)) 72%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--ui-action) 20%, transparent),
+    0 0 12px color-mix(in srgb, var(--ui-action) 14%, transparent),
+    var(--ui-shadow-sm);
+}
+.practice-rating-dock__option[aria-pressed="true"]:hover:not(:disabled) {
+  background: color-mix(in srgb, color-mix(in srgb, var(--ui-action) 23%, var(--ui-surface-raised)) 78%, transparent);
+}
+.practice-rating-dock__option:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: inset 0 1px 3px var(--ui-border);
+}
+.practice-rating-dock__option:focus-visible,
+.practice-rating-dock__submit:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+.practice-rating-dock__option:disabled:not([aria-pressed="true"]) {
+  opacity: 0.62;
+  cursor: wait;
+}
+.practice-rating-dock__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5px;
+  width: max-content;
+  max-width: calc(100% - 34px);
+}
+.practice-rating-dock__copy strong {
+  position: relative;
+  font-size: var(--ui-font-size-15px);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.practice-rating-dock__copy strong svg {
+  position: absolute;
+  right: calc(100% + 7px);
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translateY(-50%);
+  color: var(--ui-text-secondary);
+  stroke-width: 1.7;
+}
+.practice-rating-dock__option[aria-pressed="true"]
+  .practice-rating-dock__copy
+  strong
+  svg {
+  color: var(--ui-action);
+}
+.practice-rating-dock__copy > span {
+  font-size: var(--ui-font-size-10px);
+  line-height: 1.2;
+  color: var(--ui-text-secondary);
+  white-space: normal;
+}
+.practice-rating-dock__check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--ui-action);
+  color: var(--ui-action-foreground);
+}
+.practice-rating-dock__submit {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ui-action);
+  color: var(--ui-action-foreground);
+  font-size: var(--ui-font-size-13px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 130ms ease, box-shadow 130ms ease;
+}
+.practice-rating-dock__submit:hover:not(:disabled) {
+  background: var(--ui-action-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-action) 18%, transparent);
+}
+.practice-rating-dock__submit:active:not(:disabled) {
+  background: var(--ui-action-pressed);
+}
+.practice-rating-dock__submit:disabled:not([aria-busy="true"]) {
+  background: var(--ui-neutral-hover);
+  color: var(--ui-text-subtle);
+  cursor: not-allowed;
+}
+.practice-rating-dock__submit[aria-busy="true"] {
+  cursor: wait;
+}
+.practice-rating-dock__message {
+  margin: 8px 0 0;
+  color: var(--ui-status-error);
+  font-size: var(--ui-font-size-11px);
+}
+.practice-rating-dock > output,
+.practice-rating-dock > p { text-align: center; }
+[data-review-practice-page] .practice-rating-dock {
+  position: fixed;
+  z-index: 30;
+  right: 24px;
+  bottom: 20px;
+  left: 24px;
+  width: auto;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 保留完整滚动视口，让内容经过悬浮卡片下方，同时为末尾留出可滚动空间。 */
+[data-review-practice-page]:has(.practice-rating-dock)
+  [data-review-practice-content] {
+  padding-bottom: 120px;
+}
+@media (max-width: 900px) {
+  [data-review-practice-page]:has(.practice-rating-dock)
+    [data-review-practice-content] {
+    padding-bottom: 160px;
+  }
+  .practice-rating-dock__content {
+    grid-template-columns: 1fr;
+  }
+  .practice-rating-dock__submit {
+    justify-self: end;
+    width: 136px;
+  }
+}
+@media (max-width: 560px) {
+  .practice-rating-dock__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-review-practice-page] .practice-rating-dock {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+  }
+  [data-review-practice-page]:has(.practice-rating-dock)
+    [data-review-practice-content] {
+    padding-bottom: 240px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-rating-dock__option,
+  .practice-rating-dock__submit {
+    transition: none;
+  }
+}

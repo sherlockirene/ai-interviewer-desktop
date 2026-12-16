@@ -1,0 +1,394 @@
+/* 中文：只服务实验性标题对比稿，不进入正式渲染器。 */
+.review-header-options {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 22px 28px 26px;
+  background: var(--ui-surface-base);
+  color: var(--ui-text-primary);
+}
+
+.rhl-page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1544px;
+  margin: 0 auto;
+}
+
+.rhl-page-heading p,
+.rhl-body-eyebrow {
+  margin: 0;
+  color: var(--ui-status-info);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+
+.rhl-page-heading h1 {
+  margin: 5px 0 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-2xl);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.rhl-page-heading > span,
+.rhl-option-detail {
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.rhl-option-detail {
+  max-width: 1544px;
+  margin: 8px auto 14px;
+}
+
+.rhl-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 1544px;
+  margin: 0 auto;
+}
+
+.rhl-preview {
+  box-sizing: border-box;
+  height: clamp(310px, calc((100vh - 214px) / 2), 360px);
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  background: var(--ui-surface-card);
+  scrollbar-color: var(--ui-control-track) transparent;
+  scrollbar-width: thin;
+}
+
+.rhl-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  min-height: 104px;
+  box-sizing: border-box;
+  padding: 15px 20px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 76%, transparent);
+  background: var(--ui-surface-card);
+}
+
+.rhl-header-copy {
+  min-width: 0;
+}
+
+.rhl-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.rhl-eyebrow-dot {
+  color: var(--ui-text-subtle);
+}
+
+.rhl-scope {
+  color: var(--ui-status-info);
+}
+
+.rhl-header h3 {
+  margin: 3px 0 0;
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-19px);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.rhl-context {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  min-width: 0;
+  margin-top: 6px;
+}
+
+.rhl-context p {
+  min-width: 0;
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.rhl-priority {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ui-status-warning-surface);
+  color: var(--ui-status-warning);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.rhl-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+.rhl-header-tools > button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-primary);
+  font: inherit;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.rhl-metric {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+}
+
+.rhl-header-metrics {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rhl-metric-label,
+.rhl-metric--count span {
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.rhl-ring {
+  display: block;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+}
+
+.rhl-ring .candidate-card-ready-completeness {
+  width: 52px;
+  height: 52px;
+  flex-basis: 52px;
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-11px);
+  font-variant-numeric: tabular-nums;
+}
+
+.rhl-ring [data-completeness-ring] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rhl-ring [data-completeness-ring] circle {
+  stroke-width: 2.25;
+}
+
+.rhl-ring .candidate-card-ready-completeness__value {
+  z-index: 1;
+  font-size: var(--ui-font-size-11px);
+  line-height: 1;
+}
+
+.rhl-metric--count {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  min-width: 72px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rhl-metric--count strong {
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-18px);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.rhl-preview-body {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px 24px;
+}
+
+.rhl-body-section h4 {
+  margin: 5px 0 7px;
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-15px);
+  font-weight: 600;
+}
+
+.rhl-body-section p {
+  max-width: 78ch;
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.rhl-observation-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 9px;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.rhl-observation-value {
+  color: var(--ui-status-success);
+}
+
+/* B：完整度与操作分区；整轮题数沿用标题下说明，避免重复。 */
+[data-review-header-options="separated"] .rhl-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+}
+
+[data-review-header-options="separated"] .rhl-header-tools {
+  gap: 16px;
+}
+
+[data-review-header-options="separated"] .rhl-header-metrics {
+  min-height: 52px;
+  padding-left: 18px;
+  border-left: 1px solid var(--ui-border);
+}
+
+[data-review-header-options="separated"] .rhl-header-tools > button {
+  border-color: var(--ui-action);
+  background: var(--ui-action);
+  color: var(--ui-action-foreground);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+[data-review-header-options="separated"] .rhl-header-tools > button:hover {
+  border-color: var(--ui-action-hover);
+  background: var(--ui-action-hover);
+}
+
+[data-review-header-options="separated"]
+  .rhl-header-tools
+  > button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ui-action) 48%, transparent);
+  outline-offset: 2px;
+}
+
+[data-review-header-options="separated"] .rhl-metric-label {
+  white-space: normal;
+  line-height: 1.35;
+}
+
+/* C：冻结区只保留报告身份与指标，题目定位留在正文顶部。 */
+[data-review-header-options="compact"] .rhl-header {
+  min-height: 72px;
+  gap: 14px;
+  padding-block: 10px;
+}
+
+[data-review-header-options="compact"] .rhl-header-copy {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+[data-review-header-options="compact"] .rhl-header h3 {
+  margin: 0;
+  font-size: var(--ui-font-size-18px);
+  white-space: nowrap;
+}
+
+[data-review-header-options="compact"] .rhl-eyebrow {
+  flex: 0 0 auto;
+}
+
+[data-review-header-options="compact"] .rhl-metric--completeness .rhl-ring {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+}
+
+[data-review-header-options="compact"]
+  .rhl-metric--completeness
+  .candidate-card-ready-completeness {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+}
+
+[data-review-header-options="compact"] .rhl-context--external {
+  margin: 0;
+  padding: 13px 20px 0;
+}
+
+[data-review-header-options="compact"] .rhl-preview-body {
+  padding-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .review-header-options {
+    padding: 18px 16px 24px;
+  }
+
+  .rhl-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rhl-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rhl-preview {
+    height: 320px;
+  }
+
+  .rhl-header,
+  [data-review-header-options="separated"] .rhl-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-inline: 14px;
+  }
+
+  .rhl-header-tools {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  [data-review-header-options="separated"] .rhl-header-metrics {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  [data-review-header-options="compact"] .rhl-header-copy {
+    display: block;
+  }
+
+  [data-review-header-options="compact"] .rhl-header h3 {
+    margin-top: 3px;
+  }
+
+  .rhl-header-tools > button {
+    max-width: none;
+  }
+}

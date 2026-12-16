@@ -1,0 +1,705 @@
+/* 词云表现层：配色只消费中央角色，动画不改变业务状态与几何布局。 */
+/* 原版尺寸与动效保留；仅背景采用花园光场，不继承花园的新排版。 */
+.ui-centered-cloud.ui-original-garden {
+  height: 420px;
+}
+/* 只重映射浅色原版花园的视觉角色，暗色与其余预览不受影响。 */
+[data-theme-mode="light"] .ui-original-garden {
+  --ui-cloud-ink: var(--ui-cloud-paper-ink);
+  --ui-cloud-blue: var(--ui-cloud-paper-emphasis);
+  --ui-cloud-teal: var(--ui-cloud-paper-teal);
+  --ui-cloud-violet: var(--ui-cloud-paper-violet);
+  --ui-cloud-glow-teal: var(--ui-cloud-paper-wash);
+  --ui-cloud-glow-blue: var(--ui-cloud-paper-lavender);
+  --ui-cloud-glow-violet: var(--ui-cloud-paper-lavender);
+  --cloud-token-saturation: 0.85;
+  --cloud-token-shadow: none;
+  --cloud-token-opacity: 0.94;
+}
+[data-theme-mode="light"] .ui-original-garden [data-cloud-background] {
+  opacity: 0.85;
+}
+[data-theme-mode="light"] .ui-original-garden .ui-centered-field-a,
+[data-theme-mode="light"] .ui-original-garden .ui-centered-field-c {
+  background: radial-gradient(ellipse, var(--ui-cloud-paper-lavender), transparent 72%);
+}
+[data-theme-mode="light"] .ui-original-garden .ui-centered-field-b {
+  background: radial-gradient(ellipse, var(--ui-cloud-paper-wash), transparent 72%);
+}
+[data-theme-mode="light"] .ui-original-garden [data-cloud-headline-glow] {
+  width: 300px;
+  height: 220px;
+  filter: blur(70px);
+}
+[data-theme-mode="light"] .ui-original-garden [data-cloud-headline] {
+  text-shadow: none;
+}
+[data-theme-mode="light"] .ui-original-garden [data-cloud-edge] {
+  stroke: var(--ui-cloud-paper-line);
+}
+[data-theme-mode="light"] .ui-original-garden [data-cloud-star] {
+  background: var(--ui-cloud-paper-emphasis);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--ui-cloud-paper-emphasis) 24%, transparent);
+}
+/* 三种浅色材质：纯白彩墨、中心珍珠光、边缘天光；正文层始终不染色。 */
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="ink"] [data-cloud-background] {
+  display: none;
+}
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="pearl"] .ui-centered-field {
+  display: none;
+}
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="pearl"] [data-cloud-background] {
+  opacity: 0.6;
+}
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="pearl"] [data-cloud-headline-glow] {
+  width: 130px;
+  height: 85px;
+  filter: blur(30px);
+}
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="edge"] [data-cloud-headline-glow],
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="edge"] .ui-centered-field-c {
+  display: none;
+}
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="edge"] [data-cloud-background] {
+  opacity: 0.7;
+}
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="edge"] .ui-centered-field-a {
+  width: 42%; height: 100%; left: -22%; top: 0;
+  background: radial-gradient(ellipse, var(--ui-cloud-paper-wash), transparent 72%);
+}
+[data-theme-mode="light"] .ui-original-garden[data-light-treatment="edge"] .ui-centered-field-b {
+  width: 38%; height: 100%; right: -20%; bottom: 0;
+  background: radial-gradient(ellipse, var(--ui-cloud-paper-lavender), transparent 72%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-original-garden .word-cloud-center-pulse,
+  .ui-original-garden .word-cloud-center-pulse-soft,
+  .ui-original-garden .word-cloud-headline-pulse {
+    animation: none;
+  }
+}
+.ui-word-cloud {
+  --cloud-ambient-primary: var(--ui-cloud-glow-teal);
+  --cloud-ambient-secondary: var(--ui-cloud-glow-blue);
+  isolation: isolate;
+  background: var(--ui-cloud-base);
+  color: var(--ui-cloud-ink);
+}
+.ui-word-cloud[data-cloud-entity="job"] {
+  --cloud-ambient-primary: var(--ui-cloud-glow-blue);
+  --cloud-ambient-secondary: var(--ui-cloud-glow-violet);
+}
+.ui-cloud-ambient {
+  position: absolute;
+  pointer-events: none;
+  width: 85%;
+  height: 95%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    var(--cloud-ambient-primary),
+    transparent 68%
+  );
+  opacity: 0.65;
+}
+.ui-cloud-ambient-secondary {
+  background: radial-gradient(
+    ellipse,
+    var(--cloud-ambient-secondary),
+    transparent 68%
+  );
+  opacity: 0.7;
+}
+.ui-cloud-core-glow {
+  position: absolute;
+  pointer-events: none;
+  inset: -90px -110px;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--ui-cloud-glow-blue) 65%, transparent),
+    transparent 68%
+  );
+}
+.ui-cloud-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ui-cloud-blue);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ui-cloud-blue) 45%, transparent);
+  opacity: 0.65;
+  pointer-events: none;
+}
+.ui-cloud-headline {
+  color: var(--ui-cloud-ink);
+  text-shadow: 0 2px 18px
+    color-mix(in srgb, var(--ui-cloud-glow-blue) 55%, transparent);
+}
+/* 光场较大范围流动，词条总行程 12px；不缩放主标题，减少动态效果下静止。 */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-cloud-ambient {
+    animation: ui-cloud-drift 6s ease-in-out infinite alternate;
+  }
+  .ui-cloud-ambient-secondary {
+    animation-delay: -3s;
+    animation-direction: alternate-reverse;
+  }
+  .ui-cloud-token {
+    animation: ui-cloud-float 3.6s ease-in-out infinite alternate;
+  }
+  .ui-cloud-star {
+    animation: ui-cloud-twinkle 2.8s ease-in-out infinite alternate;
+  }
+  .ui-cloud-core-glow {
+    animation: ui-cloud-breathe 4s ease-in-out infinite alternate;
+  }
+}
+@keyframes ui-cloud-drift {
+  from {
+    transform: translate(-10%, -8%) scale(0.9);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate(12%, 10%) scale(1.15);
+    opacity: 0.95;
+  }
+}
+@keyframes ui-cloud-float {
+  from {
+    translate: -2px -6px;
+  }
+  to {
+    translate: 2px 6px;
+  }
+}
+@keyframes ui-cloud-twinkle {
+  from {
+    opacity: 0.2;
+    transform: translate(-4px, -6px) scale(0.7);
+  }
+  to {
+    opacity: 0.95;
+    transform: translate(4px, 6px) scale(1.4);
+  }
+}
+@keyframes ui-cloud-breathe {
+  from {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-cloud-ambient,
+  .ui-cloud-core-glow,
+  .ui-cloud-token,
+  .ui-cloud-star {
+    animation: none;
+  }
+}
+
+/* 三种中心词方案：颜色消费明暗配对角色，中心文字不参与运动。 */
+.ui-centered-cloud {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ui-surface-card);
+}
+.ui-centered-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.ui-centered-headline {
+  fill: var(--ui-text-primary);
+  letter-spacing: -0.045em;
+  animation: none;
+}
+.ui-centered-word {
+  fill: color-mix(in srgb, var(--ui-text-primary) 76%, var(--ui-cloud-violet));
+  transform-box: fill-box;
+  transform-origin: center;
+  letter-spacing: -0.025em;
+  transition: fill 180ms ease;
+}
+.ui-centered-word[data-tone="primary"] {
+  fill: var(--ui-cloud-art-primary);
+}
+.ui-centered-word[data-tone="secondary"] {
+  fill: var(--ui-cloud-art-secondary);
+}
+.ui-centered-word:hover {
+  animation-play-state: paused;
+  fill: var(--ui-text-primary);
+}
+.ui-centered-field {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: 70%;
+  height: 85%;
+  border-radius: 50%;
+}
+.ui-centered-field-a {
+  left: -10%;
+  top: -15%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--ui-cloud-blue) 24%, transparent),
+    transparent 70%
+  );
+}
+.ui-centered-field-b {
+  right: -10%;
+  bottom: -15%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--ui-cloud-teal) 22%, transparent),
+    transparent 70%
+  );
+}
+.ui-centered-field-c {
+  left: 25%;
+  top: 15%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--ui-cloud-violet) 15%, transparent),
+    transparent 70%
+  );
+}
+[data-cloud-style="nebula"] {
+  background: color-mix(
+    in srgb,
+    var(--ui-cloud-base) 60%,
+    var(--ui-surface-card)
+  );
+}
+[data-cloud-style="nebula"] .ui-centered-field {
+  width: 105%;
+  height: 120%;
+  filter: blur(12px);
+  mix-blend-mode: normal;
+}
+[data-cloud-style="constellation"] .ui-centered-field {
+  opacity: 0.3;
+}
+[data-cloud-style="constellation"] .ui-centered-word[data-depth="2"] {
+  fill: color-mix(in srgb, var(--ui-text-primary) 75%, var(--ui-cloud-violet));
+}
+.ui-centered-stars {
+  fill: var(--ui-cloud-art-primary);
+}
+[data-cloud-style="garden"] .ui-centered-field {
+  width: 58%;
+  height: 68%;
+  border-radius: 38% 62% 52% 48%;
+  opacity: 0.7;
+}
+[data-cloud-style="garden"] .ui-centered-field-a {
+  left: 4%;
+  top: 4%;
+}
+[data-cloud-style="garden"] .ui-centered-field-b {
+  right: 4%;
+  bottom: 4%;
+}
+[data-cloud-style="garden"] .ui-centered-field-c {
+  left: 27%;
+  top: 35%;
+}
+[data-cloud-style="garden"] .ui-centered-headline {
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  letter-spacing: 0.015em;
+}
+[data-cloud-style="garden"] .ui-centered-word[data-tone="primary"] {
+  fill: var(--ui-cloud-violet);
+}
+[data-cloud-style="garden"] .ui-centered-field-a {
+  background: radial-gradient(
+    ellipse at 65% 55%,
+    color-mix(in srgb, var(--ui-cloud-violet) 22%, transparent),
+    transparent 70%
+  );
+}
+[data-cloud-style="garden"] .ui-centered-word[data-tone="muted"] {
+  fill: color-mix(in srgb, var(--ui-cloud-violet) 65%, var(--ui-text-primary));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-centered-entry {
+    animation: ui-art-gather 1000ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    --art-from-x: 0px;
+    --art-from-y: 14px;
+  }
+  .ui-centered-word {
+    animation-delay: var(--centered-phase);
+    animation-duration: var(--centered-duration);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  [data-cloud-style="nebula"] .ui-centered-word {
+    animation-name: ui-nebula-current;
+  }
+  [data-cloud-style="nebula"] .ui-centered-field {
+    animation: ui-nebula-field 10s ease-in-out infinite alternate;
+  }
+  [data-cloud-style="nebula"] .ui-centered-field-b {
+    animation-delay: -5s;
+    animation-direction: alternate-reverse;
+  }
+  [data-cloud-style="nebula"] .ui-centered-field-c {
+    animation-delay: -8s;
+  }
+  [data-cloud-style="constellation"] .ui-centered-word {
+    animation-name: ui-star-parallax;
+  }
+  [data-cloud-style="constellation"] .ui-centered-word[data-depth="1"] {
+    animation-direction: reverse;
+  }
+  [data-cloud-style="constellation"] .ui-centered-stars circle {
+    animation: ui-star-shimmer 4s ease-in-out infinite alternate;
+  }
+  [data-cloud-style="garden"] .ui-centered-word {
+    animation-name: ui-garden-unfold;
+  }
+  [data-cloud-style="garden"] .ui-centered-field {
+    animation: ui-garden-bloom 9s ease-in-out infinite alternate;
+  }
+  [data-cloud-style="garden"] .ui-centered-field-b {
+    animation-delay: -4s;
+  }
+}
+@keyframes ui-nebula-current {
+  0%,
+  100% {
+    translate: -6px 4px;
+    rotate: -1deg;
+  }
+  50% {
+    translate: 6px -4px;
+    rotate: 1deg;
+  }
+}
+@keyframes ui-nebula-field {
+  from {
+    transform: translate(-10%, -8%) rotate(-12deg) scale(0.88);
+  }
+  to {
+    transform: translate(12%, 8%) rotate(12deg) scale(1.15);
+  }
+}
+@keyframes ui-star-parallax {
+  0%,
+  100% {
+    translate: -4px -2px;
+    scale: 0.98;
+  }
+  50% {
+    translate: 4px 2px;
+    scale: 1.02;
+  }
+}
+@keyframes ui-star-shimmer {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes ui-garden-unfold {
+  0%,
+  100% {
+    rotate: -1.2deg;
+    translate: 0 2px;
+  }
+  50% {
+    rotate: 1.2deg;
+    translate: 0 -2px;
+  }
+}
+@keyframes ui-garden-bloom {
+  from {
+    transform: scale(0.9) rotate(-8deg);
+  }
+  to {
+    transform: scale(1.1) rotate(8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-centered-cloud * {
+    animation: none;
+  }
+}
+
+/* 自然云团预览：低频光场负责氛围，文字入场与常驻漂移分别控制。 */
+.ui-word-cloud[data-cloud-appearance="editorial"] {
+  background: var(--ui-cloud-editorial-surface);
+  --cloud-ambient-primary: var(--ui-cloud-editorial-wash);
+  --cloud-ambient-secondary: color-mix(
+    in srgb,
+    var(--ui-cloud-editorial-tone) 12%,
+    var(--ui-cloud-editorial-surface)
+  );
+}
+
+/* 文字艺术：身份固定，云团按相位协调运动，展示尺寸独立于业务参数。 */
+.ui-art-cloud {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 360px;
+  background: var(--ui-surface-card);
+}
+.ui-art-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ui-art-identity {
+  fill: var(--ui-text-primary);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.ui-art-identity path {
+  stroke: var(--ui-cloud-art-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.ui-art-word {
+  fill: var(--ui-text-secondary);
+  letter-spacing: -0.035em;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 200ms ease;
+}
+.ui-art-word[data-tone="primary"] {
+  fill: var(--ui-cloud-art-primary);
+}
+.ui-art-word[data-tone="secondary"] {
+  fill: var(--ui-cloud-art-secondary);
+}
+.ui-art-word:hover {
+  animation-play-state: paused;
+  fill: var(--ui-text-primary);
+}
+.ui-art-wash {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  width: 70%;
+  height: 90%;
+  filter: blur(28px);
+}
+.ui-art-wash-primary {
+  left: 4%;
+  top: 5%;
+  background: radial-gradient(
+    ellipse,
+    var(--ui-cloud-art-wash),
+    transparent 70%
+  );
+}
+.ui-art-wash-secondary {
+  right: -4%;
+  bottom: -12%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--ui-cloud-art-secondary) 13%, transparent),
+    transparent 68%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-art-entry {
+    animation: ui-art-gather 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .ui-art-word {
+    animation: ui-art-flow var(--art-duration) ease-in-out infinite;
+    animation-delay: var(--art-phase);
+  }
+  .ui-art-word[data-flow="1"] {
+    animation-direction: reverse;
+  }
+  .ui-art-word[data-flow="2"] {
+    animation-name: ui-art-depth;
+  }
+  .ui-art-wash {
+    animation: ui-art-field 12s ease-in-out infinite alternate;
+  }
+  .ui-art-wash-secondary {
+    animation-delay: -6s;
+    animation-direction: alternate-reverse;
+  }
+}
+@keyframes ui-art-gather {
+  from {
+    opacity: 0;
+    translate: var(--art-from-x) var(--art-from-y);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+@keyframes ui-art-flow {
+  0%,
+  100% {
+    translate: -3px -2px;
+    rotate: -0.8deg;
+  }
+  50% {
+    translate: 3px 2px;
+    rotate: 0.8deg;
+  }
+}
+@keyframes ui-art-depth {
+  0%,
+  100% {
+    scale: 0.985;
+    translate: 0 2px;
+  }
+  50% {
+    scale: 1.015;
+    translate: 0 -2px;
+  }
+}
+@keyframes ui-art-field {
+  from {
+    transform: translate(-6%, -4%) scale(0.9);
+  }
+  to {
+    transform: translate(14%, 12%) scale(1.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-art-entry,
+  .ui-art-word,
+  .ui-art-wash {
+    animation: none;
+  }
+}
+[data-cloud-appearance="editorial"] .ui-cloud-ambient {
+  width: 115%;
+  height: 130%;
+  border-radius: 42% 58% 67% 33%;
+  background: radial-gradient(
+    ellipse at 45% 40%,
+    var(--cloud-ambient-primary),
+    transparent 65%
+  );
+}
+[data-cloud-appearance="editorial"] .ui-cloud-ambient-secondary {
+  background: radial-gradient(
+    ellipse at 60% 60%,
+    var(--cloud-ambient-secondary),
+    transparent 65%
+  );
+}
+[data-cloud-appearance="editorial"] .ui-cloud-core-glow {
+  display: none;
+}
+[data-cloud-appearance="editorial"] .ui-cloud-headline {
+  color: var(--ui-text-primary);
+  text-shadow: none;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+[data-cloud-appearance="editorial"] [data-cloud-token] {
+  color: var(--ui-cloud-editorial-tone);
+}
+[data-cloud-appearance="editorial"] [data-cloud-source="basic"],
+[data-cloud-appearance="editorial"] [data-cloud-source="work"] {
+  color: var(--ui-text-secondary);
+}
+[data-cloud-appearance="editorial"] [data-cloud-source="project"] {
+  color: color-mix(
+    in srgb,
+    var(--ui-cloud-editorial-tone) 50%,
+    var(--ui-text-primary)
+  );
+}
+.ui-cloud-word {
+  display: inline-block;
+  transition: color 160ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-cloud-appearance="editorial"] .ui-cloud-ambient {
+    animation: ui-cloud-silk 10s ease-in-out infinite;
+  }
+  [data-cloud-appearance="editorial"] .ui-cloud-ambient-secondary {
+    animation-delay: -5s;
+    animation-direction: reverse;
+  }
+  [data-cloud-appearance="editorial"] .ui-cloud-token {
+    animation: ui-cloud-arrive 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  [data-cloud-drift="horizontal"] .ui-cloud-word {
+    animation-name: ui-cloud-glide-x;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  [data-cloud-drift="vertical"] .ui-cloud-word {
+    animation-name: ui-cloud-glide-y;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .ui-cloud-word:hover {
+    animation-play-state: paused;
+    color: var(--ui-text-primary);
+  }
+}
+@keyframes ui-cloud-arrive {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+/* 首尾一致的闭合路径，避免 alternate 在端点停顿。 */
+@keyframes ui-cloud-silk {
+  0%,
+  100% {
+    transform: translate(-6%, -4%) rotate(-8deg) scale(0.94);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate(10%, 8%) rotate(8deg) scale(1.12);
+    opacity: 1;
+  }
+}
+@keyframes ui-cloud-glide-x {
+  0%,
+  100% {
+    translate: -5px 0;
+  }
+  50% {
+    translate: 5px 2px;
+  }
+}
+@keyframes ui-cloud-glide-y {
+  0%,
+  100% {
+    translate: 0 -4px;
+  }
+  50% {
+    translate: 2px 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cloud-appearance="editorial"] .ui-cloud-token,
+  [data-cloud-appearance="editorial"] .ui-cloud-ambient,
+  .ui-cloud-word {
+    animation: none;
+  }
+}

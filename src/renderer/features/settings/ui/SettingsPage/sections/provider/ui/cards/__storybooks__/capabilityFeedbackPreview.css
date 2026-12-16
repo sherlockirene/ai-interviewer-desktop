@@ -1,0 +1,35 @@
+/* 中文：仅演示外壳布局；卡片、异常及通知全部使用正式共用样式。 */
+.capability-feedback-preview {
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  padding-bottom: 160px;
+  background: #252527;
+  color: #dedee3;
+  font-size: 13px;
+}
+.feedback-preview-header {
+  position: relative;
+  z-index: 70;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 1px solid #ffffff08;
+}
+.feedback-preview-header h1 { font-size: 17px; font-weight: 600; }
+.feedback-preview-header p { margin-top: 4px; color: #aaaab4; font-size: 12px; }
+.capability-feedback-preview main { max-width: 940px; margin: auto; padding: 38px 24px; }
+.feedback-preview-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
+.feedback-preview-heading h2 { font-size: 14px; font-weight: 550; }
+.feedback-preview-heading span { font-size: 11px; color: #aaaab4; }
+.feedback-preview-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 10px; }
+.feedback-preview-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.feedback-preview-tools button { padding: 6px 10px; border: 1px solid #ffffff14; border-radius: 7px; color: #bdbdc6; font-size: 11px; cursor: pointer; }
+.feedback-preview-tools button:focus-visible { outline: 2px solid #89c7ad; outline-offset: 3px; }
+.feedback-preview-output { display: block; margin-top: 16px; color: #b7decf; }
+@media (max-width: 700px) {
+  .feedback-preview-cards { grid-template-columns: minmax(0, 1fr); }
+  .capability-feedback-preview main { padding: 24px 16px; }
+  .feedback-preview-header { padding: 16px; }
+}

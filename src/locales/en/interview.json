@@ -1,0 +1,1937 @@
+{
+  "regionCapture": {
+    "instruction": "Drag to select a region · Esc to cancel",
+    "cancel": "Cancel capture",
+    "error": "Unable to capture. Press Esc and try again."
+  },
+  "audioDeviceControl": {
+    "systemDefault": "System default",
+    "conflict": "Using the same input records the same sound for both sides. Select a different device.",
+    "usedByRemote": "Already used for other audio",
+    "usedByLocal": "Already used for your audio",
+    "title": "Audio devices",
+    "remote": "Other",
+    "local": "Me",
+    "remoteLevel": "Other audio input level",
+    "localLevel": "My audio input level",
+    "remoteAudio": "Other audio",
+    "localAudio": "My audio",
+    "inputDevice": "Input device",
+    "selectDevice": "Select a device",
+    "refresh": "Refresh audio devices",
+    "off": "Off",
+    "attention": "Audio source needs attention"
+  },
+  "quickControls": {
+    "aria": {
+      "toggleCollapse": "Collapse quick controls",
+      "toggleExpand": "Expand quick controls",
+      "audioSource": "Select audio source",
+      "audioRefresh": "Refresh audio devices",
+      "transparency": "Adjust transparency",
+      "pinOn": "Unpin from top",
+      "pinOff": "Pin on top",
+      "sttStart": "Start STT listening",
+      "sttStop": "Stop STT listening",
+      "sttCommit": "Send sentence window to STT"
+    },
+    "tooltip": {
+      "audioSource": "Audio Source",
+      "stopToChangeDevice": "Stop speech recognition before changing audio devices",
+      "audioRefresh": "Refresh devices",
+      "transparency": "Transparency",
+      "pin": "Always on top",
+      "stt": "STT control"
+    },
+    "permission": {
+      "statusLabels": {
+        "checking": "Checking",
+        "needsVerification": "Verify source",
+        "available": "Ready",
+        "needsUserAction": "Action required",
+        "unavailable": "Unavailable"
+      },
+      "checking": "Checking audio source permission",
+      "verificationRequired": "System audio permission is granted; check the audio source",
+      "ready": "Audio source ready",
+      "microphoneRequired": "Microphone permission is required for this source",
+      "systemAudioRequired": "Screen recording permission is required to capture system audio",
+      "unavailable": "Selected audio source is unavailable",
+      "request": "Allow permission",
+      "openSettings": "Open System Settings",
+      "retry": "Check again",
+      "switchSource": "Choose another audio source"
+    }
+  },
+  "statusBar": {
+    "ocr": { "available": "OCR available", "unavailable": "OCR unavailable. Deploy or select a service in settings.", "checking": "Checking OCR", "availableLabel": "OCR available", "unavailableLabel": "OCR unavailable", "checkingLabel": "Checking OCR" },
+    "micLabel": {
+      "idle": "Mic idle",
+      "capturing": "Mic capturing",
+      "error": "Mic error"
+    },
+    "sttLabel": {
+      "idle": "STT idle",
+      "capturing": "STT capturing",
+      "error": "STT error"
+    },
+    "aiLabel": {
+      "idle": "AI idle",
+      "awaiting": "AI awaiting",
+      "generated": "AI generated",
+      "error": "AI error"
+    },
+    "hint": {
+      "label": "Hint: ← / → Switch Cards"
+    },
+    "token": {
+      "estimatedInput": "Est. In",
+      "estimatedOutput": "Est. Out",
+      "actualInput": "In",
+      "actualOutput": "Out"
+    },
+    "micPermission": {
+      "warning": "Microphone access required",
+      "action": "Authorize"
+    },
+    "tooltip": {
+      "ok": "All systems normal.",
+      "error": "One or more systems report an error.",
+      "micPrefix": "Mic",
+      "sttPrefix": "STT",
+      "aiPrefix": "AI",
+      "micDefault": "Microphone unavailable.",
+      "memoryPrefix": "Memory",
+      "restartTour": "Restart guided tour",
+      "cycleHints": "Click to cycle hints",
+      "reviewPlans": "Open review plans"
+    },
+    "memory": {
+      "shortTerm": {
+        "on": "Short-term memory on",
+        "off": "Short-term memory off"
+      },
+      "longTerm": {
+        "on": "Long-term memory available",
+        "off": "Long-term memory off",
+        "checking": "Long-term memory status unconfirmed",
+        "error": "Long-term memory unavailable",
+        "errorDetail": "Storage or vector retrieval is unavailable.",
+        "storageUnavailable": "Qdrant storage is unavailable.",
+        "serviceUnavailable": "Could not verify Ollama. Check the connection and credentials.",
+        "modelMissing": "The selected embedding model was not found in Ollama.",
+        "retrievalFailed": "The most recent long-term memory retrieval failed.",
+        "notConfigured": "An embedding model has not been configured."
+      }
+    }
+  },
+  "main": {
+    "title": "",
+    "description": "",
+    "nav": {
+      "settings": "Settings",
+      "about": "About",
+      "reviewPlan": "Review plans"
+    },
+    "audio": {
+      "system": "System Audio",
+      "unknown": "Unknown Device"
+    },
+    "stt": {
+      "disabledHint": "Configure STT in Settings."
+    },
+    "status": {
+      "permissionDenied": "Microphone permission denied.",
+      "micRequestFailed": "Microphone request failed.",
+      "micSettingsOpenFailed": "Unable to open microphone settings.",
+      "authRequired": "Sign in required before generating AI answers.",
+      "providerNotConfigured": "Provider not configured.",
+      "retryableError": "Something went wrong. Try again.",
+      "fatalError": "Unexpected error. Please restart."
+    },
+    "replayControls": {
+      "collapse": "Collapse interviews",
+      "expand": "Expand interviews",
+      "create": "New interview",
+      "updateAvailable": "Update Available",
+      "updateVersion": "v{{version}}",
+      "updateReady": "Update Ready",
+      "updatingUpdate": "Updating...",
+      "installUpdate": "Install Update",
+      "updateError": "Update Failed",
+      "updateRetry": "Retry",
+      "updateChecking": "Checking...",
+      "updateDownload": "Download Update",
+      "updateInstallHint": "The app will quit. Open the disk image and drag the app to the Applications folder."
+    },
+    "modal": {
+      "settingsTitle": "Settings",
+      "settingsAria": "Settings dialog",
+      "aboutTitle": "About",
+      "aboutAria": "About dialog",
+      "close": "Close dialog"
+    },
+    "header": {
+      "navigationItems": ["Interviews", "Replay", "Settings"]
+    }
+  },
+  "overlay": {
+    "cardSwitch": {
+      "previous": "Previous card",
+      "next": "Next card",
+      "previousShort": "Prev",
+      "nextShort": "Next",
+      "viewport": "Card viewport",
+      "timeline": "Timeline",
+      "timelinePosition": "{current} / {total}",
+      "timelinePreview": "Preview"
+    },
+    "empty": {
+      "title": "No cards yet.",
+      "detail": "Start by entering a question and generating an answer.",
+      "hint": "Click Generate Answer to create the first card.",
+      "qaTitle": "Start with your first question",
+      "qaDetail": "Enter or paste a question below and send it to see the answer here."
+    },
+    "answerMissing": {
+      "label": "Answer unavailable.",
+      "detail": "This card has no saved answer yet."
+    },
+    "focusMode": {
+      "editQuestion": "Edit question",
+      "regenerateAnswer": "Regenerate answer",
+      "exitFocusMode": "Exit focus mode",
+      "closeFocusMode": "Close focus mode",
+      "cardIndex": "Card {{index}}"
+    },
+    "emptyCard": "Empty card",
+    "previousImage": "Previous image",
+    "nextImage": "Next image"
+  },
+  "replayConfirmation": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "coverageIntervieweeTitle": "Generate session review",
+    "coverageInterviewerTitle": "Generate session assessment",
+    "coverageDetail": "{missing} card results and {text} text fields need attention. Generating directly may reduce accuracy.",
+    "totalLabel": "Total",
+    "readyLabel": "Ready",
+    "missingLabel": "Pending",
+    "missingQuestionLabel": "No question",
+    "missingAnswerLabel": "No answer",
+    "audioBackedLabel": "Has audio",
+    "unavailableAudioLabel": "No audio",
+    "completeMissing": "Complete and generate",
+    "generateDirectly": "Generate directly",
+    "deleteTitle": "Permanently delete this card?",
+    "deleteSummary": "This also removes attempt history, audio, AI reviews, and memory state. It cannot be undone.",
+    "questionLabel": "Question",
+    "deleteConfirm": "Delete permanently"
+  },
+  "replayReview": {
+    "candidateAnswer": {
+      "title": "Actual answer",
+      "placeholder": "Record what you actually said in the interview",
+      "autoSave": "Saves automatically after editing",
+      "saving": "Saving...",
+      "saved": "Saved automatically",
+      "saveFailed": "Auto-save failed; edit again to retry"
+    },
+    "panel": {
+      "cardTitle": "Card review",
+      "sessionTitle": "Session review",
+      "empty": "No review result yet",
+      "candidateAssessmentUnavailable": "No actual answer was provided, so only intent and study focus can be generated.",
+      "cardGenerating": "Generating card review...",
+      "sessionGenerating": "Generating session review...",
+      "cardFailed": "Card review generation failed",
+      "sessionFailed": "Session review generation failed",
+      "errorCode": "Error code",
+      "intent": "Intent",
+      "focus": "Study focus",
+      "capabilities": "Capabilities",
+      "priority": "Priority",
+      "correctness": "Answer judgment",
+      "gap": "Gap analysis",
+      "themes": "Capability themes",
+      "nextPlan": "Next study plan",
+      "unreviewedCards": "Unreviewed cards",
+      "strengths": "Strengths",
+      "weaknesses": "Weaknesses",
+      "advice": "Improvement advice",
+      "priorityCards": "Priority cards",
+      "cardAttemptFailed": "This card review update failed. The previous result has been kept.",
+      "sessionAttemptFailed": "This session review update failed. The previous report has been kept."
+    },
+    "actions": {
+      "regenerateReview": "Regenerate review",
+      "regenerateAssessment": "Regenerate assessment",
+      "regenerateSessionReview": "Regenerate session review",
+      "retrySessionNarrative": "Retry AI summary",
+      "regenerateSessionAssessment": "Regenerate session assessment",
+      "generating": "Generating...",
+      "cancelGenerating": "Cancel generation",
+      "retryReview": "Retry",
+      "restoreReview": "Return to previous result",
+      "restoreEmpty": "Return to empty state"
+    },
+    "progress": {
+      "intervieweeTitle": "Generating session review",
+      "interviewerTitle": "Generating session assessment",
+      "intervieweeCards": "Completing session review",
+      "interviewerCards": "Completing session assessment",
+      "intervieweeSession": "Summarizing session review",
+      "interviewerSession": "Summarizing session assessment",
+      "transcribingAudio": "Completing missing audio text",
+      "transcribingDetail": "Only cards missing question or answer text are checked. Existing text is not transcribed again.",
+      "reviewingDetail": "The model is processing each question card in order. Completed results will be retained.",
+      "generatingDetail": "All cards are complete. The model is summarizing the full session.",
+      "longRunning": "This may take a few minutes for longer sessions. Keep the app open.",
+      "details": "Task details",
+      "hideDetails": "Hide details",
+      "currentStage": "Current stage",
+      "completedCards": "Completed cards",
+      "elapsed": "Elapsed",
+      "reviewingStage": "Card processing",
+      "generatingStage": "Session summary",
+      "transcribingStage": "Missing text completion",
+      "cancel": "Cancel task",
+      "intervieweeSuccessTitle": "Session review is ready",
+      "interviewerSuccessTitle": "Session assessment is ready",
+      "successDetail": "The latest result has been saved to this session and is ready to view.",
+      "intervieweeErrorTitle": "Session review failed",
+      "interviewerErrorTitle": "Session assessment failed",
+      "errorDetail": "Completed card results are retained. You can retry the session task.",
+      "errorFallback": "Processing failed temporarily. Please try again.",
+      "viewResult": "View result",
+      "retry": "Retry",
+      "close": "Close"
+    },
+    "display": {
+      "cardSection": "Card review",
+      "sessionSection": "Session review",
+      "intent": "Intent",
+      "expectedCapabilities": "Expected capabilities",
+      "reviewFocus": "Review focus",
+      "priority": "Priority",
+      "assessmentSection": "Answer assessment",
+      "correctness": "Correctness",
+      "strengths": "Answer strengths",
+      "weaknesses": "Answer weaknesses",
+      "gapAnalysis": "Gap analysis",
+      "nextStepsSection": "Next improvements",
+      "improvementAdvice": "Improvement advice",
+      "summarySection": "Session review",
+      "overallSummary": "Overall summary",
+      "capabilitiesSection": "Capability themes",
+      "capabilityThemes": "Capability themes",
+      "sessionAssessmentSection": "Overall assessment",
+      "sessionStrengths": "Overall strengths",
+      "sessionWeaknesses": "Overall weaknesses",
+      "studyPlanSection": "Study plan",
+      "priorityCards": "Priority cards",
+      "nextStudyPlan": "Next study plan",
+      "unreviewedCardIds": "Unreviewed cards"
+    },
+    "audioRecovery": {
+      "title": "Audio awaiting recovery",
+      "bind": "Bind to current card",
+      "play": "Play audio awaiting recovery",
+      "pause": "Pause audio awaiting recovery",
+      "delete": "Delete audio awaiting recovery",
+      "question": "Question source",
+      "candidateAnswer": "Candidate answer source",
+      "effectiveDuration": "Effective",
+      "originalDuration": "Original",
+      "processingStatus": {
+        "processing": "Processing",
+        "ready": "Ready",
+        "raw_fallback": "Raw audio",
+        "error": "Processing failed"
+      }
+    }
+  },
+  "reviewInsights": {
+    "sectionHeader": {
+      "candidate": {
+        "perspective": "Candidate perspective",
+        "card": "Card review",
+        "session": "Session review report"
+      },
+      "interviewer": {
+        "perspective": "Interviewer perspective",
+        "card": "Question assessment",
+        "session": "Session assessment report"
+      },
+      "status": {
+        "empty": "No result yet",
+        "error": "Generation failed",
+        "generating": "Generating",
+        "partial": "Incomplete result",
+        "stale": "Result is out of date"
+      },
+      "priority": {
+        "high": "High priority",
+        "medium": "Medium priority",
+        "low": "Low priority"
+      },
+      "cardContext": "Q{{order}} · {{questionTitle}}",
+      "candidateSessionContext": "This session has {{total}} questions · {{valid}} reviewed",
+      "interviewerSessionContext": "This session has {{total}} questions · {{valid}} assessed"
+    },
+    "dimensions": {
+      "relevance": "Relevance",
+      "reliability": "Reliability",
+      "coverage": "Coverage",
+      "substantiation": "Substantiation",
+      "clarity": "Clarity"
+    },
+    "candidateSession": {
+      "scoreBand": {
+        "critical": "Needs focused improvement",
+        "partial": "Basic foundation",
+        "good": "Good performance",
+        "strong": "Strong performance"
+      },
+      "stability": {
+        "stable": "Stable",
+        "mild": "Slight variation",
+        "volatile": "Noticeable variation"
+      }
+    },
+    "surface": {
+      "status": {
+        "empty": "No answer available for review",
+        "error": "Generation failed",
+        "generating": "Generating",
+        "partial": "Assessment incomplete",
+        "ready": "",
+        "stale": "Result is out of date"
+      },
+      "incomplete": {
+        "insightAdvice": "The current model returned limited insight. Try a stronger model to regenerate.",
+        "insightTitle": "Insight completeness",
+        "scoringAdvice": "Only verifiable content is shown; missing scores, charts, and conclusions are not fabricated."
+      }
+    },
+    "interviewerEmpty": {
+      "perspective": "Interviewer view",
+      "card": "Question assessment",
+      "session": "Session assessment",
+      "title": "No assessment yet",
+      "cardDetail": "Complete the answer to generate an assessment and review its evidence.",
+      "sessionDetail": "Complete the interview to generate a session assessment.",
+      "hint": "Your questions and answers will be kept"
+    },
+    "candidateState": {
+      "perspective": "Candidate perspective",
+      "scope": {
+        "card": {
+          "eyebrow": "Card review",
+          "emptyDetail": "Complete this answer first, then generate a review. Key points, scoring, and improvement suggestions will appear here.",
+          "emptyTitle": "No review to display yet",
+          "errorDetail": "This request returned no review content to display. Check the model connection and retry; the original answer was not overwritten.",
+          "errorTitle": "No usable review was generated"
+        },
+        "session": {
+          "eyebrow": "Session review",
+          "emptyDetail": "Generate a session review after the interview. The system will summarize completed card results and overall performance.",
+          "emptyTitle": "No session review to display yet",
+          "errorDetail": "This request returned no session review content to display. Completed card results remain available; you can retry the session task.",
+          "errorTitle": "No usable session review was generated"
+        }
+      },
+      "state": {
+        "empty": {
+          "hint": "There is no review result to submit",
+          "status": "Waiting to generate"
+        },
+        "error": {
+          "errorLabel": "Request details",
+          "hint": "If the issue persists, try a stronger model.",
+          "status": "Generation failed"
+        }
+      },
+      "footer": "The original answer and question content remain available"
+    },
+    "candidateDimension": {
+      "action": "Priority improvement",
+      "evidence": "Scoring evidence",
+      "gap": "Key gap",
+      "rewrite": "Dimension rewrite",
+      "strength": "Worth keeping"
+    },
+    "interviewerDimension": {
+      "scoreEvidence": "Scoring evidence",
+      "positiveObservation": "Positive observation",
+      "risk": "Risk to verify",
+      "scoreRationale": "Scoring rationale",
+      "followUp": "Suggested follow-up",
+      "missing": "Unavailable"
+    },
+    "assessmentSignals": {
+      "decision": "AI recommendation",
+      "risk": "Risk to verify",
+      "signals": "Competency evidence signals",
+      "distributionTitle": "Signal distribution",
+      "total": "Total",
+      "signalDistribution": "Counts the competency evidence signals by category.",
+      "signalCount": "{{count}} items",
+      "emptySignals": "This answer has no classifiable competency evidence signals yet.",
+      "labels": {
+        "insufficient": "Insufficient evidence",
+        "mixed": "Mixed",
+        "negative": "Negative",
+        "positive": "Positive"
+      },
+      "decisions": {
+        "change_topic": "Change topic to verify",
+        "follow_up": "Follow up",
+        "pass": "Pass this question",
+        "risk": "Flag risk"
+      }
+    },
+    "provenance": {
+      "aiCard": "AI assessment: dimension scores, evidence, and diagnosis",
+      "aiSession": "AI summary: cross-question conclusions and action advice",
+      "aggregate": "Cross-question aggregation: averages, trends, and coverage",
+      "localCard": "Local calculation: total, band, contribution, and completeness",
+      "localSession": "Local calculation: total, distribution, and quality checks"
+    },
+    "completeness": {
+      "high": "The result structure is complete. If needed, try a stronger model for deeper analysis.",
+      "low": "The result has clear gaps. Try a stronger model for a more complete result.",
+      "medium": "The result is mostly complete, but some details may be missing. Try a stronger model if needed.",
+      "stale": "This result is out of date but retained for reference. Regeneration is recommended.",
+      "title": "Insight completeness"
+    },
+    "singleCard": {
+      "context": {
+        "capabilities": "Expected capabilities",
+        "focus": "Review focus",
+        "intent": "Question understanding",
+        "summary": "Review conclusion",
+        "priority": {
+          "high": "High priority",
+          "medium": "Medium priority",
+          "low": "Low priority"
+        }
+      },
+      "guidance": {
+        "answerStructure": "Answer structure",
+        "improvedExample": "Rewrite example",
+        "mainGap": "Key gap",
+        "priorityAction": "Priority improvement",
+        "scoreRationale": "Why this result",
+        "strongestPoint": "Worth keeping"
+      },
+      "candidate": {
+        "activeGuidance": "Improvement advice",
+        "diagnosis": "Dimension diagnosis",
+        "dimensionMissing": "Unavailable",
+        "dimensionScope": "Changes by dimension",
+        "evidence": "Evidence and diagnosis",
+        "fullRewrite": "Full rewrite",
+        "fullRewriteScope": "Whole-answer reference",
+        "globalFallback": "Model-wide analysis (not tied to this dimension)",
+        "maintenance": "This dimension is already excellent; keep the current approach without a dedicated improvement.",
+        "shortRewrite": "Dimension rewrite",
+        "writing": "Answer rewrite"
+      },
+      "metrics": {
+        "contribution": "Contribution",
+        "contributionDenominator": "/{{maximum}} pts",
+        "description": "Select a dimension to review its score, evidence, and suggested action.",
+        "insightTitle": "Dimension insights",
+        "inspector": "Selected dimension",
+        "maximum": "of 100",
+        "noForecast": "This is a theoretical ceiling, not a score forecast.",
+        "opportunity": "Improvement space",
+        "opportunityDescription": "Out of {{maximum}} possible points, {{contribution}} are contributed and {{opportunity}} remain as theoretical improvement space. {{disclaimer}}",
+        "opportunityPrefix": "{{dimension}} has about ",
+        "interviewerOpportunity": "Weighted score gap",
+        "interviewerOpportunityDescription": "Based on the current score and dimension weight, {{opportunity}} weighted points are not included in the current total; this is not a future score prediction.",
+        "interviewerNoForecast": "The gap is calculated from the current score and weight; it is not a prediction of future score gains.",
+        "interviewerGuidanceMissing": "No follow-up suggestion is available for this dimension.",
+        "scale": "Score bands",
+        "score": "Current score",
+        "scoreDenominator": "/100",
+        "scoreDescription": "{{dimension}} currently scores {{score}}/100; color follows the existing score band.",
+        "value": "Improvement value",
+        "weight": "Score weight",
+        "weightBasis": "of total score",
+        "weightCaption": "Maximum {{maximum}} pts",
+        "weightDescription": "{{dimension}} contributes {{weight}}% of the total score, up to {{maximum}} points. Weight is a share, not completion progress.",
+        "weightPercent": "{{weight}}%"
+      },
+      "interviewer": {
+        "activeGuidance": "Suggested follow-up",
+        "nextQuestionTitle": "Next question draft",
+        "signalLabels": {
+          "insufficient": "Insufficient evidence",
+          "mixed": "Mixed",
+          "negative": "Negative",
+          "positive": "Positive"
+        },
+        "missing": {
+          "overviewTitle": "The result overview is incomplete",
+          "overviewMessage": "The model did not return enough dimension scores to reliably calculate a total score or render the overview charts. If needed, switch to a stronger model and try again.",
+          "dimensionTitle": "The dimension scoring rationale is incomplete",
+          "dimensionMessage": "The model did not return the full scoring rationale and follow-up suggestions for this dimension. If needed, switch to a stronger model and try again.",
+          "decisionTitle": "The decision signals are incomplete",
+          "decisionMessage": "The model did not return the full competency signals, risks, and decision recommendation. If needed, switch to a stronger model and try again."
+        }
+      },
+      "missing": {
+        "overviewTitle": "Overview is incomplete",
+        "overviewMessage": "The model did not return enough dimension scores to generate a reliable total or overview chart. Try a stronger model to regenerate.",
+        "candidateDimensionTitle": "Dimension insight is incomplete",
+        "candidateDimensionMessage": "The model did not return complete evidence, strengths, gaps, and improvement advice for this dimension. Try a stronger model to regenerate.",
+        "rewriteTitle": "Full rewrite unavailable",
+        "rewriteMessage": "The model did not return a usable full rewrite. Try a stronger model to regenerate.",
+        "interviewerDimensionTitle": "Scoring evidence is incomplete",
+        "interviewerDimensionMessage": "The model did not return complete scoring evidence and follow-up advice for this dimension. Try a stronger model to regenerate.",
+        "decisionTitle": "Decision signals are incomplete",
+        "decisionMessage": "The model did not return complete competency signals, risks, and decision advice. Try a stronger model to regenerate."
+      },
+      "overview": {
+        "activeDimension": "Current focus",
+        "candidateModeDescription": "Use score gaps and dimension weights to locate the capability worth improving first.",
+        "candidateModeTitle": "Improvement leverage",
+        "candidateLeveragePrefix": "The highest-priority improvement is",
+        "candidateLeverageMiddle": "; completing this dimension could unlock about",
+        "candidateLeverageSuffix": "points of total-score headroom.",
+        "candidateOpportunityTooltip": "Theoretical total-score headroom",
+        "scoreGapAxis": "Score gap",
+        "dimensionWeightAxis": "Dimension weight",
+        "contributionDescription": "The value on the right is actual contribution / weight ceiling; closeness to the ceiling shows how fully the weight is used.",
+        "contributionTitle": "Weighted contribution",
+        "exactDescription": "Ring length represents 0–100; red <60, yellow 60–74, blue 75–89, green 90–100.",
+        "exactTitle": "Exact score",
+        "interviewerModeDescription": "Summarizes positive, mixed, negative, and insufficient signals from the current answer.",
+        "interviewerModeTitle": "Competency signals",
+        "contributionScore": "Contribution",
+        "improvementSpace": "Headroom",
+        "interviewerGuidance": "Suggested follow-up",
+        "interviewerGuidanceMissing": "No follow-up suggestion is available for this dimension.",
+        "interviewerLeverageDescription": "Shows each dimension's weighted gap from its current score to its ceiling, helping prioritize what to verify; it is not a score forecast.",
+        "interviewerLeverageTitle": "Weighted score gap",
+        "interviewerWeightedGapPrefix": "The largest weighted gap is in",
+        "interviewerWeightedGapMiddle": ", about",
+        "interviewerWeightedGapSuffix": "points below the weighted ceiling; this describes the current score, not a future score gain.",
+        "interviewerOpportunityTooltip": "Current weighted gap",
+        "guidance": "Improvement advice",
+        "guidanceMissing": "No improvement advice is available for this dimension.",
+        "interviewerLeveragePrefix": "The dimension that needs verification first is",
+        "interviewerLeverageMiddle": "; about",
+        "interviewerLeverageSuffix": "points of score evidence remain unconfirmed.",
+        "radarDescription": "Shape reflects balance across capabilities; red <60, yellow 60–74, blue 75–89, green 90–100. Select a dimension to inspect its evidence and advice.",
+        "radarDimensionMissing": "Unavailable",
+        "radarEmpty": "Five-dimensional score unavailable",
+        "radarTitle": "Five-dimensional profile",
+        "totalScore": "Card total",
+        "totalScoreMissing": "Unavailable",
+        "totalScoreMaximum": "/ 100",
+        "scoreBand": {
+          "gap": "Key gap",
+          "partial": "Partially met",
+          "good": "Good performance",
+          "strong": "Solid performance"
+        },
+        "dimensionMissing": "Missing",
+        "weight": "Weight",
+        "aria": {
+          "weightedContribution": "Weighted contribution",
+          "exactScore": "Exact five-dimensional score",
+          "improvementLeverage": "Improvement leverage",
+          "interviewerScoreGap": "Weighted score gap across five dimensions",
+          "signalDistribution": "Competency signal distribution",
+          "radar": "Five-dimensional answer-quality radar"
+        }
+      }
+    },
+    "sessionReport": {
+      "dimension": {
+        "exactDescription": "The ring compares five-dimensional averages; a fuller ring means a higher average, not cross-question stability.",
+        "exactTitle": "Exact five-dimensional score",
+        "exactAria": "Session exact five-dimensional score",
+        "weightedDescription": "Contribution points show the relationship between earned score and the weight ceiling; they are not a second scoring system.",
+        "weightedTitle": "Weighted contribution",
+        "weightedAria": "Session weighted contribution",
+        "selectAria": "Select review dimension",
+        "score": "{{label}} · {{score}} points"
+      },
+      "question": {
+        "totalDescription": "Total score is deterministically calculated from the same fixed five-dimensional weights; select a bar to switch questions.",
+        "totalTitle": "Question total score",
+        "totalAria": "Session question total scores",
+        "heatmapDescription": "Compare five dimensions within a question and the same dimension across questions; brighter colors mean higher scores.",
+        "heatmapTitle": "Question × dimension",
+        "heatmapAria": "Session question and dimension heatmap",
+        "selectAria": "Select question",
+        "questionLabel": "Q{{order}}",
+        "currentQuestion": "Current question",
+        "questionHeader": "Q{{order}} · {{title}}"
+      },
+      "studyPlan": {
+        "focus": "Focus: {{value}}",
+        "completion": "Completion standard: {{value}}"
+      },
+      "nextQuestionCard": {
+        "status": {
+          "ready": "Ready to confirm",
+          "confirmed": "Next question added",
+          "generating": "Generating next question draft",
+          "error": "Next question could not be generated"
+        },
+        "difficulty": {
+          "label": "Difficulty",
+          "advanced": "Advanced",
+          "basic": "Basic",
+          "intermediate": "Intermediate"
+        },
+        "section": {
+          "rationale": "Why ask now",
+          "evaluationFocus": "What to assess",
+          "referenceAnswer": "Reference answer",
+          "referenceSummary": "Answer summary",
+          "referenceKeyPoints": "Key points",
+          "referenceExplanation": "Scoring guidance"
+        },
+        "quality": {
+          "brief": "Draft needs detail",
+          "complete": "Draft is complete",
+          "missing": "Key content is missing",
+          "summaryTooBrief": "Summary is too brief",
+          "keyPointCount": "Only {{count}} reference-answer points",
+          "explanationTooBrief": "Explanation is too brief",
+          "explanationRepeatsSummary": "Explanation repeats the summary",
+          "advice": "Confirm as is, or follow up / change the question."
+        }
+      }
+    }
+  },
+  "interviewerReview": {
+    "cardTitle": "Question assessment",
+    "nextQuestionTitle": "Next question draft",
+    "sessionTitle": "Session assessment",
+    "empty": "No interviewer assessment yet",
+    "assessmentGenerating": "Generating question assessment...",
+    "assessmentStale": "Assessment is out of date",
+    "nextQuestionGenerating": "Generating next question...",
+    "sessionGenerating": "Generating session assessment...",
+    "sessionStale": "Some question assessments changed. Regenerate the session assessment.",
+    "assessmentFailed": "Question assessment generation failed",
+    "nextQuestionFailed": "Next question generation failed",
+    "sessionFailed": "Session assessment generation failed",
+    "errorCode": "Error code",
+    "confirmNextQuestion": "Confirm next question",
+    "followUpNextQuestion": "Follow up",
+    "regenerateNextQuestion": "Change question",
+    "retryNextQuestion": "Regenerate question",
+    "cancelNextQuestion": "Cancel change",
+    "display": {
+      "assessmentSummarySection": "Question assessment",
+      "summary": "Question conclusion",
+      "assessmentSection": "Answer assessment",
+      "correctness": "Answer quality",
+      "score": "Score",
+      "suggestedDecision": "AI suggestion",
+      "strengths": "Strengths",
+      "weaknesses": "Weaknesses",
+      "gapAnalysis": "Gap analysis",
+      "capabilitiesSection": "Capability dimensions",
+      "capabilityScores": "Capability scores",
+      "nextStepsSection": "Follow-up advice",
+      "followUpAdvice": "Suggested follow-ups",
+      "riskFlags": "Risk flags",
+      "nextQuestionSection": "Next question draft",
+      "questionText": "Suggested next question",
+      "rationale": "Rationale",
+      "referenceAnswerSection": "Reference answer",
+      "referenceSummary": "Reference summary",
+      "referenceKeyPoints": "Reference key points",
+      "referenceExplanation": "Reference explanation",
+      "sessionSummarySection": "Session assessment",
+      "overallSummary": "Overall summary",
+      "hiringRecommendation": "Hiring recommendation",
+      "hiringRecommendationDetail": "Recommendation details",
+      "dimensionsSection": "Dimension assessment",
+      "dimensionSummary": "Dimension scores",
+      "sessionAssessmentSection": "Overall performance",
+      "nextRoundSection": "Next-round assessment",
+      "nextRoundAdvice": "Next-round advice"
+    }
+  },
+  "cardActions": {
+    "actionsLabel": "Card actions",
+    "copyCard": "Copy card",
+    "generateReview": "Generate review",
+    "regenerateReview": "Regenerate review",
+    "generateAssessment": "Generate assessment",
+    "regenerateAssessment": "Regenerate assessment",
+    "generatingReview": "Generating...",
+    "deleteCard": "Delete card",
+    "confirmTitle": "Permanently delete this card?",
+    "confirmBody": "This action cannot be undone.",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete permanently",
+    "deleting": "Deleting..."
+  },
+  "imageLightbox": {
+    "title": "Image preview",
+    "close": "Close image preview",
+    "previous": "Previous image",
+    "next": "Next image",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "originalSize": "1:1",
+    "imageAlt": "Image {{index}} of {{total}}",
+    "openImage": "Preview image {{index}}",
+    "loading": "Loading image",
+    "loadFailed": "Unable to load this image"
+  },
+  "pendingQuestionPanel": {
+    "editor": {
+      "label": "Editable Pending Question Text Area",
+      "placeholder": "Edit or paste the pending question...",
+      "initialQuestionPlaceholder": "Enter or paste a question…",
+      "ariaLabel": "Pending question input",
+      "candidateAnswerDraftLabel": "Candidate answer draft",
+      "missingActiveCardHint": "Create or select the current question card first"
+    },
+    "actions": {
+      "getAnswer": "Get Answer",
+      "clear": "Clear",
+      "sendAiRequest": "Send AI Request",
+      "retryPreviousQuestion": "Retry previous question",
+      "previousQuestionFailed": "Previous question was not sent",
+      "discardFailedQuestion": "Discard",
+      "automaticRetryUnavailable": "The voice session ended. Discard this turn and ask again.",
+      "automaticQuestionFallback": "Voice question",
+      "submitForAssessment": "Submit for Assessment",
+      "commitAndSend": "Commit & Send",
+      "screenshot": "Screenshot",
+      "sttStart": "Start STT",
+      "sttStop": "Stop STT",
+      "sttListening": "Listening",
+      "partialTranscriptLabel": "Live partial transcript",
+      "directImage": "Send Image Directly",
+      "selectModelFirst": "Select an AI model first.",
+      "imageCapabilityUnsupported": "This model does not support image input. Use OCR or choose a vision model.",
+      "imageCapabilityUnknown": "Image input capability has not been confirmed.",
+      "reasoningCapabilityUnsupported": "This model does not support reasoning.",
+      "reasoningCapabilityUnknown": "Reasoning capability has not been confirmed.",
+      "reasoningControlUnknown": "This model supports reasoning, but its controls have not been confirmed.",
+      "capabilityChecking": "Checking model capabilities…",
+      "capabilityCheckFailed": "Could not check model capabilities. Retry to check again.",
+      "retryCapabilities": "Retry capability check",
+      "ocrThenAsk": "OCR Then Ask",
+      "reasoningMode": "Reasoning Mode",
+      "reasoningCompact": "Think",
+      "reasoningFixedOn": "Reasoning: always on",
+      "reasoningFixedOff": "Reasoning: always off",
+      "localAudioCapture": "Capture my audio",
+      "localAudioDevice": "My audio device",
+      "localAudioNoDevice": "No available devices",
+      "localAudioArmed": "My audio is ready to capture",
+      "localAudioCapturing": "Capturing my audio",
+      "localAudioInputDetected": "Audio input detected",
+      "localAudioSelectDevice": "Select a local microphone",
+      "localAudioPermissionChecking": "Checking microphone permission",
+      "localAudioPermissionReady": "Microphone permission ready",
+      "localAudioPermissionRequired": "Microphone permission is required",
+      "localAudioPermissionUnavailable": "Microphone is unavailable",
+      "localAudioPermissionRequest": "Allow microphone permission",
+      "localAudioPermissionOpenSettings": "Open System Settings",
+      "localAudioPermissionRetry": "Check again",
+      "localAudioPermissionSwitchSource": "Choose another audio source",
+      "localAudioPermissionStatusLabels": {
+        "checking": "Checking",
+        "needsVerification": "Verify source",
+        "available": "Ready",
+        "needsUserAction": "Action required",
+        "unavailable": "Unavailable"
+      },
+      "removeScreenshot": "Remove screenshot",
+      "captureFailed": "Capture failed",
+      "ocrProviderNotConfigured": "No usable OCR service is selected. Choose one in Settings; local OCR models must be downloaded and deployed first.",
+      "ocrRecognitionFailed": "OCR recognition failed. Try again.",
+      "ocrEmptyResult": "The screenshot was captured, but no text was recognized."
+    },
+    "transcript": {
+      "heading": "STT Live Transcript Overlay",
+      "shortcutHint": "←/→ Select • Enter Apply • Esc Ignore",
+      "status": {
+        "capturing": "Listening",
+        "idle": "Idle",
+        "error": "Error"
+      }
+    },
+    "sttActions": {
+      "overwrite": "Overwrite",
+      "merge": "Merge",
+      "ignore": "Ignore",
+      "undo": "Undo"
+    },
+    "sttCapture": {
+      "refineLabel": "Silero",
+      "refineRunning": "Refining",
+      "refinePatched": "Patched",
+      "refineDegraded": "Fallback",
+      "send": "Send",
+      "sending": "Sending",
+      "retry": "Retry",
+      "autoCommitLabel": "Auto-commit after silence",
+      "autoQuestionLabel": "Automatically ask after speech",
+      "autoCommitShort": "Auto",
+      "clearBuffer": "Clear STT buffer",
+      "previewAudio": "Preview STT audio",
+      "previewControls": "Preview controls",
+      "debugRefine": "Apply Silero Patch",
+      "previewShow": "Show preview",
+      "previewHide": "Hide preview",
+      "detailsLabel": "Details",
+      "previewPlay": "Play",
+      "previewPause": "Pause",
+      "previewSeek": "Preview position",
+      "previewErrorRetryable": "Preview unavailable. Try again.",
+      "audioLamp": "Audio lamp",
+      "minimizeSttPanel": "Minimize STT panel"
+    },
+    "modeSwitch": {
+      "label": "Mode",
+      "direct": {
+        "label": "Direct",
+        "hint": "Send image directly to AI"
+      },
+      "ocr": {
+        "label": "OCR",
+        "hint": "Extract text then ask AI"
+      }
+    }
+  },
+  "questionArea": {
+    "heading": "Question",
+    "action": "Regenerate Answer",
+    "stop": "Stop",
+    "edit": "Edit",
+    "done": "Done",
+    "helper": "Double-click to edit question.",
+    "aria": {
+      "questionInput": "Editable question text",
+      "questionBubble": "Interview question"
+    },
+    "placeholder": {
+      "idle": "Type or paste the question here."
+    }
+  },
+  "answerArea": {
+    "summary": "Summary",
+    "keyPoints": "Key Points",
+    "reasoning": "Thinking",
+    "notSaved": "The answer was generated but has not been saved",
+    "qa": {
+      "requestingLabel": "Preparing answer",
+      "requestingDetail": "Connecting to the model. Content will appear as it arrives.",
+      "streamingLabel": "Generating answer",
+      "streamingDetail": "The response is still taking shape. You can read the available content now.",
+      "partialFailureLabel": "Connection interrupted; current answer kept",
+      "partialFailureDetail": "The available content is still valid. Read it now or generate a complete answer again.",
+      "memorySearchDegraded": "This answer did not use long-term memory"
+    },
+    "stream": {
+      "starting": "Connecting to model...",
+      "streaming": "Streaming response...",
+      "fallbackBatch": "Stream degraded, finishing with stable mode.",
+      "waiting": "Waiting for the first token...",
+      "previewTitle": "Live Structured Response",
+      "previewSummaryEmpty": "Summary is being structured.",
+      "previewKeyPointsEmpty": "Key points are being structured.",
+      "previewExplanationEmpty": "Explanation is being structured.",
+      "fallbackHint": "Model stream degraded. Final content will arrive with stable mode.",
+      "field": {
+        "pending": "Pending",
+        "streaming": "Streaming",
+        "done": "Done"
+      },
+      "previewReasoningEmpty": "Reasoning is being structured."
+    },
+    "error": {
+      "label": "Failed to generate answer.",
+      "detail": "Please try again."
+    },
+    "empty": {
+      "summary": "Summary will appear here.",
+      "keyPoints": "Key points will appear here."
+    },
+    "explanation": {
+      "heading": "Explanation",
+      "show": "Show",
+      "hide": "Hide",
+      "placeholder": "No explanation available yet."
+    },
+    "code": {
+      "fallbackLabel": "code",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyAria": "Copy code block"
+    }
+  },
+  "replayList": {
+    "liveGroup": "Live interviews",
+    "mockGroup": "Mock interviews",
+    "heading": "Interviews",
+    "collapse": "Collapse interviews",
+    "expand": "Expand interviews",
+    "create": "New interview",
+    "searchLabel": "Search interviews",
+    "searchPlaceholder": "Search sessions",
+    "empty": "No interviews yet.",
+    "loadErrorTitle": "Unable to load interviews",
+    "loadErrorDescription": "The session list could not be read. Try again.",
+    "refreshError": "Could not refresh the session list. Showing loaded sessions.",
+    "retry": "Retry",
+    "bulk": {
+      "toggle": "Toggle selection mode",
+      "selectAll": "Select all sessions",
+      "clear": "Clear selection",
+      "delete": "Delete selected sessions",
+      "cancel": "Cancel delete"
+    },
+    "menu": {
+      "delete": "Delete session"
+    },
+    "confirm": {
+      "single": "Delete this session?",
+      "multiplePrefix": "Delete ",
+      "multipleSuffix": " sessions?",
+      "approve": "Confirm delete"
+    },
+    "mode": {
+      "label": "Interview mode",
+      "interviewee": "Interviewee",
+      "interviewer": "Interviewer",
+      "intervieweeAria": "Interviewee mode",
+      "interviewerAria": "Interviewer mode",
+      "lockedHint": "Stop speech recognition to switch mode"
+    }
+  },
+  "contextPanel": {
+    "documentImport": {
+      "replaceFile": "choose another file",
+      "supportedFormats": "Supports PDF, Word (.docx), TXT, Markdown, PNG and JPEG. Convert old .doc files first.",
+      "phase": {
+        "idle": "Ready to import",
+        "validating": "Checking file",
+        "parsing": "Parsing document",
+        "waiting_ocr": "OCR needs confirmation",
+        "ocr": "Recognizing pages",
+        "preview": "Document ready",
+        "partial": "Some pages need attention",
+        "failed": "Import failed",
+        "cancelled": "Import cancelled",
+        "paused": "Paused"
+      },
+      "pages": "{{completed}} / {{total}} pages",
+      "failedPages": "Failed pages: {{pages}}",
+      "ocrRoute": "{{provider}} · {{source}}",
+      "ocrConfigure": "Select and deploy OCR in Settings, then continue.",
+      "layoutWarning": "Review the completeness and reading order of the recognized content on pages {{pages}}.",
+      "layoutWarningMany": "Recognized content on {{count}} pages needs review.",
+      "pausedDescription": {
+        "parsing": "Continuing restarts parsing from the beginning.",
+        "ocr": "Continuing recognizes only the remaining pages."
+      },
+      "source": {
+        "local": "Local",
+        "byok": "BYOK",
+        "server": "Server"
+      },
+      "pageDetails": {
+        "heading": "Page analysis",
+        "kind": {
+          "text": "Text page",
+          "scan": "Scanned page",
+          "mixed": "Text and images",
+          "blank": "Blank page"
+        },
+        "status": {
+          "complete": "Text extracted",
+          "pending": "Needs OCR",
+          "processing": "Recognizing",
+          "failed": "Failed",
+          "skipped": "Skipped"
+        },
+        "target": "OCR target · page {{pages}}",
+        "targetMany": "{{count}} pages need OCR",
+        "modelLabel": "Model",
+        "modelUnavailable": "Not selected",
+        "confirmOcr": "Confirm and recognize page {{pages}}",
+        "confirmOcrMany": "Confirm and recognize {{count}} pages",
+        "startOcr": "Recognize page {{pages}}",
+        "startOcrMany": "Recognize {{count}} pages",
+        "consent": {
+          "local": "Runs offline on this device. The page is not uploaded.",
+          "byok": "Confirmation sends each full page to the selected provider; provider charges may apply.",
+          "server": "Confirmation sends each full page to the platform service and charges your account."
+        },
+        "processingSummary": "Recognizing only the pages that still need OCR."
+      },
+      "cancel": "Cancel import",
+      "pausing": "Pausing after this page…",
+      "pause": "Pause import",
+      "resume": "Resume import",
+      "remove": "Remove file",
+      "retry": "Retry import",
+      "acceptPartial": "Use partial result",
+      "continueOcr": "Continue OCR",
+      "encoding": "Text encoding",
+      "utf8": "UTF-8",
+      "gb18030": "GB18030",
+      "pageOcr": {
+        "pageRangeLabel": "Pages to re-recognize",
+        "pageRangePlaceholder": "e.g. 1, 3-5",
+        "action": "Recognize selected pages"
+      }
+    },
+    "disabled": {
+      "title": "Interview Context Disabled",
+      "description": "Enable this feature in settings to use intelligent context extraction"
+    },
+    "expand": "Expand more",
+    "collapse": "Collapse content",
+    "expandHint": "Click to expand",
+    "collapseHint": "Click to collapse",
+    "unnamedInterview": "Untitled interview",
+    "title": "Interview Context",
+    "input": {
+      "titleLabel": "Interview Title",
+      "titlePlaceholder": "Enter interview title..."
+    },
+    "status": {
+      "resume": "Resume",
+      "job": "Job",
+      "extracted": "Extracted",
+      "notExtracted": "Not Extracted",
+      "extractFailed": "Extraction Failed",
+      "pending": "Pending",
+      "notUploaded": "Not Uploaded",
+      "notSaved": "Result not saved",
+      "entityState": "{{entity}} · {{state}}",
+      "firstTokenLatency": "First-token latency {{value}}ms",
+      "firstTokenLatencySeconds": "First-token latency {{value}}s",
+      "viewRaw": "View raw output",
+      "viewReadable": "View readable output"
+    },
+    "collapsed": {
+      "resume": {
+        "extracting": "Resume extraction in progress",
+        "failed": "Resume extraction failed",
+        "partial": "Resume partially extracted",
+        "notSaved": "Resume result not saved",
+        "extracted": "Resume extracted",
+        "pending": "Resume pending extraction",
+        "notExtracted": "Resume not extracted"
+      },
+      "job": {
+        "extracting": "Job description extraction in progress",
+        "failed": "Job description extraction failed",
+        "partial": "Job description partially extracted",
+        "notSaved": "Job description result not saved",
+        "extracted": "Job description extracted",
+        "pending": "Job description pending extraction",
+        "notExtracted": "Job description not extracted"
+      }
+    },
+    "coreInfo": "Core Information",
+    "quality": {
+      "coreCompleteness": "Core field completeness"
+    },
+    "resume": {
+      "title": "Resume Key Points",
+      "cardTitle": "Resume Information",
+      "uploadLabel": "Candidate Resume",
+      "empty": "No resume information",
+      "emptyStructured": "No structured resume content",
+      "emptyDetails": "Upload a resume to see details",
+      "actions": {
+        "stop": "Stop Extraction",
+        "reupload": "Re-upload",
+        "edit": "Edit Context",
+        "save": "Save Changes",
+        "cancelEdit": "Cancel Edit",
+        "cancel": "Cancel",
+        "extract": "Extract Resume Key Info",
+        "clear": "Clear"
+      },
+      "status": {
+        "extracting": "Extracting Resume",
+        "waiting": "Waiting for response...",
+        "parsing": "Parsing resume...",
+        "uploaded": "Uploaded",
+        "contentProvided": "Resume content provided",
+        "partial": "Partial",
+        "notSaved": "The extraction result was generated but has not been saved",
+        "originalContentRetained": "Original resume content is retained",
+        "originalContentMissing": "No original resume provided",
+        "partialHint": "The current content is usable, but some fields are incomplete. Try again with a stronger model.",
+        "errorTitle": "Resume extraction is incomplete",
+        "errorDetail": "Retry, or return to the upload page to edit the original resume and extract it again.",
+        "errorActionRetry": "Retry extraction",
+        "errorActionEdit": "Edit the original resume on the upload page",
+        "loadingTitle": "Analyzing key information",
+        "loadingDetail": "Extracting education, skills, and project experience for use in interview answers.",
+        "summaryLabel": "Extraction summary",
+        "tokenEstimateLabel": "Estimated token usage",
+        "tokenEstimateDetail": "Updates as content arrives",
+        "liveOutput": "Live output",
+        "liveAnalysis": "Live analysis",
+        "waitingEstimate": "Waiting for estimate"
+      },
+      "uploader": {
+        "title": "Upload Resume",
+        "disabled": "Disabled",
+        "disabledHint": "Enable this feature in settings",
+        "dropzone": "Drag file here, or",
+        "clickUpload": "click to upload",
+        "supportedFormats": "Supports PDF, Word, TXT formats",
+        "pasteLabel": "Or paste text",
+        "pastePlaceholder": "Paste resume content here..."
+      },
+      "uploaderLabel": "Candidate Resume",
+      "emptyHint": "Upload a resume to extract info"
+    },
+    "job": {
+      "title": "Job Requirements",
+      "cardTitle": "Job Information",
+      "uploadLabel": "Job Description",
+      "empty": "No job information",
+      "emptyStructured": "No structured job content",
+      "emptyDetails": "Select a job to see details",
+      "actions": {
+        "stop": "Stop Extraction",
+        "reupload": "Re-upload",
+        "edit": "Edit Context",
+        "save": "Save Changes",
+        "cancelEdit": "Cancel Edit",
+        "cancel": "Cancel",
+        "extract": "Extract Job Key Info",
+        "clear": "Clear"
+      },
+      "status": {
+        "extracting": "Extracting Job",
+        "waiting": "Waiting for response...",
+        "parsing": "Parsing job...",
+        "uploaded": "Uploaded",
+        "contentProvided": "Job content provided",
+        "partial": "Partial",
+        "notSaved": "The extraction result was generated but has not been saved",
+        "originalContentRetained": "Original job description is retained",
+        "originalContentMissing": "No original job description provided",
+        "partialHint": "The current content is usable, but some fields are incomplete. Try again with a stronger model.",
+        "errorTitle": "Job extraction is incomplete",
+        "errorDetail": "Retry, or return to the upload page to edit the original job description and extract it again.",
+        "errorActionRetry": "Retry extraction",
+        "errorActionEdit": "Edit the original job description on the upload page",
+        "loadingTitle": "Analyzing key information",
+        "loadingDetail": "Extracting job responsibilities, skill requirements, and business priorities for matching and review.",
+        "summaryLabel": "Extraction summary",
+        "tokenEstimateLabel": "Estimated token usage",
+        "tokenEstimateDetail": "Updates as content arrives",
+        "liveOutput": "Live output",
+        "liveAnalysis": "Live analysis",
+        "waitingEstimate": "Waiting for estimate"
+      },
+      "uploader": {
+        "title": "Upload Job",
+        "disabled": "Disabled",
+        "disabledHint": "Enable this feature in settings",
+        "dropzone": "Drag file here, or",
+        "clickUpload": "click to upload",
+        "supportedFormats": "Supports PDF, Word, TXT formats",
+        "pasteLabel": "Or paste text",
+        "pastePlaceholder": "Paste job content here..."
+      },
+      "uploaderLabel": "Job Description",
+      "emptyHint": "Upload a job description to extract info"
+    }
+  },
+  "teleprompterSettingsPopup": {
+    "heading": "Teleprompter Settings",
+    "description": "Configure the teleprompter display.",
+    "width": {
+      "label": "Panel Width",
+      "unit": "px"
+    },
+    "fontSize": {
+      "label": "Font Size",
+      "options": {
+        "sm": "Small",
+        "base": "Medium",
+        "lg": "Large"
+      }
+    },
+    "lineHeight": {
+      "label": "Line Height",
+      "options": {
+        "compact": "Compact",
+        "comfortable": "Normal",
+        "relaxed": "Relaxed"
+      }
+    },
+    "autoScroll": {
+      "label": "Auto Scroll"
+    },
+    "scrollSpeed": {
+      "label": "Speed"
+    },
+    "repeatScroll": {
+      "label": "Repeat Scroll"
+    },
+    "repeatDelay": {
+      "label": "Pause",
+      "unit": "s"
+    },
+    "openSettings": "Open Settings",
+    "closeSettings": "Close Settings"
+  },
+  "teleprompterPanel": {
+    "summary": "Summary",
+    "keyPoints": "Key Points",
+    "explanation": "Explanation",
+    "reasoning": "Thinking",
+    "empty": {
+      "summary": "Summary will appear here.",
+      "keyPoints": "Key points will appear here."
+    },
+    "code": {
+      "fallbackLabel": "code",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyAria": "Copy code block"
+    },
+    "closeAria": "Close (Esc)"
+  },
+  "teleprompterViewToggle": {
+    "title": "View Mode",
+    "viewModes": {
+      "standard": "Standard",
+      "teleprompter": "Teleprompter",
+      "focus": "Focus"
+    },
+    "shortcutHint": "Ctrl+Shift+V"
+  },
+  "mockPreparation": {
+    "start": "Start mock interview",
+    "starting": "Preparing question…",
+    "title": "Prepare a mock interview",
+    "description": "Provide your resume and target role to guide the interview.",
+    "difficulty": "Interview difficulty",
+    "difficultyDescription": "Controls question depth and follow-up style",
+    "difficultySaveFailed": "Could not save the difficulty. Please try again.",
+    "requirements": "Complete resume and job extraction to begin.",
+    "easy": "Relaxed",
+    "easyHint": "Comfortable pace",
+    "standard": "Standard",
+    "standardHint": "Realistic",
+    "challenge": "Challenging",
+    "challengeHint": "Deeper follow-ups"
+  },
+  "emptyGuide": {
+    "mockCta": "Mock interview",
+    "title": "Start a high-quality interview.",
+    "subtitle": "Live transcription · Answer assistance · Memory system",
+    "cta": "New Interview Session"
+  },
+  "tour": {
+    "modeSelect": {
+      "title": "Choose Usage Mode",
+      "serverMode": "Server Mode",
+      "serverModeDesc": "No API Key needed, pay as you go",
+      "serverModeBadge": "Recommended",
+      "byokMode": "BYOK Mode",
+      "byokModeDesc": "Use your own API Key, free direct connection",
+      "byokBadge": "Advanced",
+      "skip": "Skip for now"
+    },
+    "steps": {
+      "step1Title": "Interview List",
+      "step1Desc": "All your interview sessions are here. Click one to start.",
+      "step2Title": "Interview Context",
+      "step2Desc": "Paste your resume and job description, AI will extract structured info.",
+      "step3Title": "Q&A Cards",
+      "step3Desc": "AI generates answer suggestions with summary, key points, and explanation.",
+      "viewModeTitle": "View Mode",
+      "viewModeDesc": "Switch between Standard, Teleprompter, and Focus modes. Use the shortcut to cycle through.",
+      "standardModeTitle": "Standard Mode",
+      "standardModeDesc": "Default view with summary, key points on the left and image preview on the right.",
+      "teleprompterModeTitle": "Teleprompter Mode",
+      "teleprompterModeDesc": "Split layout with standard content on the left and teleprompter panel on the right.",
+      "focusModeTitle": "Focus Mode",
+      "focusModeDesc": "Full-screen teleprompter for an immersive reading experience.",
+      "step4Title": "Audio Device",
+      "step4Desc": "Choose the interviewer and your own audio devices here.",
+      "step5Title": "Opacity",
+      "step5Desc": "Adjust the overlay transparency to suit your screen.",
+      "step6Title": "Pin Window",
+      "step6Desc": "Pin the window to keep it always on top.",
+      "step7Title": "Voice Input",
+      "step7Desc": "Click STT to start speech-to-text. When ready, click Next to configure your services.",
+      "hotkeyTitle": "Quick Hide",
+      "hotkeyDesc": "Press the shortcut to hide the window instantly. Press again to show it. Try it now!",
+      "hotkeyIdle": "Press the shortcut to hide...",
+      "hotkeyHidden": "Window hidden! Press again to show.",
+      "hotkeyDone": "Well done!",
+      "skip": "Skip tour",
+      "next": "Next",
+      "back": "Back",
+      "stepCounter": "{{current}} / {{total}}"
+    },
+    "settingsTour": {
+      "serverLoginTitle": "Login",
+      "serverLoginDesc": "Login first to use Server mode AI services.",
+      "serverProviderTitle": "Select Service Provider",
+      "serverProviderDesc": "Choose your LLM and STT service providers under the Server tab.",
+      "serverEmbeddingTitle": "Embedding Provider",
+      "serverEmbeddingDesc": "Configure your embedding provider for knowledge base and semantic search features.",
+      "serverSttTitle": "Speech-to-Text Settings",
+      "serverSttDesc": "Choose your speech-to-text engine. macOS built-in is ready, or configure other services.",
+      "serverAudioTitle": "Audio Device",
+      "serverAudioDesc": "Check that your audio input device is correctly selected for interview recording.",
+      "serverBillingTitle": "Plan & Usage",
+      "serverBillingDesc": "View your current plan and token usage. AI calls are charged by actual usage.",
+      "byokApiKeyTitle": "Configure API Key",
+      "byokApiKeyDesc": "Enter your LLM API Key. Requests go directly to the AI provider, no platform credits needed.",
+      "byokEmbeddingTitle": "Embedding Provider",
+      "byokEmbeddingDesc": "Configure your embedding provider for knowledge base and semantic search features.",
+      "byokSttTitle": "Speech-to-Text",
+      "byokSttDesc": "macOS built-in speech-to-text is ready. You can also configure other STT services.",
+      "byokAudioTitle": "Audio Device",
+      "byokAudioDesc": "Check that your audio input device is correctly selected for interview recording.",
+      "byokSecurityTitle": "Secure Storage",
+      "byokSecurityDesc": "Your API Key is stored securely in the system keychain and never uploaded to any server.",
+      "finish": "Finish Setup",
+      "byokAddToggleTitle": "Add Provider",
+      "byokAddToggleDesc": "Click \"Add BYOK\" to open the configuration dialog. BYOK and local services do not require login.",
+      "byokAddFormTitle": "Configure Provider",
+      "byokAddFormDesc": "Select a provider (Ollama recommended for local use — make sure Ollama service is running), fill in the connection details.",
+      "byokAddSubmitTitle": "Validate & Save",
+      "byokAddSubmitDesc": "Click \"Validate & Save\" to verify the connection. After validation, select the capability in AI Services. If validation fails, retry or continue the tour.",
+      "serverSelectLlmTitle": "Select LLM Provider",
+      "serverSelectLlmDesc_empty": "No LLM providers available yet. Log in to access server providers, or skip this step.",
+      "serverSelectLlmDesc_single": "Select this provider as your LLM service.",
+      "serverSelectLlmDesc_multi": "Select a server provider for LLM services.",
+      "serverSelectEmbeddingTitle": "Select Embedding Provider",
+      "serverSelectEmbeddingDesc_empty": "No embedding providers available yet. Log in to access server providers, or skip this step.",
+      "serverSelectEmbeddingDesc_single": "Select this provider as your embedding service.",
+      "serverSelectEmbeddingDesc_multi": "Select a server provider for embedding services.",
+      "serverSelectSttTitle": "Select STT Provider",
+      "serverSelectSttDesc_empty": "No STT providers available yet. Log in to access server providers, or skip this step.",
+      "serverSelectSttDesc_single": "Select this provider as your speech-to-text service.",
+      "serverSelectSttDesc_multi": "Select a server provider for speech-to-text.",
+      "byokSelectLlmTitle": "Select LLM Provider",
+      "byokSelectLlmDesc_empty": "No LLM providers available yet. You can add a BYOK provider or skip this step.",
+      "byokSelectLlmDesc_single": "Select this provider as your LLM service.",
+      "byokSelectLlmDesc_multi": "Select your verified BYOK provider as the LLM service.",
+      "byokSelectEmbeddingTitle": "Select Embedding Provider",
+      "byokSelectEmbeddingDesc_empty": "No embedding providers available yet. You can add a BYOK provider or skip this step.",
+      "byokSelectEmbeddingDesc_single": "Select this provider as your embedding service.",
+      "byokSelectEmbeddingDesc_multi": "Select your verified BYOK provider as the embedding service.",
+      "byokSelectSttTitle": "Select STT Provider",
+      "byokSelectSttDesc_empty": "No STT providers available yet. You can add a BYOK provider or skip this step.",
+      "byokSelectSttDesc_single": "Select this provider as your speech-to-text service.",
+      "byokSelectSttDesc_multi": "Select your verified BYOK provider as the speech-to-text service.",
+      "serverLoginConfirmTitle": "Skip login?",
+      "serverLoginConfirmDesc": "Skipping continues the service introduction. Server capabilities still require login and are billed by usage.",
+      "serverLoginConfirmBack": "Back to login",
+      "serverLoginConfirmSkip": "Skip for now"
+    },
+    "validation": {
+      "sttNotStarted": "Please select an audio device and start STT first, confirm no errors before continuing",
+      "notLoggedIn": "Please login first and confirm sufficient balance",
+      "noApiKey": "Please configure at least one LLM API Key",
+      "selectSession": "Please click an interview session in the sidebar first",
+      "clickSettings": "Please click the settings button above to open settings",
+      "nextTargetUnavailable": "The next tutorial step is not available yet. Check that the required section is visible, then try again."
+    },
+    "exitConfirm": {
+      "title": "Tour Complete!",
+      "message": "You can restart the tour anytime from the status bar button.",
+      "confirm": "Get Started",
+      "dontShowAgain": "Don't show on startup",
+      "pointsGranted": "Congratulations! You received {{amount}} trial credits. Current balance: {{balance}} credits",
+      "pointsNotLoggedIn": "Log in to claim 100 trial credits",
+      "pointsAlreadyClaimed": "You have already claimed the welcome reward. Each user can claim it once."
+    }
+  },
+  "replayDetail": {
+    "placeholder": {
+      "title": "Select an interview to review.",
+      "detail": "Choose a session from the left list."
+    },
+    "header": {
+      "titleLabel": "Interview title",
+      "export": "Export",
+      "end": "End Interview",
+      "reviewSession": "Review Session",
+      "reviewingSession": "Reviewing",
+      "cancelReview": "Cancel Review"
+    },
+    "form": {
+      "description": "Description",
+      "interviewer": "Interviewer",
+      "tags": "Tags",
+      "tagsHint": "Comma-separated",
+      "toggleLabel": "Details",
+      "expand": "Show details",
+      "collapse": "Hide details"
+    },
+    "search": {
+      "label": "Search cards",
+      "placeholder": "Search cards"
+    },
+    "viewport": {
+      "previous": "Previous card",
+      "next": "Next card",
+      "previousShort": "Prev",
+      "nextShort": "Next",
+      "label": "Card viewport"
+    },
+    "coverage": {
+      "intervieweeTitle": "Complete missing card reviews before session review",
+      "interviewerTitle": "Complete missing question assessments before session assessment",
+      "summary": "This session has {total} cards. {ready} are ready and {missing} are missing. Generating directly will ignore missing cards and reduce accuracy.",
+      "completeMissing": "Complete missing first",
+      "generateDirectly": "Generate with ready cards",
+      "cancel": "Cancel"
+    },
+    "firstQuestion": {
+      "title": "Create the first question",
+      "contextHint": "Resume, role, and enabled knowledge bases are used automatically. Add a direction when no context is available.",
+      "directionLabel": "What should this question focus on?",
+      "directionPlaceholder": "Optional, for example: C++20 coroutines, system design, or project trade-offs",
+      "generate": "Generate First Question",
+      "generating": "Generating",
+      "errorPrefix": "Generation failed"
+    }
+  },
+  "sttNotifications": {
+    "fallbackApplied": "Native speech recognition unavailable. Automatically switched to {{provider}}.",
+    "loginRequired": "Native speech recognition unavailable. Please sign in to use server STT.",
+    "loginAction": "Sign In",
+    "noServerProvider": "Native speech recognition unavailable and no server STT detected. Please sign in and enable server STT in Settings.",
+    "openSettingsAction": "Open Settings",
+    "fallbackFailed": "Attempted to switch to server STT but startup failed. Please check server STT configuration.",
+    "errorPrefix": "STT Error: {{message}}",
+    "serverPricingError": "STT server billing configuration error. Please contact admin to fix rate configuration."
+  },
+  "aiNotifications": {
+    "usageReserved": "Quota reserved, generating answer.",
+    "usageSettled": "Request settled successfully.",
+    "usageSettlePending": "Settlement unconfirmed. System will retry reporting later.",
+    "usageReconcilePending_one": "1 billing result pending reconciliation. Manual review may be required.",
+    "usageReconcilePending_other": "{{count}} billing results pending reconciliation. Manual review may be required.",
+    "usageReconcileRecovered": "Pending billing results reconciled successfully.",
+    "egressReportReconcileRecovered": "Pending provider audit reports reconciled successfully.",
+    "streamFallback": "Stream response unstable. Automatically switched to stable mode.",
+    "usageCancelUnconfirmed": "Request cancelled. Billing result pending confirmation.",
+    "memorySearchDegraded": "Long-term memory unavailable. This answer did not use long-term memory.",
+    "errorTimeout": "Request timed out. Partial content preserved.",
+    "errorNetwork": "Network error. Please check connection.",
+    "errorCancelled": "Request cancelled.",
+    "errorProvider": "AI service error: {{message}}",
+    "errorValidation": "Invalid response format.",
+    "errorUnknown": "Unknown error."
+  },
+  "replayAudioEvidence": {
+    "title": "Audio evidence",
+    "questionTitle": "Question audio evidence",
+    "answerTitle": "Answer audio evidence",
+    "questionAudio": "Question audio",
+    "answerAudio": "Answer audio",
+    "effective": "Speech",
+    "removedSilence": "Silence removed",
+    "vad": "VAD: ",
+    "vadEngine": {
+      "energy": "Energy method",
+      "silero": "Silero"
+    },
+    "segmentUnit": "segments",
+    "play": "Play",
+    "pause": "Pause",
+    "delete": "Delete",
+    "expand": "Expand ",
+    "collapse": "Collapse ",
+    "transcribeQuestionSegment": "Transcribe this question audio",
+    "transcribeAnswerSegment": "Transcribe this answer audio",
+    "applyQuestionSegment": "Insert this question transcript",
+    "applyAnswerSegment": "Insert this answer transcript",
+    "restoreQuestionSegment": "Restore this question transcript",
+    "restoreAnswerSegment": "Restore this answer transcript",
+    "retranscribeSegment": "Run speech recognition again",
+    "transcribeAllQuestions": "Transcribe all question audio",
+    "transcribeAllAnswers": "Transcribe all answer audio",
+    "segmentTranscribed": "This segment is transcribed",
+    "allSegmentsTranscribed": "All segments are transcribed",
+    "segmentApplied": "This segment is inserted into the text area",
+    "allSegmentsApplied": "All segments are inserted into the text area",
+    "stopSttFirst": "Stop live speech recognition first",
+    "audioStillProcessing": "Audio is still processing",
+    "transcriptionInProgress": "Audio transcription is in progress",
+    "cancelTranscription": "Cancel audio transcription",
+    "transcribing": "Transcribing",
+    "retranscribing": "Retranscribing",
+    "transcriptionFailed": "Transcription failed",
+    "transcriptionProviderMissing": "No audio file transcription service is configured",
+    "retranscriptionFailed": "Retranscription failed",
+    "transcriptionInterrupted": "Transcription interrupted",
+    "transcriptPendingApply": "Ready to insert",
+    "transcriptApplied": "Inserted",
+    "generatedVoice": "AI narration",
+    "partyLabel": {
+      "local": "Local",
+      "remote": "Remote"
+    },
+    "processingStatus": {
+      "processing": "Processing",
+      "ready": "Ready",
+      "raw_fallback": "Raw audio",
+      "error": "Processing failed"
+    }
+  },
+  "sessionReview": {
+    "diagnosis": {
+      "keyMetrics": "Key metrics",
+      "currentScore": "Current score",
+      "weight": "Weight",
+      "opportunity": "Theoretical opportunity",
+      "rangeTitle": "Common range",
+      "stageTitle": "Within-session change",
+      "aiInterpretation": "AI interpretation",
+      "weightAria": "Weight {{value}}% / total 100%",
+      "opportunityAria": "Theoretical opportunity {{value}} / {{maximum}} points",
+      "pointsDenominator": "/{{value}} pts",
+      "sample": "{{title}} {{score}} points",
+      "distributionAria": "Question scores: {{samples}}. Minimum {{minimum}}, source {{minimumSource}}; quartiles {{lower}} to {{upper}}; mean {{average}}; maximum {{maximum}}, source {{maximumSource}}; volatility {{volatility}}",
+      "minimum": "Minimum",
+      "maximum": "Maximum",
+      "unknownSource": "Unknown source",
+      "average": "Mean",
+      "stageAria": "First half {{before}}, second half {{after}}, {{change}}"
+    },
+    "currentFocus": "Current focus",
+    "metricsAria": "Session key metrics",
+    "totalScoreSeriesTitle": "Question totals",
+    "totalScoreSeriesDescription": "Totals use the same fixed five-dimension weights. Select a bar to inspect that question.",
+    "coverage": "Coverage",
+    "coverageDetail": "{{valid}} / {{total}} questions",
+    "coverageKpiDetail": "{{valid}} / {{total}} questions · {{excluded}} excluded",
+    "validQuestions": "Valid questions",
+    "excludedQuestions": "{{count}} excluded",
+    "sessionChange": "Session change",
+    "firstLastDifference": "First/last valid-question difference",
+    "stability": "Stability",
+    "standardDeviation": "Std dev {{value}}",
+    "currentStrength": "Current strength",
+    "currentStrengthScore": "{{value}} points",
+    "currentPrefix": "Current: {{value}}",
+    "trendTitle": "Question-by-question trend",
+    "trendDescription": "Observe answer-quality changes in question order; different questions do not equal long-term growth.",
+    "trendAria": "Session {{dimension}} question-by-question trend",
+    "leverageTitle": "Improvement leverage",
+    "leverageDescription": "The farther toward the upper right, the higher the priority: current gap and fixed scoring weight are both considered.",
+    "leverageAria": "Session five-dimensional improvement leverage",
+    "priorityLeverage": "Prioritize {{dimension}}; closing its main gap could theoretically unlock about {{amount}} overall-score points.",
+    "overallConclusion": "Overall conclusion",
+    "stableStrengths": "Stable strengths",
+    "recurringGaps": "Recurring gaps",
+    "listSeparator": "; ",
+    "dimensionSeparator": ", ",
+    "stageChangeBoundary": "{{conclusion}}. {{boundary}}.",
+    "volatility": "Volatility",
+    "capabilityView": {
+      "stability": "Stability",
+      "change": "First vs second half"
+    },
+    "capabilityStabilityDescription": "Session averages and the P25–P75 common range. Volatility is the cross-question standard deviation; lower is more stable. Based on {{count}} valid samples; select a dimension to inspect it.",
+    "capabilityInsufficientDescription": "Only {{count}} valid questions are available. Averages are shown, but there are not enough samples for a stable range or first-half comparison.",
+    "capabilityInsufficient": "Not enough samples for P25–P75 or a first-half comparison",
+    "capabilityChangeDescription": "The first and second halves use the same question order and describe only within-session changes.",
+    "capabilityStabilityAria": "Session capability stability radar chart",
+    "capabilityChangeAria": "First-half versus second-half capability radar chart",
+    "capabilityLevelTitle": "Capability level and common range",
+    "distributionChartCaption": "Dot = session average · range = P25–P75 · right = volatility",
+    "strengthGap": "Strength gap",
+    "stabilityProfile": "Stability profile",
+    "momentum": "Momentum",
+    "priorityDirection": "Priority",
+    "gapPoints": "{{count}} points apart",
+    "mostStable": "most stable",
+    "riseFallCount": "{{rise}} up / {{fall}} down",
+    "potentialGain": "+{{amount}} overall-score potential",
+    "insufficientValue": "Not enough samples",
+    "overallScore": "Overall score",
+    "scoreBand": {
+      "critical": "Needs focused improvement",
+      "partial": "Basic foundation",
+      "good": "Good performance",
+      "strong": "Strong performance"
+    },
+    "lowerQuartileLegend": "Common lower level (P25)",
+    "upperQuartileLegend": "Common upper level (P75)",
+    "stabilityConclusion": "{{strongest}} is the most stable strength; {{volatile}} varies most; considering weight and gap, prioritize {{priority}}",
+    "stageChangeTitle": "First-half vs second-half",
+    "stageChangeDescription": "Gray dots show first-half averages, colored dots show second-half averages, and connectors show direction and magnitude.",
+    "stageChangeAria": "First-half versus second-half dimension dumbbell chart",
+    "firstHalfAverage": "First-half average",
+    "secondHalfAverage": "Second-half average",
+    "withinSessionChange": "Within-session change",
+    "stageChangeInsufficient": "Fewer than four valid questions are available, so there are not enough samples for a first-half comparison.",
+    "stageChangeConclusion": "The largest second-half gain is {{dimension}} ({{change}} points); declining dimensions: {{decline}}",
+    "noDecline": "none",
+    "currentDimensionDiagnosis": "Current dimension diagnosis",
+    "points": "points",
+    "rangeAndSource": "Common range and extreme sources",
+    "minimumShort": "Low",
+    "maximumShort": "High",
+    "minimumSource": "Low source",
+    "maximumSource": "High source",
+    "extremeQuestions": "The minimum is in “{{minimum}}” and the maximum is in “{{maximum}}”",
+    "changeAndAction": "Within-session change and next action",
+    "sessionAverage": "Session average",
+    "firstHalf": "First half",
+    "secondHalf": "Second half",
+    "validSamples": "{{count}} valid samples",
+    "secondHalfChange": "Second half vs first half: {{change}} points",
+    "changeBoundary": "This only reflects within-session change, not long-term growth",
+    "deterministicTrend": {
+      "title": "Verified session trend",
+      "aiTitle": "AI supplemental interpretation",
+      "expand": "Expand interpretation",
+      "collapse": "Collapse interpretation",
+      "aiBoundary": "For semantic context only; this is session-level semantic context and does not change with the selected dimension. If it conflicts, use the score trajectory above",
+      "pattern": {
+        "unavailable": "There are no valid questions available for a trend judgment.",
+        "single": "Only 1 valid question is available at {{first}} points, so a question-by-question trend cannot yet be determined.",
+        "stable": "Every question scored {{first}} points; the last question is {{change}} points versus the first, with volatility {{volatility}}.",
+        "rising": "The score rose continuously from {{first}} on question 1 to {{last}} on question {{lastOrder}}; the last question is {{change}} points versus the first, with volatility {{volatility}}.",
+        "declining": "The score fell continuously from {{first}} on question 1 to {{last}} on question {{lastOrder}}; the last question is {{change}} points versus the first, with volatility {{volatility}}.",
+        "dipRecovery": "The score started at {{first}} on question 1, dipped to {{turning}} on question {{turningOrder}}, then recovered to {{last}} on question {{lastOrder}}; the last question is {{change}} points versus the first, with volatility {{volatility}}.",
+        "peakFallback": "The score started at {{first}} on question 1, peaked at {{turning}} on question {{turningOrder}}, then fell back to {{last}} on question {{lastOrder}}; the last question is {{change}} points versus the first, with volatility {{volatility}}.",
+        "fluctuating": "The score fluctuated repeatedly between {{minimum}} and {{maximum}}, ending at {{last}}; the last question is {{change}} points versus the first, with volatility {{volatility}}."
+      }
+    },
+    "questionReport": "Question report",
+    "questionReportDescription": "Find outlier questions first, then review their strengths, gaps, and study focus.",
+    "currentQuestion": "Current question",
+    "keep": "Keep",
+    "gapAndFocus": "Gap and study focus",
+    "dimensionDiagnosis": "Dimension diagnosis",
+    "dimensionDiagnosisDescription": "Scores and contributions show how you performed; cross-question evidence explains why and what to do next.",
+    "currentDimension": "Current dimension",
+    "crossQuestionEvidence": "Cross-question evidence",
+    "recurringGap": "Recurring gap",
+    "nextAction": "Next action",
+    "studyPlan": "Study plan",
+    "studyPlanDescription": "Review the highest-value cards first, then stabilize delivery in three stages. This plan informs rather than replaces your decision.",
+    "staleNotice": "This result is stale because card content or a card review changed. The old report remains visible until you regenerate it.",
+    "narrativeErrorTitle": "AI narrative failed; the deterministic report remains available",
+    "narrativeErrorDescription": "Scores, trends, stability ranges, improvement leverage, and question data are preserved. Use the action in the top-right corner to retry only the AI narrative.",
+    "narrativeErrorSummary": "The numeric session report is ready, but the cross-question AI narrative is temporarily unavailable.",
+    "qualitySummary": "Report insight completeness {{narrative}}%",
+    "sourceQuality": "Card-source insight completeness {{source}}%",
+    "qualitySuggestion": "You can continue reading this result. For a more complete and precise report, regenerate it with a stronger model.",
+    "missingDimensionSummary": "The current model did not return a cross-question summary for this dimension.",
+    "missingDimensionGap": "The recurring gap for this dimension is unavailable.",
+    "missingDimensionAction": "For a more complete diagnosis, regenerate the report with a stronger model."
+  },
+  "interviewerSessionReview": {
+    "decisionReport": "Session decision evidence report",
+    "overallScore": "Overall score",
+    "validAssessments": "Valid scores",
+    "coverage": "Evidence coverage",
+    "coverageRate": "Scoring coverage",
+    "coverageRateAria": "Donut chart of assessed questions as a share of all questions",
+    "coverageQuestionCount": "{{valid}} / {{total}} questions",
+    "coverageRemaining": "Not yet scored",
+    "coverageTooltip": "{{label}}: {{value}} questions",
+    "strongestDimension": "Strongest dimension",
+    "primaryRisk": "Primary risk",
+    "volatility": "Max volatility",
+    "sourceInsightCoverage": "Source insight coverage",
+    "reportCompleteness": "AI report completeness",
+    "reportCompletenessSectionCount": "{{completed}} / {{expected}} sections",
+    "incompleteSections": "Incomplete sections",
+    "riskThemeCount": "risks",
+    "riskSeverityDistributionAria": "Risk themes by high, medium, and low severity donut chart",
+    "incompleteModelAdvice": "Some analysis is missing. Use a stronger model if you need a more complete and precise report.",
+    "missingAiSection": "This section was not returned by the model.",
+    "missingEvidenceReferences": "This conclusion has no valid question evidence.",
+    "capabilityTitle": "Five-dimension overview",
+    "capabilityDescription": "Session average and P25–P75 range. Volatility is the cross-question standard deviation; lower is more stable. Based on {{count}} valid answers.",
+    "capabilityAria": "Interviewer session five-dimension radar",
+    "sessionAverage": "Session average",
+    "lowerQuartile": "P25 lower",
+    "upperQuartile": "P75 upper",
+    "signalBalanceTitle": "Competency evidence balance",
+    "signalBalanceDescription": "Blue bars on the right show supporting questions; red bars on the left show concerns or risks. Select a theme to inspect its evidence.",
+    "signalBalanceAria": "Cross-question competency evidence balance",
+    "recommendationRationale": "Rationale",
+    "decisionDistribution": "Question decision distribution",
+    "decisionDistributionDescription": "Distribution of decisions across valid questions.",
+    "decisionDistributionAria": "Question decision distribution chart",
+    "recommendation": {
+      "strong_yes": "Strong yes",
+      "yes": "Proceed",
+      "mixed": "Proceed with caution",
+      "no": "Do not proceed",
+      "unknown": "Insufficient evidence"
+    },
+    "decision": {
+      "pass": "Pass",
+      "follow_up": "Follow up",
+      "change_topic": "Change topic",
+      "risk": "Risk"
+    },
+    "competencyTitle": "Cross-question competency evidence",
+    "competencyDescription": "Review support, concerns, and the next probe for the selected competency.",
+    "verdict": {
+      "strength": "Stable strength",
+      "mixed": "Mixed evidence",
+      "risk": "Primary risk",
+      "insufficient": "Insufficient evidence"
+    },
+    "supportEvidence": "Supporting evidence",
+    "concernEvidence": "Concern evidence",
+    "nextProbe": "Next-round probe",
+    "riskTitle": "Risk conclusions and verification",
+    "riskDescription": "Risks remain hypotheses and retain their evidence and verification paths.",
+    "riskHeatmapTitle": "Risk distribution",
+    "riskHeatmapDescription": "Color represents severity; empty cells are not cited as evidence.",
+    "riskHeatmapAria": "Session risk distribution heatmap",
+    "severity": {
+      "high": "High risk",
+      "medium": "Medium risk",
+      "low": "Low risk"
+    },
+    "notCited": "Not cited",
+    "verification": "Verification",
+    "questionEvidenceTitle": "Question scores and raw evidence",
+    "questionEvidenceDescription": "Find outliers in the charts, then inspect conclusions, signals, and risks.",
+    "scoreTrendTitle": "Question score trend",
+    "scoreTrendDescription": "Fixed-weight totals in interview order. Select a point to inspect its evidence.",
+    "scoreTrendAria": "Session question score trend",
+    "dimensionHeatmapTitle": "Five-dimension heatmap",
+    "dimensionHeatmapDescription": "Compare dimensions within a question and stability across questions.",
+    "dimensionHeatmapAria": "Question dimension score heatmap",
+    "nextRoundTitle": "Next-round interview plan",
+    "nextRoundDescription": "Prioritized decision gaps with a ready-to-use question and positive/risk criteria.",
+    "priority": "Priority {{count}}",
+    "suggestedQuestion": "Suggested question",
+    "positiveSignal": "Positive criteria",
+    "riskSignal": "Risk criteria"
+  },
+  "contextUsage": {
+    "historyDetail": "Short-term memory",
+    "knowledgeDetail": "Knowledge context",
+    "historyHint": "Recent conversation used for this answer",
+    "knowledgeHint": "Knowledge used for this answer",
+    "unavailable": "Context details were not recorded for this answer",
+    "empty": "No context of this type was used",
+    "round": "Turn {{count}}",
+    "source": "Source",
+    "page": "Page {{count}}",
+    "matchedSimilarity": "Matched passage similarity",
+    "similarity": "Similarity",
+
+    "interview": "Interview context",
+    "noInterview": "No interview context",
+    "short": "History {{count}} turns",
+    "knowledge": "Knowledge {{count}} chunks",
+    "knowledgeStatus": { "disabled": "Knowledge disabled", "not_configured": "No knowledge base configured", "empty": "No knowledge matches", "degraded": "Knowledge search failed", "budget_excluded": "Knowledge excluded from context" },
+    "inputEstimate": "Estimated text input share",
+    "system": "System instructions",
+    "question": "Current question",
+    "shortTitle": "Conversation history",
+    "knowledgeTitle": "Knowledge"
+  },
+  "display": {
+    "answerSummary": "Answer Summary",
+    "summaryLabel": "Summary",
+    "keyPoints": "Key Points",
+    "keyPointsLabel": "Points",
+    "explanation": "Detailed Explanation",
+    "explanationLabel": "Explanation",
+    "reasoning": "Reasoning Process",
+    "reasoningLabel": "Thinking",
+    "sttLabel": "STT",
+    "teleprompterFocusMode": "Teleprompter Focus Mode",
+    "silero": "Silero",
+    "modelLabel": "Model",
+    "modelNameLabel": "Model name",
+    "tokenUsage": "Token Usage",
+    "generationPerformance": "Generation Performance",
+    "generationInfo": "Generation Info",
+    "otherInfo": "Other Information",
+    "tokenInput": "Input:",
+    "tokenOutput": "Output:",
+    "tokenText": "Text:",
+    "tokenImage": "Image:",
+    "tokenAudio": "Audio:",
+    "tokenVideo": "Video:",
+    "tokenCached": "Cached:",
+    "tokenTotalDuration": "Total Duration:",
+    "tokenFirstToken": "First Token:",
+    "tokenLastDelta": "Last Delta:",
+    "tokenDeltaCount": "Delta Count:",
+    "tokenFallback": "Fallback:",
+    "tokenPromptTokens": "Prompt Tokens:",
+    "details": "Details",
+    "hideDetails": "Hide details",
+    "showDetails": "Show details",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "dockTimeline": {
+    "debug": {
+      "title": "Dock debug",
+      "freeze": "Freeze",
+      "live": "Live",
+      "copy": "Copy",
+      "freezeShortcut": "Shift+D Freeze",
+      "copyShortcut": "Shift+C Copy",
+      "copiedSnapshot": "Copied dock debug snapshot"
+    }
+  },
+  "structuredEdit": {
+    "jsonInvalid": "Invalid JSON format"
+  },
+  "loading": {
+    "cards": "Loading cards...",
+    "sessions": "Loading sessions...",
+    "more": "Loading more..."
+  },
+  "mockSession": {
+    "question": "Interview question",
+    "questionUsage": "Question generation",
+    "placeholder": "Enter your answer or start speaking",
+    "submit": "Submit answer",
+    "submitting": "Preparing next question…",
+    "stopGeneration": "Stop generation",
+    "retry": "Retry",
+    "end": "End interview",
+    "error": "Could not continue. Check your connection or save status and retry.",
+    "repeatedQuestion": "The model repeated a previous question. Your answer is saved; please try again.",
+    "nextQuestionMissing": "Your answer is saved, but the next question was not created. Please try again.",
+    "answerRequired": "Please provide an answer before continuing.",
+    "reviewUncertain": "The review did not provide enough evidence for the next question. Please add detail or retry."
+  },
+  "teleprompterAutoScroll": {
+    "status": {
+      "paused": "Paused",
+      "playing": "Scrolling",
+      "completed": "Completed"
+    }
+  }
+}

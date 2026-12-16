@@ -1,0 +1,138 @@
+/* 中文：讲解卡复用桌面端引导模式的弹层、排版与按钮层级。 */
+.ps-guide-card {
+  --ui-surface-popover: #2b2e35;
+  --ui-border: #383d48;
+  --ui-text-primary: #eceef3;
+  --ui-text-secondary: #b8beca;
+  --ui-action: #8dcbb5;
+  --ui-action-foreground: #15251f;
+  --ui-panel-shadow: 0 8px 24px rgb(16 16 20 / 38%);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px 18px;
+  border: 1px solid var(--ui-border, #45464d);
+  border-radius: 12px;
+  background: var(--ui-surface-popover, #28292f);
+  color: var(--ui-text-primary, #f0f0f1);
+  box-shadow: var(--ui-panel-shadow, 0 14px 38px rgb(0 0 0 / 48%));
+}
+.ps-guide-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ui-text-secondary, #a6a7ad);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+}
+.ps-guide-card-step {
+  color: var(--ui-text-secondary, #a6a7ad);
+}
+.ps-guide-card-mode {
+  white-space: nowrap;
+}
+.ps-guide-card h2 {
+  margin: 8px 0 4px;
+  color: var(--ui-text-primary, #f0f0f1);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.ps-guide-card-body {
+  margin: 0;
+  color: var(--ui-text-primary, #f0f0f1);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ps-guide-card-action {
+  margin: 5px 0 0;
+  color: var(--ui-text-secondary, #a6a7ad);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.ps-guide-card-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ps-guide-card-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-border, #45464d);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ui-text-primary, #f0f0f1);
+  font-size: 12px;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+.ps-guide-card-controls button:hover {
+  border-color: var(--ui-action, #b8e6cd);
+  background: color-mix(in srgb, var(--ui-action, #b8e6cd) 8%, transparent);
+  color: var(--ui-text-primary, #f0f0f1);
+}
+.ps-guide-card-controls button:last-child {
+  border-color: var(--ui-action, #b8e6cd);
+  background: var(--ui-action, #b8e6cd);
+  color: var(--ui-action-foreground, #172a20);
+}
+.ps-guide-reading-progress {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  overflow: hidden;
+  background: var(--ui-border, #45464d);
+}
+.ps-guide-reading-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: var(--ui-action, #b8e6cd);
+  animation-name: ps-guide-reading-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.ps-guide-reading-progress[data-active="true"] > span {
+  animation-play-state: running;
+}
+.ps-guide-reading-progress[data-paused="true"] > span {
+  animation-play-state: paused;
+}
+@keyframes ps-guide-reading-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 767px) {
+  .ps-guide-card {
+    padding: 13px 14px;
+  }
+  .ps-guide-card h2 {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .ps-guide-card-body {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-guide-reading-progress > span {
+    animation-duration: 1ms !important;
+  }
+  .ps-guide-card-controls button {
+    transition-duration: 1ms;
+  }
+}

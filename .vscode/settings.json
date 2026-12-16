@@ -1,0 +1,48 @@
+{
+  "tailwindCSS.experimental.configFile": "src/renderer/globals.css",
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+
+  "editor.defaultFormatter": "biomejs.biome",
+  "biome.enabled": true,
+
+  "[javascript]": {
+    "editor.formatOnSave": true
+  },
+
+  "[typescript]": {
+    "editor.formatOnSave": true
+  },
+
+  "[typescriptreact]": {
+    "editor.formatOnSave": true
+  },
+
+  "[json]": {
+    "editor.formatOnSave": true
+  },
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "生成提交信息时，请使用**中文**，不要使用英文。"
+    },
+    {
+      "text": "提交信息必须遵循约定式提交格式 Conventional Commits。"
+    },
+    {
+      "text": "主题行格式：type(scope): 简要说明，使用中文描述核心改变。"
+    },
+    {
+      "text": "正文部分详述变更细节，每行不超过 72 个字符（中文按字符数）。"
+    },
+    {
+      "text": "可选 Footer 中可以写 issue 号或 BREAKING CHANGE，使用中文说明。"
+    }
+  ],
+  "chat.tools.terminal.autoApprove": {
+    "command": true
+  }
+}

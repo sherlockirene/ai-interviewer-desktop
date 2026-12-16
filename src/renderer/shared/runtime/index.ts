@@ -1,0 +1,1 @@
+export { initializeSileroVadRendererBridge } from './sileroVadRendererBridge';

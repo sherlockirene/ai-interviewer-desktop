@@ -1,0 +1,80 @@
+/* 中文：字号缩放只作用于文字度量；根字号不变，rem 间距标尺保持稳定。 */
+:root,
+[data-ui-font-scale] {
+  --ui-font-scale: 1;
+  --text-xs: calc(0.75rem * var(--ui-font-scale));
+  --text-sm: calc(0.875rem * var(--ui-font-scale));
+  --text-base: calc(1rem * var(--ui-font-scale));
+  --text-lg: calc(1.125rem * var(--ui-font-scale));
+  --text-xl: calc(1.25rem * var(--ui-font-scale));
+  --text-2xl: calc(1.5rem * var(--ui-font-scale));
+  --text-3xl: calc(1.875rem * var(--ui-font-scale));
+  --text-4xl: calc(2.25rem * var(--ui-font-scale));
+  --text-5xl: calc(3rem * var(--ui-font-scale));
+  --text-6xl: calc(3.75rem * var(--ui-font-scale));
+  --text-7xl: calc(4.5rem * var(--ui-font-scale));
+  --text-8xl: calc(6rem * var(--ui-font-scale));
+  --text-9xl: calc(8rem * var(--ui-font-scale));
+  --ui-font-size-5px: calc(5px * var(--ui-font-scale));
+  --ui-font-size-6px: calc(6px * var(--ui-font-scale));
+  --ui-font-size-8px: calc(8px * var(--ui-font-scale));
+  --ui-font-size-9px: calc(9px * var(--ui-font-scale));
+  --ui-font-size-10px: calc(10px * var(--ui-font-scale));
+  --ui-font-size-11px: calc(11px * var(--ui-font-scale));
+  --ui-font-size-12px: calc(12px * var(--ui-font-scale));
+  --ui-font-size-13px: calc(13px * var(--ui-font-scale));
+  --ui-font-size-14px: calc(14px * var(--ui-font-scale));
+  --ui-font-size-15px: calc(15px * var(--ui-font-scale));
+  --ui-font-size-16px: calc(16px * var(--ui-font-scale));
+  --ui-font-size-18px: calc(18px * var(--ui-font-scale));
+  --ui-font-size-19px: calc(19px * var(--ui-font-scale));
+  --ui-font-size-20px: calc(20px * var(--ui-font-scale));
+  --ui-font-size-21px: calc(21px * var(--ui-font-scale));
+  --ui-font-size-24px: calc(24px * var(--ui-font-scale));
+  --ui-font-size-32px: calc(32px * var(--ui-font-scale));
+  --ui-font-size-34px: calc(34px * var(--ui-font-scale));
+  --ui-font-size-36px: calc(36px * var(--ui-font-scale));
+  --ui-font-size-40px: calc(40px * var(--ui-font-scale));
+  --ui-font-size-42px: calc(42px * var(--ui-font-scale));
+}
+
+/* 中文：代码、快捷键、图表与词云保留自己的字号密度，不随全局字号缩放。 */
+.font-mono,
+.ui-font-scale-fixed,
+[data-word-cloud-panel] {
+  --ui-font-scale: 1;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+  --text-8xl: 6rem;
+  --text-9xl: 8rem;
+  --ui-font-size-5px: 5px;
+  --ui-font-size-6px: 6px;
+  --ui-font-size-8px: 8px;
+  --ui-font-size-9px: 9px;
+  --ui-font-size-10px: 10px;
+  --ui-font-size-11px: 11px;
+  --ui-font-size-12px: 12px;
+  --ui-font-size-13px: 13px;
+  --ui-font-size-14px: 14px;
+  --ui-font-size-15px: 15px;
+  --ui-font-size-16px: 16px;
+  --ui-font-size-18px: 18px;
+  --ui-font-size-19px: 19px;
+  --ui-font-size-20px: 20px;
+  --ui-font-size-21px: 21px;
+  --ui-font-size-24px: 24px;
+  --ui-font-size-32px: 32px;
+  --ui-font-size-34px: 34px;
+  --ui-font-size-36px: 36px;
+  --ui-font-size-40px: 40px;
+  --ui-font-size-42px: 42px;
+}

@@ -1,0 +1,97 @@
+/* 语音作答实验：沿用正式复习页的深色材质与主题色。 */
+.voice-answer-demo .voice-answer-question { position: relative; }
+.voice-answer-demo .voice-answer-auto-read { position: absolute; top: .15rem; right: .25rem; display: flex; align-items: center; gap: .5rem; color: var(--ui-text-secondary); font-size: 12px; }
+.voice-answer-demo .voice-answer-switch { width: 34px; height: 20px; border: 0; border-radius: 20px; padding: 2px; background: var(--ui-border); cursor: pointer; transition: background .18s; }
+.voice-answer-demo .voice-answer-switch span { display: block; width: 16px; height: 16px; border-radius: 50%; background: #edf0f2; transition: transform .18s; }
+.voice-answer-demo .voice-answer-switch[aria-checked="true"] { background: var(--ui-action); }
+.voice-answer-demo .voice-answer-switch[aria-checked="true"] span { transform: translateX(14px); }
+.voice-answer-demo .voice-answer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 54px; }
+.voice-answer-demo .voice-answer-state, .voice-answer-demo .voice-answer-actions, .voice-answer-demo .voice-answer-auto { display: flex; align-items: center; gap: 10px; }
+.voice-answer-demo .voice-answer-state { color: var(--ui-text-secondary); font-size: 13px; }
+.voice-answer-demo .voice-answer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ui-text-subtle); }
+.voice-answer-demo .voice-answer-dot.is-live { background: var(--ui-action); box-shadow: 0 0 9px color-mix(in srgb, var(--ui-action) 55%, transparent); }
+.voice-answer-demo .voice-answer-level { display: flex; height: 15px; align-items: center; gap: 2px; margin-left: 3px; }
+.voice-answer-demo .voice-answer-level i { width: 2px; height: 5px; border-radius: 2px; background: var(--ui-action); animation: voice-answer-level 1s ease-in-out infinite alternate; }
+.voice-answer-demo .voice-answer-level i:nth-child(2), .voice-answer-demo .voice-answer-level i:nth-child(4) { height: 11px; animation-delay: -.5s; }
+.voice-answer-demo .voice-answer-level i:nth-child(3) { height: 15px; animation-delay: -.25s; }
+@keyframes voice-answer-level { to { transform: scaleY(.35); opacity: .6; } }
+.voice-answer-demo .voice-answer-actions { gap: 16px; }
+.voice-answer-demo .voice-answer-auto { gap: 8px; color: var(--ui-text-secondary); font-size: 12px; white-space: nowrap; }
+.voice-answer-demo .voice-answer-settings-wrap { position: relative; }
+.voice-answer-demo .voice-answer-settings { display: grid; place-items: center; width: 34px; height: 34px; color: var(--ui-text-secondary); border: 1px solid var(--ui-border); background: transparent; border-radius: 8px; }
+.voice-answer-demo .voice-answer-settings:hover { background: var(--ui-neutral-hover); color: var(--ui-text-primary); }
+.voice-answer-demo .voice-answer-button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 112px; height: 38px; border: 1px solid transparent; border-radius: 9px; background: var(--ui-action); color: var(--ui-action-foreground); font-size: 13px; font-weight: 650; cursor: pointer; }
+.voice-answer-demo .voice-answer-button:hover { background: var(--ui-action-hover); }
+.voice-answer-demo .voice-answer-button.is-stop { color: var(--ui-text-primary); border-color: var(--ui-border); background: var(--ui-surface-raised); }
+.voice-answer-demo .voice-answer-button:disabled { opacity: .45; cursor: not-allowed; }
+.voice-answer-demo .voice-answer-popover { position: absolute; z-index: 10; right: 0; top: 44px; display: grid; gap: 12px; width: 250px; padding: 16px; border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface-raised); box-shadow: 0 12px 28px #0005; color: var(--ui-text-primary); font-size: 13px; }
+.voice-answer-demo .voice-answer-popover select { width: 100%; padding: 8px; border: 1px solid var(--ui-border); border-radius: 7px; background: var(--ui-surface-base); color: var(--ui-text-primary); }
+.voice-answer-demo .voice-answer-popover span { color: var(--ui-text-secondary); line-height: 1.5; font-size: 12px; }
+.voice-answer-demo .voice-answer-error { color: var(--ui-status-error); font-size: 12px; padding-bottom: 10px; }
+.voice-answer-demo .voice-answer-body[data-empty="true"]::before { content: attr(data-placeholder); color: var(--ui-text-subtle); pointer-events: none; }
+.voice-answer-demo .voice-answer-revealed { padding: 24px 0; color: var(--ui-text-secondary); text-align: center; }
+.voice-answer-demo .voice-answer-revealed > div { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+.voice-answer-demo .voice-answer-revealed button { padding: 10px 20px; border: 1px solid var(--ui-border); border-radius: 9px; background: var(--ui-surface-raised); color: var(--ui-text-primary); }
+.voice-answer-demo .voice-answer-revealed button[aria-pressed="true"], .voice-answer-demo .voice-answer-revealed button:last-child { background: var(--ui-action); color: var(--ui-action-foreground); }
+.voice-answer-demo .voice-answer-revealed button:disabled { opacity: .4; }
+@media (max-width: 700px) { .voice-answer-demo .voice-answer-toolbar { align-items: flex-start; flex-direction: column; gap: 10px; padding: 12px 0; } .voice-answer-demo .voice-answer-actions { width: 100%; justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) { .voice-answer-demo .voice-answer-level i { animation: none; } }
+
+/* 题干与作答面板组成连续的阅读流，控制固定在面板底部。 */
+.voice-answer-demo [data-question-area-surface="qa-card"] { padding: 0 1.25rem 1.65rem; }
+.voice-answer-demo [data-question-area-surface="qa-card"] > div:first-child { display: none; }
+.voice-answer-demo [data-question-area-content] { margin-top: 0; padding-right: 10rem; }
+.voice-answer-demo .voice-answer-auto-read { top: .55rem; right: 1.25rem; }
+.voice-answer-demo .inline-dictation-answer__surface { display: flex; flex-direction: column; min-height: clamp(25rem, 52vh, 34rem); padding: 1.5rem 1.5rem 1rem; }
+.voice-answer-demo .voice-answer-save { position: absolute; top: 1.5rem; right: 1.5rem; color: var(--ui-text-subtle); font-size: 11px; }
+.voice-answer-demo .voice-answer-body { flex: 1; min-height: 18rem; padding-right: 9rem; }
+.voice-answer-demo .voice-answer-toolbar { margin-top: auto; min-height: 44px; }
+.voice-answer-demo .voice-answer-popover { top: auto; bottom: 44px; }
+@media (max-width: 700px) { .voice-answer-demo [data-question-area-content] { padding-right: 0; padding-top: 2.5rem; } .voice-answer-demo .voice-answer-body { padding-right: 0; padding-top: 1.6rem; } }
+
+/* 让题目、正文与操作形成同一条清晰的阅读轴。 */
+.voice-answer-demo .inline-dictation-card [data-question-area-surface="qa-card"] { padding-bottom: .85rem; }
+.voice-answer-demo .inline-dictation-answer { padding-top: 0; }
+.voice-answer-demo .inline-dictation-answer__surface { padding-bottom: .75rem; }
+.voice-answer-demo .voice-answer-toolbar { padding: 0; }
+.voice-answer-demo .voice-answer-level { gap: 3px; height: 18px; margin-left: 2px; }
+.voice-answer-demo .voice-answer-level i { width: 3px; height: 8px; border-radius: 3px; transform-origin: center; animation-duration: .7s; }
+.voice-answer-demo .voice-answer-level i:nth-child(2), .voice-answer-demo .voice-answer-level i:nth-child(4) { height: 12px; }
+.voice-answer-demo .voice-answer-level i:nth-child(3) { height: 17px; }
+.voice-answer-demo .voice-answer-reveal-loading { display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem .75rem; color: var(--ui-text-secondary); font-size: 11px; }
+.voice-answer-demo [data-reveal-practice-reference],
+.voice-answer-demo .voice-answer-reveal-loading button {
+  display: inline-flex;
+  width: 160px;
+  height: 38px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--ui-action);
+  color: var(--ui-action-foreground);
+  font-size: 13px;
+  font-weight: 650;
+  box-shadow: none;
+  transition: background 160ms ease;
+}
+.voice-answer-demo [data-reveal-practice-reference]:hover {
+  background: var(--ui-action-hover);
+}
+.voice-answer-demo[data-reveal-emphasis="false"] [data-reveal-practice-reference],
+.voice-answer-demo[data-reveal-emphasis="true"] .voice-answer-button:not(.is-stop) {
+  border-color: transparent;
+  background: var(--ui-surface-raised, #292d35);
+  color: var(--ui-text-primary);
+}
+.voice-answer-demo[data-reveal-emphasis="false"] [data-reveal-practice-reference]:hover,
+.voice-answer-demo[data-reveal-emphasis="true"] .voice-answer-button:not(.is-stop):hover {
+  background: color-mix(in srgb, var(--ui-text-primary) 12%, var(--ui-surface-raised, #292d35));
+}
+.voice-answer-demo .voice-answer-reveal-loading button { margin-top: 12px; opacity: .65; }
+.voice-answer-demo .voice-answer-reveal-loading label { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 10px; }
+.voice-answer-demo .voice-answer-reveal-loading input { accent-color: var(--ui-action); }
+.voice-answer-demo .voice-answer-loading-icon { animation: voice-answer-loading-spin 1s linear infinite; }
+@keyframes voice-answer-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .voice-answer-demo .voice-answer-loading-icon { animation: none; } }

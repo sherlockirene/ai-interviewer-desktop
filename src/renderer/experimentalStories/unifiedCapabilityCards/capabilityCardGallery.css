@@ -1,0 +1,76 @@
+/* 中文：仅实验画廊的外部排布，卡片来自正式组件。 */
+
+.capability-card-experiment[data-narrow] .uc-gallery {
+  max-width: 360px;
+}
+
+.capability-card-experiment {
+  padding: 30px;
+  background: var(--background);
+  color: var(--ui-text-primary);
+  min-height: 100%;
+}
+
+.capability-card-experiment .uc-gallery {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.capability-card-experiment .uc-gallery__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.capability-card-experiment .uc-gallery__header h2 {
+  font-size: var(--ui-font-size-16px);
+  font-weight: 600;
+}
+
+.capability-card-experiment .uc-gallery__header p {
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-11px);
+}
+
+.capability-card-experiment .uc-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.capability-card-experiment .uc-gallery__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.capability-card-experiment .uc-gallery__category {
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.capability-card-experiment .uc-gallery__entry > article {
+  flex: 1;
+}
+
+.capability-card-experiment .uc-gallery__feedback {
+  margin-top: 20px;
+  min-height: 20px;
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-11px);
+}
+
+@media (max-width: 480px) {
+  .capability-card-experiment {
+    padding: 16px;
+  }
+  .capability-card-experiment .uc-gallery__header {
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}

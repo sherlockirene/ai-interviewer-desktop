@@ -1,0 +1,6 @@
+# pnpm 校验补丁的原始行；Windows checkout 也必须保留 LF。
+patches/*.patch text eol=lf
+
+# 中文：真实二进制/编码夹具必须保留原字节，禁止换行转换。
+src/lib/file/documentExtraction/__fixtures__/*.pdf binary
+src/lib/file/documentExtraction/__fixtures__/gb18030.txt binary

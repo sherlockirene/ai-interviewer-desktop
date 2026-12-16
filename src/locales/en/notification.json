@@ -1,0 +1,226 @@
+{
+  "sessionUnavailable": "The linked session is unavailable or may have been deleted.",
+  "sessionLocked": "Stop voice capture before opening the session.",
+  "mockInterview": {
+    "repeatedQuestion": "The model repeated a previous question. Your answer was saved. Retry or switch models.",
+    "answerRequired": "Please provide an answer before continuing.",
+    "reviewUncertain": "The review did not provide enough evidence for the next question. Please add detail or retry.",
+    "nextQuestionMissing": "Your answer was saved, but the next question was not created. Please retry.",
+    "failed": "The mock interview could not continue. Check the AI service and retry."
+  },
+  "productStates": {
+    "anonymous_required": "Please sign in to generate answers.",
+    "reauth_required": "Session expired. Please sign in again.",
+    "provider_not_configured": "AI Provider not configured. Please set up in Settings.",
+    "purchase_required": "Insufficient balance. Please recharge to continue.",
+    "retryable_limited": "Plan limit reached. Please try again later.",
+    "retryable_network": "Request failed. Please try again later.",
+    "retryable_model": "Model processing failed. Please try again later.",
+    "access_blocked": "Account or device restricted. Please contact support.",
+    "fatal_unknown": "An unknown error occurred. Please try again later or contact support."
+  },
+  "stt": {
+    "localAudioDeviceConflict": "Using the same input records the same sound for both sides. Your audio recording did not start; select a different device.",
+    "localAudioDeviceIdentityUnknown": "Unable to verify whether the default input matches the other audio source. Check your device selection.",
+    "localAudioDeviceRequired": "Local audio capture is enabled. Select a local microphone before starting STT.",
+    "micPermissionDenied": "Microphone permission not granted. Please authorize before starting STT.",
+    "speechPermissionDenied": "Speech recognition permission not granted. Please authorize before starting STT.",
+    "tencentRealtimeAuthFailed": "Tencent real-time speech recognition authentication failed. Check AppID, SecretId, SecretKey, and whether real-time recognition is enabled.",
+    "authRequired": "Speech service requires login authorization. Please sign in before starting STT.",
+    "captureNoSource": "No system audio source detected. Please authorize screen recording and retry.",
+    "captureUnavailable": "System audio capture not supported in this environment. Please switch microphone device and retry.",
+    "captureStartFailed": "Audio capture start failed. Please check input device and system permissions, then retry.",
+    "systemAudioScreenPermissionDenied": "System audio capture requires screen recording permission.",
+    "captureNotReadable": "Audio device is currently unreadable. Please close software occupying the microphone and retry.",
+    "localRuntimeFailed": "Local speech model failed to start. Retry or switch speech service.",
+    "captureDeviceNotFound": "Selected input device not found. Please check device connection and retry.",
+    "captureOverconstrained": "Current capture parameters are incompatible with the device. Please switch device or reset settings.",
+    "providerNotSupported": "This speech service is not enabled for your account. Please sign in and enable from server available list.",
+    "serviceAmbiguous": "Speech service configuration is ambiguous. Select an explicit recognition mode in Settings and retry.",
+    "serverPricingMisconfigured": "Speech service billing configuration error. Please contact admin to fix.",
+    "emptyAudio": "No valid speech detected. Please speak before sending for recognition.",
+    "billingIncrementFailed": "Speech billing record failed. This usage may not be counted.",
+    "commitWindowFailed": "Speech commit failed. Please retry.",
+    "autoTurnUnsupported": "This speech service does not support automatic questions. Switch speech services or submit manually.",
+    "stopFailed": "Speech stop failed. Please retry.",
+    "audioEvidenceFailed": "Audio evidence could not be saved. Speech recognition can continue, but this segment may not be replayable.",
+    "resetFailed": "Speech reset failed. Please retry.",
+    "debugRefineFailed": "Speech debug refine failed. Please retry.",
+    "previewFailed": "Speech preview failed. Please retry.",
+    "clearWindowFailed": "Speech clear failed. Please retry.",
+    "permissionDenied": "Microphone or system recording permission not granted. Please authorize and retry."
+  },
+  "replay": {
+    "sessionReviewRealtimeSttConflict": "Session review or scoring cannot start during live transcription. Transcription will continue uninterrupted; retry after you end it."
+  },
+  "ai": {
+    "capabilityFallbackSwitched": "{{preferred}} is unavailable. This request is using {{actual}}.",
+    "capabilityCatalogRefreshFailed": "{{provider}} {{capability}} model list could not be refreshed. Your saved selection is unchanged. Check the connection or service address in Settings.",
+    "capabilityLabels": {
+      "ai": "LLM",
+      "embedding": "Embedding",
+      "stt": "STT",
+      "ocr": "OCR",
+      "tts": "TTS"
+    },
+    "capabilityByokUnavailable": "{{provider}} {{capability}} configuration is unavailable. Check the selected model or BYOK credentials in Settings.",
+    "capabilityServerUnavailable": "{{provider}} {{capability}} server configuration is unavailable. Contact your administrator or support to check the Server capability.",
+    "capabilityLocalUnavailable": "{{provider}} {{capability}} local configuration is unavailable. Check the selected service or model in Settings.",
+    "capabilityUnavailable": "{{capability}} configuration is unavailable. Check the selected service, model, or credentials in Settings.",
+    "providerSourceNotSelected": "AI service source (Server/BYOK) not selected. Please select in Settings and retry.",
+    "aliyunServerCredentialInvalid": "Aliyun server credential invalid. Please contact admin to check ALIYUN_DASHSCOPE_API_KEY.",
+    "aliyunProviderEndpointNotFound": "Aliyun provider endpoint returned 404. Please contact admin to check the DashScope request URL.",
+    "aliyunFreeTierOnly": "Aliyun DashScope free quota has been exhausted. Disable free tier only mode in the Bailian console or contact admin.",
+    "aliyunModelNotMultimodal": "The current model does not support multimodal input. Switch to a multimodal model such as qwen3.7-plus, or ask after OCR.",
+    "imageInputUnavailable": "The current model or mode cannot send the attached images. Confirm image support and choose direct image mode, or remove the attachments. Your draft and images have been kept.",
+    "modelReasoningNotSupported": "The current model does not support reasoning mode. Switch to a reasoning-capable model and try again.",
+    "ollamaModelNotChatCapable": "Current Ollama model does not support chat generation. Please switch to a chat/generate capable model in LLM settings.",
+    "invalidResult": "AI returned invalid result. Please retry.",
+    "ollamaJsonParseError": "AI returned malformed content, possibly truncated output. Consider switching to a larger model (e.g. deepseek-r1:14b) or retry.",
+    "ollamaFirstTokenTimeout": "AI first token timeout. Current model needs more time. Consider increasing AI timeout in settings (e.g. 30-60 seconds).",
+    "ollamaEmptyResponse": "AI returned incomplete content, possibly abnormal model output. Consider switching to a larger model (e.g. deepseek-r1:14b) or retry.",
+    "ollamaConnectionRefused": "Cannot connect to Ollama service. Please check if the service is running.",
+    "ollamaModelNotFound": "Model not found. Please run ollama pull <model> to download.",
+    "providerNotConfigured": "AI Provider not configured. Please set up in Settings.",
+    "noValidProvider": "Please sign in or configure a valid model provider."
+  },
+  "auth": {
+    "expiredCode": "Login verification code expired. Please request a new one."
+  },
+  "ocr": {
+    "screenCapturePermissionDenied": "Screen recording permission not granted. Authorization required to capture interview questions.",
+    "screenCaptureFailed": "Screenshot failed. Please retry.",
+    "recognitionFailed": "OCR recognition failed. Please retry.",
+    "providerNotConfigured": "No usable OCR service is selected. Choose a service in Settings; local OCR models must be downloaded and deployed first."
+  },
+  "memory": {
+    "writeSkipped": "Content was not written to long-term memory.",
+    "writeFailed": "Long-term memory write failed. Content was not saved."
+  },
+  "interviewContext": {
+    "persistFailed": "Interview context save failed. Please retry."
+  },
+  "extraction": {
+    "networkError": "Network connection failed. Please check network settings and retry.",
+    "emptyResult": "Failed to extract structured information. Consider using a stronger model."
+  },
+  "shortcut": {
+    "handlerError": "Shortcut action execution failed. Please retry.",
+    "handlerErrorWithAction": "Shortcut action ({{actionId}}) execution failed. Please retry."
+  },
+  "usage": {
+    "insufficientBalance": "Insufficient balance. Please recharge to continue.",
+    "settleInsufficientBalance": "Settlement deduction failed. Insufficient balance. Please recharge.",
+    "idempotencyConflict": "Request state conflict. Please refresh and retry.",
+    "usageIntentRetry": "Request state pending sync. Please retry later.",
+    "usageIntentExpired": "Request expired. Please initiate again."
+  },
+  "actions": {
+    "openSession": "Open session",
+    "openLocalModels": "View available features",
+    "goLogin": "Sign In",
+    "reLogin": "Sign In Again",
+    "openSettings": "Open Settings",
+    "goRecharge": "Recharge",
+    "contactSupport": "Contact Support",
+    "goAuthorize": "Authorize",
+    "retryStart": "Retry Start",
+    "retry": "Retry",
+    "goToSettings": "Go to Settings"
+  },
+  "localModels": {
+    "firstRun": "Local models are free and work offline. Choose the features you want to download, then enable them in Settings."
+  },
+  "rateLimit": {
+    "exactTemplate": "Reached {{limitType}} limit for {{planLabel}} plan. Retry in {{seconds}} seconds.",
+    "upperBoundTemplate": "Reached {{limitType}} limit for {{planLabel}} plan. Estimated recovery in up to {{seconds}} seconds (possibly sooner).",
+    "dailyQuotaTemplate": "Reached daily quota limit for {{planLabel}} plan. Resets in approximately {{seconds}} seconds.",
+    "types": {
+      "userConcurrency": "user concurrency",
+      "providerConcurrency": "Provider concurrency",
+      "providerGlobalConcurrency": "Provider global concurrency",
+      "perMinuteRate": "per-minute call rate",
+      "perMinuteSettlement": "per-minute settlement rate",
+      "concurrency": "concurrency",
+      "dailyQuota": "daily quota",
+      "pendingSettlementCount": "pending settlement count",
+      "pendingSettlementPoints": "pending settlement points",
+      "loginRate": "login rate",
+      "pendingSettlementQuota": "pending settlement quota",
+      "rate": "call rate",
+      "availability": "service availability"
+    },
+    "fallbackPlanLabel": "current login"
+  },
+  "sttNotifications": {
+    "fallbackApplied": "Native speech recognition unavailable. Automatically switched to {{provider}}.",
+    "loginRequired": "Native speech recognition unavailable. Please sign in to use server STT.",
+    "loginAction": "Sign In",
+    "noServerProvider": "Native speech recognition unavailable and no server STT detected. Please sign in and enable server STT in Settings.",
+    "openSettingsAction": "Open Settings",
+    "fallbackFailed": "Attempted to switch to server STT but startup failed. Please check server STT configuration.",
+    "errorPrefix": "STT Error: {{message}}",
+    "serverPricingError": "STT server billing configuration error. Please contact admin to fix rate configuration."
+  },
+  "aiNotifications": {
+    "providerContextLimit": "The provider reports that the input exceeds the model's context limit. Reduce the input or adjust the model settings before trying again.",
+    "contextBudgetTrimmed": "To fit the model's context window, this answer omits some earlier conversation or retrieved material.",
+    "shortTermContextDegraded": "Short-term memory is temporarily unavailable. This answer does not use the full conversation history.",
+    "contextBudgetExceeded": "The request exceeds the available context window. Reduce the input or adjust settings and retry. Core content was not truncated and no AI request was sent.",
+    "contextBudgetExceededWithDetails": "The request exceeds the available context window. The {{limit}} limits {{scope}} to {{budgetTokens}} tokens; it needs an estimated {{requiredTokens}} tokens. Reduce the input or adjust settings and retry. Core content was not truncated and no AI request was sent.",
+    "inputBudgetLimit": "input budget",
+    "customWindowLimit": "custom context window",
+    "modelWindowLimit": "model context window",
+    "coreInput": "core input",
+    "fullRequestText": "full request text",
+    "shortTermContextUnavailable": "Short-term memory could not be loaded. Your question was not sent. Please retry.",
+    "usageReserved": "Quota reserved, generating answer.",
+    "usageSettled": "Request settled successfully.",
+    "usageSettlePending": "Settlement unconfirmed. System will retry reporting later.",
+    "usageReconcilePending_one": "1 billing result pending reconciliation. Manual review may be required.",
+    "usageReconcilePending_other": "{{count}} billing results pending reconciliation. Manual review may be required.",
+    "usageReconcileRecovered": "Pending billing results reconciled successfully.",
+    "streamFallback": "Stream response unstable. Automatically switched to stable mode.",
+    "usageCancelUnconfirmed": "Request cancelled. Billing result pending confirmation.",
+    "memorySearchDegraded": "Long-term memory could not be retrieved for this request.",
+    "errorTimeout": "Request timed out. Partial content preserved.",
+    "errorNetwork": "Network error. Please check connection.",
+    "errorCancelled": "Request cancelled.",
+    "errorProvider": "AI service error: {{message}}",
+    "errorValidation": "Invalid response format.",
+    "errorUnknown": "Unknown error."
+  },
+  "reviewSpeech": {
+    "device_missing": "No usable input device was detected. Connect a microphone and detect again. You can keep typing your answer.",
+    "capability_unavailable": "Speech recognition is unavailable. Check voice settings. You can keep typing your answer.",
+    "stt_detect_failed": "Input device detection failed. Please detect again.",
+    "stt_start_failed": "Recording could not start. Check microphone permission and the input device, then retry.",
+    "stt_stop_failed": "Recording could not stop. Retry; your existing answer is kept.",
+    "stt_recognition_failed": "Transcription failed. Retry; your existing answer is kept.",
+    "tts_synthesis_failed": "Question audio preparation failed. Check speech settings and retry reading.",
+    "tts_playback_failed": "Question audio playback failed. Check the audio output and retry reading.",
+    "tts_regeneration_failed": "Question audio regeneration failed. Your existing audio is kept. Please retry later.",
+    "tts_evidence_restore_failed": "Could not restore question audio evidence. The saved audio is intact; reopen the card to retry.",
+    "realtime_stt_active": "Live interview transcription is running. Review recording is unavailable until it stops. You can keep typing your answer."
+  },
+  "documents": {
+    "document_format_unsupported": "This format is not supported. Convert legacy DOC files to DOCX or PDF.",
+    "document_format_mismatch": "File content does not match its extension or declared type.",
+    "document_file_too_large": "File exceeds 25 MiB. Reduce or split it before importing.",
+    "document_page_limit_exceeded": "PDF exceeds 100 pages. Split it before importing.",
+    "document_encoding_required": "Text is not valid UTF-8. Select GB18030 explicitly to retry.",
+    "document_corrupted": "The document is damaged or unreadable. Check the file and retry.",
+    "document_encrypted": "This PDF is encrypted. Unlock it before importing.",
+    "document_timeout": "Document processing timed out and stopped. Split the file and retry.",
+    "document_empty": "No usable text was found. Check the document or OCR settings.",
+    "document_partial": "Some pages failed. Retry failed pages or explicitly accept partial results.",
+    "document_read_failed": "Unable to read this file. Select it again.",
+    "document_file_count_exceeded": "Import one file at a time.",
+    "document_index_failed": "Knowledge indexing failed. Retry unconfirmed chunks manually.",
+    "document_source_migration_failed": "Knowledge source migration failed. Historical sources are temporarily unavailable; restart the app to retry.",
+    "document_delete_failed": "The source was not fully deleted. Some vectors may already be removed; retry deletion.",
+    "document_edit_failed": "Could not save the edited text. The original text is retained; try again.",
+    "document_embedding_not_configured": "Select an available Embedding service in settings before confirming knowledge indexing.",
+    "document_embedding_incompatible": "This knowledge base uses a different Embedding model. Create a new knowledge base or switch to the matching model before retrying."
+  }
+}

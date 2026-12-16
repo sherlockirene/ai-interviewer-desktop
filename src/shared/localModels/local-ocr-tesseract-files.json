@@ -1,0 +1,12 @@
+[
+  {
+    "relativePath": "models/tesseract/eng.traineddata",
+    "sizeBytes": 5199098,
+    "sha256": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747"
+  },
+  {
+    "relativePath": "models/tesseract/chi_sim.traineddata",
+    "sizeBytes": 2471033,
+    "sha256": "9784f7c917c546424b690fcde708ce1f604a4393d08bb51ddab146d7d7c794e6"
+  }
+]

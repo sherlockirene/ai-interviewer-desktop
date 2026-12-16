@@ -1,0 +1,513 @@
+/* 中文：所有选择器都限定在实验 Story 根节点，不改变正式页面样式。 */
+.review-boundary-preview {
+  box-sizing: border-box;
+  height: 100vh;
+  padding: 32px clamp(20px, 4vw, 64px) 64px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--background);
+  color: var(--foreground);
+  scrollbar-width: none;
+}
+
+.review-boundary-preview::-webkit-scrollbar {
+  display: none;
+}
+
+.review-boundary-preview__intro,
+.review-boundary-preview__report {
+  width: min(100%, 1480px);
+  margin-inline: auto;
+}
+
+.review-boundary-preview__intro {
+  margin-bottom: 28px;
+}
+
+.review-boundary-preview__intro > p {
+  margin: 0 0 8px;
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+  letter-spacing: 0.045em;
+}
+
+.review-boundary-preview__intro h1 {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-2xl);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.review-boundary-preview__intro > span {
+  display: block;
+  max-width: 900px;
+  margin-top: 9px;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.review-boundary-preview__report > div {
+  display: grid;
+  gap: 24px;
+}
+
+/* 中文：单题与整轮各自只有一层明确的外卡边界。 */
+.review-boundary-preview [data-card-review-card],
+.review-boundary-preview [data-session-review-card] {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px
+    color-mix(in srgb, var(--ui-text-primary) 5%, transparent) !important;
+}
+
+.review-boundary-preview [data-card-review-card] {
+  border-color: var(--ui-review-area-single-border) !important;
+  background: var(--ui-review-area-single-surface) !important;
+}
+
+.review-boundary-preview [data-session-review-card] {
+  border-color: var(--ui-review-area-session-border) !important;
+  background: var(--ui-review-area-session-surface) !important;
+}
+
+.review-boundary-preview [data-card-review-card] > section,
+.review-boundary-preview [data-session-review-card] > section {
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.review-boundary-preview [data-replay-card-review-section] > div.mt-2,
+.review-boundary-preview [data-replay-session-review-section] > div.mt-2 {
+  margin-top: 0 !important;
+}
+
+.review-boundary-preview [data-review-insight-surface] {
+  box-sizing: border-box;
+  padding: 0 24px 28px;
+}
+
+.review-boundary-preview [data-review-insight-surface] > * + * {
+  margin-top: 18px !important;
+}
+
+/* 中文：标题区把报告标题和问题放在首位，不用竖线作为身份层级。 */
+.review-boundary-preview [data-card-review-card] [data-review-section-header],
+.review-boundary-preview
+  [data-session-review-card]
+  [data-review-section-header] {
+  box-sizing: border-box;
+  margin: 0 -24px !important;
+  padding: 18px 24px 16px !important;
+  border: 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 72%, transparent) !important;
+  border-radius: 17px 17px 0 0 !important;
+  box-shadow: none !important;
+}
+
+.review-boundary-preview [data-card-review-card] [data-review-section-header] {
+  background-color: var(--ui-review-area-single-surface) !important;
+}
+
+.review-boundary-preview
+  [data-session-review-card]
+  [data-review-section-header] {
+  background-color: var(--ui-review-area-session-surface) !important;
+}
+
+.review-boundary-preview [data-review-section-header] > div:first-child {
+  min-width: 0;
+  padding-left: 0 !important;
+  border-left: 0 !important;
+}
+
+.review-boundary-preview
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child {
+  gap: 8px;
+}
+
+.review-boundary-preview
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child
+  > span:first-of-type {
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 72%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-surface-raised) 72%, transparent);
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+}
+
+.review-boundary-preview
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child
+  > span[aria-hidden="true"] {
+  display: none;
+}
+
+.review-boundary-preview [data-review-section-header] h3 {
+  font-size: var(--text-lg) !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+}
+
+.review-boundary-preview [data-review-section-header] > div:first-child > p {
+  max-width: 76ch;
+  margin-top: 7px !important;
+  overflow: visible;
+  color: var(--ui-text-primary) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 500;
+  line-height: 1.5 !important;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.review-boundary-preview [data-review-insight-surface] > p {
+  max-width: 76ch;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: color-mix(
+    in srgb,
+    var(--ui-action) 7%,
+    var(--ui-review-area-single-surface)
+  );
+  color: var(--ui-text-primary) !important;
+  font-size: var(--text-base) !important;
+  font-weight: 500;
+  line-height: 1.65 !important;
+}
+
+/* 中文：整轮结论沿用整轮中性底色，避免与单题的薄荷强调混用。 */
+.review-boundary-preview
+  [data-session-review-card]
+  [data-review-insight-surface]
+  > p {
+  background: color-mix(
+    in srgb,
+    var(--ui-action) 5%,
+    var(--ui-review-area-session-surface)
+  );
+}
+
+.review-boundary-preview [data-review-provenance] {
+  align-items: center;
+  gap: 6px 16px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ui-text-subtle) !important;
+  font-size: var(--text-xs) !important;
+}
+
+.review-boundary-preview [data-review-provenance] > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.review-boundary-preview [data-review-provenance] > span::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ui-action);
+  content: "";
+}
+
+.review-boundary-preview [data-review-provenance] > span + span::before {
+  background: var(--ui-text-subtle);
+}
+
+.review-boundary-preview [data-candidate-review-context] {
+  gap: 12px 24px !important;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: color-mix(
+    in srgb,
+    var(--ui-surface-raised) 54%,
+    var(--ui-review-area-single-surface)
+  ) !important;
+}
+
+.review-boundary-preview [data-candidate-review-context] > div:nth-child(2) {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.review-boundary-preview [data-result-completeness] {
+  padding-inline: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.review-boundary-preview [data-candidate-dimension-workspace] {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.review-boundary-preview [data-candidate-dimension-workspace] > div > div {
+  padding: 10px 12px !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+/* 中文：图表标题、说明和绘图区共用一块边界，避免标题悬空。 */
+.review-boundary-preview [data-single-card-overview] {
+  margin-top: 18px;
+  gap: 14px !important;
+}
+
+.review-boundary-preview [data-single-card-chart] {
+  min-width: 0;
+  padding: 14px !important;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 82%, transparent) !important;
+  border-radius: 14px !important;
+  background: color-mix(
+    in srgb,
+    var(--ui-chart-wash) 26%,
+    var(--ui-review-area-single-surface)
+  ) !important;
+  box-shadow: none !important;
+}
+
+.review-boundary-preview [data-single-card-chart] h4 {
+  font-size: var(--text-base) !important;
+  font-weight: 650 !important;
+}
+
+.review-boundary-preview [data-single-card-chart] [data-chart-description] {
+  max-width: 68ch;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.review-boundary-preview [data-single-card-chart] > div:last-child {
+  box-sizing: border-box;
+  margin-top: 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.review-boundary-preview [data-single-card-radar-stage] [data-radar-float] {
+  border-color: color-mix(in srgb, var(--ui-border) 76%, transparent);
+  border-radius: 9px;
+  background: color-mix(
+    in srgb,
+    var(--ui-review-area-single-surface) 92%,
+    transparent
+  ) !important;
+  box-shadow: 0 2px 8px
+    color-mix(in srgb, var(--ui-text-primary) 5%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* 中文：整轮图表标题、说明和绘图区共同构成边界清晰的图表组。 */
+.review-boundary-preview [data-session-report-chart] {
+  min-width: 0;
+  padding: 14px !important;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 82%, transparent) !important;
+  border-radius: 14px !important;
+  background: color-mix(
+    in srgb,
+    var(--ui-chart-wash) 26%,
+    var(--ui-review-area-session-surface)
+  ) !important;
+  box-shadow: none !important;
+}
+
+.review-boundary-preview [data-session-report-chart] h4 {
+  font-size: var(--text-base) !important;
+  font-weight: 650 !important;
+}
+
+.review-boundary-preview [data-session-report-chart] [data-chart-description] {
+  max-width: 72ch;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.review-boundary-preview [data-session-report-chart] > div:nth-child(2),
+.review-boundary-preview
+  [data-session-report-chart][data-floating-chart-panel]
+  > div:last-child,
+.review-boundary-preview [data-session-capability-change] {
+  box-sizing: border-box;
+  margin-top: 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.review-boundary-preview
+  [data-session-report-chart][data-floating-chart-panel]
+  [data-floating-chart-title],
+.review-boundary-preview
+  [data-session-report-chart][data-floating-chart-panel]
+  [data-floating-chart-description] {
+  position: static !important;
+  inset: auto !important;
+  display: block;
+  width: auto;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  pointer-events: auto;
+}
+
+.review-boundary-preview
+  [data-session-report-chart][data-floating-chart-panel]
+  [data-floating-chart-description] {
+  margin-top: 3px !important;
+}
+
+.review-boundary-preview
+  [data-session-review-card]
+  [data-session-report-overview],
+.review-boundary-preview
+  [data-session-review-card]
+  [data-session-question-report],
+.review-boundary-preview
+  [data-session-review-card]
+  [data-session-dimension-report],
+.review-boundary-preview [data-session-review-card] [data-session-study-plan] {
+  margin-top: 26px !important;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--ui-border) 68%, transparent);
+}
+
+/* 中文：顶部统计是同一条数据带，不再套一张圆角小卡片。 */
+.review-boundary-preview
+  [data-session-review-card]
+  [data-review-insight-surface]
+  > section[aria-label] {
+  overflow: hidden;
+  border: 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 68%, transparent) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.review-boundary-preview
+  [data-session-review-card]
+  [data-review-insight-surface]
+  > section[aria-label]
+  > div {
+  border-color: color-mix(in srgb, var(--ui-border) 60%, transparent) !important;
+  padding: 12px 14px !important;
+}
+
+/* 中文：聚合亮点采用无框信息行，保留生产组件的语义色标记。 */
+.review-boundary-preview [data-session-aggregate-insight] {
+  min-height: 0 !important;
+  padding: 12px 12px 12px 16px !important;
+  border: 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 64%, transparent) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+/* 中文：维度诊断作为重点章节，用轻色块强调；其中内容块不再层层描边。 */
+.review-boundary-preview [data-session-capability-diagnosis] {
+  border-color: color-mix(in srgb, var(--ui-action) 30%, var(--ui-border)) !important;
+  border-left: 3px solid var(--ui-action) !important;
+  border-radius: 14px !important;
+  background: color-mix(
+    in srgb,
+    var(--ui-review-diagnosis-surface) 70%,
+    var(--ui-review-area-session-surface)
+  ) !important;
+}
+
+.review-boundary-preview [data-session-capability-diagnosis] > section {
+  border-color: color-mix(in srgb, var(--ui-border) 52%, transparent) !important;
+  border-radius: 10px !important;
+  background: color-mix(
+    in srgb,
+    var(--ui-review-area-session-surface) 86%,
+    transparent
+  ) !important;
+}
+
+.review-boundary-preview [data-session-capability-diagnosis] > section > div {
+  border-color: color-mix(in srgb, var(--ui-border) 42%, transparent);
+  background: transparent;
+}
+
+.review-boundary-preview [data-session-report-conclusions] > article {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.review-boundary-preview [data-session-report-conclusions] > article + article {
+  border-left: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent) !important;
+}
+
+@media (max-width: 960px) {
+  .review-boundary-preview {
+    padding: 24px 18px 48px;
+  }
+
+  .review-boundary-preview [data-review-insight-surface] {
+    padding-inline: 16px;
+  }
+
+  .review-boundary-preview [data-card-review-card] [data-review-section-header],
+  .review-boundary-preview
+    [data-session-review-card]
+    [data-review-section-header] {
+    margin-inline: -16px !important;
+    padding-inline: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .review-boundary-preview {
+    padding: 18px 12px 36px;
+  }
+
+  .review-boundary-preview [data-review-insight-surface] {
+    padding-inline: 12px;
+  }
+
+  .review-boundary-preview [data-card-review-card] [data-review-section-header],
+  .review-boundary-preview
+    [data-session-review-card]
+    [data-review-section-header] {
+    margin-inline: -12px !important;
+    padding: 14px 12px !important;
+  }
+
+  .review-boundary-preview
+    [data-session-report-conclusions]
+    > article
+    + article {
+    border-top: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent) !important;
+    border-left: 0 !important;
+    padding-top: 14px;
+  }
+}

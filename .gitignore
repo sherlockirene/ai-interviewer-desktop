@@ -1,0 +1,82 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+/dist
+
+# misc
+.DS_Store
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.release
+.eslintcache
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+*storybook.log
+storybook-static
+storybook-static-acceptance
+storybook-static-marketing
+
+output.tailwind.css
+dev-app-update.yml
+
+# dev-only macOS STT helper artifacts
+.local/
+/storage
+.qdrant-initialized
+.venv
+native-build
+src/main/stt/native/macos-addon/build/
+
+# Generated icons (run pnpm generate-icons to regenerate)
+src/resources/build/icons/icon.icns
+src/resources/build/icons/icon.ico
+src/resources/build/icons/icon.png
+src/resources/public/favicon.ico
+src/resources/public/favicon-32x32.png
+src/resources/public/apple-touch-icon.png
+
+src/resources/public/vad/
+resources/qdrant/qdrant
+resources/qdrant/.version
+resources/qdrant/qdrant.exe
+resources/qdrant/.windows-version.json
+resources/qdrant/.download-*/
+resources/windows-test/
+resources/windows-release/
+resources/local-stt/
+.worktrees/
+.worktrees/
+
+# Playwright test results
+/test-results/
+
+# Local Storybook and application visual verification evidence
+/docs/verification/
+
+# 宣发视频渲染产物（成片/QA 静帧不入库，本地按需重渲）
+tools/promo-video/out/
+/snapshots/
+
+.superpowers/
+.worktrees/
+atom.icns
+
+# Generated Local TTS runtime and model resources
+resources/local-tts/
+resources/.local-tts-build-*/
+
+# Downloadable Local OCR data is not shipped in installers
+resources/local-ocr-*/

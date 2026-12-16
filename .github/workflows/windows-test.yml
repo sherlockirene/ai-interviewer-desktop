@@ -1,0 +1,78 @@
+name: Windows test package
+
+on:
+  push:
+    tags: ['windows-test-*']
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Explicit test backend URL (leave blank to use WINDOWS_TEST_API_BASE_URL repository variable)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-test-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      WINDOWS_TEST_API_BASE_URL: ${{ inputs.api_base_url || vars.WINDOWS_TEST_API_BASE_URL }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate explicit backend
+        shell: pwsh
+        run: |
+          if (-not $env:WINDOWS_TEST_API_BASE_URL) { throw 'WINDOWS_TEST_API_BASE_URL is required; no production fallback' }
+      - name: Install without application postinstall
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install build tools
+        run: pnpm rebuild electron esbuild sharp
+      - name: Type checks
+        run: |
+          pnpm typecheck
+          pnpm exec tsc --noEmit --project tsconfig.windows-test.json
+      - name: Platform and isolation tests
+        run: >-
+          pnpm exec vitest run
+          scripts/__test__/windowsTestBuild.test.ts
+          scripts/__test__/dependencyPatch.test.ts
+          scripts/__test__/localSttExtraction.test.ts
+          scripts/__test__/prepareWindowsTestApp.test.ts
+          scripts/__test__/downloadWindowsQdrant.test.ts
+          src/shared/__test__/windowsTestChannel.test.ts
+          src/shared/__test__/defaultLocalSttBinding.test.ts
+          src/main/__test__/windowsTestRuntime.test.ts
+          src/main/__test__/windowsTestDiagnostics.test.ts
+          src/main/__test__/windowsTestSmoke.test.ts
+          src/main/__test__/platformMacSpeech.test.ts
+          src/main/qdrant/__test__/qdrantIsolation.test.ts
+          --maxWorkers=1 --no-file-parallelism
+      - name: Build, run packaged native smoke, and create installer
+        run: pnpm package:windows:test
+      - name: Upload verified test package
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-${{ github.run_number }}-${{ github.sha }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            dist/windows-test/*-setup.exe
+            dist/windows-test/SHA256SUMS.txt
+            dist/windows-test/build.json
+            dist/windows-test/native-smoke.json
+            dist/windows-test/WINDOWS_TESTING.md

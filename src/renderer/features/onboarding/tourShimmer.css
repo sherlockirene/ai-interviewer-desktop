@@ -1,0 +1,41 @@
+/**
+ * Tour shimmer animation — highlights clickable elements during guided tour.
+ *
+ * Usage: Apply `tour-shimmer` class to the target element.
+ * Replace this file to change the animation style.
+ */
+
+@keyframes tour-shimmer {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-action) 40%, transparent), 0
+      0 0 0 color-mix(in srgb, var(--ui-action) 10%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 12px 4px
+      color-mix(in srgb, var(--ui-action) 30%, transparent), 0 0 24px 8px
+      color-mix(in srgb, var(--ui-action) 10%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-action) 40%, transparent), 0
+      0 0 0 color-mix(in srgb, var(--ui-action) 10%, transparent);
+  }
+}
+
+@keyframes tour-shimmer-outline {
+  0%,
+  100% {
+    outline-color: color-mix(in srgb, var(--ui-action) 30%, transparent);
+  }
+  50% {
+    outline-color: color-mix(in srgb, var(--ui-action) 70%, transparent);
+  }
+}
+
+.tour-shimmer {
+  animation: tour-shimmer 2s ease-in-out infinite, tour-shimmer-outline 2s
+    ease-in-out infinite;
+  border-radius: 8px;
+  outline: 2px solid color-mix(in srgb, var(--ui-action) 30%, transparent);
+  outline-offset: 0;
+  z-index: 10001;
+}

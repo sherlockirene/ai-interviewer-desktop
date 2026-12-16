@@ -1,0 +1,215 @@
+/* 正式入口使用语义位置；布局与已确认实验一致，不依赖旧区块的节点序号。 */
+[data-session-review-card]:has(.candidate-session-review) {
+  width: 100%;
+  margin-inline: 0;
+  padding: 0 !important;
+  border-color: color-mix(in srgb, var(--ui-border) 82%, transparent);
+  box-shadow: none;
+}
+.candidate-session-review {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--foreground);
+  container: candidate-session-review / inline-size;
+}
+.candidate-session-review[data-session-review-material="unified"]
+  .candidate-session-review__surface {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  padding: clamp(20px, 2vw, 28px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  --session-notice-offset: 0;
+  --session-content-inset: clamp(20px, 2vw, 28px);
+}
+.candidate-session-review [data-review-section-header] {
+  max-width: calc(100% + 48px);
+  margin-inline: max(-24px, calc(-1 * var(--session-content-inset))) !important;
+}
+.candidate-session-review__surface:has([data-session-review-notices]) {
+  --session-notice-offset: 1;
+}
+.candidate-session-review[data-session-review-material="unified"]
+  [data-review-insight-surface],
+.candidate-session-review[data-session-review-material="unified"]
+  [data-session-report-overview] {
+  display: contents;
+}
+.candidate-session-review [data-review-insight-surface] > *,
+.candidate-session-review [data-session-report-overview] > * {
+  min-width: 0;
+  margin-block: 0 !important;
+}
+.candidate-session-review [data-session-review-notices] {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: grid;
+  gap: 8px;
+}
+.candidate-session-review[data-session-review-material="unified"]
+  [data-session-kpi-grid] {
+  grid-row: calc(4 + var(--session-notice-offset)) !important;
+}
+.candidate-session-review[data-session-review-material="unified"]
+  [data-session-review-radar] {
+  grid-row: calc(5 + var(--session-notice-offset)) !important;
+  grid-column: 1 / span 6 !important;
+}
+.candidate-session-review[data-session-review-material="unified"]
+  [data-session-insight-charts] {
+  grid-row: calc(5 + var(--session-notice-offset)) !important;
+  grid-column: 7 / -1 !important;
+}
+.candidate-session-review[data-session-review-layout="report"]
+  [data-session-dimension-diagnosis] {
+  grid-row: calc(6 + var(--session-notice-offset)) !important;
+  grid-column: 1 / -1 !important;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-chart-panel="trend"] {
+  grid-row: calc(7 + var(--session-notice-offset)) !important;
+  grid-column: 1 / span 7 !important;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-review-trend-insights] {
+  margin-top: -12px !important;
+  grid-row: calc(8 + var(--session-notice-offset)) !important;
+  grid-column: 1 / span 7 !important;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-chart-panel="leverage"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  grid-row: calc(7 + var(--session-notice-offset)) / span 2 !important;
+  grid-column: 8 / -1 !important;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-chart-panel="leverage"]
+  > [data-review-chart-content] {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-chart-panel="leverage"]
+  > [data-review-chart-content]
+  > div:first-child {
+  flex: 1;
+  min-height: 0;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-report-conclusions] {
+  grid-row: calc(9 + var(--session-notice-offset)) !important;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-question-report] {
+  grid-row: calc(10 + var(--session-notice-offset)) !important;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-dimension-report] {
+  grid-row: calc(11 + var(--session-notice-offset)) !important;
+}
+.candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+  [data-session-study-plan] {
+  grid-row: calc(12 + var(--session-notice-offset)) !important;
+}
+@container candidate-session-review (max-width: 959px) {
+  .candidate-session-review[data-session-review-material="unified"]
+    [data-session-review-radar] {
+    grid-column: 1 / -1 !important;
+  }
+  .candidate-session-review[data-session-review-material="unified"]
+    [data-session-insight-charts] {
+    grid-column: 1 / -1 !important;
+    grid-row: calc(6 + var(--session-notice-offset)) !important;
+  }
+  .candidate-session-review[data-session-review-layout="report"]
+    [data-session-dimension-diagnosis] {
+    grid-row: calc(7 + var(--session-notice-offset)) !important;
+  }
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-chart-panel="trend"] {
+    grid-column: 1 / -1 !important;
+    grid-row: calc(8 + var(--session-notice-offset)) !important;
+  }
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-review-trend-insights] {
+    grid-column: 1 / -1 !important;
+    grid-row: calc(9 + var(--session-notice-offset)) !important;
+  }
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-chart-panel="leverage"] {
+    grid-column: 1 / -1 !important;
+    grid-row: calc(10 + var(--session-notice-offset)) !important;
+  }
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-chart-panel="leverage"]
+    > [data-review-chart-content]
+    > div:first-child {
+    height: 240px !important;
+    flex: none;
+  }
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-report-conclusions] {
+    grid-row: calc(11 + var(--session-notice-offset)) !important;
+  }
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-question-report] {
+    grid-row: calc(12 + var(--session-notice-offset)) !important;
+  }
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-dimension-report] {
+    grid-row: calc(13 + var(--session-notice-offset)) !important;
+  }
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-study-plan] {
+    grid-row: calc(14 + var(--session-notice-offset)) !important;
+  }
+}
+
+/* 三环保持确认稿的最大直径与间隔，只在真实可用宽度不足时等比缩小。 */
+.candidate-session-review .session-dimension-diagnosis__score-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 384px);
+  margin-inline: auto;
+}
+.candidate-session-review .session-dimension-diagnosis__capacity-ring {
+  width: min(100%, 120px);
+  height: auto;
+  aspect-ratio: 1;
+}
+@container candidate-session-review (max-width: 959px) {
+  .candidate-session-review [data-session-kpi-grid] {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+  .candidate-session-review [data-session-kpi-card="metric"] {
+    grid-column: span 2;
+  }
+  .candidate-session-review [data-session-kpi-card="metric"]:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .candidate-session-review [data-session-kpi-card="metric"]:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+@container candidate-session-review (max-width: 720px) {
+  .candidate-session-review[data-session-review-layout="report"][data-session-review-chart-layout]
+    [data-session-review-trend-insights] {
+    margin-top: 0 !important;
+  }
+  .candidate-session-review [data-session-kpi-grid] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .candidate-session-review [data-session-kpi-card="metric"],
+  .candidate-session-review [data-session-kpi-card="metric"]:nth-child(4),
+  .candidate-session-review [data-session-kpi-card="metric"]:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}

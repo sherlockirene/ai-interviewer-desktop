@@ -1,0 +1,299 @@
+{
+  "notificationInbox": {
+    "title": "Notifications",
+    "open": "Open notifications",
+    "close": "Close notifications",
+    "all": "All",
+    "unread": "Unread",
+    "markAllRead": "Mark all read",
+    "markRead": "Mark read",
+    "clear": "Clear history",
+    "confirmClear": "Confirm clear",
+    "cancel": "Cancel",
+    "clearHint": "Clearing removes notification records only. It does not change settings or resolve service problems.",
+    "emptyTitle": "No notifications",
+    "emptyDescription": "Service reminders and operation results will appear here.",
+    "readTitle": "No unread notifications",
+    "readDescription": "Select All to view earlier notifications.",
+    "retention": "Saved locally · Latest 100",
+    "export": "Export history",
+    "exportText": "Text",
+    "exportJson": "JSON",
+    "exportFailed": "Export failed. Please try again.",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "unreadCount": "{{count}} unread",
+    "repeated": "Shown {{count}} times",
+    "levels": {
+      "info": "Service notice",
+      "success": "Completed",
+      "warning": "Needs attention",
+      "error": "Operation failed",
+      "fatal": "Action required"
+    },
+    "domains": {
+      "ai": "Text models",
+      "embedding": "Embedding",
+      "stt": "Speech to text",
+      "ocr": "Text recognition"
+    }
+  },
+  "ok": "OK",
+  "cancel": "Cancel",
+  "save": "Save",
+  "loading": "Loading...",
+  "more": "more",
+  "charts": {
+    "dataSuffix": " data"
+  },
+  "eulaConsent": {
+    "eyebrow": "First launch · Agreement version {{version}}",
+    "title": "Interviewer Desktop Software License Agreement",
+    "dialogLabel": "End User License Agreement acceptance",
+    "description": "Read the license agreement (displayed in Chinese). You must accept it to continue; declining will close the app.",
+    "documentLabel": "License agreement",
+    "acceptanceLabel": "I have read and agree to the end user license agreement above.",
+    "acceptAndContinue": "Agree and continue",
+    "decline": "Decline and quit",
+    "codeLabel": "Code",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyCode": "Copy code block",
+    "openLink": "Open link:"
+  },
+  "aboutDiagnostics": {
+    "title": "About & Diagnostics",
+    "description": "Review runtime status without triggering any AI requests.",
+    "sections": {
+      "about": "About",
+      "providers": "Provider Status",
+      "memory": "Memory & Storage",
+      "connectivity": "Connectivity"
+    },
+    "labels": {
+      "version": "Version",
+      "build": "Build",
+      "environment": "Environment",
+      "lastCheckedPrefix": "Last checked:"
+    },
+    "status": {
+      "ok": "OK",
+      "warning": "Warning",
+      "error": "Error",
+      "unknown": "Unknown"
+    },
+    "empty": {
+      "providers": "No providers configured yet.",
+      "memory": "Memory status is unavailable.",
+      "connectivity": "Connectivity checks are unavailable."
+    },
+    "actions": {
+      "runConnectivity": "Run check"
+    },
+    "nav": {
+      "interview": "Interview",
+      "settings": "Settings",
+      "about": "About"
+    }
+  },
+  "notificationHost": {
+    "close": "Close notification",
+    "overflowSuffix": " notifications",
+    "hostAriaLabel": "Notification host",
+    "bannerAriaLabel": "Inline notification banner",
+    "toastAriaLabel": "Toast notifications",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "dismissAll": "Dismiss all"
+  },
+  "headerBar": {
+    "labels": {
+      "navigation": "Navigation"
+    }
+  },
+  "windowControls": {
+    "minimize": "Minimize window",
+    "maximize": "Maximize window",
+    "restore": "Restore window",
+    "close": "Close window"
+  },
+  "avatarMenu": {
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "settingsUI": {
+    "title": "Application Settings",
+    "darkMode": "Enable Dark Mode",
+    "minimizeToTray": "Minimize to tray on startup"
+  },
+  "screenPermission": {
+    "title": "Screen Recording Permission Required",
+    "description": "Used to capture interview questions for AI analysis",
+    "stepsHeading": "Steps:",
+    "step1": "Click \"Go to Settings\" to open System Preferences",
+    "step2": "Find and click \"Screen Recording\" in the left list",
+    "step3": "Check \"Electron\" in the right list",
+    "step4": "Restart the app if prompted",
+    "step5": "Return to the app and try again",
+    "goToSettings": "Go to Settings"
+  },
+  "badge": {
+    "byok": "BYOK",
+    "server": "Server"
+  },
+  "errorBoundary": {
+    "title": "An error occurred",
+    "description": "The application encountered an unexpected error. Please refresh the page.",
+    "refresh": "Refresh page"
+  },
+  "updateProgress": {
+    "dialogLabel": "Update progress",
+    "close": "Close"
+  },
+  "interviewContext": {
+    "persistFailed": "Failed to save interview context. Please try again."
+  },
+  "memory": {
+    "writeSkipped": "This content was not written to long-term memory.",
+    "writeFailed": "Failed to write to long-term memory. This content was not saved."
+  },
+  "rateLimit": {
+    "fallbackPlanLabel": "Current login",
+    "types": {
+      "userConcurrency": "User concurrency",
+      "providerConcurrency": "Provider concurrency",
+      "providerGlobalConcurrency": "Provider global concurrency",
+      "perMinuteRate": "Per-minute rate",
+      "perMinuteSettlement": "Per-minute settlement rate",
+      "concurrency": "Concurrency",
+      "dailyQuota": "Daily quota",
+      "pendingSettlementCount": "Pending settlement count",
+      "pendingSettlementPoints": "Pending settlement points",
+      "loginRate": "Login rate",
+      "pendingSettlementQuota": "Pending settlement quota",
+      "rate": "Rate",
+      "availability": "Service availability"
+    },
+    "upperBoundTemplate": "Reached {{limitType}} limit for {{planLabel}} plan, estimated recovery in up to {{seconds}}s (possibly sooner).",
+    "dailyQuotaTemplate": "Reached daily quota limit for {{planLabel}} plan, resets in about {{seconds}}s.",
+    "exactTemplate": "Reached {{limitType}} limit for {{planLabel}} plan, retry in {{seconds}}s."
+  },
+  "ai": {
+    "noValidProvider": "Please sign in or configure a valid model provider first.",
+    "providerSourceNotSelected": "No AI provider source selected (Server/BYOK). Please select one in settings and try again.",
+    "aliyunServerCredentialInvalid": "Aliyun server credentials are invalid. Please contact admin to check the ALIYUN_DASHSCOPE_API_KEY.",
+    "aliyunProviderEndpointNotFound": "Aliyun provider endpoint returned 404. Please contact admin to check the DashScope request URL.",
+    "aliyunFreeTierOnly": "Aliyun DashScope free quota has been exhausted. Disable free tier only mode in the Bailian console or contact admin.",
+    "aliyunModelNotMultimodal": "The current model does not support multimodal input. Switch to a multimodal model such as qwen3.7-plus, or ask after OCR.",
+    "modelReasoningNotSupported": "The current model does not support reasoning mode. Switch to a reasoning-capable model and try again.",
+    "ollamaModelNotChatCapable": "Current Ollama model does not support chat generation. Please switch to a chat/generate-capable model in LLM settings.",
+    "invalidResult": "AI returned an invalid result. Please try again.",
+    "ollamaJsonParseError": "AI returned malformed content, possibly truncated output. Try switching to a larger model (e.g., deepseek-r1:14b) or retry.",
+    "ollamaFirstTokenTimeout": "AI first response timed out. The model needs more time. Try increasing the AI timeout in settings (e.g., 30-60 seconds).",
+    "ollamaEmptyResponse": "AI returned incomplete content, possibly abnormal output format. Try switching to a larger model (e.g., deepseek-r1:14b) or retry.",
+    "ollamaConnectionRefused": "Cannot connect to Ollama service. Please check if the service is running.",
+    "ollamaModelNotFound": "Model not found. Please run ollama pull <model> to download it."
+  },
+  "stt": {
+    "permissionDenied": "Microphone or system audio permission not granted. Please authorize and try again.",
+    "micPermissionDenied": "Microphone permission not granted. Please authorize before starting STT.",
+    "speechPermissionDenied": "Speech recognition permission not granted. Please authorize before starting STT.",
+    "authRequired": "The speech service requires login authorization. Please log in before starting STT.",
+    "captureNoSource": "No available system audio source detected. Please authorize screen recording and try again.",
+    "captureUnavailable": "System audio capture is not supported in this environment. Please switch microphone device and try again.",
+    "captureStartFailed": "Audio capture failed to start. Please check input device and system permissions, then try again.",
+    "captureNotReadable": "Audio device is currently unreadable. Please close software using the microphone and try again.",
+    "captureDeviceNotFound": "Selected input device not found. Please check device connection and try again.",
+    "captureOverconstrained": "Current capture parameters are incompatible with the device. Please switch device or reset settings.",
+    "providerNotSupported": "Your account has not enabled this speech service. Please log in and enable it from the server list.",
+    "serverPricingMisconfigured": "Speech service billing is misconfigured. Please contact the administrator.",
+    "emptyAudio": "No valid speech detected. Please speak before sending for recognition.",
+    "billingIncrementFailed": "Speech billing record failed. This usage may not be counted.",
+    "commitWindowFailed": "Speech commit failed. Please try again.",
+    "stopFailed": "Speech stop failed. Please try again.",
+    "resetFailed": "Speech reset failed. Please try again.",
+    "debugRefineFailed": "Speech debug refinement failed. Please try again.",
+    "previewFailed": "Speech preview failed. Please try again.",
+    "clearWindowFailed": "Speech clear failed. Please try again."
+  },
+  "ocr": {
+    "screenCapturePermissionDenied": "Screen recording permission not granted. Authorization is required to capture interview questions.",
+    "screenCaptureFailed": "Screen capture failed. Please try again."
+  },
+  "productStates": {
+    "anonymous_required": "Please log in before generating answers.",
+    "reauth_required": "Login session expired. Please log in again.",
+    "provider_not_configured": "AI provider not configured. Please go to settings to complete setup.",
+    "purchase_required": "Insufficient balance. Please top up and try again.",
+    "retryable_limited": "Plan limit reached. Please try again later.",
+    "retryable_network": "Request failed. Please try again later.",
+    "retryable_model": "Model processing failed. Please try again later.",
+    "access_blocked": "Account or device has been restricted. Please contact support.",
+    "fatal_unknown": "An unknown error occurred. Please try again later or contact support."
+  },
+  "extraction": {
+    "networkError": "Network connection failed. Please check network settings and try again.",
+    "emptyResult": "Failed to extract structured information. Try using a more capable model."
+  },
+  "shortcut": {
+    "handlerError": "Shortcut action failed. Please try again."
+  },
+  "usage": {
+    "settleInsufficientBalance": "Billing failed due to insufficient balance. Please top up and try again.",
+    "idempotencyConflict": "Request state conflict. Please refresh and try again.",
+    "usageIntentRetry": "Request state pending sync. Please try again later.",
+    "usageIntentExpired": "Request has expired. Please try again."
+  },
+  "actions": {
+    "goLogin": "Log in",
+    "reLogin": "Log in again",
+    "openSettings": "Open settings",
+    "goRecharge": "Top up",
+    "contactSupport": "Contact support",
+    "goAuthorize": "Authorize",
+    "retryStart": "Retry startup",
+    "goToSettings": "Go to settings",
+    "retry": "Retry"
+  },
+  "auth": {
+    "expiredCode": "Login verification code has expired. Please request a new code and try again."
+  },
+  "softwareTrial": {
+    "checking": "Checking local trial and account status…",
+    "versionLabel": "Version {{version}}",
+    "expiredTitle": "The free trial for this version has ended",
+    "expiredDescription": "Sign in to an account that has previously paid to restore access, or review available plans in account settings.",
+    "expiredAt": "Trial ended: {{date}}",
+    "dataPreserved": "Interview history, resumes, and knowledge files stored on this device are kept. After sign-in, the server checks whether the account has a paid history.",
+    "restoreAccess": "Sign in or view account plans"
+  },
+  "reviewQuestionSpeech": {
+    "automatic": "Read questions automatically",
+    "regenerate": "Regenerate question audio",
+    "hint": "Audio is saved with each card. Changing the model or voice keeps the saved audio.",
+    "selectedVoiceHint": "Question audio is saved with the card. Changing the model or voice generates new audio.",
+    "automaticShort": "Auto-read",
+    "replay": "Replay",
+    "replayLabel": "Read / replay question",
+    "stop": "Stop",
+    "stopLabel": "Stop reading",
+    "preparing": "Preparing question audio; stop at any time",
+    "playing": "Reading question",
+    "retry": "Retry",
+    "retryLabel": "Retry reading question",
+    "error": "Reading failed",
+    "blocked": "Stop recording before reading the question.",
+    "more": "More reading options",
+    "regenerateHint": "Replace saved audio using the current model and voice. Keep existing audio if generation fails."
+  },
+  "questionSpeech": {
+    "play": "Read / replay question",
+    "stop": "Stop reading",
+    "idle": "Reads only the current question",
+    "synthesizing": "Generating question audio…",
+    "playing": "Reading the question",
+    "stopped": "Reading stopped",
+    "error": "Reading failed. Check speech settings and retry.",
+    "blocked": "Recording is active. Stop recording before reading."
+  }
+}

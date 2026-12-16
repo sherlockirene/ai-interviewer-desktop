@@ -1,0 +1,873 @@
+{
+  "version": "2.0.0",
+  "description": "面试页详情智能化改造 - TDD任务",
+  "baseBranch": "refactAI",
+  "currentPhase": null,
+  "currentStep": null,
+  "meta": {
+    "createdAt": "2026-03-18",
+    "author": "Claude",
+    "systemPrompt": "你是一个专业的软件工程师，专注于TDD（测试驱动开发）实践。你的任务是按照预定义的TDD流程，逐个完成代码实现。每个任务必须遵循红-绿-重构的循环：1）先编写失败的测试（红） 2）编写最简实现使测试通过（绿） 3）重构代码保持测试通过。始终保持代码质量，遵循DRY原则，避免过度设计。",
+    "projectContext": "ai-interviewer 是一个AI辅助面试工具。当前面试页的详情部分只有简单的占位字段（描述、面试官、标签）。本改造将构建面试上下文智能提取系统：支持用户上传简历和岗位描述，使用AI提取关键信息，美观简洁地展示，并将compact后的信息注入System Prompt。",
+    "constraints": [
+      "严格遵循TDD流程：先写测试，再写实现",
+      "每个阶段必须完成功能并通过测试后才能进入下一阶段",
+      "所有测试必须在本地通过后再提交",
+      "保持向后兼容性，必要时添加废弃标记",
+      "代码必须遵循项目现有的命名规范和架构模式",
+      "UI设计原则：美观简洁，不卡片套卡片",
+      "AI提取采用动态字段策略，不预设固定字段",
+      "功能可开关，用户可启用/禁用此特性"
+    ],
+    "prerequisiteFiles": [
+      "src/shared/interview-replay/types.ts",
+      "src/lib/ai/aiPromptPolicy.ts",
+      "src/lib/ai/types.ts",
+      "src/renderer/store/settings/settingsStore.types.ts",
+      "src/renderer/store/settings/settingsStoreDefaults.ts",
+      "src/renderer/features/replay/ui/InterviewReplay/detail/InterviewReplayMetaEditor.tsx",
+      "src/renderer/features/interview/ui/InterviewReplayDetail.tsx",
+      "src/renderer/application/flows/ai/aiRequestExecution.ts",
+      "src/lib/memory/context/DefaultContextAssembler.ts"
+    ],
+    "workflow": {
+      "preTask": [
+        "/compact"
+      ],
+      "postTask": [
+        "npm test --run --silent",
+        "npm run typecheck"
+      ]
+    },
+    "notes": [
+      "Phase 6是面试上下文智能化改造，严格遵循TDD流程",
+      "每个步骤必须完成功能并通过测试后才能进入下一步",
+      "所有测试必须在本地通过后再提交",
+      "保持向后兼容性，必要时添加废弃标记",
+      "AI提取采用动态字段策略，不预设固定字段",
+      "UI设计原则：美观简洁，不卡片套卡片",
+      "功能可开关，用户可启用/禁用此特性"
+    ]
+  },
+  "phases": [
+    {
+      "id": "phase-6",
+      "name": "面试上下文智能化改造",
+      "description": "构建面试上下文智能提取系统：支持简历和JD上传/粘贴，AI提取关键信息，美观展示，注入Prompt",
+      "order": 6,
+      "status": "completed",
+      "steps": [
+        {
+          "id": "p6-s1",
+          "phase": "phase-6",
+          "name": "TDD: 面试上下文类型定义",
+          "description": "定义InterviewContext、ResumeInfo、JobDescriptionInfo等核心类型，确保类型安全和可扩展性",
+          "testFile": "src/shared/interview-context/__test__/types.test.ts",
+          "implFile": "src/shared/interview-context/types.ts",
+          "testCommand": "pnpm test -- src/shared/interview-context/__test__/types.test.ts",
+          "validation": [
+            "InterviewContext类型包含resume、jobDescription、compactSummary字段",
+            "ResumeInfo和JobDescriptionInfo类型正确定义",
+            "ExtractedResumeInfo和ExtractedJobInfo支持动态字段",
+            "所有类型编译通过",
+            "类型测试覆盖所有字段访问"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个TypeScript类型设计专家。专注于设计清晰、可扩展的类型定义，支持动态字段和可选字段。",
+            "context": "需要设计面试上下文相关的类型定义，支持从简历和岗位描述中提取结构化信息。提取的字段是动态的，由AI决定。",
+            "task": "1. 创建 src/shared/interview-context/__test__/types.test.ts，编写类型测试\n2. 创建 src/shared/interview-context/types.ts，实现类型定义\n3. 类型包括：InterviewContext、ResumeInfo、JobDescriptionInfo、ExtractedResumeInfo、ExtractedJobInfo\n4. ExtractedResumeInfo和ExtractedJobInfo使用Record<string, string | string[]>支持动态字段\n5. 确保所有类型测试通过"
+          },
+          "completedAt": "2026-03-18T11:12:10.854Z"
+        },
+        {
+          "id": "p6-s2",
+          "phase": "phase-6",
+          "name": "TDD: 简历提取服务",
+          "description": "实现ResumeExtractionService，使用AI从简历文本中提取关键信息",
+          "testFile": "src/lib/ai/extraction/__test__/ResumeExtractionService.test.ts",
+          "implFile": "src/lib/ai/extraction/ResumeExtractionService.ts",
+          "testCommand": "pnpm test -- src/lib/ai/extraction/__test__/ResumeExtractionService.test.ts",
+          "validation": [
+            "extractFromText方法返回ExtractedResumeInfo",
+            "使用mock AI provider测试提取流程",
+            "处理空文本和无效输入",
+            "提取结果缓存机制",
+            "错误处理和网络失败回退"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p6-s1"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个AI服务开发专家。专注于设计可测试的AI提取服务，使用依赖注入便于测试。",
+            "context": "需要实现简历提取服务，使用AI从简历文本中提取关键信息。AI是动态提取，不预设字段。",
+            "task": "1. 创建 src/lib/ai/extraction/__test__/ResumeExtractionService.test.ts，编写测试\n2. 创建 src/lib/ai/extraction/ResumeExtractionService.ts，实现服务\n3. 实现extractFromText方法，接收简历文本，返回ExtractedResumeInfo\n4. 使用aiProvider进行提取，prompt设计让AI动态识别关键字段\n5. 添加缓存机制避免重复提取\n6. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T11:22:51.130Z"
+        },
+        {
+          "id": "p6-s3",
+          "phase": "phase-6",
+          "name": "TDD: 岗位描述提取服务",
+          "description": "实现JobDescriptionExtractionService，使用AI从JD文本中提取关键信息",
+          "testFile": "src/lib/ai/extraction/__test__/JobDescriptionExtractionService.test.ts",
+          "implFile": "src/lib/ai/extraction/JobDescriptionExtractionService.ts",
+          "testCommand": "pnpm test -- src/lib/ai/extraction/__test__/JobDescriptionExtractionService.test.ts",
+          "validation": [
+            "extractFromText方法返回ExtractedJobInfo",
+            "使用mock AI provider测试提取流程",
+            "处理空文本和无效输入",
+            "提取结果缓存机制",
+            "错误处理和网络失败回退"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p6-s1"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个AI服务开发专家。专注于设计可测试的AI提取服务，使用依赖注入便于测试。",
+            "context": "需要实现岗位描述提取服务，使用AI从JD文本中提取关键信息。AI是动态提取，不预设字段。",
+            "task": "1. 创建 src/lib/ai/extraction/__test__/JobDescriptionExtractionService.test.ts，编写测试\n2. 创建 src/lib/ai/extraction/JobDescriptionExtractionService.ts，实现服务\n3. 实现extractFromText方法，接收JD文本，返回ExtractedJobInfo\n4. 使用aiProvider进行提取，prompt设计让AI动态识别关键字段\n5. 添加缓存机制避免重复提取\n6. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T11:22:56.456Z"
+        },
+        {
+          "id": "p6-s4",
+          "phase": "phase-6",
+          "name": "TDD: Context Compact服务",
+          "description": "实现ContextCompactService，将提取的结构化信息压缩成简洁的上下文描述",
+          "testFile": "src/lib/ai/extraction/__test__/ContextCompactService.test.ts",
+          "implFile": "src/lib/ai/extraction/ContextCompactService.ts",
+          "testCommand": "pnpm test -- src/lib/ai/extraction/__test__/ContextCompactService.test.ts",
+          "validation": [
+            "compact方法接收InterviewContext返回string",
+            "生成的摘要简洁明了（<500字符）",
+            "包含候选人和岗位关键信息",
+            "处理空或无效输入",
+            "使用AI进行智能compact"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p6-s2",
+            "p6-s3"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个AI文本处理专家。专注于设计文本压缩和摘要生成服务，确保输出简洁但信息完整。",
+            "context": "需要将提取的结构化信息（简历和JD）压缩成简洁的上下文描述，用于注入System Prompt。",
+            "task": "1. 创建 src/lib/ai/extraction/__test__/ContextCompactService.test.ts，编写测试\n2. 创建 src/lib/ai/extraction/ContextCompactService.ts，实现服务\n3. 实现compact方法，接收InterviewContext，返回简洁摘要字符串\n4. 使用AI进行智能compact，限制长度<500字符\n5. 确保摘要包含候选人和岗位的关键匹配点\n6. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T12:07:02.118Z"
+        },
+        {
+          "id": "p6-s5",
+          "phase": "phase-6",
+          "name": "TDD: 设置存储扩展",
+          "description": "扩展SettingsStore，添加面试上下文功能开关和配置项",
+          "testFile": "src/renderer/store/settings/__test__/interviewContextSettings.test.ts",
+          "implFile": "src/renderer/store/settings/actions/interviewContextSettingsActions.ts",
+          "testCommand": "pnpm test -- src/renderer/store/settings/__test__/interviewContextSettings.test.ts",
+          "validation": [
+            "添加interviewContextEnabled设置项，默认false",
+            "添加interviewContextAutoExtract设置项，默认true",
+            "添加setInterviewContextEnabled action",
+            "添加setInterviewContextAutoExtract action",
+            "设置持久化到本地存储",
+            "测试覆盖所有actions"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个状态管理专家。专注于设计清晰、可测试的Zustand store actions。",
+            "context": "需要在SettingsStore中添加面试上下文相关的设置项和功能开关。",
+            "task": "1. 修改 src/renderer/store/settings/settingsStoreDefaults.ts，添加 interviewContextEnabled 和 interviewContextAutoExtract 默认值\n2. 修改 src/renderer/store/settings/settingsStore.types.ts，添加对应的action类型\n3. 创建 src/renderer/store/settings/actions/interviewContextSettingsActions.ts，实现actions\n4. 创建 src/renderer/store/settings/__test__/interviewContextSettings.test.ts，编写测试\n5. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T13:09:49.531Z"
+        },
+        {
+          "id": "p6-s6",
+          "phase": "phase-6",
+          "name": "TDD: Prompt集成",
+          "description": "修改aiPromptPolicy，支持将compactSummary注入System Prompt",
+          "testFile": "src/lib/ai/__test__/aiPromptPolicy.interviewContext.test.ts",
+          "implFile": "src/lib/ai/aiPromptPolicy.ts",
+          "testCommand": "pnpm test -- src/lib/ai/__test__/aiPromptPolicy.interviewContext.test.ts",
+          "validation": [
+            "buildSystemPrompt支持可选interviewContext参数",
+            "interviewContext作为独立section追加到System Prompt末尾",
+            "格式：--- Interview Context ---\\n[content]",
+            "context为空时不影响原有prompt",
+            "测试覆盖有context和无context两种情况"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [
+            "p6-s4"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个Prompt工程专家。专注于设计可维护的prompt组装策略，确保动态内容正确注入。",
+            "context": "需要修改aiPromptPolicy，支持将面试上下文compact摘要注入System Prompt。",
+            "task": "1. 创建 src/lib/ai/__test__/aiPromptPolicy.interviewContext.test.ts，编写测试\n2. 修改 src/lib/ai/aiPromptPolicy.ts，更新buildSystemPrompt函数\n3. 添加可选的interviewContext参数\n4. 将context作为独立section追加到System Prompt末尾，格式：--- Interview Context ---\\n[content]\n5. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T14:21:51.047Z"
+        },
+        {
+          "id": "p6-s7",
+          "phase": "phase-6",
+          "name": "TDD: AI请求执行层集成",
+          "description": "修改aiRequestExecution，集成面试上下文到prompt组装流程",
+          "testFile": "src/renderer/application/flows/ai/__test__/aiRequestExecution.interviewContext.test.ts",
+          "implFile": "src/renderer/application/flows/ai/aiRequestExecution.ts",
+          "testCommand": "pnpm test -- src/renderer/application/flows/ai/__test__/aiRequestExecution.interviewContext.test.ts",
+          "validation": [
+            "aiRequestExecution从deps获取interviewContext",
+            "context启用时调用buildSystemPrompt注入context",
+            "context禁用时原有行为不变",
+            "测试覆盖启用/禁用两种情况",
+            "集成测试验证完整流程"
+          ],
+          "estimatedTime": "45min",
+          "blockedBy": [
+            "p6-s6"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个应用层开发专家。专注于设计可测试的业务流程，正确集成各个服务。",
+            "context": "需要修改aiRequestExecution，在面试上下文功能启用时将compact摘要注入System Prompt。",
+            "task": "1. 创建 src/renderer/application/flows/ai/__test__/aiRequestExecution.interviewContext.test.ts，编写测试\n2. 修改 src/renderer/application/flows/ai/aiRequestExecution.ts\n3. 从deps获取interviewContextEnabled和compactSummary\n4. 功能启用时，调用buildSystemPrompt(systemPrompt, compactSummary)\n5. 功能禁用时，原有行为不变\n6. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T14:30:32.545Z"
+        },
+        {
+          "id": "p6-s8",
+          "phase": "phase-6",
+          "name": "TDD: 简历信息卡片组件",
+          "description": "实现ResumeInfoCard组件，美观展示从简历提取的关键信息",
+          "testFile": "src/renderer/features/interview/ui/interviewContext/__test__/ResumeInfoCard.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/interviewContext/ResumeInfoCard.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/interviewContext/__test__/ResumeInfoCard.test.tsx",
+          "validation": [
+            "组件接收ExtractedResumeInfo作为props",
+            "使用tag/chip展示技能和关键词",
+            "使用简洁的列表展示其他信息",
+            "空数据时显示友好提示",
+            "应用UI_SURFACE样式保持一致",
+            "不卡片套卡片，布局简洁"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p6-s1"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React组件开发专家。专注于设计美观简洁的UI组件，遵循设计系统规范。",
+            "context": "需要实现简历信息卡片组件，展示AI从简历提取的关键信息。设计原则：美观简洁，不卡片套卡片。",
+            "task": "1. 创建 src/renderer/features/interview/ui/interviewContext/__test__/ResumeInfoCard.test.tsx，编写测试\n2. 创建 src/renderer/features/interview/ui/interviewContext/ResumeInfoCard.tsx，实现组件\n3. 接收ExtractedResumeInfo作为props\n4. 使用tag/chip展示skills等数组字段\n5. 使用简洁列表展示其他信息\n6. 空数据时显示友好提示\n7. 应用UI_SURFACE样式，保持与项目一致\n8. 不卡片套卡片，布局简洁美观\n9. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T15:10:39.742Z"
+        },
+        {
+          "id": "p6-s9",
+          "phase": "phase-6",
+          "name": "TDD: 岗位信息卡片组件",
+          "description": "实现JobInfoCard组件，美观展示从JD提取的关键信息",
+          "testFile": "src/renderer/features/interview/ui/interviewContext/__test__/JobInfoCard.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/interviewContext/JobInfoCard.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/interviewContext/__test__/JobInfoCard.test.tsx",
+          "validation": [
+            "组件接收ExtractedJobInfo作为props",
+            "使用tag/chip展示要求和关键词",
+            "使用简洁的列表展示其他信息",
+            "空数据时显示友好提示",
+            "应用UI_SURFACE样式保持一致",
+            "不卡片套卡片，布局简洁"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p6-s1"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React组件开发专家。专注于设计美观简洁的UI组件，遵循设计系统规范。",
+            "context": "需要实现岗位信息卡片组件，展示AI从JD提取的关键信息。设计原则：美观简洁，不卡片套卡片。",
+            "task": "1. 创建 src/renderer/features/interview/ui/interviewContext/__test__/JobInfoCard.test.tsx，编写测试\n2. 创建 src/renderer/features/interview/ui/interviewContext/JobInfoCard.tsx，实现组件\n3. 接收ExtractedJobInfo作为props\n4. 使用tag/chip展示requirements等数组字段\n5. 使用简洁列表展示其他信息\n6. 空数据时显示友好提示\n7. 应用UI_SURFACE样式，保持与项目一致\n8. 不卡片套卡片，布局简洁美观\n9. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T16:10:47.813Z"
+        },
+        {
+          "id": "p6-s10",
+          "phase": "phase-6",
+          "name": "TDD: 简历上传组件",
+          "description": "实现ResumeUploader组件，支持文件上传和文本粘贴",
+          "testFile": "src/renderer/features/interview/ui/interviewContext/__test__/ResumeUploader.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/interviewContext/ResumeUploader.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/interviewContext/__test__/ResumeUploader.test.tsx",
+          "validation": [
+            "支持拖拽上传PDF/Word/TXT文件",
+            "支持文本粘贴输入",
+            "显示上传/解析状态",
+            "错误处理和用户提示",
+            "触发提取回调",
+            "集成设置开关"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p6-s8"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React组件开发专家。专注于设计用户友好的文件上传和文本输入组件。",
+            "context": "需要实现简历上传组件，支持文件上传（PDF/Word/TXT）和文本粘贴两种方式。",
+            "task": "1. 创建 src/renderer/features/interview/ui/interviewContext/__test__/ResumeUploader.test.tsx，编写测试\n2. 创建 src/renderer/features/interview/ui/interviewContext/ResumeUploader.tsx，实现组件\n3. 支持拖拽上传文件（PDF/Word/TXT）\n4. 支持文本粘贴输入（textarea）\n5. 显示上传/解析状态（loading/success/error）\n6. 错误处理和用户友好提示\n7. 成功上传后触发onExtract回调\n8. 功能禁用时显示禁用状态\n9. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T17:07:04.389Z"
+        },
+        {
+          "id": "p6-s11",
+          "phase": "phase-6",
+          "name": "TDD: 岗位描述输入组件",
+          "description": "实现JobDescriptionInput组件，支持文件上传和文本粘贴",
+          "testFile": "src/renderer/features/interview/ui/interviewContext/__test__/JobDescriptionInput.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/interviewContext/JobDescriptionInput.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/interviewContext/__test__/JobDescriptionInput.test.tsx",
+          "validation": [
+            "支持拖拽上传文件",
+            "支持文本粘贴输入",
+            "显示上传/解析状态",
+            "错误处理和用户提示",
+            "触发提取回调",
+            "集成设置开关"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p6-s9"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React组件开发专家。专注于设计用户友好的文件上传和文本输入组件。",
+            "context": "需要实现岗位描述输入组件，支持文件上传和文本粘贴两种方式。",
+            "task": "1. 创建 src/renderer/features/interview/ui/interviewContext/__test__/JobDescriptionInput.test.tsx，编写测试\n2. 创建 src/renderer/features/interview/ui/interviewContext/JobDescriptionInput.tsx，实现组件\n3. 支持拖拽上传文件\n4. 支持文本粘贴输入（textarea）\n5. 显示上传/解析状态（loading/success/error）\n6. 错误处理和用户友好提示\n7. 成功上传后触发onExtract回调\n8. 功能禁用时显示禁用状态\n9. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T18:35:34.231Z"
+        },
+        {
+          "id": "p6-s12",
+          "phase": "phase-6",
+          "name": "TDD: 面试上下文主面板",
+          "description": "实现InterviewContextPanel主面板，整合所有子组件",
+          "testFile": "src/renderer/features/interview/ui/interviewContext/__test__/InterviewContextPanel.test.tsx",
+          "implFile": "src/renderer/features/interview/ui/interviewContext/InterviewContextPanel.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/interviewContext/__test__/InterviewContextPanel.test.tsx",
+          "validation": [
+            "整合ResumeInfoCard和JobInfoCard",
+            "整合ResumeUploader和JobDescriptionInput",
+            "两列布局：左候选人 | 右岗位",
+            "功能开关控制整体启用/禁用",
+            "可折叠的原始文本区域",
+            "重新提取按钮",
+            "状态同步和缓存"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p6-s8",
+            "p6-s9",
+            "p6-s10",
+            "p6-s11"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React组件开发专家。专注于设计复杂的面板组件，正确整合多个子组件。",
+            "context": "需要实现面试上下文主面板，整合简历和JD的信息展示与输入功能，采用两列布局。",
+            "task": "1. 创建 src/renderer/features/interview/ui/interviewContext/__test__/InterviewContextPanel.test.tsx，编写测试\n2. 创建 src/renderer/features/interview/ui/interviewContext/InterviewContextPanel.tsx，实现组件\n3. 整合ResumeInfoCard和JobInfoCard展示提取信息\n4. 整合ResumeUploader和JobDescriptionInput用于输入\n5. 两列布局：左侧候选人信息，右侧岗位信息\n6. 功能开关控制整体启用/禁用\n7. 可折叠的原始文本查看区域\n8. 重新提取按钮\n9. 管理状态同步和提取缓存\n10. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T18:51:59.211Z"
+        },
+        {
+          "id": "p6-s13",
+          "phase": "phase-6",
+          "name": "TDD: InterviewReplayMetaEditor替换",
+          "description": "修改InterviewReplayMetaEditor，使用InterviewContextPanel替代原有占位字段",
+          "testFile": "src/renderer/features/replay/ui/InterviewReplay/detail/__test__/InterviewReplayMetaEditor.interviewContext.test.tsx",
+          "implFile": "src/renderer/features/replay/ui/InterviewReplay/detail/InterviewReplayMetaEditor.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/replay/ui/InterviewReplay/detail/__test__/InterviewReplayMetaEditor.interviewContext.test.tsx",
+          "validation": [
+            "原有描述/面试官/标签字段被InterviewContextPanel替代",
+            "保留标题编辑和导出按钮",
+            "集成InterviewContextStore",
+            "功能开关控制显示",
+            "测试覆盖新功能和旧功能兼容"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p6-s12"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React组件重构专家。专注于安全地替换旧组件，保持向后兼容性。",
+            "context": "需要修改InterviewReplayMetaEditor，使用新的InterviewContextPanel替代原有的描述/面试官/标签占位字段。",
+            "task": "1. 创建 src/renderer/features/replay/ui/InterviewReplay/detail/__test__/InterviewReplayMetaEditor.interviewContext.test.tsx，编写测试\n2. 修改 src/renderer/features/replay/ui/InterviewReplay/detail/InterviewReplayMetaEditor.tsx\n3. 用InterviewContextPanel替代描述/面试官/标签的输入区域\n4. 保留标题编辑输入框和导出按钮\n5. 集成InterviewContextStore管理状态\n6. 功能开关控制新面板的显示\n7. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T18:56:21.916Z"
+        },
+        {
+          "id": "p6-s14",
+          "phase": "phase-6",
+          "name": "TDD: InterviewContextStore实现",
+          "description": "实现InterviewContextStore，管理面试上下文的状态和提取流程",
+          "testFile": "src/renderer/store/interviewContext/__test__/interviewContextStore.test.ts",
+          "implFile": "src/renderer/store/interviewContext/interviewContextStore.ts",
+          "testCommand": "pnpm test -- src/renderer/store/interviewContext/__test__/interviewContextStore.test.ts",
+          "validation": [
+            "管理InterviewContext状态",
+            "封装提取服务调用",
+            "缓存提取结果",
+            "处理提取状态（idle/loading/success/error）",
+            "持久化到session metadata",
+            "测试覆盖所有actions"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p6-s2",
+            "p6-s3",
+            "p6-s4"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个状态管理专家。专注于设计可测试的Zustand store，正确管理异步流程和缓存。",
+            "context": "需要实现InterviewContextStore，管理面试上下文的状态，封装提取服务调用，管理提取状态。",
+            "task": "1. 创建 src/renderer/store/interviewContext/__test__/interviewContextStore.test.ts，编写测试\n2. 创建 src/renderer/store/interviewContext/interviewContextStore.ts，实现store\n3. 管理InterviewContext状态（resume、jobDescription、compactSummary）\n4. 封装extractResume和extractJobDescription actions\n5. 实现compact action生成摘要\n6. 管理提取状态（idle/loading/success/error）\n7. 缓存提取结果避免重复调用\n8. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T19:01:05.111Z"
+        },
+        {
+          "id": "p6-s15",
+          "phase": "phase-6",
+          "name": "集成：MainScreen容器集成",
+          "description": "修改MainScreen容器，连接InterviewContextStore到UI",
+          "testFile": "src/renderer/features/interview/__test__/MainScreen.interviewContext.integration.test.tsx",
+          "implFile": "src/renderer/features/interview/MainScreen.view.tsx, MainScreen.container.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/__test__/MainScreen.interviewContext.integration.test.tsx",
+          "validation": [
+            "MainScreen获取interviewContext状态",
+            "传递给InterviewReplayDetail",
+            "集成到AI请求流程",
+            "设置开关同步",
+            "端到端流程验证"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p6-s13",
+            "p6-s14",
+            "p6-s7"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个应用层集成专家。专注于正确连接store、服务和UI组件。",
+            "context": "需要修改MainScreen容器，将InterviewContextStore连接到UI，并集成到AI请求流程。",
+            "task": "1. 创建 src/renderer/features/interview/__test__/MainScreen.interviewContext.integration.test.tsx，编写测试\n2. 修改 src/renderer/features/interview/MainScreen.container.tsx\n3. 使用useInterviewContextStore获取状态和actions\n4. 修改 src/renderer/features/interview/MainScreen.view.tsx\n5. 将interviewContext状态传递给InterviewReplayDetail\n6. 集成到AI请求流程（通过aiRequestExecution deps）\n7. 端到端流程验证\n8. 所有测试通过"
+          },
+          "completedAt": "2026-03-18T19:40:32.184Z"
+        },
+        {
+          "id": "p6-s16",
+          "phase": "phase-6",
+          "name": "端到端验证",
+          "description": "完整端到端测试：上传简历/JD -> AI提取 -> UI展示 -> Prompt注入",
+          "testFile": "src/renderer/features/interview/ui/__test__/Interview.interviewContext.e2e.test.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/__test__/Interview.interviewContext.e2e.test.tsx && pnpm test --run --silent 2>&1 | tail -10",
+          "validation": [
+            "用户可以上传简历文件或粘贴简历文本",
+            "用户可以粘贴JD文本或上传JD文件",
+            "AI自动提取关键信息并在UI中展示",
+            "提取的信息以美观简洁的方式呈现",
+            "每次AI请求时compact信息注入System Prompt",
+            "功能可开关，禁用后不进行提取也不注入prompt",
+            "所有现有测试仍然通过",
+            "TypeScript类型检查通过",
+            "Lint检查通过"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p6-s15"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个E2E测试专家。专注于设计完整的端到端测试，验证整个业务流程。",
+            "context": "需要编写端到端测试，验证完整的面试上下文功能流程：上传->提取->展示->注入。",
+            "task": "1. 创建 src/renderer/features/interview/ui/__test__/Interview.interviewContext.e2e.test.tsx\n2. 编写完整E2E测试：\n   - 用户上传简历和JD\n   - AI提取关键信息\n   - UI展示提取结果\n   - Prompt注入验证\n   - 功能开关验证\n3. 验证所有现有测试仍然通过\n4. 运行TypeScript类型检查\n5. 运行Lint检查\n6. 所有测试和检查通过"
+          },
+          "completedAt": "2026-03-18T19:50:35.460Z"
+        }
+      ],
+      "completedAt": "2026-03-18T19:50:35.460Z"
+    },
+    {
+      "id": "phase-6-fix",
+      "name": "Phase-6 面试上下文功能补全",
+      "description": "补全Phase-6实现缺口：添加设置页功能开关、AI提取服务连接验证，确保功能可被用户实际使用",
+      "order": 7,
+      "status": "completed",
+      "steps": [
+        {
+          "id": "p6-f1",
+          "phase": "phase-6-fix",
+          "name": "TDD: SettingsPageProps 添加面试上下文功能开关 (Red)",
+          "description": "【关键缺口-1】SettingsPageProps 缺少 interviewContextEnabled 和相关回调。先写测试，定义接口契约。",
+          "testFile": "src/renderer/features/settings/ui/SettingsPage/types/__test__/SettingsPage.interviewContext.test.ts",
+          "implFile": "src/renderer/features/settings/ui/SettingsPage/types/SettingsPage.types.ts",
+          "testCommand": "pnpm test -- src/renderer/features/settings/ui/SettingsPage/types/__test__/SettingsPage.interviewContext.test.ts",
+          "validation": [
+            "SettingsPageProps 包含 interviewContextEnabled: boolean",
+            "SettingsPageProps 包含 onToggleInterviewContextEnabled: () => void",
+            "SettingsPageProps 包含 interviewContextAutoExtract: boolean",
+            "SettingsPageProps 包含 onToggleInterviewContextAutoExtract: () => void",
+            "类型测试验证props可以被正确解构和传递",
+            "测试先失败（Red阶段），接口未实现"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个TypeScript类型设计专家，严格遵循TDD流程。当前处于Red阶段：先编写失败的类型测试。",
+            "context": "关键缺口：设置页面缺少面试上下文功能开关的props定义。需要先写测试定义接口契约，确保类型安全。",
+            "task": "1. 创建测试文件：src/renderer/features/settings/ui/SettingsPage/types/__test__/SettingsPage.interviewContext.test.ts\n2. 编写类型测试，验证SettingsPageProps需要包含以下字段：\n   - interviewContextEnabled: boolean\n   - onToggleInterviewContextEnabled: () => void\n   - interviewContextAutoExtract: boolean\n   - onToggleInterviewContextAutoExtract: () => void\n3. 运行测试，确保测试失败（因为这些字段尚未在SettingsPageProps中定义）\n4. 测试应该明确展示编译错误，证明接口不完整"
+          },
+          "completedAt": "2026-03-18T21:34:35.323Z"
+        },
+        {
+          "id": "p6-f2",
+          "phase": "phase-6-fix",
+          "name": "TDD: SettingsPageProps 接口实现 (Green)",
+          "description": "实现SettingsPageProps中的面试上下文相关字段，使Red阶段的测试通过",
+          "testFile": "src/renderer/features/settings/ui/SettingsPage/types/__test__/SettingsPage.interviewContext.test.ts",
+          "implFile": "src/renderer/features/settings/ui/SettingsPage/types/SettingsPage.types.ts",
+          "testCommand": "pnpm test -- src/renderer/features/settings/ui/SettingsPage/types/__test__/SettingsPage.interviewContext.test.ts",
+          "validation": [
+            "SettingsPageProps 接口已扩展面试上下文相关字段",
+            "类型编译通过，无TypeScript错误",
+            "测试通过（Green阶段）",
+            "向后兼容，不影响现有props"
+          ],
+          "estimatedTime": "20min",
+          "blockedBy": [
+            "p6-f1"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个TypeScript专家，遵循TDD的Green阶段。用最简单的实现让测试通过。",
+            "context": "需要修改SettingsPageProps类型定义，添加面试上下文功能开关的字段。",
+            "task": "1. 读取 src/renderer/features/settings/ui/SettingsPage/types/SettingsPage.types.ts\n2. 在SettingsPageProps接口中添加：\n   - interviewContextEnabled: boolean\n   - onToggleInterviewContextEnabled: () => void\n   - interviewContextAutoExtract: boolean\n   - onToggleInterviewContextAutoExtract: () => void\n3. 运行测试，确保测试通过\n4. 确保类型向后兼容"
+          },
+          "completedAt": "2026-03-18T22:05:55.883Z"
+        },
+        {
+          "id": "p6-f3",
+          "phase": "phase-6-fix",
+          "name": "TDD: useSettingScreenStateCore 添加面试上下文状态 (Red)",
+          "description": "【关键缺口-2】设置状态管理hook缺少面试上下文的值和回调。先写测试。",
+          "testFile": "src/renderer/features/settings/hooks/core/orchestrator/__test__/useSettingScreenStateCore.interviewContext.test.ts",
+          "implFile": "src/renderer/features/settings/hooks/core/orchestrator/useSettingScreenState.core.ts",
+          "testCommand": "pnpm test -- src/renderer/features/settings/hooks/core/orchestrator/__test__/useSettingScreenStateCore.interviewContext.test.ts",
+          "validation": [
+            "测试期望从useSettingScreenStateCore返回interviewContextEnabled",
+            "测试期望返回onToggleInterviewContextEnabled回调",
+            "测试期望返回interviewContextAutoExtract",
+            "测试期望返回onToggleInterviewContextAutoExtract回调",
+            "测试先失败（Red阶段）"
+          ],
+          "estimatedTime": "40min",
+          "blockedBy": [
+            "p6-f2"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React Hooks测试专家，严格遵循TDD流程。当前处于Red阶段。",
+            "context": "关键缺口：useSettingScreenStateCore hook 没有连接面试上下文的设置。需要编写失败的测试来定义期望的行为。",
+            "task": "1. 创建测试文件：src/renderer/features/settings/hooks/core/orchestrator/__test__/useSettingScreenStateCore.interviewContext.test.ts\n2. 编写测试，验证useSettingScreenStateCore返回的对象应包含：\n   - interviewContextEnabled: boolean\n   - onToggleInterviewContextEnabled: 函数\n   - interviewContextAutoExtract: boolean\n   - onToggleInterviewContextAutoExtract: 函数\n3. 使用mock的SettingsStore进行测试\n4. 运行测试，确保测试失败\n5. 失败信息应明确指出这些字段未定义"
+          },
+          "completedAt": "2026-03-18T22:37:54.613Z"
+        },
+        {
+          "id": "p6-f4",
+          "phase": "phase-6-fix",
+          "name": "TDD: useSettingScreenStateCore 面试上下文集成 (Green)",
+          "description": "在useSettingScreenStateCore中集成面试上下文设置，使测试通过",
+          "testFile": "src/renderer/features/settings/hooks/core/orchestrator/__test__/useSettingScreenStateCore.interviewContext.test.ts",
+          "implFile": "src/renderer/features/settings/hooks/core/orchestrator/useSettingScreenState.core.ts",
+          "testCommand": "pnpm test -- src/renderer/features/settings/hooks/core/orchestrator/__test__/useSettingScreenStateCore.interviewContext.test.ts",
+          "validation": [
+            "useSettingScreenStateCore 使用 useSettingsStore 获取设置",
+            "返回 interviewContextEnabled 当前值",
+            "返回 onToggleInterviewContextEnabled 回调",
+            "返回 interviewContextAutoExtract 当前值",
+            "返回 onToggleInterviewContextAutoExtract 回调",
+            "测试通过（Green阶段）"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [
+            "p6-f3"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React Hooks开发专家，遵循TDD的Green阶段。实现功能让测试通过。",
+            "context": "需要在useSettingScreenStateCore中集成面试上下文的设置值和回调。",
+            "task": "1. 读取 src/renderer/features/settings/hooks/core/orchestrator/useSettingScreenState.core.ts\n2. 导入 useSettingsStore\n3. 从store中获取 interviewContextEnabled 和 interviewContextAutoExtract\n4. 实现 onToggleInterviewContextEnabled 回调，调用 setInterviewContextEnabled\n5. 实现 onToggleInterviewContextAutoExtract 回调，调用 setInterviewContextAutoExtract\n6. 在返回对象中包含这些值和回调\n7. 运行测试，确保通过"
+          },
+          "completedAt": "2026-03-18T22:39:21.497Z"
+        },
+        {
+          "id": "p6-f5",
+          "phase": "phase-6-fix",
+          "name": "TDD: SettingsBehaviorSection 添加面试上下文开关 (Red)",
+          "description": "【关键缺口-3】行为设置区域缺少面试上下文功能开关UI。先写测试。",
+          "testFile": "src/renderer/features/settings/ui/SettingsPage/sections/behavior/__test__/SettingsBehaviorSection.interviewContext.test.tsx",
+          "implFile": "src/renderer/features/settings/ui/SettingsPage/sections/behavior/ui/SettingsBehaviorSection.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/settings/ui/SettingsPage/sections/behavior/__test__/SettingsBehaviorSection.interviewContext.test.tsx",
+          "validation": [
+            "测试查找面试上下文功能开关元素",
+            "测试验证开关可以渲染",
+            "测试验证点击开关触发回调",
+            "测试查找自动提取开关元素",
+            "测试先失败（Red阶段）"
+          ],
+          "estimatedTime": "40min",
+          "blockedBy": [
+            "p6-f2"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React组件测试专家，严格遵循TDD流程。当前处于Red阶段。",
+            "context": "关键缺口：SettingsBehaviorSection 组件缺少面试上下文功能开关的UI。需要编写失败的测试。",
+            "task": "1. 创建测试文件：src/renderer/features/settings/ui/SettingsPage/sections/behavior/__test__/SettingsBehaviorSection.interviewContext.test.tsx\n2. 编写测试，验证：\n   - 组件接收 interviewContextEnabled 和 onToggleInterviewContextEnabled props\n   - 组件接收 interviewContextAutoExtract 和 onToggleInterviewContextAutoExtract props\n   - UI中包含面试上下文功能开关（可通过label或data-testid查找）\n   - UI中包含自动提取开关\n   - 点击开关触发对应的回调\n3. 运行测试，确保失败（因为UI尚未实现）"
+          },
+          "completedAt": "2026-03-18T22:42:02.682Z"
+        },
+        {
+          "id": "p6-f6",
+          "phase": "phase-6-fix",
+          "name": "TDD: SettingsBehaviorSection 面试上下文开关UI (Green)",
+          "description": "在SettingsBehaviorSection中添加面试上下文功能开关UI，使测试通过",
+          "testFile": "src/renderer/features/settings/ui/SettingsPage/sections/behavior/__test__/SettingsBehaviorSection.interviewContext.test.tsx",
+          "implFile": "src/renderer/features/settings/ui/SettingsPage/sections/behavior/ui/SettingsBehaviorSection.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/settings/ui/SettingsPage/sections/behavior/__test__/SettingsBehaviorSection.interviewContext.test.tsx",
+          "validation": [
+            "SettingsBehaviorSection 接收所有面试上下文props",
+            "UI渲染面试上下文功能开关（带标签）",
+            "UI渲染自动提取开关（带标签）",
+            "开关状态与props同步",
+            "点击开关触发回调",
+            "测试通过（Green阶段）"
+          ],
+          "estimatedTime": "40min",
+          "blockedBy": [
+            "p6-f5",
+            "p6-f4"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个React UI开发专家，遵循TDD的Green阶段。实现UI让测试通过。",
+            "context": "需要在SettingsBehaviorSection中添加面试上下文功能开关的UI。",
+            "task": "1. 读取 src/renderer/features/settings/ui/SettingsPage/sections/behavior/ui/SettingsBehaviorSection.tsx\n2. 从props中添加 interviewContextEnabled, onToggleInterviewContextEnabled 等字段\n3. 在UI中添加两个Switch组件：\n   - 面试上下文功能开关（标签：'面试上下文功能' 或 'Interview Context'）\n   - 自动提取开关（标签：'自动提取信息' 或 'Auto Extract'）\n4. 确保开关状态绑定到对应props\n5. 确保onChange触发对应回调\n6. 运行测试，确保通过\n7. 遵循项目现有的Switch使用模式"
+          },
+          "completedAt": "2026-03-18T22:43:50.880Z"
+        },
+        {
+          "id": "p6-f7",
+          "phase": "phase-6-fix",
+          "name": "TDD: buildCoreViewModelInput 集成面试上下文 (Red)",
+          "description": "viewModel构建函数缺少面试上下文字段，导致无法传递到SettingsPage。先写测试。",
+          "testFile": "src/renderer/features/settings/hooks/core/orchestrator/__test__/buildCoreViewModelInput.interviewContext.test.ts",
+          "implFile": "src/renderer/features/settings/hooks/core/orchestrator/buildCoreViewModelInput.ts",
+          "testCommand": "pnpm test -- src/renderer/features/settings/hooks/core/orchestrator/__test__/buildCoreViewModelInput.interviewContext.test.ts",
+          "validation": [
+            "测试期望buildCoreViewModelInput返回interviewContextEnabled",
+            "测试期望返回onToggleInterviewContextEnabled",
+            "测试期望返回interviewContextAutoExtract",
+            "测试期望返回onToggleInterviewContextAutoExtract",
+            "测试先失败（Red阶段）"
+          ],
+          "estimatedTime": "30min",
+          "blockedBy": [
+            "p6-f4"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个ViewModel测试专家，严格遵循TDD流程。当前处于Red阶段。",
+            "context": "需要验证buildCoreViewModelInput函数返回的对象包含面试上下文字段。",
+            "task": "1. 创建测试文件：src/renderer/features/settings/hooks/core/orchestrator/__test__/buildCoreViewModelInput.interviewContext.test.ts\n2. 编写测试，验证buildCoreViewModelInput返回的对象包含：\n   - interviewContextEnabled\n   - onToggleInterviewContextEnabled\n   - interviewContextAutoExtract\n   - onToggleInterviewContextAutoExtract\n3. 运行测试，确保失败"
+          },
+          "completedAt": "2026-03-18T22:45:15.987Z"
+        },
+        {
+          "id": "p6-f8",
+          "phase": "phase-6-fix",
+          "name": "TDD: buildCoreViewModelInput 集成实现 (Green)",
+          "description": "实现buildCoreViewModelInput中面试上下文字段的传递，使测试通过",
+          "testFile": "src/renderer/features/settings/hooks/core/orchestrator/__test__/buildCoreViewModelInput.interviewContext.test.ts",
+          "implFile": "src/renderer/features/settings/hooks/core/orchestrator/buildCoreViewModelInput.ts",
+          "testCommand": "pnpm test -- src/renderer/features/settings/hooks/core/orchestrator/__test__/buildCoreViewModelInput.interviewContext.test.ts",
+          "validation": [
+            "buildCoreViewModelInput接收并返回所有面试上下文字段",
+            "字段从coreInput原样传递到输出",
+            "测试通过（Green阶段）"
+          ],
+          "estimatedTime": "20min",
+          "blockedBy": [
+            "p6-f7"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个ViewModel开发专家，遵循TDD的Green阶段。",
+            "context": "需要在buildCoreViewModelInput中集成面试上下文字段的传递。",
+            "task": "1. 读取 src/renderer/features/settings/hooks/core/orchestrator/buildCoreViewModelInput.ts\n2. 在输入参数类型和返回类型中添加面试上下文字段\n3. 在返回对象中包含这些字段\n4. 运行测试，确保通过"
+          },
+          "completedAt": "2026-03-18T22:45:24.871Z"
+        },
+        {
+          "id": "p6-f9",
+          "phase": "phase-6-fix",
+          "name": "TDD: AI提取服务连接验证 (Red)",
+          "description": "【关键缺口-4】验证InterviewContextStore的extractResume和extractJobDescription是否真正连接到AI服务。先写测试。",
+          "testFile": "src/renderer/store/interviewContext/__test__/interviewContextStore.aiIntegration.test.ts",
+          "implFile": "src/renderer/store/interviewContext/interviewContextStore.ts",
+          "testCommand": "pnpm test -- src/renderer/store/interviewContext/__test__/interviewContextStore.aiIntegration.test.ts",
+          "validation": [
+            "测试验证extractResume调用AI服务",
+            "测试验证extractJobDescription调用AI服务",
+            "测试验证提取结果被正确存储",
+            "测试先失败（Red阶段，可能需要mock AI服务）"
+          ],
+          "estimatedTime": "50min",
+          "blockedBy": [],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个AI集成测试专家，严格遵循TDD流程。当前处于Red阶段。",
+            "context": "关键缺口：InterviewContextStore中的extractResume和extractJobDescription方法可能没有正确连接到AI提取服务（ResumeExtractionService和JobDescriptionExtractionService）。需要编写测试验证。",
+            "task": "1. 创建测试文件：src/renderer/store/interviewContext/__test__/interviewContextStore.aiIntegration.test.ts\n2. 编写测试，验证：\n   - 调用extractResume会调用ResumeExtractionService.extractFromText\n   - 调用extractJobDescription会调用JobDescriptionExtractionService.extractFromText\n   - 提取成功后状态更新为success并存储结果\n   - 提取失败时状态更新为error并存储错误信息\n3. 使用mock AI服务进行测试\n4. 运行测试，验证当前实现是否失败（如果不调用AI服务）"
+          },
+          "completedAt": "2026-03-18T22:48:59.618Z"
+        },
+        {
+          "id": "p6-f10",
+          "phase": "phase-6-fix",
+          "name": "TDD: AI提取服务连接实现 (Green)",
+          "description": "在InterviewContextStore中正确集成AI提取服务，使测试通过",
+          "testFile": "src/renderer/store/interviewContext/__test__/interviewContextStore.aiIntegration.test.ts",
+          "implFile": "src/renderer/store/interviewContext/interviewContextStore.ts",
+          "testCommand": "pnpm test -- src/renderer/store/interviewContext/__test__/interviewContextStore.aiIntegration.test.ts",
+          "validation": [
+            "InterviewContextStore导入并使用ResumeExtractionService",
+            "InterviewContextStore导入并使用JobDescriptionExtractionService",
+            "extractResume调用ResumeExtractionService.extractFromText",
+            "extractJobDescription调用JobDescriptionExtractionService.extractFromText",
+            "处理加载状态和错误状态",
+            "测试通过（Green阶段）"
+          ],
+          "estimatedTime": "50min",
+          "blockedBy": [
+            "p6-f9"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个状态管理和AI集成专家，遵循TDD的Green阶段。",
+            "context": "需要在InterviewContextStore中正确集成AI提取服务。",
+            "task": "1. 读取 src/renderer/store/interviewContext/interviewContextStore.ts\n2. 导入 ResumeExtractionService 和 JobDescriptionExtractionService\n3. 修改extractResume方法，实际调用ResumeExtractionService.extractFromText\n4. 修改extractJobDescription方法，实际调用JobDescriptionExtractionService.extractFromText\n5. 正确处理loading、success、error状态\n6. 运行测试，确保通过"
+          },
+          "completedAt": "2026-03-18T23:01:42.497Z"
+        },
+        {
+          "id": "p6-f11",
+          "phase": "phase-6-fix",
+          "name": "集成测试：设置页完整面试上下文流程",
+          "description": "验证用户可以在设置页打开/关闭面试上下文功能，且设置持久化",
+          "testFile": "src/renderer/features/settings/ui/SettingsPage/__test__/SettingsPage.interviewContext.integration.test.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/settings/ui/SettingsPage/__test__/SettingsPage.interviewContext.integration.test.tsx",
+          "validation": [
+            "用户在设置页可以看到面试上下文功能开关",
+            "点击开关可以切换功能启用/禁用状态",
+            "自动提取开关状态正确显示和切换",
+            "设置更改持久化到localStorage",
+            "刷新页面后设置保持不变"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p6-f6",
+            "p6-f8"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个集成测试专家。编写完整的集成测试验证用户流程。",
+            "context": "需要验证设置页的面试上下文功能开关完整流程。",
+            "task": "1. 创建集成测试文件：src/renderer/features/settings/ui/SettingsPage/__test__/SettingsPage.interviewContext.integration.test.tsx\n2. 编写测试：\n   - 渲染SettingsPage，验证面试上下文开关存在\n   - 点击开关，验证回调被调用\n   - 验证自动提取开关存在和可点击\n   - 模拟设置更改，验证持久化\n3. 运行测试，确保通过"
+          },
+          "completedAt": "2026-03-18T23:15:45.687Z"
+        },
+        {
+          "id": "p6-f12",
+          "phase": "phase-6-fix",
+          "name": "集成测试：AI提取完整流程验证",
+          "description": "验证从上传文件到AI提取到展示结果的完整流程",
+          "testFile": "src/renderer/features/interview/ui/interviewContext/__test__/InterviewContextPanel.e2e.test.tsx",
+          "testCommand": "pnpm test -- src/renderer/features/interview/ui/interviewContext/__test__/InterviewContextPanel.e2e.test.tsx",
+          "validation": [
+            "用户上传简历文件触发AI提取",
+            "提取结果正确展示在ResumeInfoCard中",
+            "用户上传JD文件触发AI提取",
+            "提取结果正确展示在JobInfoCard中",
+            "提取失败显示错误信息",
+            "重新提取功能正常工作"
+          ],
+          "estimatedTime": "1h",
+          "blockedBy": [
+            "p6-f10"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个E2E测试专家。编写完整的端到端测试验证AI提取流程。",
+            "context": "需要验证面试上下文面板的AI提取完整流程。",
+            "task": "1. 创建E2E测试文件：src/renderer/features/interview/ui/interviewContext/__test__/InterviewContextPanel.e2e.test.tsx\n2. 编写测试：\n   - 模拟文件上传，触发extractResume\n   - 验证AI提取服务被调用\n   - 验证提取结果展示在UI中\n   - 验证错误处理和重试功能\n3. 使用mock AI服务\n4. 运行测试，确保通过"
+          },
+          "completedAt": "2026-03-18T23:39:19.039Z"
+        },
+        {
+          "id": "p6-f13",
+          "phase": "phase-6-fix",
+          "name": "端到端验证：Phase-6完整功能验收",
+          "description": "完整验证Phase-6所有功能：设置开关、上传提取、UI展示、Prompt注入",
+          "testFile": "src/renderer/features/interview/__test__/Phase6.interviewContext.finalE2E.test.ts",
+          "testCommand": "pnpm test -- src/renderer/features/interview/__test__/Phase6.interviewContext.finalE2E.test.ts && pnpm test --run --silent 2>&1 | tail -15",
+          "validation": [
+            "设置页可以启用/禁用面试上下文功能",
+            "功能启用后在面试详情页显示上下文面板",
+            "功能禁用后隐藏上下文面板并恢复原有UI",
+            "简历上传和AI提取正常工作",
+            "JD上传和AI提取正常工作",
+            "提取信息美观展示",
+            "AI请求时正确注入compact信息到Prompt",
+            "所有现有测试通过",
+            "TypeScript类型检查通过"
+          ],
+          "estimatedTime": "1.5h",
+          "blockedBy": [
+            "p6-f11",
+            "p6-f12"
+          ],
+          "status": "completed",
+          "prompt": {
+            "systemPrompt": "你是一个端到端测试专家。编写最终验收测试，确保Phase-6完整可用。",
+            "context": "需要完整验证Phase-6面试上下文功能的可用性。",
+            "task": "1. 创建最终E2E测试文件：src/renderer/features/interview/__test__/Phase6.interviewContext.finalE2E.test.ts\n2. 编写完整验收测试：\n   - 验证设置开关可用\n   - 验证面试详情页上下文面板显示/隐藏\n   - 验证简历和JD的上传与提取\n   - 验证AI提取结果展示\n   - 验证Prompt注入\n3. 运行所有测试\n4. 运行TypeScript类型检查\n5. 确保全部通过"
+          },
+          "completedAt": "2026-03-18T23:52:45.312Z"
+        }
+      ],
+      "completedAt": "2026-03-18T23:52:45.313Z"
+    }
+  ]
+}

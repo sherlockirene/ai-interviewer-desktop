@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "electron-builder.windows-test.ts",
+    "scripts/packageWindowsTest.ts",
+    "scripts/downloadQdrant.ts",
+    "scripts/downloadWindowsQdrant.ts",
+    "scripts/windowsTestBuild.ts"
+  ]
+}

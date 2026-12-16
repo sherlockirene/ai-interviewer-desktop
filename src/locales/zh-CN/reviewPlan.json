@@ -1,0 +1,1329 @@
+{
+  "page": {
+    "loading": "正在恢复复习计划…",
+    "empty": "暂无复习计划",
+    "emptyDescription": "从整轮复盘中选择一个训练方向后，即可生成第一份计划。",
+    "emptyAction": "返回面试并选择方向",
+    "errorAction": "重新加载",
+    "loadError": {
+      "load_failed": {
+        "title": "复习计划加载失败",
+        "description": "计划数据暂时无法读取，请重新加载后再试。"
+      },
+      "review_plan_policy_invalid": {
+        "title": "复习计划策略数据损坏",
+        "description": "阶段策略数据损坏，应用不会按旧规则继续执行。请重新加载后再试。"
+      },
+      "review_plan_policy_version_unsupported": {
+        "title": "复习计划策略版本不受支持",
+        "description": "当前阶段策略版本不受支持，请重新加载后再试。"
+      }
+    }
+  },
+  "pageShell": {
+    "title": "复习计划",
+    "description": "按计划复习原子卡片，并持续积累真实成长记录。",
+    "back": "返回面试",
+    "backToOverview": "返回复习总览",
+    "adjustmentTitle": "正在根据完整诊断生成计划调整候选…",
+    "adjustmentDescription": "当前计划不会在校验完成前被修改。"
+  },
+  "sidebar": {
+    "title": "复习计划",
+    "subtitle": "计划库与训练进度",
+    "searchLabel": "搜索复习计划",
+    "searchPlaceholder": "搜索计划",
+    "create": "创建计划",
+    "bulk": "批量操作",
+    "exitBulk": "退出批量",
+    "settings": "设置",
+    "clearSelectAll": "清除全选",
+    "selectAll": "全选",
+    "selectByGroup": "按分类选择",
+    "selected": "已选",
+    "noSearchResult": "没有匹配的计划",
+    "noSearchResultDescription": "调整关键词，或清除搜索查看全部计划。",
+    "clearSearch": "清除搜索",
+    "empty": "还没有复习计划",
+    "emptyDescription": "创建计划后，训练进度会在这里持续更新。"
+  },
+  "deleteDialog": {
+    "ariaLabel": "永久删除复习计划",
+    "title": "永久删除“{{planTitle}}”",
+    "closeLabel": "取消删除计划",
+    "deletionBoundary": "计划结构、阶段、卡片归属和专属 AI 工作流将永久删除，无法恢复。",
+    "retainedFacts": "卡片、历次回答、音频、单卡复盘和记忆状态都会保留，可继续在其他计划和卡片详情中使用。",
+    "cancel": "取消",
+    "deleting": "正在删除…",
+    "confirm": "永久删除计划"
+  },
+  "fsrsHybridSchedule": {
+    "sectionTitle": "正式练习与混合排期",
+    "scheduleReference": "首次新卡 · 标准强度参考",
+    "referenceBoundary": "后续按记忆状态动态调整 · 与计划总天数不直接换算",
+    "reinforcementLabel": "本轮队尾 · 仅一次",
+    "reinforcementDueUnchanged": "不改正式到期",
+    "pipeline": {
+      "seedTitle": "新卡入池",
+      "seedDetail": "尚无记忆状态",
+      "memoryTitle": "读取记忆状态",
+      "memoryDetail": "难度 / 稳定性 / 到期",
+      "queueTitle": "到期进队列",
+      "queueDetail": "按原因、到期、优先级排序",
+      "answerTitle": "作答",
+      "answerDetail": "回忆作答",
+      "revealTitle": "揭晓",
+      "revealDetail": "对照答案"
+    },
+    "rating": {
+      "againTitle": "重来",
+      "againAction": "本轮补救一次",
+      "againDetail": "正式排期最早",
+      "hardTitle": "困难",
+      "hardAction": "本轮不追加",
+      "hardDetail": "缩短正式间隔",
+      "goodTitle": "掌握",
+      "goodAction": "本轮不追加",
+      "goodDetail": "标准间隔巩固",
+      "easyTitle": "轻松",
+      "easyAction": "本轮不追加",
+      "easyDetail": "显著延长间隔"
+    },
+    "decisionTitle": "自评",
+    "decisionDetail": "决定正式排期",
+    "completedTitle": "D0",
+    "completedDetail": "本次完成",
+    "writeTitle": "写回正式排期",
+    "writeDetail": "更新记忆状态与下次到期"
+  },
+  "fsrsStageLifecycle": {
+    "sectionTitle": "阶段重点与计划生命周期",
+    "stageCriteria": "阶段成功条件",
+    "allSatisfied": "全部满足？",
+    "notSatisfied": "未达标",
+    "satisfied": "已达标",
+    "hasNextStage": "还有下一阶段？",
+    "nextStage": "解锁下一阶段",
+    "nextStageDetail": "新阶段卡进入正式队列",
+    "consolidation": "进入记忆巩固期",
+    "consolidationDetail": "主阶段完成 · 计划仍激活",
+    "consolidationWait": "等待正式到期",
+    "consolidationWaitDetail": "不再解锁主阶段",
+    "dueAgain": "卡片到期 · 回到正式队列",
+    "keepWaiting": "未到结束日 · 继续等待",
+    "planDecision": "结束日选择",
+    "planDecisionDetail": "完成还是顺延？",
+    "complete": "完成计划",
+    "completeDetail": "停止贡献正式队列",
+    "extend": "延长计划",
+    "extendDetail": "创建新版本继续巩固",
+    "configuredCriteria": "每个阶段只评估计划配置的条件",
+    "allMainCompleted": "全部主阶段达标",
+    "rescheduleWithFsrs": "按 FSRS 排期再次进入队列",
+    "remainingMainStage": "仍有主阶段",
+    "reachPlanEndDate": "到达计划结束日",
+    "criterion": {
+      "attempts": "练习次数",
+      "streak": "连续掌握",
+      "score": "AI 均分",
+      "due": "到期完成率",
+      "coverage": "覆盖率"
+    },
+    "stageProgressTitle": "阶段推进"
+  },
+  "fsrsFlow": {
+    "aria": "FSRS 混合排期与计划阶段流程图：正式练习按四级自评计算天级排期，重来时本轮追加一次补救；阶段达标后解锁下一阶段或进入巩固期，再由用户完成或延长计划。",
+    "memoryTitle": "可能的记忆状态（不是固定单向流程）",
+    "memoryBoundary": "正式排期由当前记忆、计划强度与本次自评共同决定",
+    "memory": {
+      "new": "新卡",
+      "learning": "学习中",
+      "review": "巩固中",
+      "relearning": "再学习"
+    }
+  },
+  "ui": {
+    "diagnosisCard": {
+      "ai": "AI 分析（AI 诊断）",
+      "aggregate": "聚合计算",
+      "collapse": "收起",
+      "expand": "展开其余 {{count}} 张",
+      "scheduler": "FSRS 排期",
+      "user": "用户记录",
+      "suggestedDirection": "建议方向：{{action}}"
+    },
+    "diagnoses": {
+      "description": "聚合练习、自评、AI 与排期证据，指出当前最值得保持或修正的行为。",
+      "empty": "完成练习并产生有效证据后，这里会显示跨练习诊断。",
+      "title": "当前诊断",
+      "pending": "正在生成 AI 洞察；聚合诊断和复习流程仍可正常使用。",
+      "partial": "模型只分析了部分证据；当前有效洞察已保留，可更换更强模型后重试。",
+      "failed": "AI 洞察生成失败；聚合诊断仍然有效，可以重新生成。",
+      "retry": "重新生成 AI 洞察"
+    },
+    "reinforcement": {
+      "title": "选择自主强化卡片",
+      "close": "关闭自主强化选卡",
+      "description": "系统优先推荐薄弱、未覆盖或自评存在偏差的卡片；本次练习会记录成长，但不改变正式 FSRS 到期时间。",
+      "recommended": "建议强化",
+      "manual": "可手动选择",
+      "add": "加入",
+      "remove": "移除",
+      "confirm": "开始强化复习",
+      "order": "选择顺序即本次练习顺序",
+      "count": "已选 {{selected}} / {{total}} 张",
+      "empty": "至少选择 1 张卡片。",
+      "aiScore": "AI {{score}}"
+    },
+    "actionReminder": {
+      "ariaLabel": "复习行动提醒",
+      "close": "稍后处理复习提醒",
+      "later": "稍后处理",
+      "resumeTitle": "继续未完成复习",
+      "examResumeTitle": "继续模拟考试",
+      "examResumeDescription": "检测到未完成的模拟考试，将从上次位置继续；本次考试不提供重考入口。",
+      "aheadResumeTitle": "继续后续复习",
+      "aheadResumeDescription": "你已经开始后续复习，本轮会从上次位置继续，不会重新排列已完成卡片。",
+      "aheadReadyTitle": "提前开始后续复习",
+      "aheadReadyDescription": "今天建议的卡片已经完成；还有 {{count}} 张后续卡片可提前复习，预计 {{minutes}} 分钟。",
+      "resumeWithReadyDescription": "上次回答仍可继续；另有 {{count}} 张卡片已可复习，将自动排在本次队列后方。",
+      "resumeDraftDescription": "上次回答仍可继续，将从原卡片和已保存草稿恢复。",
+      "resume": "继续上次复习",
+      "continueExam": "继续模拟考试",
+      "restart": "重新开始今日复习",
+      "restartAhead": "重新开始后续复习",
+      "readyTitle": "今日复习已准备好",
+      "dueTitle": "下一张卡已可复习",
+      "readyDescription": "当前 {{count}} 张卡片可立即复习，预计 {{minutes}} 分钟。",
+      "examReadyTitle": "开始模拟考试",
+      "examReadyDescription": "本次将乱序作答 {{count}} 张计划卡并统一结算，预计 {{minutes}} 分钟。",
+      "start": "开始今日复习",
+      "startExam": "开始模拟考试"
+    },
+    "scheduleExplanation": {
+      "title": "FSRS 如何安排每张卡",
+      "summary": "单图从本次作答开始，解释四级自评如何形成正式排期、本轮补救如何回到队尾，以及阶段达标后如何进入下一阶段或记忆巩固期。",
+      "source": "FSRS 排期 · 本地规则计算",
+      "boundaryTitle": "重要边界",
+      "expand": "展开图解",
+      "collapse": "收起图解",
+      "boundaryNotes": [
+        "D0 表示本次正式复习完成时间；D+1 至 D+8 是标准强度下首次新卡的参考节点，不按计划总天数缩放。",
+        "选择重来会在本轮队尾追加一次补救；补救保留练习证据，但不再次修改正式到期时间。",
+        "AI 评分不参与到期时间计算，只用于成长曲线、诊断与阶段条件。",
+        "额外强化会保留回答、音频、自评与 AI 复盘，但不会改变正式 FSRS 排期。",
+        "打开应用、完成正式复习或到达最近排期时间后，系统会自动刷新队列与未来负载。",
+        "全部主阶段达标后先进入巩固期；到达计划结束日时由你完成或延长，系统不会静默终止。"
+      ]
+    },
+    "futureLoad": {
+      "aria": "未来七天确定到期与预计引入负载",
+      "calculatingTitle": "正在建立未来负荷",
+      "confirmedCards": "确定到期 {{count}}",
+      "confirmedLegend": "确定到期",
+      "emptyCards": "暂无预计卡片",
+      "forecast": "动态预测",
+      "minutesLegend": "预计分钟",
+      "minuteUnit": "分",
+      "status": {
+        "calculating": "计算中",
+        "ready": "动态预测",
+        "unavailable": "暂不可用"
+      },
+      "minutes": "{{count}} 分钟",
+      "predictedCards": "预计引入 {{count}}",
+      "predictedLegend": "预计引入",
+      "refreshTitle": "预测更新",
+      "unavailableTitle": "未来负荷暂不可用"
+    },
+    "queueCard": {
+      "recommendToday": "建议今日完成",
+      "recommendAhead": "可提前复习"
+    },
+    "queueGroups": {
+      "countDescription": "{{count}} 张 · {{description}}",
+      "empty": "当前没有卡片"
+    },
+    "scheduleCountdown": {
+      "missingCompletedSchedule": "本次完成记录缺少 FSRS 排期",
+      "nextReviewCountdown": "下次建议：{{schedule}} · 还剩 {{time}}",
+      "readyAgainNow": "已再次到达建议复习时间",
+      "readyCountdown": "{{time}} 后可复习",
+      "readyNow": "现在可复习",
+      "waitingForFsrs": "等待 FSRS 排期",
+      "days": "{{days}}天 {{time}}"
+    },
+    "overview": {
+      "archive": "归档计划",
+      "currentPlan": "当前复习计划",
+      "pause": "暂停计划",
+      "complete": "完成计划",
+      "delete": "删除计划",
+      "planWindow": "计划周期",
+      "resume": "恢复计划",
+      "restore": "恢复归档",
+      "switchPlan": "切换计划",
+      "activePlans": "使用中的计划",
+      "archivedPlans": "已归档计划",
+      "distanceToGoal": "距离目标",
+      "scheduleRemainingChartAria": "距离目标：{{remaining}} / {{duration}} 天",
+      "dailyInvestment": "每日投入",
+      "trainingScope": "训练范围"
+    },
+    "overviewStatus": {
+      "partial": "部分数据仍可使用",
+      "retry": "重新生成 AI 洞察",
+      "unavailable": "当前数据暂不可用"
+    },
+    "actionCenter": {
+      "aiAria": "最近一次复习的 AI 评分",
+      "aiScore": "AI 评分",
+      "fresh": "刚刚保存",
+      "memory": "FSRS 调度阶段",
+      "memoryMetrics": "稳定性与难度",
+      "nextReview": "下次正式复习",
+      "intervalTitle": "复习间隔",
+      "unavailable": "暂无状态变化",
+      "recent": "最近一次复习",
+      "selfRating": "用户自评",
+      "stageImpact": "阶段影响",
+      "stageProgressAria": "{{stage}} · 阶段进度 {{percent}}%",
+      "baseline": "入池基线",
+      "delta": "本次变化",
+      "scoreRange": "0 到 100",
+      "totalScore": "总分",
+      "baselineComparison": "基线对比",
+      "dimensionProfile": "五维评分",
+      "dimensionComparison": "分项对比",
+      "dimensionOutline": "能力轮廓",
+      "unavailableDimensions": "评分维度暂缺",
+      "missing": "暂缺",
+      "current": "本次",
+      "reviewBefore": "复习前",
+      "reviewAfter": "复习后",
+      "memoryStageNote": "FSRS 调度阶段，不代表掌握度",
+      "next": "下次",
+      "reviewInterval": "间隔 {{days}} {{unit}}",
+      "reviewIntervalScale": "复习间隔 {{value}} 天，刻度范围 0 到 {{max}} 天",
+      "intervalRange": "0—{{days}} {{unit}}",
+      "reviewIntervalLabel": "复习间隔",
+      "dayUnit": "天",
+      "daysUnit": "天",
+      "currentScore": "本次得分",
+      "ratingDirectionStart": "需复习",
+      "ratingDirectionEnd": "更熟练",
+      "stability": "稳定性",
+      "difficulty": "难度（1–10）",
+      "difficultyShort": "难度",
+      "difficultyScale": "10",
+      "days": "天",
+      "conditions": "阶段条件",
+      "criteriaSatisfied": "已满足",
+      "criteriaPending": "待满足",
+      "memoryAria": "{{metric}}：复习前 {{before}}，复习后 {{after}}",
+      "practiceMode": {
+        "scheduled": "正式复习",
+        "reinforcement": "额外强化",
+        "consolidation": "巩固练习",
+        "exam": "模拟考试"
+      }
+    },
+    "queuePanel": {
+      "completed": "练习记录",
+      "completedDescription": "展示已经发生的练习记录。",
+      "completedAction": "新建复习计划",
+      "description": "正式到期卡必须现在复习；当前阶段需要补强的卡即使 FSRS 未到期也可以提前复习，原排期时间仍会保留。",
+      "emptyGroup": "当前没有卡片",
+      "formalQueue": "计划复习队列",
+      "later": "后续排期",
+      "laterDescription": "尚未到 FSRS 排期，只展示下次建议时间。",
+      "completedQueue": "今日复习已完成",
+      "emptyQueue": "今日暂无排期",
+      "now": "现在复习",
+      "nowDescription": "已到期或当前阶段可以立即练习。",
+      "ahead": "可提前复习",
+      "aheadDescription": "计划后续卡片，用户可以随时提前练习。",
+      "source": "FSRS 与阶段任务聚合",
+      "title": "今日安排",
+      "formalQueueAria": "今日正式复习队列构成",
+      "statusTitle": "队列构成",
+      "statusAria": "今日复习队列构成",
+      "statusAriaCount": "{{label}}，共 {{count}} 张",
+      "cardCountUnit": "张",
+      "durationTitle": "预计作答时间",
+      "durationAria": "现在复习队列中每张卡的预计作答时间",
+      "durationFlowAria": "预计作答时间分配图，共 {{count}} 张卡，预计 {{minutes}} 分钟",
+      "durationFlowEmpty": "当前没有可复习卡片",
+      "durationFlowItem": "{{index}} · {{minutes}} 分",
+      "durationFlowItemTooltip": "{{title}}<br/>预计作答：{{minutes}} 分钟；占本轮 {{share}}%",
+      "durationFlowCumulativeTooltip": "累计预计作答：{{minutes}} 分钟",
+      "durationFlowCenterUnit": "分钟",
+      "durationFlowRangeLabel": "{{start}}-{{end}} 张",
+      "durationFlowRangeTooltip": "第 {{start}}-{{end}} 张卡，共 {{count}} 张<br/>预计作答：{{minutes}} 分钟；占本轮 {{share}}%",
+      "durationFlowRowMinutes": "{{minutes}} 分",
+      "emptyReady": "当前没有可复习卡片",
+      "legacyWorkload": "{{count}} 张 · 预计 {{minutes}} 分钟",
+      "completedAt": "完成于{{value}}",
+      "currentMemory": "当前记忆：{{value}}",
+      "estimatedDuration": "预计作答 {{minutes}} 分钟",
+      "selfRating": "本次自评：{{value}}",
+      "currentRound": "本轮将复习 {{count}} 张 · 预计 {{minutes}} 分钟"
+    },
+    "practiceRating": {
+      "title": "这道题复习得怎么样？",
+      "explanation": "选择最接近真实掌握情况的一项，系统会据此安排下次复习。",
+      "submit": "保存并下一张",
+      "saving": "保存中…",
+      "saveFailed": "保存失败，请重试。",
+      "waitingReview": "AI 复盘正在生成，请耐心等待；完成后即可保存并进入下一张。",
+      "emptyTitle": "本次还没有作答内容",
+      "emptyDetail": "稍后再答不会改变排期；标记未掌握会让系统更快安排再次复习。",
+      "postpone": "稍后再答",
+      "unmastered": "标记未掌握并继续",
+      "audioOnly": "已保留回答音频；你仍可自评，补充文字后才能生成 AI 复盘。",
+      "options": {
+        "again": { "label": "重来", "detail": "基本没想起" },
+        "hard": { "label": "困难", "detail": "回忆吃力" },
+        "good": { "label": "掌握", "detail": "基本完整" },
+        "easy": { "label": "轻松", "detail": "流畅准确" }
+      }
+    },
+    "completeness": {
+      "blocked": "存在关键缺口，补全前不能开始复习。",
+      "complete": "计划结构完整，可以按当前阶段和排期执行。",
+      "regenerate": "重新生成计划",
+      "usable": "计划可以执行，但部分内容仍可补全。",
+      "title": "结构字段完整度 {{percentage}}%",
+      "blockedTitle": "结构字段完整度 {{percentage}}% · 当前不可执行",
+      "missing": "缺少：{{labels}}"
+    },
+    "report": {
+      "aggregate": "聚合计算",
+      "description": "先看计划整体表现，再决定今天如何推进。",
+      "empty": "创建计划并完成练习后，这里会显示进度、评分趋势与记忆状态。",
+      "memoryAria": "当前计划的 FSRS 记忆状态分布",
+      "memoryEmpty": "暂无记忆状态",
+      "reportTitle": "计划表现",
+      "scheduler": "FSRS 排期",
+      "totalCards": "张卡",
+      "trendAria": "近期真实 AI 评分变化"
+    },
+    "stages": {
+      "active": "进行中",
+      "completed": "已完成",
+      "completionPolicyFallback": "当前阶段条件全部达成",
+      "criteria": "晋级条件",
+      "currentDetail": "当前阶段拆解",
+      "description": "基线摸底 → 重点强化 → 模拟考试；考试通过后完成计划。",
+      "empty": "创建计划后，训练路径会显示在这里。",
+      "examResultDetails": "查看考试结果",
+      "failedCards": "未通过卡片",
+      "nextGate": "下一关门槛",
+      "pending": "已锁定",
+      "pendingCriterion": "尚未达成",
+      "source": "AI 规划 · 规则推进",
+      "title": "训练路径",
+      "criterionProgress": "{{label}}进度",
+      "plannedWindow": "建议 {{window}} · {{status}}"
+    },
+    "queueEntryActions": {
+      "continueDraft": "继续本轮复习",
+      "continueAhead": "继续后续复习",
+      "startAhead": "提前开始后续复习",
+      "restart": "重新开始今日复习",
+      "restartAhead": "重新开始后续复习",
+      "start": "开始复习",
+      "continueToday": "继续今日复习",
+      "continueExam": "继续模拟考试",
+      "consolidation": "开始巩固练习",
+      "continueConsolidation": "继续巩固练习",
+      "completedQueue": "今日复习已完成",
+      "waitingQueue": "等待下一张到期",
+      "emptyQueue": "今日暂无排期",
+      "resumableExam": "检测到未完成的模拟考试，将从原位置继续。",
+      "resumableAnswer": "检测到未完成回答，将从原位置继续。"
+    },
+    "todayActivity": {
+      "title": "练习记录",
+      "description": "记录已经发生的练习，不代表当前仍需复习的卡片。",
+      "empty": "今天还没有完成练习。",
+      "resultLegend": "练习自评结果",
+      "resultOrder": "每行按时间从左到右",
+      "cardCount": "{{count}} 张卡",
+      "practiceCount": "{{count}} 次练习",
+      "progressedCriteria": "推进 {{count}} 项条件",
+      "result": "第 {{index}} 次：{{label}}",
+      "practiceTimes": "{{count}} 次",
+      "resultTone": {
+        "mastery": "掌握",
+        "easy": "轻松",
+        "hard": "困难",
+        "again": "重来"
+      }
+    },
+    "practiceSession": {
+      "loading": "正在加载复习卡片…",
+      "missing": "这张复习卡片暂时不可用，请返回计划总览重新选择。",
+      "speechPending": "语音练习将在后续业务接入完成后启用。"
+    },
+    "legacy": {
+      "adjustmentRecovery": {
+        "status": {
+          "conflict": {
+            "title": "计划版本已经更新",
+            "safety": "当前版本未被覆盖，旧补丁不会强行应用。",
+            "actionLabel": "基于最新版本重新生成"
+          },
+          "rejected": {
+            "title": "已保留当前计划",
+            "safety": "候选版本未应用，调整记录仍可查看。",
+            "actionLabel": "重新评估调整"
+          },
+          "request_timeout": {
+            "title": "调整生成超时",
+            "safety": "当前计划继续可用，没有创建或覆盖任何版本。",
+            "actionLabel": "重试生成调整"
+          },
+          "recovering": {
+            "title": "正在恢复调整流程",
+            "safety": "业务计划继续可用，恢复完成前不会重复执行操作。"
+          },
+          "checkpoint_error": {
+            "title": "调整流程需要恢复",
+            "safety": "业务计划未受影响，将以当前业务版本重建执行游标。",
+            "actionLabel": "恢复调整流程"
+          },
+          "error": {
+            "title": "调整暂不可用",
+            "safety": "当前计划继续可用，未应用任何候选变更。",
+            "actionLabel": "重试生成调整"
+          }
+        }
+      },
+      "adjustmentSummary": {
+        "applied": "已自动应用",
+        "approvalRequired": "等待你确认",
+        "back": "返回计划总览",
+        "changeCount": "{{count}} 项变更",
+        "major": "重大调整",
+        "minor": "小幅调整",
+        "decision": "最终决策",
+        "evidence": "练习证据",
+        "proposal": "AI 调整建议",
+        "validation": "规则校验",
+        "version": "计划版本",
+        "status": {
+          "applied": "已自动应用",
+          "approval_required": "等待你确认",
+          "rejected": "已保留当前计划",
+          "conflict": "计划版本已经更新",
+          "request_timeout": "调整生成超时",
+          "recovering": "正在恢复调整流程",
+          "checkpoint_error": "调整流程需要恢复",
+          "error": "调整暂不可用"
+        }
+      },
+      "changeApproval": {
+        "approve": "批准并应用",
+        "currentVersion": "当前 {{version}} 继续生效",
+        "decisionDescription": "确认前不会改写当前计划；批准后才会创建新的不可变版本。",
+        "reject": "保留当前计划"
+      },
+      "cardSelection": {
+        "addCard": "加入",
+        "cardCount": "已选 {{selected}} / {{total}} 张本轮卡片",
+        "description": "仅列出本轮已有有效单卡复盘的卡片。",
+        "noSelectedCards": "至少选择 1 张本轮有效卡片。",
+        "questionOrder": "第 {{order}} 题",
+        "removeCard": "移除",
+        "title": "本轮复习卡片"
+      },
+      "destinationDialog": {
+        "ariaLabel": "选择复习方向去向",
+        "cancel": "取消",
+        "closeLabel": "关闭方向去向选择",
+        "confirm": "确认并继续",
+        "createDescription": "单独生成完整训练计划，之后仍可调整目标和强度。",
+        "createTitle": "创建新计划",
+        "directionLabel": "已选择方向",
+        "existingDescription": "把这个方向作为候选调整加入正在维护的计划。",
+        "existingTitle": "加入已有计划",
+        "majorChangeNotice": "加入后先生成计划调整方案，重大变更仍会再次征求确认。",
+        "noMutationNotice": "确认前不会创建或修改任何计划。",
+        "refreshPlans": "刷新计划列表",
+        "recommended": "推荐",
+        "title": "这个方向要放到哪里？",
+        "versionConflict": "该计划已有新版本，为避免覆盖当前内容，请刷新后重新确认。"
+      },
+      "trainingSettings": {
+        "derivedDailyMinutes": "每日建议约 {{minutes}} 分钟",
+        "derivedDailyMinutesPending": "每日建议将根据卡片数量计算",
+        "durationDays": "持续天数",
+        "intensity": "训练强度",
+        "intensive": "高强度",
+        "light": "轻量",
+        "standard": "标准",
+        "title": "训练设置"
+      },
+      "directionSection": {
+        "cardCount": "关联 {{count}} 张卡片",
+        "directionCount": "{{count}} 个可选方向",
+        "description": "先选择值得投入的训练方向，再决定创建或加入计划。",
+        "emptyAction": "从卡池推荐方向",
+        "emptyPlaceholder": "当前没有可用方向，已完成的复盘报告仍然保留。",
+        "expectedOutcome": "预期改善",
+        "focusDimensions": "重点维度",
+        "loadingCount": "正在准备方向",
+        "manualCreate": "自行创建复习计划",
+        "regenerate": "重新生成方向",
+        "sectionTitle": "建议优先从这些方向开始",
+        "selectDirection": "选择这个方向",
+        "priority": {
+          "high": "优先建议",
+          "low": "可选补充",
+          "medium": "建议改善"
+        },
+        "statusMessage": {
+          "empty": "当前证据不足，暂时没有可推荐的复习方向。",
+          "error": "方向建议生成失败，整轮复盘报告不受影响。",
+          "loading": "正在根据有效复盘证据归纳复习方向。",
+          "partial": "部分方向信息缺失，可以先使用有效结果或重新生成。",
+          "stale": "复盘内容已经更新，请重新生成方向后再创建计划。"
+        },
+        "status": {
+          "empty": "暂无建议",
+          "error": "生成失败",
+          "loading": "生成中",
+          "partial": "结果不完整",
+          "stale": "建议已过期"
+        }
+      },
+      "generationOverlay": {
+        "ariaLabel": "正在生成复习计划",
+        "closeLabel": "生成期间不可关闭",
+        "cancelLabel": "取消生成",
+        "missingLabel": "正在补齐",
+        "title": "创建复习计划",
+        "cancelling": "正在取消…",
+        "status": {
+          "failed": {
+            "title": "计划生成未完成",
+            "description": "创建草稿仍然保留，可以返回后重试。"
+          },
+          "generating": {
+            "title": "正在生成完整复习计划",
+            "description": "正在把已选卡片组织为可执行的训练阶段。"
+          },
+          "queued": {
+            "title": "正在准备本轮证据",
+            "description": "正在冻结方向、卡片和训练约束。"
+          },
+          "repairing": {
+            "title": "正在补齐计划缺失项",
+            "description": "首次结果未通过完整度校验，正在进行一次串行修复。"
+          },
+          "succeeded": {
+            "title": "计划生成完成",
+            "description": "正在进入复习计划总览。"
+          },
+          "validating": {
+            "title": "正在校验计划结构",
+            "description": "正在核对阶段、卡片分配和可计算的完成标准。"
+          },
+          "cancelled": {
+            "title": "计划生成已取消",
+            "description": "创建草稿仍然保留，可以调整后重试。"
+          }
+        }
+      },
+      "directionsContainer": {
+        "sourceLabel": "来自本轮复盘",
+        "provenanceLabel": "整轮复盘建议",
+        "provenanceExplanation": "方向直接来自本轮复盘的训练阶段和单卡证据。",
+        "saveFailed": "复习方向暂时无法保存，请稍后重试。",
+        "cancelled": "生成已取消，当前草稿仍保留，可以调整后重试。",
+        "versionConflict": "目标计划已更新，请刷新后重新确认。",
+        "generationFailed": "完整计划生成失败，方向建议和已有计划均未丢失。",
+        "cancelFailed": "生成暂时无法取消，请稍后重试。"
+      },
+      "growth": {
+        "ariaTrend": "这张卡的入池基线、AI 评分和自评成长曲线",
+        "cardGrowth": "卡片成长",
+        "noScore": "尚无有效 AI 分数。可在下方切换历史回答并补生成 AI 复盘。",
+        "pause": "暂停复习",
+        "back": "返回复习总览",
+        "detail": "卡片详情",
+        "practice": "专注复习",
+        "scoreGrowth": "练习成长趋势",
+        "singleScore": "目前只有 1 个有效 AI 分数，暂不足以形成变化趋势。",
+        "trendExplanation": "AI 分数、自评变化与入池基线使用独立视觉语义，不补造缺失记录。",
+        "title": "卡片成长详情",
+        "baseline": "入池基线",
+        "attemptCount": "累计练习",
+        "aiCoverage": "AI 复盘覆盖",
+        "latestScore": "最近有效分数",
+        "scoreRemainder": "剩余分值",
+        "nextReview": "下次复习",
+        "missing": "暂缺",
+        "unscheduled": "待排期",
+        "ariaActivity": "真实练习日期与下次复习排期日历",
+        "ariaCoverage": "已生成有效 AI 复盘的练习覆盖比例",
+        "ariaLatestScore": "最近一次有效 AI 复盘得分：{{score}}",
+        "activityEmpty": "暂无练习日期",
+        "practiceRhythm": "练习节奏",
+        "practiceDay": "练习日",
+        "practiceDays": "近 16 周 · {{count}} 天有练习",
+        "coverageCovered": "已复盘",
+        "coveragePending": "待复盘",
+        "partialScores": "部分练习尚无有效 AI 分数，趋势仅展示 {{count}} 个真实数据点。",
+        "attemptCountValue": "{{count}} 次",
+        "remainingMinutes": "预计剩余 {{minutes}} 分钟",
+        "practicedCount": "已练习 {{count}} 次",
+        "chart": {
+          "aiScore": "AI 总分",
+          "baseline": "入池基线",
+          "explanation": "黄色虚线表示入池基线；蓝色实线表示历次 AI 总分；紫色阶梯线表示用户四级自评（重来、困难、掌握、熟练），自评不等同于 AI 分数。",
+          "selfRating": "用户自评",
+          "scoreValue": "{{value}} 分",
+          "seriesValue": "{{series}} · {{label}}"
+        },
+        "selfRating": {
+          "1": "重来",
+          "2": "困难",
+          "3": "掌握",
+          "4": "熟练"
+        }
+      },
+      "practiceAttemptDetails": {
+        "details": "本次练习详情",
+        "generateReview": "生成 AI 复盘",
+        "retryReview": "重新生成 AI 复盘",
+        "cancelReview": "取消 AI 复盘",
+        "reviewFailedGuide": "重新生成后，可获得更完整的复盘记录和成长分析；也可以仅按自评继续。"
+      },
+      "practiceCard": {
+        "attemptTimeline": "历次回答",
+        "attemptTimelinePosition": "历史回答 {current}/{total}",
+        "attemptTimelinePreview": "回答记录",
+        "answerTitle": "你的回答",
+        "answerPlaceholder": "输入回答，或开始语音作答",
+        "viewport": "专注复习问答卡片"
+      },
+      "practiceReveal": {
+        "review": "同时生成本次 AI 复盘",
+        "revealGuide": "准备好后，对照参考答案",
+        "reveal": "查看参考答案",
+        "missingAnswer": "填写回答文字后可生成 AI 复盘",
+        "saving": "正在保存…",
+        "saveFailed": "准备回答失败，请重试。"
+      },
+      "practiceSpeech": {
+        "stopped": "已停止作答",
+        "autoAnswer": "自动语音输入",
+        "listening": "正在聆听，可以开始回答",
+        "reading": "正在朗读，随时可以开始作答",
+        "ready": "准备好后开始作答",
+        "unavailable": "无法使用麦克风",
+        "microphone": "麦克风",
+        "microphoneSettings": "麦克风设置",
+        "chooseMicrophone": "选择麦克风",
+        "level": "麦克风输入电平",
+        "startAnswer": "开启语音输入",
+        "stopAnswer": "停止语音输入",
+        "stoppingAnswer": "正在结束语音输入…",
+        "device": "复习输入设备",
+        "mode": {
+          "continuous_session": "实时转写",
+          "buffered_submit": "录音后识别"
+        },
+        "explanation": {
+          "continuous_session": "开始后持续占用识别会话；停止时保存最终文字和音频。",
+          "buffered_submit": "先录制并累积本地音频，确认后再提交识别。"
+        },
+        "continuousAction": {
+          "idle": "开始实时转写",
+          "capturing": "停止实时转写",
+          "stopped": "重新实时转写",
+          "unavailable": "语音不可用",
+          "error": "重试实时转写"
+        },
+        "bufferedAction": {
+          "idle": "开始录音",
+          "capturing": "结束本段录音",
+          "stopped": "继续录音",
+          "unavailable": "录音不可用",
+          "error": "重试录音"
+        },
+        "submit": "提交识别",
+        "retryRecognition": "重试识别",
+        "recognizing": "正在识别",
+        "segmentUnit": "段",
+        "noDevice": "未检测到可用输入设备",
+        "selectDevice": "选择输入设备",
+        "retryAvailability": "重新检测"
+      },
+      "practicePage": {
+        "saving": "正在保存…",
+        "back": "返回复习总览",
+        "remaining": "预计剩余 {{minutes}} 分钟"
+      },
+      "workspaceSidebar": {
+        "collapseGroup": "收起{{group}}",
+        "expandGroup": "查看全部{{group}}",
+        "cancelSelection": "取消选择{{title}}",
+        "selectItem": "选择{{title}}",
+        "generatingSelection": "计划生成完成前不可批量选择",
+        "retryPlan": "重新生成计划",
+        "restorePlan": "恢复计划",
+        "archivePlan": "归档计划",
+        "deletePlan": "删除计划",
+        "retryItem": "重试{{title}}",
+        "restoreItem": "恢复{{title}}",
+        "archiveItem": "归档{{title}}",
+        "deleteItem": "删除{{title}}",
+        "viewAll": "查看全部 {{count}} 份计划",
+        "previousPage": "上一页",
+        "nextPage": "下一页"
+      },
+      "workspaceShell": {
+        "expandSidebar": "展开计划侧栏",
+        "collapseSidebar": "收起计划侧栏",
+        "returnToInterview": "返回面试"
+      }
+    }
+  },
+  "model": {
+    "queue": {
+      "currentRound": "本轮将复习 {{count}} 张 · 预计 {{minutes}} 分钟",
+      "missingCardTitle": "题目内容暂不可用",
+      "memory": {
+        "new": "新卡",
+        "learning": "学习中",
+        "review": "巩固中",
+        "relearning": "再学习"
+      },
+      "memoryStage": {
+        "new": "新卡",
+        "learning": "学习阶段",
+        "review": "复习阶段",
+        "relearning": "再学习阶段"
+      },
+      "rating": {
+        "again": "需要重来",
+        "hard": "有些吃力",
+        "good": "掌握",
+        "easy": "轻松掌握"
+      },
+      "reason": {
+        "overdue": "超过建议时间",
+        "due": "建议现在复习",
+        "near_due": "稍后可复习",
+        "stage_priority": "阶段补强",
+        "new_card": "首次复习",
+        "exam_failed": "考试未通过",
+        "nearDue": "稍后可复习",
+        "scheduled": "后续排期",
+        "examFailed": "考试未通过",
+        "stagePriority": "阶段补强",
+        "newCard": "首次复习"
+      },
+      "schedule": {
+        "examFailedNow": "考试未通过 · 现在可复习",
+        "overdue": "已超过建议复习时间",
+        "now": "现在可复习",
+        "recommendedAt": "建议复习时间 {{time}}",
+        "stageNowFormal": "阶段任务现在可复习 · 正式排期 {{time}}",
+        "todayAt": "今天 {{time}}",
+        "currentStageNewCard": "当前阶段新卡",
+        "nextStageExposure": "提前接触后续阶段",
+        "later": "稍后",
+        "nextReviewWaiting": "下次时间等待 FSRS 排定",
+        "nextAt": "下次 {{time}}",
+        "missingFsrs": "本次完成记录缺少 FSRS 排期，无法显示下次复习时间。",
+        "dueAgain": "这张卡已再次到达建议复习时间，可继续复习。",
+        "completedAfterRating": "本次「{{rating}}」后，",
+        "fsrsScheduled": "FSRS 已安排在 {{time}} 再次复习。",
+        "stageLabel": "第 {{order}} 阶段 · {{title}}",
+        "unlinkedStage": "未关联阶段"
+      },
+      "arrangement": {
+        "examFailed": "这张卡在模拟考试中未通过，已回到重点强化；本次强化不改变原 FSRS 排期。",
+        "overdueMultiple": "这张卡在{{titles}}{{count}} 个复习计划中已经到期，已超过建议复习时间 {{days}} 天。只需完成一次，相关计划会同步更新，不会重复复习。",
+        "planTitle": "「{{title}}」",
+        "planTitleSeparator": "",
+        "overdueSingle": "这张卡来自「{{title}}」的复习任务，已超过建议复习时间 {{days}} 天。完成一次后，会同步更新所有引用该卡的计划。",
+        "overdueGeneric": "这张卡已超过建议复习时间 {{days}} 天，完成一次后会同步更新所有引用该卡的计划。",
+        "due": "这张卡已到 FSRS 建议复习时间，适合现在巩固。",
+        "future": "这张卡的正式复习时间在未来，保留在后续排期中，不提前进入当前复习。",
+        "stagePriorityScheduled": "阶段任务现在可练；FSRS 排期保留{{schedule}}，不会因提前强化改变。",
+        "stagePriorityAt": "在 {{time}}",
+        "stagePriorityOriginal": "仍按原排期",
+        "nearDue": "这张卡今天稍后到期，保留在排期中但不会抢占当前练习。",
+        "scheduled": "这张卡的正式复习时间在未来，保留在后续排期中，不提前进入当前复习。",
+        "newCard": "这张卡属于当前训练阶段，尚未建立记忆状态。",
+        "fallback": "当前到期任务较少，用剩余预算提前接触后续阶段。"
+      },
+      "summary": {
+        "overdue": "先处理 {{count}} 张逾期卡",
+        "noOverdue": "当前没有逾期卡",
+        "fsrs": "再按 FSRS 到期时间安排巩固",
+        "stageExposure": "剩余预算提前接触 {{count}} 张后续阶段卡",
+        "noStageExposure": "暂不额外引入后续阶段卡",
+        "deferred": "另有 {{count}} 张候选卡受每日负担上限顺延",
+        "separator": "，",
+        "suffix": "。"
+      }
+    },
+    "workspace": {
+      "group": {
+        "active": "进行中",
+        "paused": "暂停中",
+        "completed": "已完成",
+        "archived": "已归档"
+      },
+      "status": {
+        "active": "进行中",
+        "paused": "已暂停",
+        "completed": "已完成",
+        "archived": "已归档",
+        "generating": "生成中",
+        "generation_failed": "生成失败",
+        "generation_cancelled": "生成已取消",
+        "generationFailed": "生成失败",
+        "generationCancelled": "生成已取消",
+        "viewable": "可查看"
+      },
+      "updatedJustNow": "刚刚更新",
+      "updatedMinutes": "{{count}} 分钟前更新",
+      "updatedHours": "{{count}} 小时前更新",
+      "updatedDays": "{{count}} 天前更新",
+      "fallbackTitle": "复习计划 {{id}}",
+      "progress": "{{stages}} 个训练阶段 · {{cards}} 张卡片",
+      "generationFailedProgress": "保留输入，可重新生成",
+      "preparingProgress": "正在准备计划结构",
+      "searchResult": "找到 {{count}} 份计划"
+    },
+    "overview": {
+      "status": {
+        "active": "进行中",
+        "paused": "已暂停",
+        "completed": "已完成",
+        "archived": "已归档",
+        "generating": "生成中",
+        "generation_failed": "生成失败",
+        "generation_cancelled": "生成已取消",
+        "generationFailed": "生成失败",
+        "generationCancelled": "生成已取消"
+      },
+      "intensity": {
+        "light": "轻量",
+        "standard": "标准",
+        "intensive": "强化"
+      },
+      "range": "{{start}}—{{end}}（{{days}}天）",
+      "remaining": "剩余 {{days}} 天",
+      "ended": "计划周期已结束",
+      "dailyBudget": "{{minutes}} 分钟/天",
+      "cardCount": "{{count}} 张卡",
+      "noData": "暂无",
+      "intensitySummary": "{{intensity}}强度 · 每日约 {{minutes}} 分钟",
+      "allStagesCompleted": "全部阶段已完成",
+      "allStageGoalsMet": "全部阶段目标已达成",
+      "stage": "第 {{order}} 阶段 · {{title}}",
+      "noExecutableStage": "暂无可执行阶段",
+      "metricCardCoverage": "卡片覆盖",
+      "metricCardCoverageExplanation": "计划内 {{total}} 张卡已有 {{practiced}} 张产生完成态练习。",
+      "metricCardCoverageEmpty": "计划尚未纳入卡片，加入卡片后开始计算。",
+      "metricStageTarget": "阶段目标达成",
+      "metricStageTargetTrainingPath": "按当前训练路径阶段的真实解锁条件计算。",
+      "metricStageTargetRules": "按各阶段可计算成功条件的真实满足情况聚合。",
+      "metricStageTargetEmpty": "当前没有可计算的阶段通关条件。",
+      "metricTodayCompletion": "今日安排完成度",
+      "metricTodayCompletionExplanation": "今日正式安排及已练去重后共 {{total}} 张，已完成 {{completed}} 张；包含到期卡、新卡和后续阶段预习。",
+      "metricTodayEmpty": "今天没有正式安排或已完成的卡片。",
+      "metricAiCoverage": "AI 评分覆盖",
+      "metricAiCoverageExplanation": "{{completed}} 次完成态练习中，{{reviewed}} 次已有可用 AI 复盘。",
+      "metricAiEmpty": "完成首次带 AI 复盘的练习后开始计算。",
+      "recentAiTitle": "近期 AI 评分记录",
+      "recentAiCoverage": "{{count}} 次真实 AI 评分",
+      "noPracticeScores": "暂无练习评分",
+      "recentAiExplanation": "只连接真实存在的 AI 评分，不为缺失练习补分。",
+      "memoryDistributionTitle": "记忆状态分布",
+      "memoryDistributionExplanation": "由 FSRS 调度状态确定；尚无状态的计划卡按新卡显示。",
+      "queuePausedArchived": "计划已归档；恢复后会回到归档前状态并重新计算排期。",
+      "queuePaused": "计划已暂停，恢复后重新生成今日队列。",
+      "queueNextLater": "当前没有需要立即复习的卡片，下一张将在{{time}}可练。",
+      "queueEmpty": "当前没有到期卡，可以开始一轮巩固练习；新的 FSRS 排期出现后会自动进入后续排期。",
+      "statusWithAttempts": "已记录 {{count}} 次完成态练习；未生成 AI 复盘的记录不会进入成长曲线。",
+      "statusFreshPlan": "这是刚创建的真实计划结构；成长、诊断和排期会在产生练习记录后逐步出现。"
+    },
+    "futureLoad": {
+      "tomorrow": "明天",
+      "futureDate": "未来日期",
+      "title": "未来 7 天负载",
+      "explanation": "实色任务来自已保存的 FSRS 到期时间；预测引入只按当前阶段、卡片优先级和每日预算推演。",
+      "nextReview": "预计{{day}}",
+      "noNextReview": "暂无已确定的未来到期任务",
+      "refreshExplanation": "完成正式复习、恢复计划或到达新的排期时间后，系统会根据最新记忆状态重新计算。",
+      "dailyBudget": "每日预算",
+      "dailyBudgetValue": "{{minutes}} 分钟",
+      "dailyBudgetExplanation": "限制每天确定任务与预测引入卡片的总投入。",
+      "confirmedDue": "7 天确定到期",
+      "confirmedDueValue": "{{count}} 卡次",
+      "confirmedDueExplanation": "只统计已经存在 FSRS 到期时间的任务。",
+      "activeStage": "当前阶段待引入",
+      "activeStageValue": "{{count}} 张",
+      "activeStageExplanation": "按阶段内优先级与剩余时间预算推演首次练习。",
+      "lockedStage": "后续锁定阶段 · {{stages}}",
+      "lockedCards": "{{count}} 张卡",
+      "lockedExplanation": "不会为尚未解锁的 {{count}} 张卡编造日期；前序阶段全部条件达成后再参与预测。",
+      "overBudget": "超出预算 {{minutes}} 分钟",
+      "missingCardTitle": "题目内容暂不可用"
+    },
+    "completion": {
+      "selfRatingMissing": "未自评",
+      "aiScore": "AI 评分 {{score}}",
+      "mode": {
+        "scheduled": "正式复习",
+        "reinforcement": "额外强化 · 不改变 FSRS",
+        "consolidation": "巩固练习 · 不改变 FSRS",
+        "exam": "模拟考试 · 不改变 FSRS"
+      },
+      "memoryUpdated": "记忆状态已更新为{{state}}",
+      "memoryTransition": "{{before}} → {{after}}",
+      "memoryMissing": "尚未生成记忆状态",
+      "nextReviewUnchanged": "保持原正式排期不变",
+      "nextReviewExam": "考试结算后由训练路径决定下一步",
+      "nextReviewMissing": "尚未排定下次复习",
+      "stageConsolidation": "巩固练习 · 不改变训练路径",
+      "stageProgress": "{{title}}：已达成 {{satisfied}} / {{total}} 项条件",
+      "stageMissing": "本次练习未关联可计算阶段",
+      "completedAt": "{{date}}"
+    },
+    "stages": {
+      "priority": {
+        "high": "高优先级",
+        "medium": "中优先级",
+        "low": "低优先级"
+      },
+      "criterion": {
+        "minimum_attempts": "有效练习",
+        "card_coverage": "卡片覆盖",
+        "rating_streak": "连续掌握",
+        "ai_score_threshold": "AI 评分",
+        "due_completion_rate": "到期完成率",
+        "minimumAttempts": "有效练习",
+        "cardCoverage": "卡片覆盖",
+        "ratingStreak": "连续掌握",
+        "aiScoreThreshold": "AI 评分",
+        "dueCompletionRate": "到期完成率"
+      },
+      "policy": {
+        "weak_card_rate": "低掌握卡",
+        "spaced_recall_coverage": "间隔回忆",
+        "due_completion": "到期卡处理",
+        "risk_card_pass": "风险卡通过",
+        "risk_cards_passed": "风险卡通过",
+        "coverage": "覆盖率",
+        "mastery": "掌握度",
+        "weakCardRate": "低掌握卡",
+        "spacedRecallCoverage": "间隔回忆",
+        "dueCompletion": "到期卡处理",
+        "riskCardPass": "风险卡通过"
+      },
+      "sourceSystem": "系统策略",
+      "sourceAi": "AI 规划",
+      "value": {
+        "score": "{{value}} 分",
+        "count": "{{value}} 次",
+        "cards": "{{value}} 张"
+      },
+      "rating": {
+        "again": "重来",
+        "hard": "困难",
+        "good": "掌握",
+        "easy": "轻松"
+      },
+      "explanation": {
+        "minimumAttempts": "已完成 {{current}} / {{target}} 次有效练习",
+        "ratingStreak": "已连续 {{current}} / {{target}} 次达到“{{rating}}”",
+        "aiScoreThreshold": "AI 平均分 {{score}} / {{target}}，复盘覆盖 {{covered}}% / {{required}}%",
+        "dueCompletion": "到期卡完成率 {{current}}% / {{target}}%",
+        "cardCoverage": "已覆盖 {{current}}% / {{target}}% 的计划卡片"
+      },
+      "policyExplanation": {
+        "coverage": "有效覆盖 {{current}}% / {{target}}%",
+        "mastery": "平均掌握度 {{current}} / {{target}}",
+        "weakCardRate": "低掌握卡片 {{current}}% / {{target}}%",
+        "spacedRecall": "间隔回忆覆盖 {{current}}% / {{target}}%",
+        "riskCards": "剩余高风险卡 {{count}} 张",
+        "dueCompletion": "到期卡完成率 {{current}}% / {{target}}%"
+      },
+      "recommendation": "重点强化：{{cards}} 张卡 · 剩余 {{days}} 天建议每天 {{daily}} 张（约 {{minutes}} 分钟）",
+      "pendingProgress": "尚未解锁 · {{satisfied}} / {{total}} 项通关条件",
+      "completedProgress": "已达成 {{satisfied}} / {{total}} 项通关条件",
+      "timingBefore": "尚未到建议窗口",
+      "timingAfter": "已超过建议窗口，仍可继续推进",
+      "timingWithin": "建议窗口内",
+      "examFailed": "上次模拟考试未通过",
+      "examDetail": "通过 {{passed}} / {{total}} 张 · {{rate}}%；高优先级卡 {{highPassed}} / {{highTotal}} 张通过；还有 {{failed}} 张失败卡待补强。",
+      "progress": "{{satisfied}} / {{total}} 项条件已达成",
+      "noProgress": "该阶段没有可计算成功条件",
+      "missingCardTitle": "题目内容暂不可用",
+      "scopeAll": "晋级条件评估全部计划卡片",
+      "scopeStage": "晋级条件评估阶段重点卡片",
+      "scopeCurrent": "晋级条件评估本阶段卡片",
+      "entryAfter": "“{{title}}”全部条件达成后进入",
+      "entryActivated": "计划激活后进入",
+      "completionExam": "以下 {{count}} 项全部满足后解锁模拟考试",
+      "completionAll": "以下 {{count}} 项需全部满足",
+      "detailMissing": "{{count}} 张卡片的题目内容暂不可用"
+    },
+    "diagnosis": {
+      "rating": {
+        "again": "重来",
+        "hard": "困难",
+        "good": "掌握",
+        "easy": "轻松"
+      },
+      "confidence": {
+        "high": "高置信度",
+        "medium": "中置信度",
+        "low": "低置信度"
+      },
+      "missingCardTitle": "题目内容暂缺",
+      "aiEvidence": "AI 引用证据",
+      "missingRatingPath": "自评轨迹暂缺",
+      "partialOutput": "输出部分可用",
+      "completeOutput": "输出结构完整",
+      "coverage": "诊断覆盖 {{covered}}/{{required}} 个信号",
+      "inputCoverage": "输入覆盖 {{includedCards}}/{{availableCards}} 张卡、{{includedAttempts}}/{{availableAttempts}} 次练习",
+      "selectionPriority": "历史练习按优先级抽样",
+      "selectionBudget": "受输入预算限制",
+      "selectionBoth": "按优先级抽样且受输入预算限制",
+      "separator": " · ",
+      "ratingArrow": " → ",
+      "repeatedTitle": "{{count}} 张卡连续复习仍然吃力",
+      "repeatedDetail": "这些卡最近两次正式复习都选择了“重来”或“困难”，建议先回到证据和表达结构再继续巩固。",
+      "deterministic": {
+        "progressTitle": "训练证据正在持续积累",
+        "progressDetail": "当前版本已完成 {{count}} 次有效练习，系统会继续根据新自评、复盘和排期更新诊断。",
+        "aiCoverageTitle": "跨练习判断缺少足够 AI 复盘",
+        "aiCoverageDetail": "当前只有 {{coverage}}% 的完成态练习包含可用 AI 复盘；自评和排期仍有效，但能力趋势的解释会受限。",
+        "aiScoreDeclineTitle": "近期 AI 评分出现明显回落",
+        "aiScoreDeclineDetail": "最近两次平均分比此前两次下降 {{decline}} 分，建议核对最近回答中反复丢失的证据或结构。",
+        "planOverdueTitle": "计划已超过原定周期",
+        "planOverdueDetail": "计划已运行 {{elapsed}} 天，超过原定 {{duration}} 天周期。建议先完成当前计划收尾，再决定顺延或调整。",
+        "planOverdueDetailWithCards": "计划已运行 {{elapsed}} 天，超过原定 {{duration}} 天周期，仍有 {{overdue}} 张卡逾期。建议先完成当前计划收尾，再决定顺延或调整。",
+        "queueOverloadTitle": "今日负担已触发顺延保护",
+        "queueOverloadDetail": "有 {{count}} 张候选卡因每日时间预算顺延，系统会保留顺序并在后续队列继续安排。",
+        "stageStagnationTitle": "当前阶段连续多日没有新增证据",
+        "stageStagnationDetail": "当前阶段已有 {{days}} 天没有完成新的有效练习，建议从当前阶段卡片恢复推进。"
+      }
+    },
+    "delete": {
+      "workflowError": "计划仍有生成或调整工作流正在执行，请等待完成或先取消工作流后再删除。",
+      "genericError": "计划删除失败，已有卡片与成长记录未受影响，请稍后重试。"
+    },
+    "generation": {
+      "defaultTitle": "正在生成复习计划",
+      "defaultGoal": "根据已确认方向生成可执行训练结构"
+    },
+    "speech": {
+      "detecting": "正在检测语音能力…",
+      "recorded": "已录制",
+      "startFailed": "无法开始语音练习，请检查权限和输入设备。",
+      "stopFailed": "停止录音失败，请重试。",
+      "recognitionFailed": "语音识别失败，请重试。"
+    },
+    "legacy": {
+      "cardGrowth": {
+        "nextReview": "{{month}}月{{day}}日 {{time}}",
+        "first": "首次",
+        "latest": "最近",
+        "attempt": "第 {{index}} 次",
+        "coverage": "{{ready}} / {{total}} 次"
+      },
+      "practiceSession": {
+        "historicalAttempt": "第 {{index}} 次 · {{date}}",
+        "referenceVersion": "参考答案版本 {{version}}",
+        "selfRating": "自评：{{rating}}",
+        "noSelfRating": "尚无自评",
+        "sourcePlan": "来源计划：{{planId}}",
+        "freePractice": "自由练习",
+        "answerAttempt": "第 {{index}} 次回答",
+        "noHistory": "尚无历史回答",
+        "currentPlan": "当前计划：{{planId}}",
+        "draftSaved": "草稿已自动保存",
+        "sourceInterview": "来源面试：{{sessionId}}",
+        "standaloneCard": "独立复习卡片",
+        "answerRequired": "填写回答文字后可生成 AI 复盘",
+        "stageRequirement": "当前阶段包含 AI 评分目标；取消后仍可保存，但本次不会推进该条件。",
+        "readOnlyDetail": "当前为只读卡片详情；额外练习请从自主强化入口开始。",
+        "draftProgress": "回答草稿会自动保存；完成后按今日队列顺序推进。"
+      },
+      "action": {
+        "archivedTitle": "计划已归档",
+        "archivedDetail": "恢复后会回到归档前状态，并根据最新记忆状态重新生成排期。",
+        "restore": "恢复计划",
+        "pausedTitle": "计划已暂停",
+        "pausedDetail": "恢复计划后，系统会根据最新记忆状态重新生成排期。",
+        "examTitle": "开始模拟考试",
+        "examDetail": "本次将乱序作答 {{count}} 张计划卡并统一结算。",
+        "examAction": "开始模拟考试",
+        "aheadTitle": "提前开始后续复习",
+        "todayTitle": "继续今日复习",
+        "aheadDetail": "有 {{count}} 张卡可提前复习，预计 {{minutes}} 分钟。",
+        "todayDetail": "还有 {{count}} 张可立即练习，预计 {{minutes}} 分钟。",
+        "aheadAction": "开始后续复习",
+        "continueAction": "继续下一张",
+        "completedTitle": "模拟考试已通过",
+        "completedDetail": "训练路径已完成；可以开始一轮巩固练习，FSRS 排期保持不变。",
+        "consolidation": "开始巩固练习",
+        "waitingTitle": "当前阶段暂无立即任务",
+        "waitingWithNext": "当前阶段没有可立即复习的卡片；可以开始一轮巩固练习，不会改变当前阶段或 FSRS 排期。下一张将在 {{time}} 可练。",
+        "waitingStageTitle": "等待当前阶段复习",
+        "waitingStageWithNext": "当前阶段暂无可立即复习的卡片，下一张将在 {{time}} 可练。",
+        "noSuggestedTitle": "当前没有建议卡",
+        "noSuggestedDetail": "下一张将在 {{time}} 到期；现在也可以先做一轮巩固练习。",
+        "waitingDetail": "当前阶段没有可立即复习的卡片；可以开始一轮巩固练习，不会改变当前阶段或 FSRS 排期。",
+        "waitingStageDetail": "当前阶段没有可立即复习的卡片，新的阶段任务出现后会进入现在复习。",
+        "noDueTitle": "当前没有到期卡",
+        "noDueDetail": "当前没有可立即复习的卡片；可以开始一轮巩固练习，新的 FSRS 排期出现后会自动进入后续排期。"
+      },
+      "adjustment": {
+        "unknown": "未知",
+        "priority": "卡片优先级",
+        "stage": "卡片阶段",
+        "targetStage": "目标阶段",
+        "remedialStage": "短期补救阶段",
+        "unassigned": "未安排",
+        "remedialSummary": "{{title}} · {{days}} 天 · {{cards}} 张卡",
+        "newCardIntent": "新卡意图",
+        "mainStages": "主训练阶段",
+        "stageCount": "{{count}} 个阶段",
+        "planGoal": "计划目标",
+        "planDuration": "计划周期",
+        "days": "{{count}} 天",
+        "dailyInvestment": "每日投入",
+        "minutes": "{{count}} 分钟",
+        "intensity": "复习强度",
+        "version": "v{{version}}",
+        "candidateVersion": "候选 v{{version}}",
+        "evidence": "已持久化计划诊断证据",
+        "proposal": "AI 计划调整建议",
+        "validation": "客户端引用与变更分级规则",
+        "approval": "等待用户确认",
+        "applied": "新不可变版本已生效",
+        "retained": "原计划继续生效",
+        "conflict": "计划已产生新版本，本次候选未覆盖当前计划。",
+        "checkpointTitle": "调整暂不可用",
+        "checkpointSummary": "本次调整没有形成可应用的计划补丁，原计划未受影响。",
+        "checkpointEvidence": "已持久化练习诊断证据",
+        "checkpointProposal": "AI 调整建议未完成",
+        "checkpointValidation": "未产生可应用补丁",
+        "stopped": "调整任务已停止（{{errorCode}}），可以恢复或重新生成。"
+      },
+      "generationDisplay": {
+        "fallback": "AI 生成失败，已创建系统兜底计划；可重新生成计划。",
+        "failed": "重新生成失败，当前仍保留原计划；可再次重试。",
+        "persistenceFailed": "计划候选已生成，但最终版本尚未保存；可再次重试。",
+        "cancelled": "本次生成已取消，当前版本保持不变；可调整后重试。",
+        "inProgress": "正在重新生成计划，当前版本仍可继续复习。"
+      },
+      "generationOverview": {
+        "waitingStructure": "等待结构补全",
+        "entryAfterValidation": "计划通过关键校验后进入",
+        "entryAfterPrevious": "上一阶段完成后进入",
+        "notExecutable": "当前候选不可执行",
+        "currentUnavailable": "暂不可计算",
+        "targetAfterStructure": "结构补全后计算",
+        "explanation": "该条件来自最近一次候选计划，当前版本尚未激活。",
+        "persistenceFailed": "结果未保存",
+        "persistenceFailedDetail": "计划结构已生成，但最终版本尚未保存；保留当前内容，重试即可完成保存。",
+        "system": "系统策略",
+        "ai": "AI 规划",
+        "missing": "候选计划仍缺少：{{labels}}",
+        "failed": "生成失败",
+        "cancelled": "生成已取消",
+        "generating": "生成中",
+        "intensityWaiting": "等待计划结构",
+        "waitingRegeneration": "等待重新生成",
+        "retryAdjustment": "可调整后重试",
+        "validating": "正在校验训练阶段",
+        "cancelledCompleteness": "本次生成已取消，方向和卡片选择仍已保留。",
+        "noStructureCompleteness": "本次没有获得可校验的计划结构，方向和卡片选择仍已保留。",
+        "calculatingCompleteness": "完整计划正在生成，完成后将自动校验并进入可复习状态。",
+        "notExecutableTitle": "计划尚不可执行",
+        "generatingTitle": "正在生成训练安排",
+        "blockedDetail": "保留当前方向和卡片选择，调整后重新生成即可开始复习。",
+        "generatingDetail": "AI 返回完整结构并通过校验后，系统会生成今日排期。",
+        "cancelledSchedule": "当前生成已取消，调整方向后可重新生成完整计划。",
+        "noExecutableSchedule": "当前没有可执行排期，请先重新生成完整计划。",
+        "generatingSchedule": "计划生成完成后，系统会根据阶段重点和记忆状态安排卡片。",
+        "growthTitle": "近期成长",
+        "growthCoverage": "计划生成后开始记录",
+        "growthExplanation": "只展示真实练习产生的 AI 评分。",
+        "memoryTitle": "记忆状态分布",
+        "memoryExplanation": "完成首次复习后由调度器生成。",
+        "queueFailed": "重新生成成功并通过关键校验后才会产生今日队列。",
+        "queueReady": "计划生成并通过关键校验后才会产生今日队列。",
+        "unassigned": "尚未分配：{{cards}}。",
+        "statusMissing": "计划仍缺少：{{missing}}。{{unassigned}}",
+        "generatingStatus": "AI 正在生成完整计划，你可以离开此页，任务状态不会丢失。"
+      },
+      "library": {
+        "actions": {
+          "pause": "暂停",
+          "resume": "恢复",
+          "archive": "归档",
+          "restore": "恢复",
+          "delete": "删除"
+        }
+      },
+      "trainingPath": {
+        "stage": {
+          "baseline": {
+            "title": "基线摸底",
+            "objective": "完成全部计划卡首次作答，识别需要补强的卡片。"
+          },
+          "stabilize": {
+            "title": "重点强化",
+            "objective": "清除最近两次中的重来卡，并让计划标记的高优先级卡和整体通过率达到标准。"
+          },
+          "transfer": {
+            "title": "模拟考试",
+            "objective": "计划卡乱序作答后统一结算，通过后完成本计划。"
+          }
+        },
+        "baselineLabel": "首次作答",
+        "countComplete": "{{completed}} / {{total}} 张完成",
+        "baselineTarget": "全部完成",
+        "baselineExplanation": "全部计划卡完成首次有效作答后进入重点强化。",
+        "againLabel": "重来卡补强",
+        "againProgress": "已补强 {{completed}} / {{total}} 张 · {{percent}}% · 还剩 {{remaining}} 张",
+        "againEmpty": "当前没有待补强卡 · 已清零",
+        "againTarget": "全部补强",
+        "againExplanation": "最近两次练习中出现过“重来”的卡片需要先完成补强。",
+        "againExplanationWithExam": "最近两次练习中出现过“重来”的卡片需要先完成补强；考试未通过卡也会计入待补强，修复后才能再次考试。",
+        "highPriorityLabel": "高优先级卡通过（计划标记）",
+        "highPriorityProgress": "已通过 {{passed}} / {{total}} 张 · {{percent}}% · 还剩 {{remaining}} 张",
+        "highPriorityNoCards": "本计划未标记高优先级卡",
+        "allPassed": "全部通过",
+        "noExtraPass": "无需额外通过",
+        "highPriorityExplanation": "高优先级由计划标记决定，不等同于自评“困难”；“困难”通常仍处于风险，需最终掌握快照达标才算通过。",
+        "highPriorityNoCardsExplanation": "本计划没有标记高优先级卡，不增加额外通过要求。",
+        "overallLabel": "整体通过率",
+        "overallProgress": "已通过 {{passed}} / {{total}} 张 · 当前 {{rate}} · 还差 {{remaining}} 张",
+        "rateTarget": "达到 {{rate}}",
+        "overallExplanation": "按已通过卡片占全部计划卡片的比例计算。",
+        "examRateLabel": "考试通过率",
+        "examProgress": "{{passed}} / {{total}} 张 · {{rate}}",
+        "examNotTaken": "尚未考试 · 0 / {{count}} 张 · 0%",
+        "examRateExplanation": "模拟考试统一结算全部计划卡的累计通过率。",
+        "examHighPriorityExplanation": "高优先级由计划标记决定，不等同于自评“困难”；考试开始前不继承重点强化结果，考试后按累计考试结果计算。",
+        "system": "系统策略"
+      }
+    }
+  }
+}

@@ -1,0 +1,769 @@
+/* 中文：实验版整轮评分统一内容边界与章节节奏。 */
+[data-round-score-density="story"] {
+  height: 100vh;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px clamp(16px, 2vw, 36px) 48px;
+  background: var(--background);
+  color: var(--foreground);
+  scrollbar-gutter: stable;
+}
+
+[data-round-score-density-frame] {
+  width: min(100%, 1880px);
+  margin-inline: auto;
+  padding: 20px;
+  border: 1px solid var(--ui-review-area-session-border);
+  border-radius: 18px;
+  background: var(--ui-review-area-session-surface);
+}
+
+[data-round-score-density] [data-interviewer-session-review] {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+[data-round-score-density] [data-interviewer-session-review] > * {
+  min-width: 0;
+  margin-block: 0 !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-review]
+  > [data-review-section-header],
+[data-round-score-density]
+  [data-interviewer-session-review]
+  > [data-review-provenance],
+[data-round-score-density]
+  [data-interviewer-session-review]
+  > [data-interviewer-session-decision-summary],
+[data-round-score-density]
+  [data-interviewer-session-review]
+  > [data-interviewer-session-overview],
+[data-round-score-density]
+  [data-interviewer-session-review]
+  > [data-interviewer-session-question-evidence],
+[data-round-score-density]
+  [data-interviewer-session-review]
+  > section:has([data-interviewer-session-next-round]) {
+  grid-column: 1 / -1;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-review]
+  > [data-interviewer-session-risks] {
+  grid-column: 1 / -1;
+  align-items: start;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+[data-round-score-density] [data-review-section-header] {
+  position: relative;
+  z-index: 1;
+  padding: 12px 16px !important;
+  border-radius: 12px !important;
+}
+
+[data-round-score-density] [data-review-provenance] {
+  gap: 8px 18px !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+[data-round-score-density] [data-interviewer-session-decision-summary] {
+  padding: 22px 24px !important;
+  border-radius: 16px !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-decision-summary]
+  > div:first-child {
+  gap: 28px;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-decision-summary]
+  [data-interviewer-session-recommendation] {
+  max-width: 100%;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-decision-summary]
+  [data-interviewer-session-recommendation]
+  > p:nth-of-type(2) {
+  max-width: 78ch;
+  font-size: var(--ui-font-size-14px);
+  line-height: 1.65;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-decision-summary]
+  > div:nth-child(2) {
+  margin-top: 18px !important;
+  padding-top: 16px !important;
+  column-gap: 24px !important;
+  row-gap: 12px !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-decision-summary]
+  > div:nth-child(2)
+  > div {
+  min-width: 0;
+  padding-inline: 2px;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-decision-summary]
+  [data-interviewer-session-quality] {
+  margin-top: 14px !important;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ui-border) 70%, transparent);
+}
+
+[data-round-score-density] [data-session-report-panel] {
+  align-self: start;
+  height: fit-content;
+  padding: 18px !important;
+  border-radius: 14px !important;
+}
+
+[data-round-score-density] [data-session-report-panel] > div:first-child h4 {
+  font-size: var(--ui-font-size-14px) !important;
+  line-height: 1.4;
+}
+
+[data-round-score-density] [data-session-report-panel] > div:first-child p {
+  max-width: 68ch;
+  font-size: var(--ui-font-size-11px) !important;
+  line-height: 1.45 !important;
+}
+
+[data-round-score-density] [data-session-report-panel] > div.mt-2 {
+  margin-top: 14px !important;
+}
+
+[data-round-score-density] [data-interviewer-session-overview] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: auto auto;
+  align-items: stretch;
+  gap: 14px 16px !important;
+}
+
+[data-round-score-density] [data-interviewer-session-overview] > * {
+  min-width: 0;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview]
+  > *:nth-child(1) {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview]
+  > *:nth-child(2) {
+  grid-column: 2 !important;
+  grid-row: 1;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview]
+  > *:nth-child(3) {
+  grid-column: 2 !important;
+  grid-row: 2;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview]
+  > *:nth-child(4) {
+  grid-column: 3 !important;
+  grid-row: 1;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview]
+  > *:nth-child(5) {
+  grid-column: 3 !important;
+  grid-row: 2;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"] {
+  align-items: stretch;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel] {
+  align-self: stretch;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]
+  > div.mt-2 {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 12px !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(1)
+  > div.mt-2 {
+  justify-content: center;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(2)
+  > div.mt-2 {
+  justify-content: space-between;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(3)
+  [data-interviewer-session-competencies] {
+  align-items: stretch;
+  gap: 12px;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(3)
+  [data-density-evidence-groups] {
+  gap: 12px 18px;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(3)
+  [data-interviewer-session-next-probe] {
+  margin-top: 0;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(4)
+  > div.mt-2 {
+  align-items: center;
+  justify-content: center;
+}
+
+[data-round-score-density] [data-interviewer-session-risk-heatmap] {
+  width: 100%;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(5)
+  > div.mt-2
+  > [data-interviewer-session-risk-conclusions],
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(5)
+  > div.mt-2
+  > [data-interviewer-session-risk-conclusions]
+  > .space-y-2 {
+  display: flex;
+  min-height: 100%;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  > [data-session-report-panel]:nth-child(5)
+  [data-interviewer-session-risk-conclusions]
+  .divide-y {
+  display: grid;
+  min-height: 100%;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  > div.grid:has(> [data-session-report-panel]) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important;
+  align-items: stretch;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  > div.grid:has(> [data-session-report-panel])
+  > [data-session-report-panel] {
+  align-self: stretch;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  > div.grid:has(> [data-session-report-panel])
+  > [data-session-report-panel]
+  > div.mt-2 {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  margin-top: 12px !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  > div.grid:has(> [data-session-report-panel])
+  > [data-session-report-panel]:first-child
+  > div.mt-2
+  > div {
+  width: min(100%, 960px);
+  margin-inline: auto;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  > div.grid:has(> [data-session-report-panel])
+  > [data-session-report-panel]:first-child
+  > div.mt-2
+  .relative {
+  height: 210px !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  > div.grid:has(> [data-session-report-panel])
+  > [data-session-report-panel]:nth-child(2)
+  > div.mt-2
+  > div {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+[data-round-score-density] [data-session-density-kpis] {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 0 !important;
+}
+
+[data-round-score-density] [data-session-density-metric] {
+  min-width: 0;
+  padding-inline: 14px;
+}
+
+[data-round-score-density]
+  [data-session-density-metric]
+  + [data-session-density-metric] {
+  border-left: 1px solid color-mix(in srgb, var(--ui-border) 70%, transparent);
+}
+
+[data-round-score-density] [data-session-density-metric] > p:first-child {
+  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+}
+
+[data-round-score-density] [data-session-density-ring] {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+
+[data-round-score-density] [data-session-density-ring] > div:first-child {
+  min-width: 0;
+  width: 108px;
+}
+
+[data-round-score-density] [data-session-density-ring-stats] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+[data-round-score-density] [data-density-chart-visual="dimensions"] {
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  [data-density-chart-visual="radar"] {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+  [data-density-chart-visual="signal"] {
+  width: min(100%, 900px);
+  margin-inline: auto;
+}
+
+[data-round-score-density] [data-density-chart-visual="risk-heatmap"] {
+  width: min(100%, 480px);
+  margin-inline: auto;
+}
+
+[data-round-score-density] [data-density-chart-visual="risk-heatmap"] > div {
+  width: 100%;
+}
+
+[data-round-score-density] [data-interviewer-session-competencies] {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, 1fr));
+  gap: 16px !important;
+}
+
+[data-round-score-density] [data-interviewer-active-competency] {
+  align-self: start;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+[data-round-score-density] [data-interviewer-session-next-probe] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 14px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--ui-border) 72%, transparent);
+}
+
+[data-round-score-density] [data-interviewer-session-risk-conclusions] article {
+  padding-block: 8px;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-risk-conclusions]
+  .divide-y {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 0 16px;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-risk-conclusions]
+  .divide-y
+  > article {
+  border-top: 0;
+}
+
+[data-round-score-density] [data-interviewer-session-question-evidence] {
+  display: grid;
+  gap: 14px;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  > header
+  h4,
+[data-round-score-density] [data-interviewer-session-next-round] ~ header h4 {
+  font-size: var(--ui-font-size-16px);
+  line-height: 1.4;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  > div.grid:has([data-interviewer-session-card-select]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px !important;
+  margin-top: 0 !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-question-evidence]
+  div.grid:has(> [data-interviewer-session-card-select]) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)) !important;
+  gap: 8px !important;
+}
+
+[data-round-score-density] [data-interviewer-session-card-select] {
+  min-height: 58px;
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+  line-height: 1.4;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-card-select][aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--ui-action) 28%, transparent);
+}
+
+[data-round-score-density] [data-interviewer-session-active-card] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 8px 20px;
+  padding: 16px 4px 4px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ui-border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-active-card]
+  > div:first-child {
+  grid-column: 1 / -1;
+}
+
+[data-round-score-density] [data-interviewer-session-active-card] > p {
+  grid-column: 1;
+  margin-top: 0 !important;
+  font-size: var(--ui-font-size-13px) !important;
+  line-height: 1.6 !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-active-card]
+  > div:nth-of-type(2) {
+  grid-column: 1;
+  margin-top: 0 !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-session-active-card]
+  > div:nth-of-type(3) {
+  grid-column: 2;
+  margin-top: 0 !important;
+}
+
+[data-round-score-density] [data-interviewer-session-next-round] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)) !important;
+  gap: 16px !important;
+}
+
+[data-round-score-density] [data-interviewer-next-round-item] {
+  align-self: start;
+  padding: 18px !important;
+  border-radius: 14px !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-next-round-item]
+  > div:nth-child(2) {
+  margin-top: 14px !important;
+}
+
+[data-round-score-density]
+  [data-interviewer-next-round-item]
+  > div:nth-child(3) {
+  margin-top: 14px !important;
+  gap: 16px !important;
+}
+
+@media (max-width: 1535px) {
+  [data-round-score-density] [data-interviewer-session-review] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-review]
+    > [data-interviewer-session-risks] {
+    grid-column: 1 / -1;
+  }
+
+  [data-round-score-density] [data-interviewer-session-overview] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto auto auto;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview]
+    > *:nth-child(1) {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview]
+    > *:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview]
+    > *:nth-child(3) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview]
+    > *:nth-child(4) {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview]
+    > *:nth-child(5) {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+  }
+
+  [data-round-score-density] [data-session-density-kpis] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 0 !important;
+  }
+
+  [data-round-score-density] [data-session-density-metric]:nth-child(3) {
+    border-left: 0;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-question-evidence]
+    div.grid:has(> [data-interviewer-session-card-select]) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  [data-round-score-density] [data-interviewer-session-overview] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview]
+    > *:nth-child(n) {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-question-evidence]
+    > div.grid:has(> [data-session-report-panel]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+    [data-density-chart-visual="radar"]
+    > .relative {
+    height: 360px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  [data-round-score-density="story"] {
+    padding: 12px 10px 28px;
+  }
+
+  [data-round-score-density-frame] {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  [data-round-score-density] [data-interviewer-session-review],
+  [data-round-score-density] [data-interviewer-session-overview],
+  [data-round-score-density] [data-interviewer-session-risks] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-round-score-density] [data-interviewer-session-review] > *,
+  [data-round-score-density] [data-interviewer-session-overview] > *,
+  [data-round-score-density]
+    [data-interviewer-session-risks]
+    > [data-session-report-panel] {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview]
+    > *:nth-child(n) {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  [data-round-score-density] [data-interviewer-session-risks] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-round-score-density] [data-session-density-kpis] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-round-score-density] [data-interviewer-session-overview] {
+    grid-template-rows: auto !important;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+    > [data-session-report-panel],
+  [data-round-score-density]
+    [data-interviewer-session-question-evidence]
+    > div.grid:has(> [data-session-report-panel])
+    > [data-session-report-panel] {
+    display: block;
+    height: auto;
+  }
+
+  [data-round-score-density]
+    [data-interviewer-session-overview][data-density-layout="evidence-bento"]
+    > [data-session-report-panel]
+    > div.mt-2,
+  [data-round-score-density]
+    [data-interviewer-session-question-evidence]
+    > div.grid:has(> [data-session-report-panel])
+    > [data-session-report-panel]
+    > div.mt-2 {
+    display: block;
+    flex: initial;
+    min-height: auto;
+  }
+
+  [data-round-score-density] [data-session-density-metric] {
+    padding-inline: 0;
+    border-left: 0 !important;
+  }
+
+  [data-round-score-density] [data-interviewer-session-decision-summary] {
+    padding: 16px !important;
+  }
+
+  [data-round-score-density] [data-interviewer-session-active-card] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-round-score-density] [data-interviewer-session-competencies] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-round-score-density] [data-interviewer-session-next-probe] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  [data-round-score-density] [data-interviewer-session-active-card] > * {
+    grid-column: 1 / -1 !important;
+  }
+}

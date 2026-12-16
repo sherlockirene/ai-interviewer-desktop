@@ -1,0 +1,139 @@
+/* 面试上下文浮层材质，使用主题色以适配应用的明暗主题。 */
+.context-detail-trigger {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  padding: 3px 5px;
+  cursor: pointer;
+}
+.context-detail-trigger:hover,
+.context-detail-trigger:focus-visible,
+.context-detail-trigger[aria-expanded="true"] {
+  background: var(--ui-neutral-hover);
+  color: var(--ui-text-primary);
+  outline: none;
+}
+.context-detail-bridge {
+  position: fixed;
+  z-index: 9999;
+  padding-bottom: 8px;
+}
+.context-detail-panel {
+  width: min(410px, calc(100vw - 24px));
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ui-surface-raised) 94%, transparent);
+  backdrop-filter: blur(24px) saturate(130%);
+  box-shadow: var(--ui-panel-shadow);
+  color: var(--ui-text-primary);
+}
+.context-detail-panel header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 17px 18px 15px;
+  border-bottom: 1px solid var(--ui-border);
+}
+.context-detail-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--ui-text-secondary);
+  background: var(--ui-neutral-hover);
+  border-radius: 8px;
+}
+.context-detail-panel header strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.context-detail-panel header small {
+  display: block;
+  color: var(--ui-text-secondary);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.context-detail-count {
+  margin-left: auto;
+  color: var(--ui-text-secondary);
+  font-size: 11px;
+}
+.context-detail-scroll {
+  max-height: min(340px, 45vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0 18px;
+}
+.context-detail-scroll::-webkit-scrollbar {
+  display: none;
+}
+.context-detail-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+.context-detail-item:last-child {
+  border: 0;
+}
+.context-detail-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ui-text-subtle);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+.context-detail-item strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.context-detail-panel p {
+  margin: 6px 0;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.context-detail-bridge[data-side="below"] {
+  padding: 8px 0 0;
+}
+
+.context-detail-chapter {
+  color: var(--ui-text-secondary);
+  font-size: 11px;
+  line-height: 1.55;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.context-detail-markdown {
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.context-detail-panel .context-detail-markdown p {
+  color: var(--ui-text-primary);
+  margin: 0;
+}
+.context-detail-markdown :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ui-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.context-detail-markdown strong {
+  display: inline;
+  font-size: inherit;
+}
+.context-detail-scroll--more {
+  mask-image: linear-gradient(
+    to bottom,
+    var(--ui-mask-opaque) 0%,
+    var(--ui-mask-opaque) calc(100% - 12px),
+    transparent 100%
+  );
+}

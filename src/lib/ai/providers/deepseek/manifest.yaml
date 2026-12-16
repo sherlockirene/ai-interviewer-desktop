@@ -1,0 +1,58 @@
+domains: [ai]
+sourceCapabilities:
+  byok: true
+  server: false
+runtimeDefaults:
+  baseUrl: https://api.deepseek.com
+  model: deepseek-flash
+  defaultModels: [deepseek-flash, deepseek-v4-pro]
+capabilityDefaults:
+  protocolFamily: openai-compatible
+  reasoning:
+    enabled: true
+    deltaField: reasoning_content
+    messageField: reasoning_content
+  request:
+    generationLimit: total
+    structuredOutput: json_object
+    runtimeContextWindowConfigurable: false
+modelCapabilityDefaults:
+  reasoning:
+    scope: all_models
+    supported: true
+    control: toggle
+    defaultEnabled: true
+validationAdapter:
+  validate: { type: ai }
+  listModels:
+    supported: true
+    endpoint: /models
+    authScheme: bearer
+    modelResolver: openai
+  validateModel: { supported: true, strategy: model_list }
+  modelListRequired: true
+requestPolicy:
+  endpoint: /chat/completions
+  byokApiKeyRequired: true
+  stream: { supported: true, param: stream }
+  response_format: { supported: true, param: response_format }
+errorMapper:
+  401: provider_not_configured
+  403: permission_denied
+  429: retryable
+  default: retryable
+fallbackPolicy:
+  retryable: true
+  retryAfterHeader: Retry-After
+  fallbackToDefault: false
+ui:
+  displayName: DeepSeek
+  byokAdd:
+    fields: [apiKey]
+    validateType: ai
+    fieldLabels: { apiKey: DeepSeek API Key }
+  errorMessages:
+    provider_not_configured: DeepSeek key is invalid.
+    retryable: DeepSeek service is unavailable. Please retry.
+    fatal: Unexpected error while validating DeepSeek model.
+    permission_denied: DeepSeek rejected the request.

@@ -1,0 +1,27 @@
+domains: [ai]
+sourceCapabilities: { byok: false, server: true }
+runtimeDefaults:
+  baseUrl: http://localhost:8788/mock/anthropic/v1
+  model: claude-mock
+  defaultModels: [claude-mock]
+capabilityDefaults:
+  protocolFamily: anthropic
+  request: { generationLimit: total, structuredOutput: prompt_only, runtimeContextWindowConfigurable: false }
+validationAdapter:
+  validate: { type: ai }
+  listModels: { supported: true, endpoint: /models, authScheme: anthropic, modelResolver: openai }
+  validateModel: { supported: false }
+requestPolicy:
+  endpoint: /messages
+  byokApiKeyRequired: true
+  stream: { supported: true, param: stream }
+  serverBinding: { supported: true, snapshotField: mockServerBaseUrl }
+  response_format: { supported: false }
+errorMapper:
+  401: provider_not_configured
+  403: permission_denied
+  429: retryable
+  default: retryable
+fallbackPolicy: { retryable: true, retryAfterHeader: Retry-After, fallbackToDefault: false }
+ui:
+  displayName: Claude Mock（开发环境）

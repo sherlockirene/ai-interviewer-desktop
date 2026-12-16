@@ -1,0 +1,87 @@
+/* 中文：共享本地模型动作样式，常规卡片和状态栏详情只改变尺寸。 */
+.utility-action {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms
+    ease, opacity 120ms ease;
+}
+
+.utility-action--regular {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: var(--ui-font-size-11px);
+}
+
+.utility-action--compact {
+  min-height: 25px;
+  padding: 0 7px;
+  font-size: var(--ui-font-size-10px);
+}
+
+.utility-action:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+
+.utility-action:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.utility-action--primary {
+  border-color: color-mix(in srgb, var(--ui-action) 72%, transparent);
+  background: var(--ui-action);
+  color: var(--ui-action-foreground);
+}
+
+.utility-action--primary:hover:not(:disabled) {
+  background: var(--ui-action-hover);
+}
+
+.utility-action--secondary {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-secondary);
+}
+
+.utility-action--secondary:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ui-border) 62%, var(--ui-text-primary));
+  background: var(--ui-neutral-hover);
+  color: var(--ui-text-primary);
+}
+
+.utility-action--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ui-text-subtle);
+}
+
+.utility-action--quiet:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--ui-neutral-hover);
+  color: var(--ui-text-primary);
+}
+
+.utility-action__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.utility-action[data-destructive]:hover:not(:disabled) {
+  color: var(--ui-status-error);
+}
+.utility-action[data-icon-only] {
+  width: 32px;
+  padding: 0;
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key>
+  <string>MacSpeechFileProbe</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.dalton-menezes.ai-interviewer.stt-file-probe</string>
+  <key>CFBundleName</key>
+  <string>MacSpeechFileProbe</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>LSUIElement</key>
+  <true/>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>使用固定音频验证 macOS 语音识别的 partial 和 final 回调。</string>
+</dict>
+</plist>

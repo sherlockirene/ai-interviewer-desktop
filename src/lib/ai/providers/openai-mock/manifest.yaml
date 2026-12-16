@@ -1,0 +1,28 @@
+domains: [ai]
+sourceCapabilities: { byok: false, server: true }
+runtimeDefaults:
+  baseUrl: http://localhost:8788/mock/openai/v1
+  model: gpt-mock
+  defaultModels: [gpt-mock]
+capabilityDefaults:
+  protocolFamily: openai-compatible
+  request: { generationLimit: total, structuredOutput: json_schema, runtimeContextWindowConfigurable: false }
+validationAdapter:
+  validate: { type: ai }
+  listModels: { supported: true, endpoint: /models, authScheme: bearer, modelResolver: openai }
+  validateModel: { supported: true, strategy: model_list }
+  modelListRequired: true
+requestPolicy:
+  endpoint: /chat/completions
+  byokApiKeyRequired: true
+  stream: { supported: true, param: stream }
+  serverBinding: { supported: true, snapshotField: mockServerBaseUrl }
+  response_format: { supported: true, param: response_format }
+errorMapper:
+  401: provider_not_configured
+  403: permission_denied
+  429: retryable
+  default: retryable
+fallbackPolicy: { retryable: true, retryAfterHeader: Retry-After, fallbackToDefault: false }
+ui:
+  displayName: OpenAI Mock（开发环境）

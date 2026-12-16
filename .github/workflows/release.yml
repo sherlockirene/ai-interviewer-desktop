@@ -1,0 +1,61 @@
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  visual-acceptance:
+    uses: ./.github/workflows/visual-acceptance.yml
+    permissions:
+      contents: read
+  release:
+    needs: visual-acceptance
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - run: npm i -g --force corepack && corepack enable
+
+      - name: Install Node.js, NPM and PNPM
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "pnpm"
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pnpm config set python $(which python3.11)
+
+      - run: pnpm install
+
+      - name: Ensure qdrant binary
+        run: pnpm download:qdrant
+      
+      # - name: Test
+      #   run: pnpm typecheck && pnpm lint && pnpm test
+      
+      - name: Authenticate gh CLI
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh auth status
+
+      - name: Build and Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          ELECTRON_UPDATE_BASE_URL: ${{ secrets.ELECTRON_UPDATE_BASE_URL }}
+        run: pnpm release:mac:adhoc:publish
+
+      # - name: Upload to OSS
+      #   env:
+      #     OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+      #     OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+      #     OSS_BUCKET: interviewer-oss-releases
+      #     OSS_REGION: cn-hangzhou
+      #   run: pnpm release:upload-oss

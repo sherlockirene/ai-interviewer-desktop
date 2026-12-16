@@ -1,0 +1,8 @@
+/* 中文：仅 Docs 说明根容器滚动；生产 Canvas 继续使用正式全局布局。 */
+#storybook-docs {
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}

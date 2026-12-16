@@ -1,0 +1,226 @@
+/* 中文：单题复盘沿用候选人模式材质，并按自身宽度切换单列与 Bento 阅读流。 */
+[data-interviewer-card-ready-review] {
+  --candidate-reading-surface: var(--ui-surface-raised);
+  --candidate-reading-border: color-mix(
+    in srgb,
+    var(--ui-border) 88%,
+    transparent
+  );
+  --candidate-reading-radius: 16px;
+  --candidate-reading-title-size: var(--text-lg);
+  --candidate-reading-material-shadow: var(--ui-shadow-xs);
+  --candidate-reading-material-highlight: transparent;
+  container-name: candidate-card-ready interviewer-review;
+  container-type: inline-size;
+}
+
+[data-card-review-card]
+  [data-interviewer-card-ready-review][data-review-insight-surface] {
+  container-name: candidate-card-ready interviewer-review;
+  container-type: inline-size;
+}
+
+[data-ui-theme][data-theme-mode="light"] [data-interviewer-card-ready-review] {
+  --candidate-reading-material-highlight: color-mix(
+    in srgb,
+    var(--ui-surface-base) 48%,
+    transparent
+  );
+}
+
+[data-ui-theme][data-theme-mode="dark"] [data-interviewer-card-ready-review] {
+  --candidate-reading-material-highlight: color-mix(
+    in srgb,
+    var(--ui-text-primary) 5%,
+    transparent
+  );
+}
+
+[data-interviewer-review-bento] {
+  display: grid;
+  min-width: 0;
+  grid-template-areas:
+    "score-overview"
+    "support-stack";
+  gap: 14px;
+  align-items: start;
+}
+
+[data-interviewer-bento-item] {
+  min-width: 0;
+  align-self: start;
+}
+
+[data-interviewer-bento-item="score-overview"] {
+  grid-area: score-overview;
+}
+
+[data-interviewer-bento-item="support-stack"] {
+  grid-area: support-stack;
+}
+
+[data-interviewer-review-support-stack] {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+}
+
+/* 面试者视觉中的统一卡片材质用于实际问答、维度证据与岗位信号。 */
+[data-interviewer-card-ready-review] [data-interviewer-next-question],
+[data-interviewer-card-ready-review]
+  [data-interviewer-bento-item="dimension-workspace"]
+  [data-interviewer-dimension-workspace],
+[data-interviewer-card-ready-review] [data-interviewer-competency-evidence],
+[data-interviewer-card-ready-review] [data-interviewer-decision] {
+  box-sizing: border-box;
+  border: 1px solid var(--candidate-reading-border);
+  border-radius: var(--candidate-reading-radius);
+  box-shadow: var(--candidate-reading-material-shadow), inset 0 1px 0
+    var(--candidate-reading-material-highlight);
+}
+
+[data-interviewer-card-ready-review] [data-interviewer-next-question],
+[data-interviewer-card-ready-review]
+  [data-interviewer-bento-item="dimension-workspace"]
+  [data-interviewer-dimension-workspace],
+[data-interviewer-card-ready-review] [data-interviewer-competency-evidence],
+[data-interviewer-card-ready-review] [data-interviewer-decision] {
+  background: var(--candidate-reading-surface);
+}
+
+[data-interviewer-card-ready-review] [data-interviewer-next-question] {
+  container-name: interviewer-next-question;
+  container-type: inline-size;
+}
+
+[data-interviewer-next-question] [data-next-question-explanatory-card],
+[data-interviewer-next-question] [data-next-question-reference-card] {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--candidate-reading-border, var(--ui-border)) 75%,
+      transparent
+    );
+  border-radius: 12px;
+  background: color-mix(
+    in srgb,
+    var(--candidate-reading-surface, var(--ui-surface-raised)) 78%,
+    var(--ui-surface-base)
+  );
+}
+
+[data-interviewer-card-ready-review] [data-interviewer-dimension-workspace] {
+  container-name: interviewer-dimension-workspace;
+  container-type: inline-size;
+}
+
+[data-interviewer-card-ready-review]
+  [data-interviewer-next-question]
+  [data-next-question-status="ready"],
+[data-interviewer-card-ready-review]
+  [data-interviewer-next-question]
+  [data-next-question-status="confirmed"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-interviewer-card-ready-review]
+  [data-interviewer-next-question]
+  [data-next-question-reference] {
+  grid-column: auto;
+}
+
+[data-interviewer-card-ready-review]
+  [data-interviewer-next-question]
+  [data-next-question-meta] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-interviewer-card-ready-review]
+  [data-interviewer-dimension-workspace]
+  > div.grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-interviewer-card-ready-review] [data-interviewer-dimension-diagnostics] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-interviewer-card-ready-review] [data-interviewer-diagnostic] {
+  min-width: 0;
+}
+
+[data-interviewer-card-ready-review] [data-interviewer-follow-up] dt {
+  color: var(--ui-text-secondary);
+}
+
+[data-interviewer-card-ready-review]
+  .candidate-card-review-radar-layout[data-review-mode="interviewer"] {
+  height: 100%;
+  min-height: 0;
+}
+
+[data-interviewer-card-ready-review]
+  .candidate-card-review-radar-layout[data-review-mode="interviewer"]
+  .candidate-card-review-radar__explanations {
+  margin-block-start: auto;
+}
+
+@container interviewer-review (min-width: 1140px) {
+  [data-interviewer-review-bento] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "score-overview score-overview"
+      "support-stack support-stack";
+  }
+
+  [data-interviewer-review-support-stack] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container interviewer-review (min-width: 1440px) {
+  [data-interviewer-review-bento] {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "score-overview support-stack"
+      "score-overview support-stack";
+  }
+
+  [data-interviewer-review-support-stack] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container interviewer-next-question (min-width: 640px) {
+  [data-interviewer-card-ready-review]
+    [data-interviewer-next-question]
+    [data-next-question-meta] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+@container interviewer-dimension-workspace (min-width: 680px) {
+  [data-interviewer-card-ready-review]
+    [data-interviewer-dimension-workspace]
+    > div.grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  [data-interviewer-card-ready-review]
+    [data-interviewer-dimension-diagnostics] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container interviewer-dimension-workspace (max-width: 520px) {
+  [data-interviewer-card-ready-review]
+    [data-interviewer-dimension-diagnostics] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,7 @@
+/* 中文：面板覆盖在完整应用之上，不改变题卡的布局。 */
+.next-assist-stage { width:100vw; height:100vh; position:relative; overflow:hidden; }
+.next-assist-stage__float { position:absolute; z-index:80; top:92px; right:20px; }
+@media (max-width: 1000px) { .next-assist-stage__float { top:auto; bottom:20px; right:16px; } }
+
+/* 中文：实验中把原草稿区域移至右侧，评分内容继续保留。 */
+.next-assist-stage section:has(> header [data-next-question-actions]) { display:none; }

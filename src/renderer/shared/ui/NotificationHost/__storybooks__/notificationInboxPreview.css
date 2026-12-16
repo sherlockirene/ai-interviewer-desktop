@@ -1,0 +1,9 @@
+/* 中文：Story 仅安排已有页面组件的位置，不覆盖通知组件的正式候选样式。 */
+.notification-inbox-preview { display: grid; grid-template-columns: 232px minmax(0, 1fr); height: 100dvh; background: #262629; color: #e4e4e7; gap: 16px; padding: 12px; }
+.notification-inbox-preview > aside { min-height: 0; }
+.notification-inbox-preview [data-testid="replay-list"] { height: 100%; border-radius: 10px; background: #222225; }
+.notification-inbox-preview > main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.notification-inbox-preview-header { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 12px; font-size: 13px; color: #b9b9c1; }
+.notification-inbox-preview-detail { overflow: auto; min-height: 0; padding-right: 8px; }
+.notification-inbox-preview-feedback { padding: 10px; font-size: 12px; color: #b9d9cb; }
+@media (max-width: 760px) { .notification-inbox-preview { grid-template-columns: minmax(0, 1fr); padding: 12px; } .notification-inbox-preview > aside { display: none; } }

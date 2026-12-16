@@ -1,0 +1,17 @@
+[
+  {
+    "relativePath": "models/ppocr/det-inference.onnx",
+    "sizeBytes": 9880512,
+    "sha256": "d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e"
+  },
+  {
+    "relativePath": "models/ppocr/rec-inference.onnx",
+    "sizeBytes": 21159378,
+    "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+  },
+  {
+    "relativePath": "models/ppocr/ppocrv6_dict.txt",
+    "sizeBytes": 74947,
+    "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d"
+  }
+]

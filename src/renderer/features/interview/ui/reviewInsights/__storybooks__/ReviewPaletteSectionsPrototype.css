@@ -1,0 +1,271 @@
+/* 中文：仅用于 Storybook 对照页，压平大分区内部重复的中性卡片边界。 */
+.score-palette-comparison {
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+
+.score-palette-comparison::-webkit-scrollbar {
+  display: none;
+}
+
+.score-palette-comparison
+  [data-review-palette-area="full-session"]
+  [data-review-insight-surface]
+  > section[aria-label],
+.score-palette-comparison
+  [data-review-palette-area="full-session"]
+  [data-session-active-dimension],
+.score-palette-comparison
+  [data-review-palette-area="full-session"]
+  [data-session-capability-diagnosis]
+  > section {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* 中文：诊断区使用整轮容器内的次级中性表面，不叠加紫绿等装饰色。 */
+.score-palette-comparison[data-review-palette-comparison]
+  [data-review-palette-area="full-session"]
+  [data-session-capability-diagnosis] {
+  background-color: var(--ui-review-diagnosis-surface);
+  border-color: var(--ui-review-diagnosis-border);
+}
+
+/* 中文：动作文案保留语义色，状态底色保持透明，避免多色表面争抢。 */
+.score-palette-comparison[data-review-palette-comparison]
+  [data-review-palette-area="full-session"]
+  [data-session-diagnosis-action] {
+  background-color: var(--ui-review-diagnosis-action-surface);
+  border-color: var(--ui-review-diagnosis-action-border);
+  box-shadow: none;
+}
+
+/* 中文：给完整图表组恢复轻底色与细边界，避免压平后失去模块辨识。 */
+.score-palette-comparison[data-review-palette-comparison]
+  [data-review-palette-area="single-card"][data-review-chart-boundary="subtle"]
+  [data-single-card-chart],
+.score-palette-comparison[data-review-palette-comparison]
+  [data-review-palette-area="full-session"][data-review-chart-boundary="subtle"]
+  [data-session-report-chart] {
+  border-color: var(--ui-review-chart-border);
+  border-radius: 0.875rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--ui-review-chart-surface);
+  box-shadow: none;
+}
+
+.score-palette-comparison
+  [data-review-palette-area]
+  [data-review-section-header] {
+  background-color: var(--ui-review-area-surface);
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* 中文：把雷达图四角悬浮卡改为围绕主图的轻量信息轨，避免遮挡数据。 */
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-single-card-radar-stage] {
+  position: relative;
+  min-height: 31rem;
+  overflow: visible;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-single-card-radar-plot] {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: min(100%, 21rem) !important;
+  max-width: 100%;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-center-metric] {
+  top: 52% !important;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float] {
+  position: absolute !important;
+  z-index: 20;
+  width: clamp(7.5rem, 24%, 10rem) !important;
+  max-width: calc(50% - 0.5rem);
+  border: 0;
+  border-radius: 0;
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float="active-dimension"] {
+  top: 0.25rem !important;
+  left: 0 !important;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float="contribution"] {
+  top: 0.25rem !important;
+  right: 0 !important;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float="opportunity"],
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float="guidance"] {
+  border-top: 1px solid color-mix(in srgb, var(--ui-border) 72%, transparent);
+  padding-top: 0.65rem;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float="opportunity"] {
+  bottom: 0 !important;
+  left: 0 !important;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float="guidance"] {
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float]
+  p {
+  font-size: var(--ui-font-size-11px);
+  line-height: 1.5;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-radar-float]
+  strong {
+  font-size: var(--ui-font-size-12px);
+}
+
+/* 中文：加大图表题注的阅读层级，同时让说明保持辅助而非主视觉。 */
+.score-palette-comparison
+  [data-review-palette-area]
+  [data-single-card-chart]
+  > div:first-child
+  h4,
+.score-palette-comparison
+  [data-review-palette-area]
+  [data-session-report-chart]
+  > div:first-child
+  h4 {
+  font-size: var(--ui-font-size-12px);
+  line-height: 1.4;
+}
+
+.score-palette-comparison [data-review-palette-area] [data-chart-description] {
+  margin-top: 0.25rem;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+  line-height: 1.5;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="airy-radar"]
+  [data-single-card-chart] {
+  padding: 0.875rem 1rem;
+}
+
+/* 中文：取消整轮报告图表的悬浮题注，按标题、说明、数据自然阅读。 */
+.score-palette-comparison
+  [data-review-chart-layout="inline-chart-captions"]
+  [data-floating-chart-title],
+.score-palette-comparison
+  [data-review-chart-layout="inline-chart-captions"]
+  [data-floating-chart-description] {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto;
+  max-width: none !important;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="inline-chart-captions"]
+  [data-floating-chart-description] {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.score-palette-comparison
+  [data-review-chart-layout="inline-chart-captions"]
+  [data-floating-chart-panel]
+  > div:last-child {
+  margin-top: 0.5rem;
+}
+
+.review-palette-action {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--ui-motion-control, 120ms)
+    var(--ui-motion-easing), box-shadow var(--ui-motion-control, 120ms)
+    var(--ui-motion-easing), transform var(--ui-motion-control, 120ms)
+    var(--ui-motion-easing);
+}
+
+.review-palette-action--primary {
+  border-color: color-mix(in srgb, var(--ui-action) 84%, var(--ui-text-primary));
+  background-color: var(--ui-action);
+  color: var(--ui-action-foreground);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-action) 24%, transparent);
+}
+
+.review-palette-action--primary:hover {
+  background-color: var(--ui-action-hover);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--ui-action) 30%, transparent);
+  transform: translateY(-1px);
+}
+
+.review-palette-action--primary:active {
+  background-color: var(--ui-action-pressed);
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.review-palette-action--primary:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-palette-action {
+    transition: none;
+  }
+}

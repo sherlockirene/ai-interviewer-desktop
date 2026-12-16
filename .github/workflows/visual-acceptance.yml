@@ -1,0 +1,30 @@
+# 中文：生产视觉验收的统一门禁；PR、分支更新和发布复用同一串行入口。
+name: 生产视觉验收
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ACCEPTANCE_BROWSER_CHANNEL: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 准备包管理器
+        run: corepack enable
+      - name: 安装验收依赖
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: 安装验收浏览器
+        run: pnpm exec playwright install --with-deps chromium
+      - name: 串行执行统一验收
+        run: pnpm check:acceptance

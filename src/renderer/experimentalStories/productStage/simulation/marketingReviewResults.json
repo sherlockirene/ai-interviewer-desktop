@@ -1,0 +1,323 @@
+{
+  "replay-card-review": {
+    "intent": "考察候选人分析问题并形成可执行方案的能力",
+    "expectedCapabilities": ["识别关键约束", "说明方案依据"],
+    "dimensions": {
+      "relevance": {
+        "score": 80,
+        "evidence": "回答直接回应了题目核心要求",
+        "detail": {
+          "strength": "结论切题",
+          "gap": "部分内容偏离重点",
+          "improvementAction": "先明确题目目标再展开方案",
+          "rewriteExample": "我会先围绕题目目标说明核心方案。"
+        }
+      },
+      "reliability": {
+        "score": 75,
+        "evidence": "主要观点合理但部分边界未说明",
+        "detail": {
+          "strength": "核心判断基本可靠",
+          "gap": "缺少适用条件",
+          "improvementAction": "补充方案前提和失败边界",
+          "rewriteExample": "该方案适用于以下条件，并存在这些限制。"
+        }
+      },
+      "coverage": {
+        "score": 70,
+        "evidence": "覆盖了主要方案但遗漏验证环节",
+        "detail": {
+          "strength": "包含关键步骤",
+          "gap": "缺少验证和复盘",
+          "improvementAction": "增加验证指标和后续检查",
+          "rewriteExample": "实施后我会通过明确指标验证效果。"
+        }
+      },
+      "substantiation": {
+        "score": 65,
+        "evidence": "给出了观点但支撑依据不足",
+        "detail": {
+          "strength": "有基本解释",
+          "gap": "缺少事实或可核对依据",
+          "improvementAction": "补充真实依据但不得虚构数据",
+          "rewriteExample": "我的判断依据是已知条件和可验证结果。"
+        }
+      },
+      "clarity": {
+        "score": 85,
+        "evidence": "表达顺序清晰且容易理解",
+        "detail": {
+          "strength": "结构清楚",
+          "gap": "个别表述重复",
+          "improvementAction": "按结论、依据、行动组织回答",
+          "rewriteExample": "先说明结论，再解释依据和执行步骤。"
+        }
+      }
+    },
+    "overall": {
+      "summary": "回答方向正确，但需要补齐边界、验证和事实依据。",
+      "fullRewriteExample": "我会先说明问题目标和关键约束，再给出核心方案、选择依据与适用边界；随后按顺序说明执行步骤，并使用输入中已有的事实或可验证结果支撑判断；最后补充风险、验证指标和后续复盘方式，使回答形成完整且可信的闭环。"
+    },
+    "reviewFocus": "优先补齐方案边界、验证方法和事实依据",
+    "priority": "medium"
+  },
+  "replay-session-review": {
+    "overallSummary": "本轮回答整体切题，但多题缺少结果证据和边界说明。",
+    "trendExplanation": "后段结构更完整；这只表示本轮不同题目下的变化。",
+    "stableStrengths": ["能快速回应题目核心", "表达顺序清楚"],
+    "recurringGapStatus": "identified",
+    "recurringGaps": ["量化依据不足", "方案边界说明不稳定"],
+    "dimensionInsights": {
+      "relevance": {
+        "summary": "多数回答能够围绕题目核心展开。",
+        "representativeEvidence": [
+          {
+            "evidenceId": "Q1"
+          }
+        ],
+        "recurringGap": "少数回答背景铺垫偏长。",
+        "nextAction": "先用一句话给出结论。"
+      },
+      "reliability": {
+        "summary": "核心方案基本合理，但边界不够稳定。",
+        "representativeEvidence": [
+          {
+            "evidenceId": "Q2"
+          }
+        ],
+        "recurringGap": "多题缺少适用条件。",
+        "nextAction": "补充前提、限制和失败边界。"
+      },
+      "coverage": {
+        "summary": "主要步骤完整，验证闭环偶有遗漏。",
+        "representativeEvidence": [
+          {
+            "evidenceId": "Q2"
+          }
+        ],
+        "recurringGap": "结果验证说明不足。",
+        "nextAction": "结尾补充验证指标和复盘方式。"
+      },
+      "substantiation": {
+        "summary": "观点清楚，但可核对依据偏少。",
+        "representativeEvidence": [
+          {
+            "evidenceId": "Q1"
+          }
+        ],
+        "recurringGap": "多题缺少数据或反馈。",
+        "nextAction": "使用输入已有事实支撑关键判断。"
+      },
+      "clarity": {
+        "summary": "整体表达清楚，重点容易跟随。",
+        "representativeEvidence": [
+          {
+            "evidenceId": "Q1"
+          }
+        ],
+        "recurringGap": "个别段落存在重复。",
+        "nextAction": "删除重复背景，只保留关键依据。"
+      }
+    },
+    "priorityCardExplanations": [
+      {
+        "evidenceId": "Q2",
+        "reason": "高权重维度缺口集中且可直接改进。"
+      }
+    ],
+    "studyPhases": [
+      {
+        "order": 1,
+        "title": "补齐边界与证据",
+        "objective": "让关键判断可验证。",
+        "actions": ["回看 Q2", "补充适用条件和已有事实"],
+        "relatedEvidenceIds": ["Q2"],
+        "successCriteria": "回答包含边界和至少一项可核对依据。"
+      }
+    ]
+  },
+  "interviewer-candidate-assessment": {
+    "assessment": {
+      "dimensions": {
+        "relevance": {
+          "score": 80,
+          "evidence": "回答围绕问题核心展开。",
+          "detail": {
+            "positiveObservation": "能够识别主要目标。",
+            "concern": "个人责任仍不明确。",
+            "followUpProbe": "你本人必须对哪个结果负责？",
+            "scoreRationale": "方向正确但责任证据不足。"
+          }
+        },
+        "reliability": {
+          "score": 75,
+          "evidence": "行动顺序基本合理。",
+          "detail": {
+            "positiveObservation": "先验证再扩大范围。",
+            "concern": "缺少退出条件。",
+            "followUpProbe": "什么信号会让你终止方案？",
+            "scoreRationale": "方案可信但风险边界不足。"
+          }
+        },
+        "coverage": {
+          "score": 65,
+          "evidence": "有背景和行动，缺少结果。",
+          "detail": {
+            "positiveObservation": "覆盖主要过程。",
+            "concern": "结果和反思缺失。",
+            "followUpProbe": "最终结果和复盘是什么？",
+            "scoreRationale": "证据链尚不完整。"
+          }
+        },
+        "substantiation": {
+          "score": 55,
+          "evidence": "没有指标或他人反馈。",
+          "detail": {
+            "positiveObservation": "提到了试点。",
+            "concern": "无法核验实际收益。",
+            "followUpProbe": "试点前后哪个指标变化？",
+            "scoreRationale": "过程有描述但结果证据弱。"
+          }
+        },
+        "clarity": {
+          "score": 75,
+          "evidence": "主线可理解但重点不突出。",
+          "detail": {
+            "positiveObservation": "叙事顺序清楚。",
+            "concern": "关键决策被背景淹没。",
+            "followUpProbe": "请用三句话说明决定和结果。",
+            "scoreRationale": "表达可跟随但不够高效。"
+          }
+        }
+      },
+      "summary": "回答方向可用，但关键结果和风险边界仍需核验。",
+      "competencySignals": [
+        {
+          "competency": "风险判断",
+          "signal": "mixed",
+          "evidence": "有试点意识，但没有退出条件。"
+        }
+      ],
+      "riskFlags": ["结果证据不足"],
+      "suggestedDecision": "follow_up",
+      "decisionRationale": "追问退出条件和结果可以补齐关键证据。"
+    },
+    "nextQuestion": {
+      "questionText": "什么情况下你会终止试点？",
+      "rationale": "验证风险边界。",
+      "evaluationFocus": ["退出条件", "回滚方案"],
+      "difficulty": "intermediate",
+      "referenceAnswer": {
+        "summary": "应预先定义可观察的退出阈值，并准备限制损失的回滚方案。",
+        "keyPoints": ["指标阈值", "损失上限", "回滚步骤"],
+        "explanation": "优质回答应说明哪些指标触发终止、由谁执行什么动作，以及如何验证回滚完成；只有谨慎态度而没有阈值和动作，不能视为完整答案。"
+      }
+    }
+  },
+  "interviewer-session-review": {
+    "overallSummary": "本轮方向基本成立，但关键结果证据仍需继续核验。",
+    "competencyThemes": [
+      {
+        "id": "delivery",
+        "name": "方案落地",
+        "verdict": "mixed",
+        "summary": "能够说明方案步骤，但验收闭环不稳定。",
+        "supportingCardIds": ["Q1"],
+        "concernCardIds": ["Q2"],
+        "nextProbe": "追问验收指标和失败边界。"
+      }
+    ],
+    "riskStatus": "identified",
+    "riskThemes": [
+      {
+        "id": "metrics",
+        "title": "结果证据不足",
+        "severity": "medium",
+        "summary": "多题缺少可核对的结果数据。",
+        "evidenceCardIds": ["Q2"],
+        "verification": "要求说明数据来源、基线和结果变化。"
+      }
+    ],
+    "recommendation": {
+      "decision": "mixed",
+      "rationale": "现有证据支持继续考察，但不足以直接形成录用结论。",
+      "supportingCardIds": ["Q1", "Q2"],
+      "reservations": ["结果证据不足"]
+    },
+    "nextRoundPlan": [
+      {
+        "id": "verify-metrics",
+        "priority": 1,
+        "objective": "补齐结果证据和验证闭环。",
+        "suggestedQuestion": "请说明方案实施前后的核心指标和数据来源。",
+        "positiveSignal": "能够给出可信基线、结果和验证方法。",
+        "riskSignal": "继续使用笼统结论代替可核对证据。"
+      }
+    ]
+  },
+  "review-plan-generation": {
+    "title": "失败恢复与证据表达强化",
+    "goal": "能在回答中说明关键边界、失败路径、补偿动作和可核对依据",
+    "rationale": "多张高优先级卡片反复缺少失败闭环与事实支撑",
+    "suggestedDurationDays": 14,
+    "suggestedDailyMinutes": 25,
+    "stages": [
+      {
+        "order": 1,
+        "title": "补齐失败边界",
+        "objective": "能识别主要失败窗口并说明对应补偿",
+        "focusAreas": ["失败窗口", "补偿机制"],
+        "relatedEvidenceIds": ["Q1"],
+        "successCriteria": [
+          {
+            "type": "minimum_attempts",
+            "count": 2
+          },
+          {
+            "type": "rating_streak",
+            "rating": "good",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "title": "形成可信表达",
+        "objective": "用已有事实支撑方案选择和结果判断",
+        "focusAreas": ["事实依据", "验证指标"],
+        "relatedEvidenceIds": ["Q2"],
+        "successCriteria": [
+          {
+            "type": "card_coverage",
+            "rate": 1
+          },
+          {
+            "type": "ai_score_threshold",
+            "score": 75,
+            "minimumCoverage": 0.8
+          }
+        ]
+      }
+    ],
+    "newCardIntents": [
+      {
+        "stageOrder": 1,
+        "topic": "补偿机制对比",
+        "reason": "现有卡片没有覆盖不同补偿方式的选择边界",
+        "difficulty": "intermediate",
+        "evaluationFocus": ["适用条件", "失败兜底"],
+        "suggestedCount": 1
+      }
+    ],
+    "successCriteria": [
+      {
+        "type": "card_coverage",
+        "rate": 1
+      },
+      {
+        "type": "due_completion_rate",
+        "rate": 0.9
+      }
+    ]
+  }
+}

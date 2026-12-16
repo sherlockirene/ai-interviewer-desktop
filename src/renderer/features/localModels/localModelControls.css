@@ -1,0 +1,121 @@
+/* 中文：部署状态、进度和动作始终留在本地模型卡片的内容区。 */
+.local-model-controls {
+  display: grid;
+  gap: 9px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+}
+
+.local-model-controls__state {
+  display: flex;
+  min-height: 17px;
+  align-items: center;
+  gap: 7px;
+  color: var(--ui-text-secondary);
+}
+
+.local-model-controls__state-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ui-text-subtle);
+}
+
+.local-model-controls__state-label {
+  color: var(--ui-text-secondary);
+  font-weight: 600;
+}
+
+.local-model-controls__state-detail {
+  color: var(--ui-text-secondary);
+}
+
+.local-model-controls__state[data-state="ready"]
+  .local-model-controls__state-dot {
+  background: var(--ui-status-success);
+}
+
+.local-model-controls__state[data-state="ready"]
+  .local-model-controls__state-label {
+  color: var(--ui-status-success);
+}
+
+.local-model-controls__state[data-state="failed"]
+  .local-model-controls__state-dot {
+  background: var(--ui-status-warning);
+}
+
+.local-model-controls__state[data-state="failed"]
+  .local-model-controls__state-label {
+  color: var(--ui-status-warning);
+}
+
+.local-model-controls__progress-track {
+  display: block;
+  width: 100%;
+  height: 5px;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ui-border);
+}
+
+.local-model-controls__progress-track::-webkit-progress-bar {
+  border-radius: inherit;
+  background: var(--ui-border);
+}
+
+.local-model-controls__progress-track::-webkit-progress-value,
+.local-model-controls__progress-track::-moz-progress-bar {
+  border-radius: inherit;
+  background: var(--ui-action);
+}
+
+.local-model-controls__progress-track[data-state="paused"] {
+  accent-color: var(--ui-status-warning);
+}
+
+.local-model-controls__progress-track[data-state="paused"]::-webkit-progress-value,
+.local-model-controls__progress-track[data-state="paused"]::-moz-progress-bar {
+  background: var(--ui-status-warning);
+}
+
+.local-model-controls__progress-copy,
+.local-model-controls__footer,
+.local-model-controls__actions {
+  display: flex;
+  align-items: center;
+}
+
+.local-model-controls__progress-copy,
+.local-model-controls__footer {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.local-model-controls__progress-copy {
+  margin-top: 5px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-10px);
+  font-variant-numeric: tabular-nums;
+}
+
+.local-model-controls__footer {
+  min-height: 32px;
+  margin-top: 1px;
+}
+
+.local-model-controls__size {
+  min-width: 0;
+  color: var(--ui-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.local-model-controls__actions {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}

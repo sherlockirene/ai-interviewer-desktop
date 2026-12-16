@@ -1,0 +1,16 @@
+/* 中文：实验稿只影响独立画布，生产组件保持原样。 */
+.evidence-preview-application [data-testid="question-area-audio-evidence"],
+.evidence-preview-application [data-candidate-answer-card] > [data-audio-binding-slot] { display: none; }
+.evidence-preview-application [data-candidate-answer-card] { display: flex; flex-direction: column; gap: 0; }
+.evidence-preview-question-slot, .evidence-preview-answer-slot { margin-top: 12px; }
+.evidence-preview-line { color: var(--ui-text-subtle); font-size: var(--ui-font-size-11px); }
+.evidence-preview-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; min-height: 22px; }
+.evidence-preview-toggle { display: inline-flex; align-items: center; gap: 5px; color: var(--ui-text-secondary); }
+.evidence-preview-toggle:hover { color: var(--ui-text-primary); }
+.evidence-preview-stat { color: var(--ui-text-subtle); }
+.evidence-preview-batch { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border: 1px solid var(--ui-border); border-radius: 5px; color: var(--ui-text-secondary); }
+.evidence-preview-batch:hover, .evidence-preview-action:hover { background: var(--ui-neutral-hover); color: var(--ui-text-primary); }
+.evidence-preview-segments { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 5px; }
+.evidence-preview-action { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 4px; color: var(--ui-text-secondary); }
+.evidence-preview-delete:hover { color: var(--ui-status-error); }
+.evidence-preview-application [data-question-area-surface] { scroll-margin-top: 72px; }

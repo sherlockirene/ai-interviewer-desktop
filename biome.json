@@ -1,0 +1,71 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "organizeImports": {
+    "enabled": true
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "arrowParentheses": "asNeeded",
+      "jsxQuoteStyle": "double",
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "es5"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "a11y": {
+        "noSvgWithoutTitle": "off",
+        "useButtonType": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "info",
+        "noDuplicateObjectKeys": "warn",
+        "noExplicitAny": "off",
+        "noEmptyInterface": "off"
+      },
+      "style": {
+        "noUselessElse": "warn"
+      },
+      "nursery": {
+        "noDuplicateProperties": "warn"
+      },
+      "correctness": {
+        "noUnusedImports": "warn",
+        "useExhaustiveDependencies": "off"
+      },
+      "complexity": {
+        "noBannedTypes": "warn"
+      }
+    }
+  },
+  "files": {
+    "ignore": [
+      "dist",
+      "storybook-static",
+      "node_modules",
+      "coverage",
+      "output.tailwind.css",
+      "src/resources/public/vad/**",
+      "resources/local-stt/**",
+      "tools/promo-video/tests/fixtures/formalEpisodeBehaviorBaseline.json",
+      ".claude/**",
+      ".qoder/**",
+      ".worktrees/**",
+      "**/__tests__/**",
+      "**/__test__/**",
+      "**/*.test.ts",
+      "**/*.test.tsx",
+      "**/.superpowers/**"
+    ]
+  }
+}

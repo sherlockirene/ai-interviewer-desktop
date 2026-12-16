@@ -1,0 +1,26 @@
+/* 中文：折叠触点的新未读提示只播放一次轻柔扩散，并尊重减少动态效果。 */
+.quick-controls-attention[data-attention-pulse="true"]::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  content: "";
+  animation: quick-controls-unread-pulse 900ms ease-out 1 both;
+}
+
+@keyframes quick-controls-unread-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-controls-attention[data-attention-pulse="true"]::after {
+    animation: none;
+  }
+}

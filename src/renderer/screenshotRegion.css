@@ -1,0 +1,67 @@
+/* 专用屏幕框选层，不继承应用页面样式或布局。 */
+@import "./shared/ui/theme/theme.css";
+@import "./shared/ui/theme/interfaceTypography.css";
+:root {
+  font-family: system-ui, sans-serif;
+}
+/* 主题根节点有较高优先级的实色背景；框选层必须显式覆盖其画布。 */
+html[data-ui-theme][data-theme-mode],
+body {
+  color-scheme: normal;
+  background: transparent;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  cursor: crosshair;
+  background: transparent;
+}
+#shade {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--ui-surface-base) 24%, transparent);
+  pointer-events: none;
+}
+#selection {
+  position: absolute;
+  border: 1px solid var(--ui-action);
+  box-shadow: 0 0 0 100vmax
+    color-mix(in srgb, var(--ui-surface-base) 38%, transparent);
+  pointer-events: none;
+}
+#hint {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ui-surface-popover) 94%, transparent);
+  color: var(--ui-text-primary);
+  padding: 10px 16px;
+  font-size: var(--ui-font-size-13px);
+  pointer-events: none;
+}
+#cancel {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ui-surface-popover) 94%, transparent);
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-22px);
+  cursor: pointer;
+}
+#cancel:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}

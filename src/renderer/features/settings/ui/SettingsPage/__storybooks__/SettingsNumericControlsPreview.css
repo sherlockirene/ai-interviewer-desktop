@@ -1,0 +1,44 @@
+/* 中文：仅原型根节点内生效；复用原控件几何和交互，不改变正式页面。 */
+.numeric-preview { max-width: 720px; height: 100vh; overflow-y: auto; box-sizing: border-box; margin: 0 auto; padding: 36px 32px; color: #dedee2; background: #262629; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+.numeric-preview header { margin-bottom: 30px; }
+.numeric-preview { color-scheme: dark; scrollbar-width: thin; scrollbar-color: #55555e transparent; }
+.numeric-preview h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.3px; }
+.numeric-preview header p { margin: 8px 0 0; font-size: 12px; color: #92929c; }
+.numeric-preview fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.numeric-preview section + section { margin-top: 24px; }
+.numeric-preview h2 { margin: 0 0 10px 2px; font-size: 12px; font-weight: 500; color: #b8b8c0; }
+.numeric-module { border: 1px solid #ffffff0d; border-radius: 12px; background: #ffffff02; padding: 0 20px; }
+.numeric-row { padding: 20px 0; }
+.numeric-row + .numeric-row { border-top: 1px solid #ffffff0b; }
+.numeric-row label, .numeric-label, .numeric-steps > div > div:first-child > span, .numeric-row--steps > div > div:first-child > span { font-size: 13px; color: #dedee2; font-weight: 500; }
+.numeric-row p { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: #92929c; }
+.numeric-row--range, .numeric-row--precision { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: 16px; }
+.numeric-continuous { display: grid; gap: 12px; }
+.numeric-continuous output { font-size: 12px; text-align: right; color: #d4d4dc; font-variant-numeric: tabular-nums; }
+.numeric-continuous input { appearance: none; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; }
+.numeric-continuous input::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: linear-gradient(to right, #6dbfa2 var(--numeric-progress), #4b4b52 var(--numeric-progress)); }
+.numeric-continuous input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #dedee2; border: 0; box-shadow: 0 1px 3px #0003; transition: transform 120ms ease; }
+.numeric-continuous input:hover::-webkit-slider-thumb { transform: scale(1.12); }
+.numeric-continuous input::-moz-range-track { height: 4px; border-radius: 999px; background: #4b4b52; }
+.numeric-continuous input::-moz-range-progress { height: 4px; background: #6dbfa2; }
+.numeric-continuous input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #dedee2; border: 0; }
+.numeric-preview input:focus-visible, .numeric-preview button:focus-visible { outline: 2px solid #6dbfa2; outline-offset: 3px; }
+.numeric-row--steps { display: flex; flex-direction: column; }
+.numeric-row--steps > .numeric-help { order: 1; }
+.numeric-row--steps > div { order: 0; }
+.numeric-row--steps > div > div:first-child { margin-bottom: 16px; }
+.numeric-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.numeric-switch > span:first-child { font-size: 13px; color: #dedee2; font-weight: 500; }
+.numeric-context .numeric-steps { margin-top: 18px; }
+.numeric-auto { display: block; margin-top: 12px; font-size: 11px; color: #b8b8c0; }
+.numeric-parameter-title { display: flex; align-items: center; justify-content: space-between; }
+.numeric-parameter-title output { font-size: 12px; color: #bbd7ca; }
+.numeric-row--effort .numeric-steps { margin-top: 16px; max-width: 320px; }
+.numeric-precision { display: flex; align-items: center; gap: 6px; justify-self: end; }
+.numeric-unit { padding-right: 8px; font-size: 11px; color: #92929c; }
+.numeric-row .numeric-error { grid-column: 1 / -1; margin: 0; color: #d8a598; }
+.numeric-notice { padding: 20px 0; color: #aeb0ba; font-size: 12px; line-height: 1.6; }
+.numeric-preview :disabled { cursor: not-allowed; opacity: .5; }
+.numeric-preview footer { margin-top: 20px; text-align: right; font-size: 10px; color: #777781; }
+@media (max-width: 580px) { .numeric-preview { padding: 24px 16px; } .numeric-module { padding: 0 16px; } .numeric-row--range, .numeric-row--precision { grid-template-columns: 1fr; } .numeric-continuous { width: 100%; max-width: 320px; } .numeric-precision { justify-self: start; } }
+@media (prefers-reduced-motion: reduce) { .numeric-preview input::-webkit-slider-thumb, .numeric-preview .parameter-step-node span { transition: none; } }

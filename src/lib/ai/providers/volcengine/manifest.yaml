@@ -1,0 +1,47 @@
+domains: [ai]
+sourceCapabilities:
+  byok: true
+  server: false
+runtimeDefaults:
+  baseUrl: https://ark.cn-beijing.volces.com/api/v3
+  model: doubao-pro-32k
+  defaultModels: [doubao-pro-32k, doubao-lite-32k]
+capabilityDefaults:
+  protocolFamily: openai-compatible
+  request:
+    structuredOutput: json_object
+    runtimeContextWindowConfigurable: false
+validationAdapter:
+  validate: { type: ai }
+  listModels:
+    supported: true
+    endpoint: /models
+    authScheme: bearer
+    modelResolver: openai
+  validateModel: { supported: true, strategy: model_list }
+  modelListRequired: true
+requestPolicy:
+  endpoint: /chat/completions
+  byokApiKeyRequired: true
+  stream: { supported: true, param: stream }
+  response_format: { supported: false }
+errorMapper:
+  401: provider_not_configured
+  403: permission_denied
+  429: retryable
+  default: retryable
+fallbackPolicy:
+  retryable: true
+  retryAfterHeader: Retry-After
+  fallbackToDefault: false
+ui:
+  displayName: Volcengine
+  byokAdd:
+    fields: [apiKey, baseUrl]
+    validateType: ai
+    fieldLabels: { apiKey: Volcengine API Key, baseUrl: Volcengine Base URL }
+  errorMessages:
+    provider_not_configured: Volcengine key is invalid.
+    retryable: Volcengine service is unavailable. Please retry.
+    fatal: Unexpected error while validating Volcengine model.
+    permission_denied: Volcengine rejected the request.

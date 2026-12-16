@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "electron-builder.windows-release.ts",
+    "scripts/packageWindowsRelease.ts",
+    "scripts/windowsReleaseBuild.ts",
+    "scripts/release/**/*.ts",
+    "scripts/windowsDeviceChecks.ts",
+    "scripts/windowsDeviceSmoke.ts",
+    "scripts/windowsDeviceSmokePreload.ts"
+  ]
+}

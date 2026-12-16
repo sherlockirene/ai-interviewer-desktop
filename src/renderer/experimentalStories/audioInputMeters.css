@@ -1,0 +1,161 @@
+/* 中文：仅作用于实验画布中的音量预览，所有颜色沿用产品主题。 */
+.audio-meter-slot {
+  display: inline-flex;
+  align-items: center;
+}
+.audio-meter-group {
+  position: relative;
+  display: inline-flex;
+}
+.audio-meter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-surface-raised);
+  padding: 4px 8px;
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-11px);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.audio-meter-trigger:hover {
+  color: var(--ui-text-primary);
+}
+.audio-meter-popover {
+  position: fixed;
+  transform: translateY(-100%);
+  z-index: 100;
+  display: grid;
+  gap: 10px;
+  width: 232px;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-surface-base);
+  color: var(--ui-text-primary);
+  box-shadow: var(--ui-shadow-md);
+  font-size: var(--ui-font-size-11px);
+}
+.audio-meter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.audio-meter-refresh {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ui-text-secondary);
+  cursor: pointer;
+}
+.audio-meter-refresh:hover {
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-primary);
+}
+.audio-meter-switch {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-surface-raised);
+  cursor: pointer;
+  padding: 0;
+}
+.audio-meter-switch[aria-checked="true"] {
+  border-color: var(--ui-action);
+  background: var(--ui-action);
+}
+.audio-meter-switch span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ui-text-secondary);
+  transition: transform 150ms;
+}
+.audio-meter-switch[aria-checked="true"] span {
+  transform: translateX(12px);
+  background: var(--ui-action-foreground);
+}
+.audio-meter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.audio-meter-row select {
+  max-width: 132px;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-primary);
+  padding: 4px;
+}
+body:has(.audio-meter-group) [data-testid="local-audio-capture-toggle"] {
+  display: none;
+}
+body:has(.audio-meter-group)
+  [data-testid="quick-controls-content"]
+  div[title]:has([data-testid="audio-device-select"]) {
+  display: none;
+}
+.audio-meter-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.audio-meter-off {
+  opacity: 0.6;
+}
+.audio-meter-bars {
+  display: inline-flex;
+  height: 12px;
+  align-items: center;
+  gap: 2px;
+}
+.audio-meter-bars i {
+  display: block;
+  width: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ui-text-secondary);
+  opacity: 0.35;
+}
+.audio-meter-bars[data-state="active"] i {
+  background: var(--ui-action);
+  opacity: 0.85;
+  animation: audio-meter-pulse 1.05s ease-in-out infinite alternate;
+}
+.audio-meter-bars[data-state="active"] i:nth-child(2) {
+  animation-delay: -.65s;
+}
+.audio-meter-bars[data-state="active"] i:nth-child(3) {
+  animation-delay: -.3s;
+}
+.audio-meter-bars[data-state="active"] i:nth-child(4) {
+  animation-delay: -.8s;
+}
+@keyframes audio-meter-pulse {
+  from {
+    height: 3px;
+  }
+  to {
+    height: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audio-meter-bars[data-state="active"] i {
+    animation: none;
+    height: 7px;
+  }
+}

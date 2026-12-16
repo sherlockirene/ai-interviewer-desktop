@@ -1,0 +1,175 @@
+/* 中文：正式设置布局限定作用域，保持现有表单和 Provider 卡片样式。 */
+.settings-workspace {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ui-surface-base);
+  color: var(--ui-text-primary);
+}
+.settings-workspace[data-windows-window-frame="true"] {
+  height: 100%;
+  min-height: 0;
+}
+.settings-workspace[data-embedded="true"] {
+  height: 100%;
+  min-height: 0;
+}
+.settings-workspace-header {
+  padding: 20px 28px 0;
+}
+.settings-workspace-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.settings-workspace-sidebar {
+  flex: 0 0 var(--settings-navigation-width, 224px);
+  width: var(--settings-navigation-width, 224px);
+  min-width: 176px;
+  max-width: 320px;
+  overflow: hidden;
+  background: var(--ui-surface-sidebar);
+  border-right: 1px solid var(--ui-border);
+}
+.settings-workspace-nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 24px 12px;
+}
+.settings-workspace-resizer {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 10px;
+  margin: 0 -5px;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+.settings-workspace-resizer::before,
+.settings-workspace-resizer::after {
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+  content: "";
+  transform: translateX(-50%);
+}
+.settings-workspace-resizer::before {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ui-border);
+  transition: background-color 140ms ease, width 140ms ease;
+}
+.settings-workspace-resizer::after {
+  top: 50%;
+  width: 3px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--ui-text-secondary);
+  opacity: 0;
+  transition: opacity 140ms ease;
+  transform: translate(-50%, -50%);
+}
+.settings-workspace-resizer:hover::before,
+.settings-workspace-resizer:focus-visible::before,
+.settings-workspace-body[data-resizing="true"]
+  .settings-workspace-resizer::before {
+  width: 2px;
+  background: var(--ui-action);
+}
+.settings-workspace-resizer:hover::after,
+.settings-workspace-resizer:focus-visible::after,
+.settings-workspace-body[data-resizing="true"]
+  .settings-workspace-resizer::after {
+  opacity: 0.68;
+}
+.settings-workspace-body[data-resizing="true"] {
+  cursor: col-resize;
+  user-select: none;
+}
+.settings-workspace-nav input {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 20px;
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  color: var(--ui-text-primary);
+  font-size: var(--ui-font-size-13px);
+}
+.settings-workspace-nav input:focus {
+  outline: 1px solid var(--ui-action);
+}
+.settings-workspace-nav p {
+  font-size: var(--ui-font-size-13px);
+  color: var(--ui-text-secondary);
+  padding: 10px;
+}
+.settings-workspace-nav [role="tablist"] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+}
+.settings-workspace-nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  text-align: left;
+  font-size: var(--ui-font-size-14px);
+  color: var(--ui-text-secondary);
+  border-radius: 6px;
+}
+.settings-workspace-nav button:hover {
+  background: var(--ui-neutral-hover);
+  color: var(--ui-text-primary);
+}
+.settings-workspace-nav button[aria-selected="true"] {
+  color: var(--ui-action);
+  background: var(--ui-selected-surface);
+  font-weight: 500;
+}
+.settings-workspace-nav button[data-account="true"] {
+  margin-top: 0;
+}
+.settings-workspace button:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+.settings-workspace-resizer:focus-visible {
+  outline: none;
+}
+.settings-workspace-content {
+  min-width: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 32px 64px;
+  container: settings-content / inline-size;
+}
+.settings-workspace-content > h1 {
+  margin-bottom: 32px;
+}
+.settings-workspace .settings-section-frame {
+  margin-bottom: 24px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  .settings-workspace-nav {
+    padding: 16px 8px;
+  }
+  .settings-workspace-nav button {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .settings-workspace-content {
+    padding: 20px 16px;
+  }
+}

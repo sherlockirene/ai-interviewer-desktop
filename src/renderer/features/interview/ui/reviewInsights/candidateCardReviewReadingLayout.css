@@ -1,0 +1,1261 @@
+/* 中文：正式面试者单题复盘采用已确认的摘要、图表与诊断阅读层级。 */
+[data-card-review-card] :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) {
+  --candidate-reading-surface: var(--ui-surface-raised);
+  --candidate-reading-border: color-mix(
+    in srgb,
+    var(--ui-border) 88%,
+    transparent
+  );
+  --candidate-reading-radius: 16px;
+  --candidate-reading-title-size: var(--text-lg);
+  --candidate-reading-material-shadow: var(--ui-shadow-xs);
+  --candidate-reading-material-highlight: transparent;
+  --candidate-reading-inspector: color-mix(
+    in srgb,
+    var(--candidate-reading-surface) 78%,
+    var(--ui-review-area-single-surface) 22%
+  );
+  container: candidate-card-ready / inline-size;
+}
+
+[data-ui-theme][data-theme-mode="light"]
+  [data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) {
+  --candidate-reading-material-highlight: color-mix(
+    in srgb,
+    var(--ui-surface-base) 48%,
+    transparent
+  );
+}
+
+[data-ui-theme][data-theme-mode="dark"]
+  [data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) {
+  --candidate-reading-material-highlight: color-mix(
+    in srgb,
+    var(--ui-text-primary) 5%,
+    transparent
+  );
+}
+
+/* 中文：摘要以三张同材质卡片并列，长文本自然换行，不制造空白占位。 */
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  section[data-candidate-review-context] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  section[data-candidate-review-context][data-candidate-review-summary-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  section[data-candidate-review-context][data-candidate-review-summary-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-summary-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--candidate-reading-border);
+  border-radius: var(--candidate-reading-radius);
+  background: var(--candidate-reading-surface);
+  box-shadow: var(--candidate-reading-material-shadow), inset 0 1px 0
+    var(--candidate-reading-material-highlight);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-summary-card > h4,
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__toolbar
+  > h4 {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--candidate-reading-title-size);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-summary-card > p {
+  margin: 10px 0 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-base);
+  font-weight: 450;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-summary-capabilities {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-review-summary-capabilities
+  > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-review-summary-capabilities
+  > div
+  > span {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--candidate-reading-inspector);
+  color: var(--ui-text-secondary);
+}
+
+/* 中文：优先级和具体问题同排，洞察完整度作为标题元数据，不抢主标题。 */
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  header[data-review-section-header] {
+  align-items: flex-start;
+  gap: 16px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  [data-review-section-header]
+  > div:first-child
+  > div:first-child {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-ready-completeness {
+  display: inline-grid;
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-ready-completeness__value {
+  z-index: 1;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .review-section-context-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .review-section-context-row > p {
+  min-width: 0;
+  max-width: 78ch;
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-xl);
+  font-weight: 620;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .review-section-priority {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  padding: 4px 9px;
+  border: 1px solid var(--ui-status-warning-border);
+  border-radius: 7px;
+  background: var(--ui-status-warning-surface);
+  color: var(--ui-status-warning);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* 中文：雷达主图与右侧三图构成有主次的 Bento 图表区。 */
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  [data-candidate-review-charts] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 18px;
+  margin: 0;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) [data-single-card-chart],
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__explanation-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--candidate-reading-border);
+  border-radius: var(--candidate-reading-radius);
+  background: var(--candidate-reading-surface);
+  box-shadow: var(--candidate-reading-material-shadow), inset 0 1px 0
+    var(--candidate-reading-material-highlight);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) [data-single-card-chart] h4,
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__explanation-card
+  > h4 {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--candidate-reading-title-size);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) [data-chart-description] {
+  max-width: 72ch;
+  margin-top: 6px;
+  color: var(--ui-text-subtle);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) [data-review-chart-content] {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-overview__stack {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  align-content: stretch;
+  min-width: 0;
+  min-height: 0;
+  gap: 16px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-overview__stack
+  > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-overview__stack
+  > div
+  > section {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-overview__stack
+  [data-review-chart-content] {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* 中文：评分图保留生产雷达原语与泛光；圆形指标等尺寸、同轴对齐。 */
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__scale {
+  display: grid;
+  grid-auto-flow: row;
+  align-content: start;
+  justify-content: start;
+  justify-items: start;
+  gap: 4px;
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__scale > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__stage {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  min-height: 0;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar {
+  position: relative;
+  height: calc(22rem + 18px);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar
+  > [data-chart-panel-header] {
+  position: absolute;
+  z-index: 1;
+  inset: 18px 18px auto;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar
+  > [data-chart-panel-header]
+  > div:first-child {
+  display: grid;
+  width: calc(50% - 52px);
+  gap: 6px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar
+  > [data-chart-panel-header]
+  [data-chart-description] {
+  margin-top: 0;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar
+  .candidate-card-review-radar__content[data-review-chart-content] {
+  position: absolute;
+  inset: 14px;
+  display: grid;
+  height: auto;
+  margin: 0;
+  place-items: center;
+  transform: translateY(12px);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__plot {
+  position: relative;
+  width: min(100%, 30rem);
+  height: 100%;
+  aspect-ratio: auto;
+  justify-self: center;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__plot
+  [data-radar-axis-controls] {
+  container-type: size;
+  --radar-axis-gap: 17px;
+}
+
+/* 中文：按钮锚定雷达外圈顶点，再按自身边缘外移；避免按中心定位造成间距不均。 */
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__plot
+  [data-radar-axis-controls]
+  > [data-radar-axis-select]:nth-child(1) {
+  left: 50% !important;
+  top: 14% !important;
+  transform: translate(-50%, calc(-100% - var(--radar-axis-gap))) !important;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__plot
+  [data-radar-axis-controls]
+  > [data-radar-axis-select]:nth-child(2) {
+  left: 74.252% !important;
+  top: 38.875% !important;
+  transform: translate(var(--radar-axis-gap), -50%) !important;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__plot
+  [data-radar-axis-controls]
+  > [data-radar-axis-select]:nth-child(3) {
+  left: 64.989% !important;
+  top: 79.124% !important;
+  transform: translate(-50%, var(--radar-axis-gap)) !important;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__plot
+  [data-radar-axis-controls]
+  > [data-radar-axis-select]:nth-child(4) {
+  left: 35.011% !important;
+  top: 79.124% !important;
+  transform: translate(-50%, var(--radar-axis-gap)) !important;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__plot
+  [data-radar-axis-controls]
+  > [data-radar-axis-select]:nth-child(5) {
+  left: 25.748% !important;
+  top: 38.875% !important;
+  transform: translate(calc(-100% - var(--radar-axis-gap)), -50%) !important;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__plot
+  [data-radar-axis-select] {
+  background: transparent;
+  font-size: var(--text-sm);
+  translate: none !important;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__plot
+  [data-radar-axis-select][aria-pressed="true"] {
+  background: var(--candidate-reading-surface);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__center {
+  display: grid;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  gap: 2px;
+  max-width: 100%;
+  transform: translate(-50%, -50%);
+  color: var(--ui-text-secondary);
+  font-size: clamp(0.7rem, 1.1vw, 0.8125rem);
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__center > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__center strong {
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__center small {
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__center
+  > span:last-child {
+  color: var(--ui-text-subtle);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar-layout {
+  --reading-weight-ink: color-mix(
+    in srgb,
+    var(--ui-chart-heat-mid) 55%,
+    var(--ui-text-secondary) 45%
+  );
+  display: grid;
+  container: candidate-review-insight-layout / inline-size;
+  align-content: start;
+  min-width: 0;
+  gap: 14px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__focus {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__focus > span {
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__focus
+  > strong {
+  color: var(--ui-text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__metrics-content {
+  margin-top: 10px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__metrics,
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__explanations {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 2vw, 22px);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__metrics {
+  --candidate-review-metric-ring-size: clamp(144px, 30cqw, 176px);
+  --candidate-review-metric-ring-gap: clamp(16px, 3cqw, 32px);
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--candidate-review-metric-ring-gap);
+  margin-top: 0;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__metrics > div {
+  grid-column: auto;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring {
+  display: grid;
+  position: relative;
+  min-width: 0;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__trigger {
+  display: grid;
+  width: min(100%, var(--candidate-review-metric-ring-size));
+  grid-template-rows: auto auto auto;
+  justify-self: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: center;
+  cursor: help;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__graphic {
+  display: grid;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__track {
+  stroke: color-mix(in srgb, var(--ui-chart-grid) 75%, transparent);
+  stroke-width: 6;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__value {
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 220ms ease, stroke-dashoffset 220ms ease;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-review-metric-ring--weight
+  .candidate-review-metric-ring__value,
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-review-metric-ring--opportunity
+  .candidate-review-metric-ring__value {
+  stroke-linecap: butt;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__contribution {
+  stroke: var(--ui-text-subtle);
+  stroke-width: 5;
+  opacity: 0.5;
+  transition: stroke-dasharray 220ms ease;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__number {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-review-metric-ring__number
+  strong {
+  font-size: var(--text-3xl);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__number small {
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__label {
+  color: var(--ui-text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__caption {
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__caption b {
+  color: var(--ui-text-secondary);
+  font-weight: 500;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__tooltip {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 10px);
+  left: 50%;
+  width: min(250px, calc(100vw - 48px));
+  padding: 12px 14px;
+  transform: translateX(-50%);
+  border: 1px solid var(--candidate-reading-border);
+  border-radius: 12px;
+  background: var(--ui-surface-popover);
+  color: var(--ui-text-primary);
+  box-shadow: var(--ui-shadow-md);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-review-metric-ring__tooltip[hidden] {
+  display: none;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-review-metric-ring--score
+  .candidate-review-metric-ring__tooltip {
+  left: 0;
+  transform: none;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-review-metric-ring--opportunity
+  .candidate-review-metric-ring__tooltip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__explanations {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-radar__explanations
+  p {
+  margin: 8px 0 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) [data-leverage-conclusion] p {
+  color: var(--ui-text-secondary);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) [data-leverage-conclusion] b {
+  color: var(--ui-status-warning);
+  font-weight: 600;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) [data-leverage-conclusion] small {
+  display: block;
+  margin-top: 7px;
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* 中文：维度选择是独立的单组控件；五个入口共用列宽和文字基线。 */
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details {
+  min-width: 0;
+  container: candidate-review-details / inline-size;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__toolbar {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__navigation {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  box-sizing: border-box;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--candidate-reading-border);
+  border-radius: 11px;
+  background: var(--candidate-reading-surface);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__dimension {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__dimension
+  strong {
+  flex: 0 0 auto;
+  font-size: inherit;
+  font-weight: 650;
+  line-height: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__navigation
+  > span {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  text-align: center;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__dimension[aria-selected="true"] {
+  background: var(--ui-action);
+  color: var(--ui-action-foreground);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__dimension:hover:not([aria-selected="true"]) {
+  background: var(--ui-neutral-hover);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) button:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 3px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__diagnosis {
+  min-width: 0;
+  margin: 0;
+}
+
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  [data-candidate-dimension-workspace-variant="reading"] {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  [data-candidate-dimension-workspace-variant="reading"]
+  > h4 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  [data-candidate-dimension-workspace-variant="reading"]
+  .candidate-review-diagnosis-copy__entries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin: 0;
+}
+
+[data-card-review-card]
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  [data-candidate-dimension-workspace-variant="reading"]
+  .candidate-review-diagnosis-copy__entry {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--candidate-reading-border);
+  border-radius: var(--candidate-reading-radius);
+  background: var(--candidate-reading-surface);
+  box-shadow: var(--candidate-reading-material-shadow), inset 0 1px 0
+    var(--candidate-reading-material-highlight);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-diagnosis-copy__label {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--candidate-reading-title-size);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-diagnosis-copy__body {
+  margin: 8px 0 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__rewrites {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__rewrites[data-has-dimension-rewrite="false"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__rewrite-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--candidate-reading-border);
+  border-radius: var(--candidate-reading-radius);
+  background: var(--candidate-reading-surface);
+  box-shadow: var(--candidate-reading-material-shadow), inset 0 1px 0
+    var(--candidate-reading-material-highlight);
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__rewrite-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__rewrite-heading
+  > h5 {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--candidate-reading-title-size);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__rewrite-heading
+  > span {
+  flex: 0 0 auto;
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  .candidate-card-review-details__rewrite-card
+  > p {
+  margin-top: 12px;
+  color: var(--ui-text-primary);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+:is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+  [data-review-rewrite-card]
+  > [data-missing-section] {
+  height: 100%;
+}
+
+@container candidate-card-ready (max-width: 960px) {
+  [data-card-review-card]
+    :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    section[data-candidate-review-context][data-candidate-review-summary-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-review-summary-grid
+    > article:first-child {
+    grid-column: auto;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-summary-card {
+    padding: 15px 14px;
+  }
+
+  [data-card-review-card]
+    :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    [data-candidate-review-charts] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-overview__stack {
+    display: flex;
+    grid-template-rows: none;
+    min-height: auto;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-overview__stack
+    > div
+    > section {
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    [data-candidate-secondary-chart="contribution"]
+    [data-review-chart-content],
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    [data-candidate-secondary-chart="score"]
+    [data-review-chart-content] {
+    height: 144px;
+    flex: 0 0 144px;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    [data-candidate-secondary-chart="leverage"]
+    [data-review-chart-content] {
+    height: 112px;
+    flex: 0 0 112px;
+  }
+}
+
+@container candidate-card-ready (max-width: 560px) {
+  [data-card-review-card]
+    :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    section[data-candidate-review-context][data-candidate-review-summary-count] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-review-summary-grid
+    > article:first-child {
+    grid-column: auto;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-overview__stack {
+    gap: 12px;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-details__navigation {
+    width: 100%;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar
+    > [data-chart-panel-header] {
+    position: relative;
+    inset: auto;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar {
+    height: auto;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar
+    > [data-chart-panel-header]
+    > div:first-child {
+    display: block;
+    width: auto;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar
+    > [data-chart-panel-header]
+    [data-chart-description] {
+    margin-top: 6px;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar
+    .candidate-card-review-radar__content[data-review-chart-content] {
+    position: relative;
+    inset: auto;
+    height: auto;
+    margin-top: 14px;
+    transform: none;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__plot {
+    width: min(100%, 23rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls] {
+    --radar-axis-gap: 14px;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(1) {
+    left: 50% !important;
+    top: 25% !important;
+    transform: translate(-50%, calc(-100% - var(--radar-axis-gap))) !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(2) {
+    left: 73.775% !important;
+    top: 42.275% !important;
+    transform: translate(var(--radar-axis-gap), -50%) !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(3) {
+    left: 64.7% !important;
+    top: 70.225% !important;
+    transform: translate(-50%, var(--radar-axis-gap)) !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(4) {
+    left: 35.3% !important;
+    top: 70.225% !important;
+    transform: translate(-50%, var(--radar-axis-gap)) !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(5) {
+    left: 26.225% !important;
+    top: 42.275% !important;
+    transform: translate(calc(-100% - var(--radar-axis-gap)), -50%) !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-select] {
+    padding-right: 4px;
+    padding-left: 4px;
+    font-size: var(--text-xs) !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__scale {
+    justify-items: start;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__center
+    strong {
+    font-size: 1.375rem;
+  }
+}
+
+@container candidate-card-ready (max-width: 368px) {
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls] {
+    --radar-axis-gap: 12px;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(1) {
+    top: 27.5% !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(2) {
+    left: 71.398% !important;
+    top: 43.048% !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(3) {
+    left: 63.23% !important;
+    top: 68.203% !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(4) {
+    left: 36.77% !important;
+    top: 68.203% !important;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__plot
+    [data-radar-axis-controls]
+    > [data-radar-axis-select]:nth-child(5) {
+    left: 28.602% !important;
+    top: 43.048% !important;
+  }
+}
+
+@container candidate-review-insight-layout (max-width: 420px) {
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__metrics {
+    --candidate-review-metric-ring-size: clamp(96px, 27cqw, 120px);
+    --candidate-review-metric-ring-gap: clamp(8px, 2cqw, 14px);
+  }
+}
+
+@container candidate-review-insight-layout (max-width: 280px) {
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-radar__metrics {
+    --candidate-review-metric-ring-size: 112px;
+    --candidate-review-metric-ring-gap: 0px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}
+
+@container candidate-review-insight-layout (max-width: 520px) {
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__explanations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-card-review-radar__explanation-card {
+    grid-column: auto;
+  }
+}
+
+@container candidate-review-details (max-width: 600px) {
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__rewrites {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container candidate-review-details (max-width: 520px) {
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+  }
+
+  [data-card-review-card]
+    :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    [data-candidate-dimension-workspace-variant="reading"]
+    .candidate-review-diagnosis-copy__entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container candidate-review-details (max-width: 420px) {
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__dimension {
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 3px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    [data-card-review-card]
+    [data-candidate-dimension-workspace-variant="reading"]
+    .candidate-review-diagnosis-copy__entries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-card-review-details__rewrites {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review]) .candidate-review-metric-ring__value,
+  :is([data-candidate-card-ready-review], [data-interviewer-card-ready-review])
+    .candidate-review-metric-ring__contribution {
+    transition: none;
+  }
+}

@@ -1,0 +1,279 @@
+/* 中文：内容卡片沿用同一表面材质，只根据内容关系调整栅格。 */
+
+.single-card-review-reading-flow .reading-flow-summary-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.single-card-review-reading-flow .reading-flow-summary-group > article {
+  min-width: 0;
+}
+
+.single-card-review-reading-flow .reading-flow-summary-group > article > p {
+  margin: 10px 0 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.single-card-review-reading-flow .reading-flow-summary-group__capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-summary-group__capabilities
+  > span:first-child {
+  flex-basis: 100%;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-summary-group__capabilities
+  > span:not(:first-child) {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--reading-inspector-surface);
+}
+
+.single-card-review-reading-flow .reading-flow-details-group {
+  min-width: 0;
+  container: reading-details / inline-size;
+}
+
+.single-card-review-reading-flow .reading-flow-details-group__toolbar {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  justify-content: start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.single-card-review-reading-flow .reading-flow-details-group__toolbar > h3 {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--reading-title-size);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group
+  .single-card-review-reading-flow__dimensions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  justify-self: stretch;
+  margin: 0;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--reading-border);
+  border-radius: 10px;
+  background: var(--reading-inspector-surface);
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group
+  .single-card-review-reading-flow__dimensions
+  > button {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+  cursor: pointer;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group
+  .single-card-review-reading-flow__dimensions
+  strong {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group
+  .single-card-review-reading-flow__dimensions
+  > button[aria-pressed="true"] {
+  background: var(--ui-action);
+  color: var(--ui-action-foreground);
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group
+  .single-card-review-reading-flow__dimensions
+  > button:hover:not([aria-pressed="true"]) {
+  background: var(--ui-neutral-hover);
+}
+
+.single-card-review-reading-flow .reading-flow-details-group__diagnostics {
+  min-width: 0;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group
+  [data-candidate-dimension-workspace] {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group
+  [data-candidate-dimension-workspace]
+  > h4 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.single-card-review-reading-flow .candidate-review-diagnosis-copy__entries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+
+.single-card-review-reading-flow .candidate-review-diagnosis-copy__entry,
+.single-card-review-reading-flow .reading-flow-details-group__rewrite-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--reading-border);
+  border-radius: var(--reading-radius);
+  background: var(--reading-surface);
+  box-shadow: none;
+}
+
+.single-card-review-reading-flow .candidate-review-diagnosis-copy__label,
+.single-card-review-reading-flow
+  .reading-flow-details-group__rewrite-heading
+  > h4 {
+  margin: 0;
+  color: var(--ui-text-primary);
+  font-size: var(--reading-title-size);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.single-card-review-reading-flow .candidate-review-diagnosis-copy__body,
+.single-card-review-reading-flow .reading-flow-details-group__rewrite-card > p {
+  margin: 8px 0 0;
+  color: var(--ui-text-primary);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.single-card-review-reading-flow .reading-flow-details-group__rewrites {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group__rewrites[data-has-dimension-rewrite="false"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.single-card-review-reading-flow .reading-flow-details-group__rewrite-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.single-card-review-reading-flow
+  .reading-flow-details-group__rewrite-heading
+  > span {
+  flex: none;
+  color: var(--ui-text-subtle);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.single-card-review-reading-flow .reading-flow-details-group__rewrite-card > p {
+  margin-top: 12px;
+}
+
+@container reading-details (max-width: 760px) {
+  .single-card-review-reading-flow .reading-flow-details-group__rewrites {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container reading-details (max-width: 640px) {
+  .single-card-review-reading-flow .reading-flow-details-group__toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+  }
+
+  .single-card-review-reading-flow
+    .reading-flow-details-group
+    .single-card-review-reading-flow__dimensions {
+    width: 100%;
+  }
+
+  .single-card-review-reading-flow .candidate-review-diagnosis-copy__entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container reading-details (max-width: 520px) {
+  .single-card-review-reading-flow .candidate-review-diagnosis-copy__entries,
+  .single-card-review-reading-flow .reading-flow-details-group__rewrites {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .single-card-review-reading-flow
+    .reading-flow-details-group
+    .single-card-review-reading-flow__dimensions
+    > button {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .single-card-review-reading-flow .reading-flow-summary-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

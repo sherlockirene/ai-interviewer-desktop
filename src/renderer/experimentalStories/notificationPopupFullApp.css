@@ -1,0 +1,9 @@
+/* 仅作用于 Story 的操作面板，不修改应用内的通知样式。 */
+.notification-popup-demo { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.notification-popup-demo__controls { position: absolute; z-index: 200; left: 16px; bottom: 44px; display: grid; gap: 8px; max-width: min(480px, calc(100vw - 32px)); padding: 12px 14px; color: var(--ui-text-primary); background: var(--ui-surface-popover); border: 1px solid var(--ui-border); border-radius: 12px; box-shadow: var(--ui-panel-shadow); font-size: 12px; }
+.notification-popup-demo__controls > span { color: var(--ui-text-secondary); }
+.notification-popup-demo__controls > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.notification-popup-demo__controls button { padding: 6px 9px; border: 1px solid var(--ui-border); border-radius: 7px; color: var(--ui-text-primary); }
+.notification-popup-demo__controls button:hover { background: var(--ui-neutral-hover); }
+.notification-popup-demo__controls button:focus-visible { outline: 2px solid var(--ui-action); outline-offset: 2px; }
+.notification-popup-demo__cursor { position: fixed; z-index: 220; left: -8px; top: -8px; width: 16px; height: 16px; border: 2px solid var(--ui-text-primary); border-radius: 50%; background: var(--ui-action); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ui-action) 22%, transparent); pointer-events: none; opacity: 0; transition: opacity 160ms ease; }

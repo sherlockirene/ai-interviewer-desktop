@@ -1,0 +1,11 @@
+import { Meta, Title } from '@storybook/addon-docs/blocks';
+import { AcceptanceMatrixDocs } from './AcceptanceMatrixDocs';
+
+<Meta title="产品视觉验收/验收说明与覆盖矩阵" />
+
+<Title>生产应用视觉验收</Title>
+左侧选择能力和状态即可直达正式页面；顶部切换正式主题、字号与窗口条件。完整应用入口保留自由浏览。此处不展示实验视觉。
+
+<AcceptanceMatrixDocs />
+
+维护框架时运行 `pnpm check:acceptance`：依次执行边界、生产路由与设置分类登记、矩阵同步、类型、构建、框架回归及明暗交互。新增入口必须有场景或带原因的精确入口缺口；入口登记不代表全部交互状态已覆盖。PR、分支更新和发布复用同一入口。初始化失败显示 Storybook 框架错误，不代表生产业务异常。

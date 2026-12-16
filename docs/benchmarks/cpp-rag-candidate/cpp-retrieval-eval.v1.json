@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "corpusSha256": "9d28f4728d2074a513775641c27dd452ad10a4e5692cfa14dd18e84f38cc1470",
+  "topK": 5,
+  "cases": [
+    {
+      "id": "move-transfer",
+      "split": "development",
+      "category": "cpp-semantics",
+      "query": "std::move 本身会搬走对象资源，还是要看后续调用哪个函数？",
+      "answerability": "answerable",
+      "anchors": ["是否转移资源取决于后续选中的构造、赋值或其他函数实现"],
+      "sourceRef": "move 与值类别 / move-value-categories-q03"
+    },
+    {
+      "id": "vector-reallocation",
+      "split": "development",
+      "category": "containers",
+      "query": "vector 扩容后，之前保存的元素地址、引用和迭代器还可继续使用吗？",
+      "answerability": "answerable",
+      "anchors": ["指向旧元素的引用、指针和迭代器全部失效"],
+      "sourceRef": "vector / vector-invalidation-q02"
+    },
+    {
+      "id": "abi-extern-c",
+      "split": "development",
+      "category": "abi-linkage",
+      "query": "extern C 会把 C++ 参数类型转成 C 类型吗？std::string 能因此安全跨语言传递吗？",
+      "answerability": "answerable",
+      "anchors": ["不会把 C++ 参数类型转换成其他语言可识别的类型"],
+      "sourceRef": "ABI 与 name mangling / extern C 问答"
+    },
+    {
+      "id": "strong-guarantee",
+      "split": "development",
+      "category": "exception-safety",
+      "query": "批量变更中途失败时，强异常保证要求调用前的什么状态保持不变？",
+      "answerability": "answerable",
+      "anchors": ["可观察状态保持调用前的值"],
+      "sourceRef": "RAII 与异常安全 / 强异常保证问答"
+    },
+    {
+      "id": "aba-tag",
+      "split": "development",
+      "category": "concurrency",
+      "query": "给指针加版本 tag 后为什么仍不能直接读 p->next？",
+      "answerability": "answerable",
+      "anchors": ["tag 扩大 CAS 比较的身份信息", "却没有保持 p 所指对象存活"],
+      "sourceRef": "ABA 与安全回收 / aba-reclamation-q02"
+    },
+    {
+      "id": "condition-predicate",
+      "split": "development",
+      "category": "concurrency",
+      "query": "condition_variable 醒来后为什么还要持锁重查队列条件？",
+      "answerability": "answerable",
+      "anchors": ["等待可能虚假唤醒", "谓词重检与后续取走操作必须处于同一临界区"],
+      "sourceRef": "mutex 与 condition_variable / 等待谓词问答"
+    },
+    {
+      "id": "queue-close",
+      "split": "development",
+      "category": "concurrency",
+      "query": "关闭阻塞队列时，已接受但未消费的工作是否要丢弃？",
+      "answerability": "answerable",
+      "anchors": ["已经接受的元素仍可出队", "只有队列已关闭且为空才返回 closed"],
+      "sourceRef": "mutex 与 condition_variable / 队列关闭问答"
+    },
+    {
+      "id": "spsc-slot-reuse",
+      "split": "development",
+      "category": "concurrency",
+      "query": "SPSC 消费者清理槽位后，生产者凭什么知道可以重新构造？",
+      "answerability": "answerable",
+      "anchors": ["消费者才 release 推进 `read`", "生产者 acquire 观察到允许该槽位重用的推进"],
+      "sourceRef": "SPSC 队列 / spsc-queue 的槽位复用说明"
+    },
+    {
+      "id": "tcp-framing",
+      "split": "development",
+      "category": "networking",
+      "query": "TCP 接收端应该依据什么判断一条应用消息已经收完整？",
+      "answerability": "answerable",
+      "anchors": ["TCP 提供有序字节流", "长度前缀协议要先收齐头部"],
+      "sourceRef": "TCP framing / 分帧边界说明"
+    },
+    {
+      "id": "epoll-et",
+      "split": "development",
+      "category": "networking",
+      "query": "epoll ET 只读走部分数据就再次等待，可能发生什么？",
+      "answerability": "answerable",
+      "anchors": ["剩余可读数据可能不再触发通知", "继续非阻塞读取到 EAGAIN"],
+      "sourceRef": "epoll LT 与 ET / 部分读取问答"
+    },
+    {
+      "id": "abi-table",
+      "split": "development",
+      "category": "abi-linkage",
+      "query": "ABI 中源码 API、语言链接、符号编码与绑定、调用约定分别如何验证？",
+      "answerability": "answerable",
+      "anchors": ["源码 API", "语言链接", "目标 psABI 与生成代码"],
+      "sourceRef": "ABI 与 name mangling / ABI 证据表"
+    },
+    {
+      "id": "no-answer-python",
+      "split": "development",
+      "category": "out-of-scope",
+      "query": "C++20 标准规定 Python GIL 如何调度多线程吗？",
+      "answerability": "unanswerable",
+      "anchors": [],
+      "sourceRef": null
+    },
+    {
+      "id": "object-storage-lifetime",
+      "split": "holdout",
+      "category": "object-lifetime",
+      "query": "拿到一块足够大的缓冲区并转换成 T* 后，就能立即读取对象成员了吗？",
+      "answerability": "answerable",
+      "anchors": ["对象还要满足类型的对齐、大小与生命周期开始条件", "不能保证任意 T 已经构造完成"],
+      "sourceRef": "对象生命周期与布局 / object-lifetime-layout-q01"
+    },
+    {
+      "id": "odr-extern-definition",
+      "split": "holdout",
+      "category": "abi-linkage",
+      "query": "头文件里写 `extern int count;` 和 `int count;` 都只是声明吗？",
+      "answerability": "answerable",
+      "anchors": ["extern int x; 只声明", "int x; 已经是定义"],
+      "sourceRef": "ODR 与链接 / odr-linkage-q01"
+    },
+    {
+      "id": "concept-runtime-values",
+      "split": "holdout",
+      "category": "templates",
+      "query": "模板 concept 约束能替代运行时对每条报价数据的值域检查吗？",
+      "answerability": "answerable",
+      "anchors": ["它不在运行时逐个检查对象", "这些值仍需运行时处理"],
+      "sourceRef": "模板与 concepts / templates-concepts-q01"
+    },
+    {
+      "id": "requires-clause-expression",
+      "split": "holdout",
+      "category": "templates",
+      "query": "requires 子句和 requires 表达式在模板声明中分别承担什么作用？",
+      "answerability": "answerable",
+      "anchors": ["requires 子句把约束关联到模板或模板化函数声明", "requires 表达式通过一组需求形成 bool 值"],
+      "sourceRef": "模板与 concepts / templates-concepts-q02"
+    },
+    {
+      "id": "override-is-check",
+      "split": "holdout",
+      "category": "polymorphism",
+      "query": "override 是运行时开启虚分派的开关，还是编译期核对覆盖关系？",
+      "answerability": "answerable",
+      "anchors": ["override 用来核查意图，不负责在运行时开启某种开关"],
+      "sourceRef": "虚函数与去虚拟化 / vtable-devirtualization-q02"
+    },
+    {
+      "id": "raii-termination",
+      "split": "holdout",
+      "category": "exception-safety",
+      "query": "RAII 能否保证进程被强制终止时，所有资源析构函数都执行？",
+      "answerability": "answerable",
+      "anchors": ["终止进程等路径不保证执行这些析构"],
+      "sourceRef": "RAII 与异常安全 / raii-exception-safety-q01"
+    },
+    {
+      "id": "raii-heap-ownership",
+      "split": "holdout",
+      "category": "resource-management",
+      "query": "RAII 是否只适用于栈上资源？动态分配对象怎样建立释放责任？",
+      "answerability": "answerable",
+      "anchors": ["自动存储期的 unique_ptr 可以拥有动态分配对象", "只创建一个裸指针不会建立自动释放责任"],
+      "sourceRef": "RAII 与异常安全 / raii-exception-safety-q02"
+    },
+    {
+      "id": "atomic-does-not-publish-alone",
+      "split": "holdout",
+      "category": "memory-model",
+      "query": "把状态标志改成 atomic，另一线程就能安全读取旁边的普通 payload 吗？",
+      "answerability": "answerable",
+      "anchors": ["原子性只覆盖原子对象自身", "需要 release/acquire 等同步并证明消费者观察了对应发布"],
+      "sourceRef": "C++ memory model / cpp-memory-model-q02"
+    },
+    {
+      "id": "vector-reserve-size",
+      "split": "holdout",
+      "category": "containers",
+      "query": "对空 vector 调用 reserve 后，访问 v[0] 就是合法的吗？",
+      "answerability": "answerable",
+      "anchors": ["reserve 只预留容量，不增加元素", "对空 vector 使用 v[0] 仍违反访问前提"],
+      "sourceRef": "vector / vector-invalidation-q01"
+    },
+    {
+      "id": "named-rvalue-reference",
+      "split": "holdout",
+      "category": "cpp-semantics",
+      "query": "变量类型写成 T&& 后，为什么直接用变量名仍可能选中左值重载？",
+      "answerability": "answerable",
+      "anchors": ["r 的声明类型是 T&&，但用名字 r 访问对象得到 lvalue"],
+      "sourceRef": "move 与值类别 / move-value-categories-q02"
+    },
+    {
+      "id": "condition-wait-unlocks",
+      "split": "holdout",
+      "category": "concurrency",
+      "query": "condition_variable 的 wait 阻塞期间会一直持有 mutex 吗？唤醒后呢？",
+      "answerability": "answerable",
+      "anchors": ["wait 需要释放 mutex 并进入等待，唤醒后重新获取 mutex"],
+      "sourceRef": "mutex 与 condition_variable / mutex-condition-variable-q02"
+    },
+    {
+      "id": "shared-mutex-ownership",
+      "split": "holdout",
+      "category": "concurrency",
+      "query": "shared_mutex 能让多个写线程同时修改受保护数据吗？",
+      "answerability": "answerable",
+      "anchors": ["允许多个线程同时拥有共享锁，或一个线程拥有独占锁", "共享与独占互斥"],
+      "sourceRef": "shared_mutex / shared-mutex-q01"
+    },
+    {
+      "id": "spsc-one-empty-slot",
+      "split": "holdout",
+      "category": "concurrency",
+      "query": "循环队列有 5 个物理槽位时，为什么有效容量只有 4 条？",
+      "answerability": "answerable",
+      "anchors": ["可存 4 条消息", "始终保留一个空槽区分两种状态"],
+      "sourceRef": "SPSC 队列 / spsc-queue-l1-02"
+    },
+    {
+      "id": "draining-is-not-fin-wait",
+      "split": "holdout",
+      "category": "networking",
+      "query": "应用进入 draining 是否就代表 TCP 内核已经处于 FIN_WAIT？",
+      "answerability": "answerable",
+      "anchors": ["draining 描述应用停止接收新输出、等待本地待发内容排空的阶段", "二者不是同一套枚举"],
+      "sourceRef": "连接生命周期 / connection-lifecycle-l1-01"
+    },
+    {
+      "id": "connect-einprogress-not-success",
+      "split": "holdout",
+      "category": "networking",
+      "query": "非阻塞 connect 返回 EINPROGRESS 后，可写事件是否足以判定连接成功？",
+      "answerability": "answerable",
+      "anchors": ["可写可能伴随失败，不能直接当作已连接", "值为零才可确认连接成功"],
+      "sourceRef": "连接生命周期 / connection-lifecycle-l1-02"
+    },
+    {
+      "id": "epoll-event-read-race",
+      "split": "holdout",
+      "category": "networking",
+      "query": "收到 epoll 可读通知后，为什么 read 仍必须使用非阻塞方式并处理 EAGAIN？",
+      "answerability": "answerable",
+      "anchors": ["通知与 read 之间可能有其他消费者读走数据，或状态发生变化", "依然处理 EAGAIN、EINTR、EOF 和错误"],
+      "sourceRef": "epoll LT 与 ET / epoll-lt-et-q02"
+    },
+    {
+      "id": "tcp-call-boundary",
+      "split": "holdout",
+      "category": "networking",
+      "query": "发送端两次 send 是否保证接收端两次 recv 各自得到一条完整消息？",
+      "answerability": "answerable",
+      "anchors": ["不能按调用次数对应", "一次接收可能只拿到部分头部，也可能包含多个应用帧"],
+      "sourceRef": "TCP framing / tcp-framing-l1-01"
+    },
+    {
+      "id": "destroy-is-not-deallocate",
+      "split": "holdout",
+      "category": "object-lifetime",
+      "query": "对对象调用 destroy_at 后，原地址的内存是否已经自动归还给分配器？",
+      "answerability": "answerable",
+      "anchors": ["destroy_at 对现有对象执行销毁，不负责归还存储", "不能继续按活对象访问它"],
+      "sourceRef": "对象生命周期与布局 / object-lifetime-layout-q06"
+    },
+    {
+      "id": "return-move-nrvo",
+      "split": "holdout",
+      "category": "cpp-semantics",
+      "query": "从函数返回具名局部对象时，显式写 std::move 为什么可能反而降低优化机会？",
+      "answerability": "answerable",
+      "anchors": ["对该局部变量显式 move 会失去 NRVO 资格", "因此一般保留 return local"],
+      "sourceRef": "move 与值类别 / move-value-categories-q10"
+    },
+    {
+      "id": "no-answer-rust-borrow-checker",
+      "split": "holdout",
+      "category": "out-of-scope",
+      "query": "这份 C++ 资料如何解释 Rust borrow checker 对 Arc 循环引用的处理？",
+      "answerability": "unanswerable",
+      "anchors": [],
+      "sourceRef": null
+    },
+    {
+      "id": "no-answer-cuda-memory",
+      "split": "holdout",
+      "category": "out-of-scope",
+      "query": "资料给出的 CUDA 统一内存缺页延迟是多少？",
+      "answerability": "unanswerable",
+      "anchors": [],
+      "sourceRef": null
+    },
+    {
+      "id": "no-answer-hardware-throughput",
+      "split": "holdout",
+      "category": "out-of-scope",
+      "query": "这份资料在 Ryzen 7950X 上实测的 SPSC 队列吞吐量是多少？",
+      "answerability": "unanswerable",
+      "anchors": [],
+      "sourceRef": null
+    },
+    {
+      "id": "no-answer-java-gc",
+      "split": "holdout",
+      "category": "out-of-scope",
+      "query": "资料对 Java G1 垃圾回收器的停顿策略有什么结论？",
+      "answerability": "unanswerable",
+      "anchors": [],
+      "sourceRef": null
+    }
+  ]
+}

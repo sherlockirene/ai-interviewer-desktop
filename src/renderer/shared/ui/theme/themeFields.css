@@ -1,0 +1,81 @@
+/* 主题字段显式接入；配色不决定任意 input/textarea 的形态。 */
+[data-ui-theme] :is(.ui-field, .ui-field-shell) {
+  --ui-field-outline: var(--ui-input-border);
+  appearance: none;
+  border: 1px solid var(--ui-field-outline);
+  outline: none;
+  box-shadow: none;
+  /* 中文：轮廓即时替换，避免边框淡出期间与焦点内框短暂重叠。 */
+  transition-property: background-color, color;
+}
+
+/* 中文：悬停仍用中性色，焦点替换原边界而非在外侧追加第二圈。 */
+/* where 降低悬停权重，复合外壳聚焦时不会重新画回常态边框。 */
+[data-ui-theme] :where(.ui-field, .ui-field-shell):hover:not(:disabled) {
+  border-color: var(--ui-input-border-hover);
+}
+[data-ui-theme] :is(.ui-field):focus:not(:disabled),
+[data-ui-theme] .ui-field-shell:focus-within {
+  --ui-field-outline: var(--ui-action);
+  border-color: transparent;
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--ui-field-outline);
+}
+
+/* 中文：校验错误始终优先；不会叠加主题色焦点环。 */
+[data-ui-theme] :is(.ui-field)[aria-invalid="true"],
+[data-ui-theme]
+  :is(.ui-field)[aria-invalid="true"]:is(:focus, :hover):not(:disabled),
+[data-ui-theme] .ui-field-shell[data-invalid="true"] {
+  --ui-field-outline: var(--ui-status-error);
+}
+
+/* 中文：组合内控件不画框；外壳反馈聚焦，按钮背景指示键盘所在位置。 */
+[data-ui-theme] .settings-number-control .ui-field-shell input,
+[data-ui-theme] .settings-number-control .ui-field-shell input:focus,
+[data-ui-theme] [data-auth-password-row].ui-field-shell input,
+[data-ui-theme] [data-auth-password-row].ui-field-shell input:focus,
+[data-ui-theme] .ui-field-shell button {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+[data-ui-theme] [data-auth-password-row].ui-field-shell {
+  border-radius: 8px;
+  background: var(--ui-surface-input);
+  width: 100%;
+  max-width: 320px;
+  gap: 0;
+}
+[data-ui-theme] [data-auth-password-row].ui-field-shell input {
+  min-width: 0;
+  background: transparent;
+}
+[data-ui-theme] .ui-field-shell button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--ui-neutral-hover);
+  color: var(--ui-text-primary);
+}
+
+/* 中文：字段禁用时无彩色悬停；不覆盖复选框、开关及滑块的原生行为。 */
+[data-ui-theme] :is(.ui-field):disabled {
+  border-color: var(--ui-input-border);
+  box-shadow: none;
+}
+
+/* 融入页面的编辑区不画框；键盘聚焦仅给轻微表面反馈。 */
+[data-ui-theme] .ui-field-bare,
+[data-ui-theme] .ui-field-bare:is(:hover, :focus) {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  color: var(--ui-text-primary);
+  background: transparent;
+}
+[data-ui-theme] .ui-field-bare::placeholder {
+  color: var(--ui-text-secondary);
+}
+[data-ui-theme] .ui-field-bare:focus-visible {
+  background: var(--ui-neutral-hover);
+}

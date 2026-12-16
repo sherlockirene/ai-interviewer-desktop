@@ -1,0 +1,43 @@
+domains: [ai]
+sourceCapabilities:
+  byok: true
+  server: false
+runtimeDefaults:
+  baseUrl: https://api.anthropic.com/v1
+  model: claude-3-5-sonnet-20240620
+  defaultModels: [claude-3-5-sonnet-20240620, claude-3-5-haiku-20241022]
+capabilityDefaults:
+  protocolFamily: anthropic
+  request:
+    generationLimit: total
+    structuredOutput: prompt_only
+    runtimeContextWindowConfigurable: false
+validationAdapter:
+  validate: { type: ai }
+  listModels:
+    supported: true
+    endpoint: /models
+    authScheme: anthropic
+    modelResolver: openai
+  validateModel: { supported: false }
+requestPolicy:
+  endpoint: /messages
+  byokApiKeyRequired: true
+  stream: { supported: true, param: stream }
+  response_format: { supported: false }
+errorMapper:
+  401: provider_not_configured
+  403: permission_denied
+  429: retryable
+  default: retryable
+fallbackPolicy:
+  retryable: true
+  retryAfterHeader: Retry-After
+  fallbackToDefault: false
+ui:
+  displayName: Claude
+  errorMessages:
+    provider_not_configured: Claude key is invalid.
+    retryable: Claude service is unavailable. Please retry.
+    fatal: Unexpected error while validating Claude model.
+    permission_denied: Claude rejected the request.

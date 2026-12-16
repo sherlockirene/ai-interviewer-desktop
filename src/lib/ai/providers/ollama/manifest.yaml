@@ -1,0 +1,56 @@
+domains: [ai, embedding]
+sourceCapabilities:
+  byok: true
+  server: true
+runtimeDefaults:
+  baseUrl: http://localhost:11434
+  model: ''
+  defaultModels: []
+capabilityDefaults:
+  protocolFamily: ollama
+  reasoning:
+    enabled: true
+    deltaField: reasoning_content
+    messageField: reasoning_content
+  request:
+    generationLimit: total
+    structuredOutput: json_schema
+    runtimeContextWindowConfigurable: true
+validationAdapter:
+  validate: { type: ollama_with_models }
+  listModels:
+    supported: true
+    endpoint: /api/tags
+    authScheme: optional-bearer
+    modelResolver: ollama
+    modelCatalogResolver: ollama
+    capabilityDiscovery: provider_adapter
+  validateModel: { supported: true, strategy: model_list }
+requestPolicy:
+  endpoint: /api/chat
+  byokApiKeyRequired: false
+  stream: { supported: true, param: stream }
+  serverBinding:
+    supported: true
+    snapshotField: ollamaServerBaseUrl
+  response_format: { supported: false }
+errorMapper:
+  401: provider_not_configured
+  403: permission_denied
+  429: retryable
+  default: retryable
+fallbackPolicy:
+  retryable: true
+  retryAfterHeader: Retry-After
+  fallbackToDefault: false
+ui:
+  displayName: Ollama
+  byokAdd:
+    fields: [baseUrl, apiKey]
+    validateType: ollama_with_models
+    fieldLabels: { baseUrl: Ollama Base URL, apiKey: Ollama API Key (optional) }
+  errorMessages:
+    provider_not_configured: Model not found for this Ollama server.
+    retryable: Ollama is unavailable. Please retry.
+    fatal: Unexpected error while validating model.
+    permission_denied: Ollama rejected the request.

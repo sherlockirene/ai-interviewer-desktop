@@ -1,0 +1,24 @@
+/* 中文：实验画布中让滚动内容在底部渐隐，并由输入区上缘叠加渐变模糊。 */
+.pending-composer-preview [data-testid="main-shell-content-scroll"] {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 18px), rgba(0, 0, 0, .96) calc(100% - 14px), rgba(0, 0, 0, .78) calc(100% - 9px), rgba(0, 0, 0, .36) calc(100% - 4px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 18px), rgba(0, 0, 0, .96) calc(100% - 14px), rgba(0, 0, 0, .78) calc(100% - 9px), rgba(0, 0, 0, .36) calc(100% - 4px), transparent 100%);
+}
+.pending-composer-preview [data-testid="main-shell-pending-lane"] { padding-top: 0; }
+.pending-composer-preview [data-testid="main-shell-pending-lane"]::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 18px;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .08) 35%, rgba(0, 0, 0, .45) 70%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .08) 35%, rgba(0, 0, 0, .45) 70%, #000 100%);
+}
+.pending-composer-preview [data-testid="pending-question-card"] { position: relative; z-index: 2; }
+.pending-composer-preview [data-testid="pending-question-editor"] { padding: 8px 12px 7px; }
+.pending-composer-preview [data-testid="pending-question-toolbar"] { border-top: 0; padding-top: 3px; padding-bottom: 0; gap: 6px; }
+.pending-composer-preview [data-testid="screenshot-button"] { padding: 6px; }

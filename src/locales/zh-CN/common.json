@@ -1,0 +1,299 @@
+{
+  "notificationInbox": {
+    "title": "通知",
+    "open": "打开通知",
+    "close": "关闭通知",
+    "all": "全部",
+    "unread": "未读",
+    "markAllRead": "全部已读",
+    "markRead": "标记已读",
+    "clear": "清空记录",
+    "confirmClear": "确认清空",
+    "cancel": "取消",
+    "clearHint": "清空仅删除通知记录，不会更改设置或解决服务问题。",
+    "emptyTitle": "暂无通知",
+    "emptyDescription": "服务提醒和操作结果会保留在这里。",
+    "readTitle": "没有未读通知",
+    "readDescription": "切换到“全部”可查看之前的通知。",
+    "retention": "本机保存 · 最近 100 条",
+    "export": "导出记录",
+    "exportText": "文本",
+    "exportJson": "JSON",
+    "exportFailed": "导出失败，请重试。",
+    "today": "今天",
+    "yesterday": "昨天",
+    "unreadCount": "{{count}} 条未读",
+    "repeated": "已提醒 {{count}} 次",
+    "levels": {
+      "info": "服务提醒",
+      "success": "操作完成",
+      "warning": "需要关注",
+      "error": "操作失败",
+      "fatal": "需要处理"
+    },
+    "domains": {
+      "ai": "文本模型",
+      "embedding": "向量模型",
+      "stt": "语音转文本",
+      "ocr": "文字识别"
+    }
+  },
+  "ok": "确定",
+  "cancel": "取消",
+  "save": "保存",
+  "loading": "加载中...",
+  "more": "更多",
+  "charts": {
+    "dataSuffix": "数据"
+  },
+  "eulaConsent": {
+    "eyebrow": "首次启动 · 协议版本 {{version}}",
+    "title": "面试舱桌面软件许可协议",
+    "dialogLabel": "最终用户许可协议确认",
+    "description": "请阅读许可协议。勾选同意后才能继续使用；拒绝协议将退出应用。",
+    "documentLabel": "许可协议正文",
+    "acceptanceLabel": "我已阅读并同意以上最终用户许可协议。",
+    "acceptAndContinue": "同意并继续",
+    "decline": "拒绝并退出",
+    "codeLabel": "代码",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyCode": "复制代码块",
+    "openLink": "打开链接："
+  },
+  "aboutDiagnostics": {
+    "title": "关于与诊断",
+    "description": "查看运行状态，不会触发任何 AI 请求。",
+    "sections": {
+      "about": "关于",
+      "providers": "提供方状态",
+      "memory": "记忆与存储",
+      "connectivity": "连通性"
+    },
+    "labels": {
+      "version": "版本",
+      "build": "构建",
+      "environment": "环境",
+      "lastCheckedPrefix": "最近检查："
+    },
+    "status": {
+      "ok": "正常",
+      "warning": "警告",
+      "error": "错误",
+      "unknown": "未知"
+    },
+    "empty": {
+      "providers": "暂无已配置提供方。",
+      "memory": "暂无记忆状态信息。",
+      "connectivity": "暂无连通性检查项。"
+    },
+    "actions": {
+      "runConnectivity": "执行检查"
+    },
+    "nav": {
+      "interview": "面试",
+      "settings": "设置",
+      "about": "关于"
+    }
+  },
+  "notificationHost": {
+    "close": "关闭通知",
+    "overflowSuffix": " 条通知",
+    "hostAriaLabel": "通知区域",
+    "bannerAriaLabel": "内联通知横幅",
+    "toastAriaLabel": "吐司通知",
+    "expand": "展开",
+    "collapse": "收起",
+    "dismissAll": "关闭全部弹窗"
+  },
+  "headerBar": {
+    "labels": {
+      "navigation": "导航"
+    }
+  },
+  "windowControls": {
+    "minimize": "最小化窗口",
+    "maximize": "最大化窗口",
+    "restore": "还原窗口",
+    "close": "关闭窗口"
+  },
+  "avatarMenu": {
+    "settings": "设置",
+    "logout": "注销"
+  },
+  "settingsUI": {
+    "title": "应用设置",
+    "darkMode": "开启深色模式",
+    "minimizeToTray": "启动时最小化到托盘"
+  },
+  "screenPermission": {
+    "title": "需要屏幕录制权限",
+    "description": "用于截取面试题目进行 AI 分析",
+    "stepsHeading": "操作步骤：",
+    "step1": "点击“去设置”打开系统偏好设置",
+    "step2": "在左侧列表中找到并点击“屏幕录制”",
+    "step3": "在右侧列表中勾选“Electron”应用",
+    "step4": "根据提示重启应用（如需要）",
+    "step5": "返回本应用重新尝试截图",
+    "goToSettings": "去设置"
+  },
+  "badge": {
+    "byok": "BYOK",
+    "server": "Server"
+  },
+  "errorBoundary": {
+    "title": "发生错误",
+    "description": "应用遇到了意外错误，请刷新页面重试。",
+    "refresh": "刷新页面"
+  },
+  "updateProgress": {
+    "dialogLabel": "更新进度",
+    "close": "关闭"
+  },
+  "interviewContext": {
+    "persistFailed": "面试上下文保存失败，请重试。"
+  },
+  "memory": {
+    "writeSkipped": "本次内容未写入长期记忆。",
+    "writeFailed": "长期记忆写入失败，本次内容未被保存。"
+  },
+  "rateLimit": {
+    "fallbackPlanLabel": "当前登录",
+    "types": {
+      "userConcurrency": "用户并发",
+      "providerConcurrency": "Provider并发",
+      "providerGlobalConcurrency": "Provider全局并发",
+      "perMinuteRate": "每分钟调用频率",
+      "perMinuteSettlement": "每分钟结算频率",
+      "concurrency": "并发",
+      "dailyQuota": "每日额度",
+      "pendingSettlementCount": "待结算数量",
+      "pendingSettlementPoints": "待结算点数",
+      "loginRate": "登录频率",
+      "pendingSettlementQuota": "待结算额度",
+      "rate": "调用频率",
+      "availability": "服务可用性"
+    },
+    "upperBoundTemplate": "达到{{planLabel}}套餐的{{limitType}}限制，预计最多{{seconds}}秒恢复（可能更早）。",
+    "dailyQuotaTemplate": "达到{{planLabel}}套餐的每日额度限制，约{{seconds}}秒后重置。",
+    "exactTemplate": "达到{{planLabel}}套餐的{{limitType}}限制，{{seconds}}秒后重试。"
+  },
+  "ai": {
+    "noValidProvider": "请先登录或配置有效的模型提供商。",
+    "providerSourceNotSelected": "未选择 AI 服务来源（Server/BYOK），请在设置页面选择后重试。",
+    "aliyunServerCredentialInvalid": "阿里云服务端凭证无效，请联系管理员检查服务器 ALIYUN_DASHSCOPE_API_KEY。",
+    "aliyunProviderEndpointNotFound": "阿里云服务商接口返回 404，请联系管理员检查 DashScope 请求地址。",
+    "aliyunFreeTierOnly": "阿里云 DashScope 免费额度已用尽，请在阿里云百炼控制台关闭 free tier only 模式或联系管理员。",
+    "aliyunModelNotMultimodal": "当前模型不支持多模态，请切换到 qwen3.7-plus 等多模态模型，或使用 OCR 后提问。",
+    "modelReasoningNotSupported": "当前模型不支持思考模式，请切换到支持深度思考的模型后重试。",
+    "ollamaModelNotChatCapable": "当前 Ollama 模型不支持对话生成，请在 LLM 中切换到支持 chat/generate 的模型。",
+    "invalidResult": "AI 返回结果无效，请重试。",
+    "ollamaJsonParseError": "AI 返回的内容格式不正确，可能是模型输出被截断。建议切换到更大的模型（如 deepseek-r1:14b）或重试。",
+    "ollamaFirstTokenTimeout": "AI 首次响应超时，当前模型需要更长时间生成回答。建议在设置中增加 AI 超时时间（如 30-60 秒）。",
+    "ollamaEmptyResponse": "AI 返回内容不完整，可能是模型格式输出异常。建议切换到更大的模型（如 deepseek-r1:14b）或重试。",
+    "ollamaConnectionRefused": "无法连接到 Ollama 服务，请检查服务是否已启动。",
+    "ollamaModelNotFound": "模型不存在，请运行 ollama pull <model> 下载。"
+  },
+  "stt": {
+    "permissionDenied": "麦克风或系统录音权限未开启，请授权后重试。",
+    "micPermissionDenied": "麦克风权限未开启，请先授权后再启动 STT。",
+    "speechPermissionDenied": "语音识别权限未开启，请先授权后再启动 STT。",
+    "authRequired": "当前语音服务需要登录授权，请先登录后再启动 STT。",
+    "captureNoSource": "未检测到可用系统音频源，请授权屏幕录制后重试。",
+    "captureUnavailable": "当前环境不支持系统音频采集，请切换麦克风设备后重试。",
+    "captureStartFailed": "音频采集启动失败，请检查输入设备与系统权限后重试。",
+    "captureNotReadable": "音频设备当前不可读，请关闭占用麦克风的软件后重试。",
+    "captureDeviceNotFound": "未找到所选输入设备，请检查设备连接后重试。",
+    "captureOverconstrained": "当前采集参数与设备不兼容，请切换设备或重置设置后重试。",
+    "providerNotSupported": "当前账号尚未开通该语音服务，请登录后从服务端可用列表启用。",
+    "serverPricingMisconfigured": "语音服务计费配置错误，请联系管理员修复。",
+    "emptyAudio": "未检测到有效语音，请先说话后再发送识别。",
+    "billingIncrementFailed": "语音计费记录失败，本次使用可能未被计入。",
+    "commitWindowFailed": "语音提交失败，请重试。",
+    "stopFailed": "语音停止失败，请重试。",
+    "resetFailed": "语音重置失败，请重试。",
+    "debugRefineFailed": "语音调试优化失败，请重试。",
+    "previewFailed": "语音预览失败，请重试。",
+    "clearWindowFailed": "语音清除失败，请重试。"
+  },
+  "ocr": {
+    "screenCapturePermissionDenied": "屏幕录制权限未开启，需要授权后才能截取面试题目。",
+    "screenCaptureFailed": "截图失败，请重试。"
+  },
+  "productStates": {
+    "anonymous_required": "请先登录后再生成答案。",
+    "reauth_required": "登录状态已失效，请重新登录。",
+    "provider_not_configured": "AI Provider 未配置，请前往设置完成配置。",
+    "purchase_required": "余额不足，请前往购买页完成充值后重试。",
+    "retryable_limited": "达到当前套餐限制，请稍后重试。",
+    "retryable_network": "请求失败，请稍后重试。",
+    "retryable_model": "模型处理失败，请稍后重试。",
+    "access_blocked": "账号或设备已被限制，请联系支持。",
+    "fatal_unknown": "发生未知错误，请稍后重试或联系支持。"
+  },
+  "extraction": {
+    "networkError": "网络连接失败，请检查网络设置后重试",
+    "emptyResult": "未能提取到结构化信息，建议更换更强的模型"
+  },
+  "shortcut": {
+    "handlerError": "快捷键操作执行失败，请重试。"
+  },
+  "usage": {
+    "settleInsufficientBalance": "结算扣费失败，余额不足，请充值后重试。",
+    "idempotencyConflict": "请求状态冲突，请刷新后重试。",
+    "usageIntentRetry": "请求状态待同步，请稍后重试。",
+    "usageIntentExpired": "请求已过期，请重新发起。"
+  },
+  "actions": {
+    "goLogin": "去登录",
+    "reLogin": "重新登录",
+    "openSettings": "打开设置",
+    "goRecharge": "去充值",
+    "contactSupport": "联系支持",
+    "goAuthorize": "去授权",
+    "retryStart": "重试启动",
+    "goToSettings": "去设置",
+    "retry": "重试"
+  },
+  "auth": {
+    "expiredCode": "登录验证码已过期，请重新获取后再登录。"
+  },
+  "softwareTrial": {
+    "checking": "正在检查本机试用和账户状态…",
+    "versionLabel": "当前版本 {{version}}",
+    "expiredTitle": "本版本的免费试用已结束",
+    "expiredDescription": "登录曾经付费的账户即可恢复使用；也可以在账户页查看可用方案。",
+    "expiredAt": "试用结束时间：{{date}}",
+    "dataPreserved": "本机保存的面试记录、简历和知识资料不会被删除。登录后，服务器会核验账户是否有历史付费记录。",
+    "restoreAccess": "登录或查看账户方案"
+  },
+  "reviewQuestionSpeech": {
+    "automatic": "自动朗读题目",
+    "regenerate": "重新生成题目语音",
+    "hint": "题目语音随卡片保存，更换模型或音色不会自动替换。",
+    "selectedVoiceHint": "题目语音随卡片保存，更换模型或音色后会生成新语音。",
+    "automaticShort": "自动朗读",
+    "replay": "重播",
+    "replayLabel": "朗读 / 重播题目",
+    "stop": "停止",
+    "stopLabel": "停止朗读",
+    "preparing": "正在生成题目语音，可停止",
+    "playing": "正在朗读题目",
+    "retry": "重试",
+    "retryLabel": "重试朗读题目",
+    "error": "朗读失败",
+    "blocked": "录音中，请停止录音后再朗读。",
+    "more": "更多朗读选项",
+    "regenerateHint": "使用当前模型和音色替换已保存语音；生成失败时保留原语音。"
+  },
+  "questionSpeech": {
+    "play": "朗读 / 重播题目",
+    "stop": "停止朗读",
+    "idle": "仅朗读当前题干",
+    "synthesizing": "正在生成题目语音…",
+    "playing": "正在朗读题目",
+    "stopped": "朗读已停止",
+    "error": "朗读失败，请检查语音设置后重试。",
+    "blocked": "录音中，请停止录音后再朗读。"
+  }
+}

@@ -1,0 +1,1150 @@
+{
+  "capabilityFallback": {
+    "title": "Text model fallback",
+    "description": "When the selected text model is unavailable, use an available verified backup in provider order. Your preferred selection is retained.",
+    "automatic": "Automatically use a backup text model",
+    "cloud": "Allow fallback from local models to cloud providers",
+    "cloudDescription": "When enabled, interview questions, answers, and context may be sent to the backup cloud provider. Review its data handling first."
+  },
+  "capabilityCards": {
+    "sttExecution": {
+      "unary": "Single request",
+      "streaming": "Streaming session",
+      "local_session": "Local session"
+    },
+    "sttBilling": {
+      "per_request": "billed per request on Server",
+      "per_session_duration": "billed by session duration on Server"
+    },
+    "verified": "Last verification passed",
+    "unverified": "Not verified",
+    "validate": "Verify",
+    "liveServiceUnavailable": "Live check: unable to verify the selected service",
+    "liveModelMissing": "Live check: selected model not found",
+    "providerLastVerified": "Provider's last verification",
+    "bindingLastVerified": "Last successful verification",
+    "select": "Select",
+    "selected": "Selected",
+    "source": "Source",
+    "more": "More actions",
+    "modelPlaceholder": "Choose a model",
+    "searchPlaceholder": "Search models",
+    "noResults": "No matching models",
+    "details": "View details",
+    "actionFailed": "Action failed. Try again.",
+    "pending": "Working…"
+  },
+  "localModels": {
+    "title": "Choose local features to download",
+    "description": "Run locally for free and use offline after download. Choose what you need; manage models later in Settings.",
+    "later": "Not now",
+    "confirm": "Download selected models",
+    "model": "Model",
+    "ocrModel": "Screenshot text recognition model",
+    "selectionSummary": "{{count}} selected · {{size}} download",
+    "capabilities": {
+      "ocr": "Screenshot text recognition",
+      "ocrDescription": "Turn questions in screenshots into editable text.",
+      "stt": "Speech to text",
+      "sttDescription": "Turn spoken answers into editable text.",
+      "tts": "Read questions aloud",
+      "ttsDescription": "Read questions aloud during review and exams."
+    },
+    "download": "Download and deploy",
+    "downloadModel": "Download and deploy {{name}}",
+    "deployHint": "Deploy this model before selecting it",
+    "retryHint": "You can retry the download",
+    "runtimeUnavailable": "This platform cannot run this model yet",
+    "pause": "Pause",
+    "resume": "Resume",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "retry": "Retry",
+    "retryModel": "Retry download for {{name}}",
+    "tasks": "Model downloads",
+    "statusIndicator": "Local model downloads: {{count}} active. {{name}} is {{percent}}%.",
+    "progressLabel": "{{name}} download progress",
+    "sizeProgress": "{{downloaded}} / {{total}}",
+    "pauseModel": "Pause {{name}} download",
+    "resumeModel": "Resume {{name}} download",
+    "cancelModel": "Cancel {{name}} download",
+    "deleteModel": "Delete {{name}} model",
+    "error": "Model download failed. Retry in Settings.",
+    "deleteError": "The local model could not be deleted. Please try again.",
+    "unavailable": "Deployment is unavailable on this platform",
+    "phases": {
+      "missing": "Not deployed",
+      "queued": "Queued",
+      "downloading": "Downloading",
+      "paused": "Paused",
+      "verifying": "Verifying and deploying",
+      "deleting": "Deleting model",
+      "ready": "Ready · works offline",
+      "failed": "Deployment failed"
+    }
+  },
+  "theme": {
+    "appearance": "Appearance",
+    "accent": "Accent color",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "mint": "Mint",
+    "blue": "Blue",
+    "violet": "Violet"
+  },
+  "typography": {
+    "title": "Interface font",
+    "description": "Applies to interface text only; code and shortcuts stay monospaced.",
+    "scale": {
+      "title": "Interface size",
+      "description": "Adjusts interface text only; page padding and control spacing stay unchanged.",
+      "compact": "Smaller",
+      "standard": "Default",
+      "large": "Larger",
+      "sliderLabel": "Interface size scale",
+      "current": "Current scale",
+      "currentValue": "Current interface size",
+      "value": "{{value}}%",
+      "reset": "Restore default"
+    },
+    "systemDefault": "System default",
+    "changeFont": "Current font: {{font}}. Change font",
+    "installedFonts": "Installed fonts",
+    "fontCount": "{{count}}",
+    "searchLabel": "Search installed fonts",
+    "searchPlaceholder": "Search font names",
+    "loading": "Reading system fonts…",
+    "readErrorTitle": "Unable to read fonts right now",
+    "readErrorDescription": "Keep using the system default, check permissions, and retry.",
+    "useSystemDefault": "Use system default",
+    "retry": "Retry",
+    "noInstalledFonts": "No fonts were found. The system default is still available.",
+    "noSearchResults": "No matching fonts found",
+    "installHint": "Install new fonts in your system, then refresh this list.",
+    "refresh": "Refresh font list",
+    "systemSample": "Follows system appearance",
+    "sample": "Aa Interface text 0123"
+  },
+  "title": "Settings",
+  "numericControls": {
+    "invalidRange": "Range {{min}}–{{max}}, step {{step}}. Invalid values are not saved.",
+    "invalidMin": "Minimum {{min}}, step {{step}}. Invalid values are not saved.",
+    "invalidMax": "Maximum {{max}}, step {{step}}. Invalid values are not saved.",
+    "invalidStep": "Enter a valid number with step {{step}}."
+  },
+  "language": {
+    "label": "Language",
+    "auto": "Follow system",
+    "zh": "简体中文",
+    "en": "English"
+  },
+  "shortcuts": {
+    "errors": {
+      "contextFailed": "Shortcut recording is unavailable. Reopen settings and retry.",
+      "saveFailed": "Shortcut save failed. The previous settings are unchanged; please retry.",
+      "registrationFailed": "Shortcut saved, but system registration failed. Check other apps or record another combination.",
+      "invalid": "Unsupported key combination. Please record it again.",
+      "typingConflict": "Add Command or Ctrl to avoid interfering with typing.",
+      "globalModifierRequired": "Add Command or Ctrl for a global shortcut."
+    },
+    "title": "Keyboard Shortcuts",
+    "restoreDefaults": "Restore Defaults",
+    "action": "Action",
+    "localShortcut": "Local Shortcut",
+    "globalShortcut": "Global Shortcut",
+    "loading": "Loading shortcuts...",
+    "scopeLocal": "Local",
+    "scopeGlobal": "Global",
+    "recording": "Recording...",
+    "notAvailable": "\u2014",
+    "recordPlaceholder": "Click to record",
+    "actions": {
+      "window.toggleVisibility": {
+        "label": "Toggle Overlay",
+        "description": "Show or hide the interview overlay during calls"
+      },
+      "window.toggleAlwaysOnTop": {
+        "label": "Pin Window",
+        "description": "Keep the interview window always on top of other apps"
+      },
+      "capture.screenshot": {
+        "label": "Capture Screenshot",
+        "description": "Capture screen content for the AI to analyze"
+      },
+      "stt.toggleRecording": {
+        "label": "Toggle Recording",
+        "description": "Start or stop speech-to-text recording"
+      },
+      "ai.send": {
+        "label": "Send to AI",
+        "description": "Send the current question to the AI for an answer"
+      },
+      "ai.regenerate": {
+        "label": "Regenerate Answer",
+        "description": "Request a new answer for the current question"
+      },
+      "prompter.toggleMode": {
+        "label": "Switch View Mode",
+        "description": "Cycle between Standard, Teleprompter, and Focus view modes"
+      },
+      "app.openSettings": {
+        "label": "Open Settings",
+        "description": "Open the settings panel"
+      },
+      "window.increaseOpacity": {
+        "label": "Increase Opacity",
+        "description": "Make the overlay more opaque"
+      },
+      "window.decreaseOpacity": {
+        "label": "Decrease Opacity",
+        "description": "Make the overlay more transparent"
+      },
+      "session.create": {
+        "label": "New Interview Session",
+        "description": "Create a new interview session"
+      }
+    }
+  },
+  "uiControlPanel": {
+    "heading": "UI Controls",
+    "description": "Adjust overlay behavior without affecting the interview view.",
+    "opacity": {
+      "label": "Overlay opacity",
+      "hint": "Lower values keep the overlay discreet during interviews."
+    },
+    "language": {
+      "title": "Language"
+    },
+    "alwaysOnTop": {
+      "title": "Always on top",
+      "description": "Keep the overlay visible above other windows."
+    },
+    "shortcut": {
+      "title": "Overlay shortcut",
+      "hint": "Show / Hide",
+      "description": "Use the shortcut to quickly toggle the overlay during calls."
+    },
+    "aria": {
+      "opacity": "Overlay opacity"
+    }
+  },
+  "behaviorToggles": {
+    "heading": "Behavior Settings",
+    "description": "Choose default behaviors before each interview session.",
+    "longTermMemory": {
+      "title": "Enable long-term memory",
+      "description": "Search selected knowledge sources before answering. Interview sessions must be added manually before they can be searched."
+    },
+    "autoSend": {
+      "title": "Auto-send finalized questions",
+      "description": "Keep manual control by disabling automatic AI requests.",
+      "silenceLabel": "Wait after speech ends (ms)"
+    }
+  },
+  "providerKeyInputList": {
+    "heading": "Provider Settings",
+    "description": "Store API keys for each provider. Keys stay hidden by default.",
+    "warning": "At least one provider must be verified before use.",
+    "placeholder": "Enter API key",
+    "toggleVisibility": {
+      "show": "Show",
+      "hide": "Hide"
+    },
+    "validate": {
+      "label": "Validate",
+      "aria": "Validate provider key"
+    },
+    "statusLabel": {
+      "unset": "Not set",
+      "set": "Verified",
+      "error": "Error",
+      "validating": "Validating"
+    },
+    "mask": {
+      "empty": "No key stored",
+      "prefix": "****"
+    },
+    "aria": {
+      "show": "Show API key",
+      "hide": "Hide API key"
+    }
+  },
+  "page": {
+    "progressive": {
+      "voiceDescription": "Choose when speech is submitted and how audio is prepared.",
+      "presetHeading": "Recognition profile",
+      "presetDescription": "Choose a profile for your recording environment.",
+      "voiceLabels": {
+        "silenceLabel": "Pause before submitting (ms)",
+        "sentenceWindowLabel": "Maximum audio segment (seconds)",
+        "sentenceMinSpeechMsLabel": "Minimum valid speech (ms)",
+        "vadEngineLabel": "Speech detection",
+        "sentenceTrimLeadingSilenceLabel": "Trim silence before speech",
+        "vadCompactEnabledLabel": "Compress pauses within speech"
+      },
+      "voiceHeading": "Recognition behavior",
+      "professionalHeading": "Professional tuning",
+      "emptyKnowledgeBase": "No knowledge bases yet. Import a file below to get started."
+    },
+    "workspace": {
+      "back": "Back",
+      "credentialManager": {
+        "title": "Credential Manager",
+        "hint": "Manage saved BYOK credentials. Server services are supplied by your account.",
+        "empty": "No saved BYOK credentials in this profile.",
+        "edit": "Edit",
+        "remove": "Remove",
+        "close": "Close",
+        "removeConfirm": "Remove this credential and its associated BYOK services? Other credentials and Server services will not be removed.",
+        "removeFailed": "Unable to remove this credential. Please retry."
+      },
+      "general": "General & Appearance",
+      "provider": "AI Services",
+      "behavior": "Voice & Capture",
+      "memory": "Interview & Memory",
+      "shortcut": "Shortcuts",
+      "diagnostics": "Advanced & Diagnostics",
+      "account": "Account & Billing",
+      "search": "Find a category",
+      "emptySearch": "No matching categories",
+      "resizeNavigation": "Resize settings categories sidebar"
+    },
+    "title": "Settings",
+    "description": "Configure providers and defaults before starting an interview.",
+    "sectionNav": {
+      "heading": "Sections",
+      "all": "All"
+    },
+    "providerSettings": {
+      "heading": "Provider Settings",
+      "description": "Validate providers and choose which one is active.",
+      "available": {
+        "heading": "Available Providers",
+        "description": "Select a verified provider for each service.",
+        "sections": {
+          "text": {
+            "title": "Text Models",
+            "empty": "No text providers yet. Use Add BYOK to validate and add one.",
+            "typeLabel": "Text Model"
+          },
+          "embedding": {
+            "title": "Embedding Providers",
+            "empty": "No embedding providers yet. Use Add BYOK to validate and add one.",
+            "typeLabel": "Embedding"
+          },
+          "stt": {
+            "title": "Speech-to-Text",
+            "empty": "No STT providers yet. Use Add BYOK to validate and add one.",
+            "typeLabel": "STT"
+          },
+          "tts": {
+            "title": "Text-to-Speech",
+            "empty": "No speech synthesis services are available.",
+            "typeLabel": "TTS"
+          },
+          "ocr": {
+            "title": "OCR",
+            "empty": "No OCR providers yet. Use Add BYOK to validate and add one.",
+            "typeLabel": "OCR"
+          }
+        },
+        "tts": {
+          "voice": "Voice",
+          "refresh": "Check availability",
+          "usageHint": "Start Review or Start Exam on the Review page. Questions are read automatically before revealing the answer. Use the switch there to turn automatic reading on or off. Audio is saved with each card.",
+          "preview": "Preview voice",
+          "refreshModels": "Refresh models",
+          "officialPreview": "Official voice sample",
+          "previewStop": "Stop preview",
+          "previewBusy": "Preparing preview…",
+          "previewError": "Preview failed. Please try again.",
+          "previewPlaybackError": "Audio was generated but playback failed. Check the audio output and try again.",
+          "previewPlaying": "Playing voice preview",
+          "previewHint": "Preview the selected voice before choosing this service.",
+          "localDescription": "Local · Free · Offline",
+          "localVoices": {
+            "3": "Chinese voice 1",
+            "46": "Chinese voice 2",
+            "0": "English voice"
+          },
+          "status": {
+            "ready": "Ready",
+            "loading": "Checking availability…",
+            "local_missing": "Local speech resources are not ready.",
+            "models_missing": "No supported speech models. Choose a saved key or load the model list.",
+            "unavailable": "This speech service is unavailable."
+          }
+        },
+        "status": "Available",
+        "local": "Local",
+        "selected": "Selected",
+        "select": "Select",
+        "revalidate": "Revalidate",
+        "delete": "Delete",
+        "modelLabel": "Model",
+        "modelPlaceholder": "Select a model (required)",
+        "modelSearchPlaceholder": "Search models",
+        "modelSearchNoResults": "No matching models.",
+        "modelRequiredHint": "Model is required. Please select one to enable AI requests.",
+        "sttSwitchLockedHint": "STT is active. Stop recording before switching provider.",
+        "remove": "Remove",
+        "removePending": "Removing…",
+        "removeFailed": "Failed to remove BYOK credentials. Please retry.",
+        "removeByokHint": "Remove only clears BYOK config. Server capability is synced from backend and cannot be deleted on client.",
+        "removeByokConfirm": "This removes all local BYOK keys for this provider. Server capability remains and cannot be deleted on client. Continue?",
+        "byokKeyLabel": "Key",
+        "byokKeyEmpty": "No saved keys",
+        "byokKeyCopy": "Copy API key",
+        "byokKeyDelete": "Delete",
+        "ocrTesseractLabel": "Local Tesseract (Built-in)",
+        "ocrRuntimeUnavailable": "The OCR runtime is unavailable on this platform. Update the application or use another local engine.",
+        "ocrDescription": "Recognize screenshots offline on this device, without an API key.",
+        "profileLabel": "BYOK Profile",
+        "profilePlaceholder": "Select profile",
+        "profileCreate": "Add",
+        "profileRename": "Rename",
+        "profileDelete": "Delete",
+        "profileSave": "Save",
+        "profileCancel": "Cancel",
+        "profileNameInput": "Profile Name",
+        "profileHint": "Each profile stores an independent BYOK key set.",
+        "profileDeleteConfirm": "Delete this BYOK profile and all keys under it? This action cannot be undone.",
+        "profileErrorMessages": {
+          "invalid_args": "Invalid profile name.",
+          "not_found": "Profile not found.",
+          "io_error": "Failed to update profile. Please retry.",
+          "credential_storage_unavailable": "System credential storage is unavailable, so saved credentials could not be read and credential actions are disabled. Unlock the current user's credential store and try again; on macOS, check that the login Keychain is unlocked.",
+          "credential_read_failed": "Could not read saved credentials. Reopen Settings and try again."
+        },
+        "addByokHeading": "Add BYOK",
+        "addCredential": "Add credential",
+        "credentialSummary": "Service credentials",
+        "credentialCount": "{{count}} saved",
+        "credentialCountUnavailable": "Count unavailable",
+        "addByokExpand": "Expand",
+        "addByokCollapse": "Collapse",
+        "addByokDescription": "Validate first, then save encrypted credentials for this profile.",
+        "addByokProviderLabel": "Provider",
+        "addByokProviderPlaceholder": "Select provider",
+        "addByokProviderOptions": {
+          "openai": "OpenAI",
+          "deepseek": "DeepSeek",
+          "ollama": "Ollama",
+          "volcengine": "Volcengine",
+          "tencent-asr": "Tencent ASR",
+          "aliyun": "Alibaba Cloud DashScope",
+          "aliyun-mock": "Alibaba Cloud Mock"
+        },
+        "addByokLabelInput": "Alias (optional)",
+        "addByokLabels": {
+          "openai_api_key": "OpenAI API Key",
+          "openai_base_url": "OpenAI Base URL (optional)",
+          "ollama_api_key": "Ollama API Key (optional)",
+          "ollama_base_url": "Ollama Base URL",
+          "volcengine_api_key": "Volcengine API Key",
+          "volcengine_base_url": "Volcengine Base URL",
+          "tencent_app_id": "Tencent AppID",
+          "tencent_secret_id": "Tencent SecretId",
+          "tencent_secret_key": "Tencent SecretKey",
+          "aliyun_api_key": "Alibaba Cloud API Key",
+          "aliyun_base_url": "Alibaba Cloud Base URL (optional)",
+          "aliyun-mock_api_key": "Alibaba Cloud Mock API Key",
+          "aliyun-mock_base_url": "Alibaba Cloud Mock Base URL",
+          "deepseek_api_key": "DeepSeek API Key"
+        },
+        "addByokSubmit": "Validate & Save BYOK",
+        "addByokUpdateSubmit": "Verify & Update Credentials",
+        "addByokEditCancel": "Cancel",
+        "editCredential": "Edit BYOK credentials",
+        "editCredentialLoading": "Loading saved credentials…",
+        "editCredentialLoadFailed": "Could not load this credential. Close the dialog and try again.",
+        "showSecret": "Show",
+        "hideSecret": "Hide",
+        "addByokStatusIdle": "Not validated",
+        "addByokStatusValidating": "Validating",
+        "addByokStatusSuccess": "Saved",
+        "addByokStatusError": "Validation failed",
+        "addByokErrorMessages": {
+          "provider_not_configured": "Missing or invalid credential fields.",
+          "credential_storage_unavailable": "The provider was validated, but system credential storage is unavailable and the credential was not saved. Launch the app from the logged-in desktop session, unlock the system credential store, and try again.",
+          "credential_save_failed": "The provider was validated, but saving the credential failed. Retry; if it continues, check the application log.",
+          "retryable": "Network/service unavailable, retry later.",
+          "fatal": "Unexpected error during validation.",
+          "permission_denied": "Permission denied.",
+          "openai_key_invalid": "OpenAI key is invalid.",
+          "openai_org_mismatch": "OpenAI organization/project access mismatch.",
+          "tencent_secret_id_not_found": "Tencent SecretId does not exist.",
+          "tencent_secret_key_invalid": "Tencent SecretKey is invalid.",
+          "tencent_clock_skew": "Local system time is incorrect.",
+          "tencent_auth_failed": "Tencent authentication failed.",
+          "saved_credential_unavailable": "The saved credential is unavailable in the active profile. Select its profile and try again.",
+          "already_exists": "A credential with this ID already exists. Please retry."
+        },
+        "lastValidated": "Last verified",
+        "authStatusLabel": "macOS authorization status",
+        "authStatusRefresh": "Refresh status",
+        "authStatusRequestAccess": "Request access",
+        "authStatusOpenSettings": "Open System Settings",
+        "authStatusCheck": "Check permission",
+        "authStatusNeedsAccess": "Speech recognition permission is required.",
+        "authStatusStateMessages": {
+          "denied": "Speech recognition permission was denied. Open System Settings.",
+          "restricted": "Speech recognition permission is restricted by the system.",
+          "unknown": "Speech recognition permission status could not be read."
+        },
+        "authStatusErrorMessages": {
+          "speech_request_failed": "Unable to request Speech recognition permission.",
+          "speech_helper_unavailable": "Speech helper is unavailable.",
+          "speech_settings_open_failed": "Unable to open Speech settings."
+        },
+        "authStatusValues": {
+          "unknown": "Unknown",
+          "authorized": "Authorized",
+          "denied": "Denied",
+          "restricted": "Restricted",
+          "not_determined": "Not determined"
+        },
+        "invalidReasons": {
+          "service_unreachable": "Cannot connect to this service. Check that it is running and its address is correct, then revalidate.",
+          "catalog_refresh_failed": "Cannot refresh this service's model list. Check its connection or address, then revalidate.",
+          "catalog_empty": "This service has no available models for this capability. Check its installed models, then revalidate.",
+          "credentials_missing": "This service is missing required credentials. Edit its credentials, then revalidate.",
+          "model_missing": "No model is configured for this service. Select a model.",
+          "model_unavailable": "This model is no longer available. Check the service's models, then revalidate.",
+          "server_capability_removed": "This service is no longer available from the server.",
+          "validation_required": "This service needs to be revalidated before use.",
+          "validation_failed": "Provider validation failed. Check its credentials or connection and try again."
+        },
+        "modelErrorMessages": {
+          "invalid_ai_result": "Model returned an invalid validation result.",
+          "provider_not_configured": "Model not found for this Ollama server.",
+          "provider_source_not_selected": "Provider selection is incomplete. Check its source, credentials, and model.",
+          "retryable": "Ollama is unavailable. Please retry.",
+          "timeout": "Ollama request timeout. Please retry.",
+          "fatal": "Unexpected error while validating model.",
+          "permission_denied": "Ollama rejected the request.",
+          "credential_storage_unavailable": "System credential storage is unavailable. Check the current user session and retry.",
+          "credential_save_failed": "The provider was validated, but the credential could not be saved."
+        },
+        "taskLayout": {
+          "heading": "Task exceptions",
+          "help": "Only adjust tasks that differ from defaults",
+          "interview": "Live interview",
+          "documents": "Documents",
+          "review": "Review & practice",
+          "simulation": "Mock interview",
+          "expand": "Expand inherited tasks",
+          "collapse": "Collapse inherited tasks",
+          "toggle": "{{title}}: {{action}}",
+          "count": "{{count}} follows defaults",
+          "editTask": "Edit {{task}}",
+          "resetTask": "Reset {{task}}",
+          "reset": "Reset",
+          "customized": "Customized",
+          "inherited": "Default"
+        },
+        "taskParameters": {
+          "defaults": "Default parameters",
+          "edit": "Edit defaults",
+          "custom": "Custom",
+          "source": "Thinking source",
+          "customWindow": "Custom context limit",
+          "inheritGeneration": "Follow default generation limit",
+          "modelDefaultEffort": "Model default effort",
+          "globalPresetHelp": "Quick choices only; not a model limit.",
+          "done": "Done",
+          "defaultReasoning": "Default thinking mode",
+          "title": "Model parameters",
+          "reasoning": "Thinking",
+          "inherit": "Use defaults",
+          "model_default": "Model default",
+          "enabled": "On",
+          "disabled": "Off",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "max": "Max",
+          "unknown": "Capability unknown",
+          "unsupported": "Thinking unsupported",
+          "fixedOn": "Always on",
+          "fixedOff": "Always off",
+          "effort": "Thinking effort",
+          "budgetControlledEffort": "Budget-controlled",
+          "budget": "Thinking budget tokens",
+          "advanced": "Advanced parameters",
+          "close": "Close",
+          "reset": "Restore default parameters",
+          "unapplied": "Some saved parameters are unsupported by this model and were not applied.",
+          "loading": "Reading model capabilities",
+          "error": "Could not read capabilities; using provider defaults",
+          "summary": "{{reasoning}} · {{tokens}} tokens"
+        },
+        "taskModelOverrides": {
+          "globalPresetHelp": "Quick choices only; not a model limit.",
+          "heading": "Advanced",
+          "description": "Override models for selected AI tasks while staying on the active provider.",
+          "expand": "Expand",
+          "collapse": "Collapse",
+          "inherit": "Follow current capability model",
+          "custom": "Custom model",
+          "modelSettings": "Model",
+          "resourceSettings": "Maximum generation Tokens",
+          "automaticBudget": "Follow default",
+          "customBudget": "Custom",
+          "contextWindow": "Advanced: request context limit (blank for automatic)",
+          "maxGeneration": "Generation limit",
+          "defaultBudget": "Default maximum generation Tokens",
+          "effectiveBudget": "Effective limit",
+          "budgetRange": "Allowed range: {{min}}–{{max}} Tokens (integers)",
+          "globalBudgetRange": "Presets are not model limits. Enter any positive integer; tasks inherit this budget, constrained by their model at request time.",
+          "sliderTokens": "{{value}} Tokens",
+          "answerBudget": "Answer allowance {{value}} Tokens",
+          "insufficientAnswerBudget": "Only {{value}} Tokens remain for the answer. Reduce the thinking budget or increase the generation limit.",
+          "sliderStepsHelp": "The slider uses doubling steps; enter an exact budget in the number field.",
+          "modelContextCapacity": "Context limit · {{value}}",
+          "modelOutputCapacity": "Output limit · {{value}}",
+          "automaticWindowLimit": "Automatic · up to {{value}} Tokens",
+          "configuredWindowLimit": "This request · {{value}} Tokens",
+          "unknownCapacity": "Unknown",
+          "inheritedBudget": "Follow default: {{value}} Tokens",
+          "runtimeContextMemoryHelp": "Runtime window adjusts per request.",
+          "budgetUnavailable": "No custom range is available. Adjust the generation limit and context window first.",
+          "budgetMinimum": "Minimum: {{min}} Tokens (integer); model maximum unknown",
+          "invalidBudget": "Enter a whole number within the allowed range; this value has not been saved.",
+          "windowConflict": "The custom window cannot accommodate the default generation limit. Increase the window or clear it for automatic sizing first.",
+          "unsupportedBudget": "This model has no verified total generation limit. Choose a supported model.",
+          "clampedBudget": "Effective limits were adjusted to the model capabilities.",
+          "budgetHelp": "Reasoning and answer combined; completeness is not guaranteed.",
+          "modelCapabilityUnknown": "Model window limit is unknown; runtime window follows estimated request needs.",
+          "outputLimitUnknown": "Model output limit is unknown. Task numeric editing is unavailable.",
+          "outputLimitUnknownExecutable": "Model output limit is unknown. Task numeric editing is unavailable; the current generation budget still applies.",
+          "modelUnavailable": "This task model is unavailable for the selected provider source. Choose another model or follow the default.",
+          "runtimeContextApplied": "Context window is sent to this provider at runtime.",
+          "clientBudgetOnly": "Used for input validation only.",
+          "rows": {
+            "interview-answer": "Realtime Answer",
+            "interview-context-resume": "Resume Extraction",
+            "interview-context-job": "Job Extraction",
+            "replay-card-review": "Replay Card Review",
+            "replay-session-review": "Replay Session Review",
+            "review-plan-generation": "Review Plan Generation",
+            "review-plan-diagnosis": "Review Plan Diagnosis",
+            "review-plan-adjustment": "Review Plan Adjustment",
+            "interviewer-candidate-assessment": "Interviewer Card Assessment",
+            "interviewer-next-question-suggestion": "Interviewer Next Question",
+            "interviewer-first-question": "Interviewer First Question",
+            "mock-interview-question": "Mock Interview Question",
+            "interviewer-session-review": "Interviewer Session Review"
+          }
+        },
+        "providerModelErrorMessages": {
+          "openai": {
+            "provider_not_configured": "Model is not available for this OpenAI credential.",
+            "retryable": "OpenAI service is unavailable. Please retry.",
+            "fatal": "Unexpected error while validating OpenAI model.",
+            "permission_denied": "OpenAI rejected the request."
+          },
+          "ollama": {
+            "provider_not_configured": "Model not found for this Ollama server.",
+            "retryable": "Ollama is unavailable. Please retry.",
+            "fatal": "Unexpected error while validating model.",
+            "permission_denied": "Ollama rejected the request."
+          },
+          "volcengine": {
+            "provider_not_configured": "Model is not available for this Volcengine credential.",
+            "retryable": "Volcengine service is unavailable. Please retry.",
+            "fatal": "Unexpected error while validating Volcengine model.",
+            "permission_denied": "Volcengine rejected the request."
+          },
+          "aliyun": {
+            "provider_not_configured": "Model is not available for this Alibaba Cloud credential.",
+            "retryable": "Alibaba Cloud service is unavailable. Please retry.",
+            "fatal": "Unexpected error while validating Alibaba Cloud model.",
+            "permission_denied": "Alibaba Cloud rejected the request."
+          },
+          "aliyun-mock": {
+            "provider_not_configured": "Model is not available for this Alibaba Cloud Mock credential.",
+            "retryable": "Alibaba Cloud Mock service is unavailable. Please retry.",
+            "fatal": "Unexpected error while validating Alibaba Cloud Mock model.",
+            "permission_denied": "Alibaba Cloud Mock rejected the request."
+          },
+          "deepseek": {
+            "provider_not_configured": "Model is not available for this DeepSeek credential.",
+            "retryable": "DeepSeek service is unavailable. Please retry.",
+            "fatal": "Unexpected error while validating DeepSeek model.",
+            "permission_denied": "DeepSeek rejected the request."
+          }
+        },
+        "providers": {
+          "openai": "OpenAI",
+          "openai-mock": "OpenAI Mock",
+          "claude": "Claude",
+          "claude-mock": "Claude Mock",
+          "aliyun": "Alibaba Cloud DashScope",
+          "aliyun-mock": "Alibaba Cloud Mock",
+          "ollama": "Ollama",
+          "volcengine": "Volcengine",
+          "volcengine-mock": "Volcengine Mock",
+          "deepseek": "DeepSeek"
+        },
+        "embeddingProviders": {
+          "openai": "OpenAI",
+          "aliyun": "Alibaba Cloud DashScope",
+          "aliyun-mock": "Alibaba Cloud Mock",
+          "ollama": "Ollama"
+        },
+        "sttProviders": {
+          "macos": "macOS Speech",
+          "openai": "OpenAI Whisper",
+          "tencent-asr": "Tencent ASR"
+        }
+      },
+      "validate": {
+        "heading": "Validate BYOK Providers",
+        "description": "Only validates your own long-term credentials. Server providers are synced after sign-in.",
+        "sections": {
+          "text": {
+            "title": "Text Models",
+            "selectLabel": "Provider Type",
+            "selectPlaceholder": "Select a provider",
+            "options": {
+              "openaiKey": "OpenAI (Key)",
+              "openaiUrl": "OpenAI (API / URL)",
+              "ollama": "Ollama (URL)"
+            },
+            "openai": {
+              "keyLabel": "OpenAI API Key",
+              "baseUrl": "OpenAI Base URL (optional)",
+              "model": "OpenAI Model (optional)",
+              "validate": "Validate"
+            },
+            "ollama": {
+              "baseUrl": "Ollama Base URL",
+              "apiKey": "Ollama API Key (optional)",
+              "validate": "Validate"
+            }
+          },
+          "stt": {
+            "title": "Speech-to-Text",
+            "selectLabel": "Provider Type",
+            "selectPlaceholder": "Select a provider",
+            "options": {
+              "openai": "OpenAI Whisper",
+              "tencent-asr": "Tencent ASR"
+            },
+            "note": "Enter your own long-term credentials and validate before enabling this provider.",
+            "serverManagedHint": "Server-managed providers are synced automatically after sign-in. No validation needed here.",
+            "tencentSecretIdLabel": "Tencent SecretId",
+            "tencentSecretKeyLabel": "Tencent SecretKey",
+            "validate": "Validate"
+          },
+          "ocr": {
+            "title": "OCR",
+            "selectLabel": "Provider Type",
+            "empty": "No OCR validators are available yet."
+          }
+        },
+        "status": {
+          "unset": "Not validated",
+          "set": "Verified",
+          "error": "Error",
+          "validating": "Validating"
+        },
+        "validationMessage": {
+          "provider_not_configured": "Missing key or URL.",
+          "retryable": "Service unavailable.",
+          "fatal": "Unexpected error.",
+          "permission_denied": "Permission denied."
+        }
+      }
+    },
+    "advanced": {
+      "heading": "Advanced Settings",
+      "description": "Tune streaming segmentation without changing the AI workflow.",
+      "silenceLabel": "Auto-commit silence (ms)",
+      "minCharsLabel": "Auto-commit minimum characters",
+      "sentenceWindowLabel": "Tencent sentence window (sec, max 60)",
+      "sentenceTrimLeadingSilenceLabel": "Trim leading silence before send",
+      "sentenceMinSpeechMsLabel": "Minimum speech duration (ms)",
+      "vadEngineLabel": "VAD engine",
+      "vadCompactEnabledLabel": "Enable mid-sentence silence compaction",
+      "vadEngineOptions": {
+        "energy": "Energy (current default)",
+        "silero": "Silero VAD (experimental)"
+      },
+      "timeoutLabel": "AI request timeout (ms)",
+      "formatLabel": "Question cleanup",
+      "formatOptions": {
+        "basic": "Basic cleanup (recommended)",
+        "structured": "Structured cleanup (coming soon)"
+      },
+      "streamThrottle": {
+        "heading": "Stream Output Performance",
+        "description": "Adjust AI stream output performance and response balance.",
+        "enabledLabel": "Enable adaptive throttling",
+        "presets": {
+          "smooth": "Smooth",
+          "balanced": "Balanced",
+          "performance": "Performance"
+        },
+        "contentIntervalLabel": "Content update interval",
+        "reasoningIntervalLabel": "Reasoning update interval",
+        "helperText": "Based on recent stream-chunk density, the system adjusts the display interval from your selected base toward 100 ms. A lower base interval responds sooner but updates more often; a higher interval is steadier but adds display latency."
+      },
+      "memory": {
+        "heading": "Memory Configuration",
+        "description": "Adjust how short-term history and long-term retrieval behave.",
+        "interviewContextToggle": {
+          "title": "Enable Interview Context",
+          "description": "Include extracted resume and job details in answers. This toggle does not start extraction."
+        },
+        "shortTermToggle": {
+          "title": "Enable short-term memory",
+          "description": "Include summaries of earlier Q&A from this session in the answer context."
+        },
+        "missingEmbeddingAlert": "Select an embedding provider and model before enabling long-term memory.",
+        "missingKnowledgeBaseAlert": "Select at least one knowledge base before enabling long-term memory.",
+        "shortTermCountLabel": "Short-term memory limit",
+        "shortTermCountHelper": "Sets how many previous Q&A turns are included in each answer's context (up to 30).",
+        "longTermTopKLabel": "Long-term retrieval depth",
+        "longTermTopKHelper": "Adds up to 10 relevant excerpts to keep answer context focused."
+      },
+      "sttTuningHeading": "STT Tuning",
+      "sttTuningDescription": "Fine-tune speech-to-text capture and processing parameters.",
+      "sttTuningResetButton": "Reset to Defaults",
+      "sttTuningPreset": {
+        "heading": "Presets",
+        "customLabel": "Custom",
+        "options": {
+          "balanced": "Balanced",
+          "noisy-room": "Noisy Room",
+          "soft-voice": "Soft Voice",
+          "low-latency": "Low Latency"
+        },
+        "resetStageButtons": {
+          "capture": "Reset Capture",
+          "windowing": "Reset Windowing",
+          "refine": "Reset Refine",
+          "commitDiagnostics": "Reset Diagnostics"
+        }
+      },
+      "sttTuningStageStatus": {
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      },
+      "sttTuningLabels": {
+        "energyGateEnabled": "Energy Gate",
+        "adaptiveGateEnabled": "Adaptive Gate",
+        "windowingEnabled": "Windowing",
+        "sileroRefineEnabled": "Silero Refine",
+        "captureWindowSec": "Capture Window (sec)",
+        "preRollMs": "Pre-roll (ms)",
+        "hangoverMs": "Audio tail after silence (ms)",
+        "mergeGapMs": "Merge Gap (ms)",
+        "rightEdgeProtectionSec": "Right Edge Protection (sec)",
+        "minSpeechMs": "Min Speech (ms)",
+        "eventDrivenEnabled": "Event Driven",
+        "fallbackIntervalSec": "Fallback Interval (sec)",
+        "refineSliceSec": "Refine Slice (sec)",
+        "minUnrefinedSec": "Min Unrefined (sec)",
+        "maxQueuePending": "Max Queue Pending",
+        "degradeFailThreshold": "Degrade Fail Threshold",
+        "recoverProbeSec": "Recover Probe (sec)",
+        "sendRefineWaitMs": "Send Refine Wait (ms)",
+        "patchHighlightMs": "Patch Highlight (ms)",
+        "showRefineDiagnostics": "Show Refine Diagnostics"
+      },
+      "sttTuningGroupLabels": {
+        "capture": "Capture",
+        "windowing": "Windowing",
+        "refine": "Refine",
+        "commitDiagnostics": "Commit Diagnostics"
+      },
+      "sttTuningGroupDescriptions": {
+        "capture": "Voice activity detection and audio capture settings.",
+        "windowing": "Audio windowing and segmentation parameters.",
+        "refine": "Speech refinement and post-processing options.",
+        "commitDiagnostics": "Diagnostic settings for commit behavior."
+      },
+      "sttTuningLabelTooltips": {
+        "adaptiveGateEnabled": "Automatically adjust gate threshold based on ambient noise.",
+        "minSpeechMs": "Minimum duration of speech to be considered valid.",
+        "preRollMs": "Audio to include before speech detection.",
+        "hangoverMs": "Keeps audio for this duration after speech drops to avoid clipping sentence endings.",
+        "mergeGapMs": "Maximum gap between speech segments to merge.",
+        "captureWindowSec": "Duration of the capture buffer window.",
+        "rightEdgeProtectionSec": "Buffer at the end of capture to prevent truncation.",
+        "eventDrivenEnabled": "Use event-driven capture instead of polling.",
+        "fallbackIntervalSec": "Interval for fallback polling when event-driven fails.",
+        "refineSliceSec": "Slice duration for refinement processing.",
+        "minUnrefinedSec": "Minimum unrefined audio before processing.",
+        "maxQueuePending": "Maximum pending items in the refinement queue.",
+        "degradeFailThreshold": "Number of failures before degrading quality.",
+        "recoverProbeSec": "Interval to probe for recovery after degradation.",
+        "sendRefineWaitMs": "Wait time before sending for refinement.",
+        "patchHighlightMs": "Duration to highlight patches in UI.",
+        "showRefineDiagnostics": "Display refinement diagnostic information."
+      }
+    },
+    "knowledgeBase": {
+      "heading": "Memory",
+      "description": "Configure memory behavior and manage searchable knowledge bases.",
+      "memorySection": {
+        "heading": "Memory Settings",
+        "description": "Configure memory toggles and interview context controls.",
+        "interviewContextToggle": {
+          "title": "Enable Interview Context",
+          "description": "Include extracted resume and job details in answers. This toggle does not start extraction."
+        }
+      },
+      "listHeading": "Knowledge sources",
+      "listHelper": "Choose which sources to search; you can change this at any time.",
+      "nameLabel": "Name",
+      "sourceLabel": "Source",
+      "searchLabel": "Use for search",
+      "deleteLabel": "Remove",
+      "sourceTable": {
+        "parseTime": "Parsing",
+        "ocrTime": "OCR time",
+        "chunkTime": "Chunking",
+        "indexTime": "Indexing",
+        "fileSize": "File size",
+        "collectionTime": "Collection setup",
+        "legacySource": "Historical content (unattributed)",
+        "discardText": "Discard changes",
+        "embeddingFailed": "Embedding generation failed. Check the selected service and retry.",
+        "vectorStoreFailed": "Vector storage failed. Check the local storage service and retry.",
+        "indexFailed": "Indexing did not complete. Retry the failed chunks.",
+        "partialUsage": "Partially reported",
+        "more": "Show more columns",
+        "less": "Hide extra columns",
+        "chunks": "Chunks",
+        "date": "Indexed",
+        "characters": "Characters",
+        "pages": "Pages",
+        "embeddingTime": "Embedding",
+        "writeTime": "Writing",
+        "usage": "Embedding usage",
+        "rename": "Rename",
+        "deleteTitle": "Delete source?",
+        "deleteDescription": "This cannot be undone. Reimporting requires vectorization and may incur charges depending on the selected model.",
+        "close": "Close",
+        "cancel": "Cancel",
+        "indexUsing": "Index using",
+        "page": "Page",
+        "fullscreen": "Open full editor",
+        "body": "Document text",
+        "editorTitle": "Edit document",
+        "restructure": "Saving reanalyzes document structure before indexing.",
+        "saveText": "Save text",
+        "richBody": "Rich text",
+        "heading": "Heading",
+        "bold": "Bold",
+        "italic": "Italic",
+        "bulletList": "Bulleted list",
+        "orderedList": "Numbered list",
+        "codeBlock": "Code block",
+        "sourceFallback": "This document contains unsupported formatting; source editing preserves its content.",
+        "sourceBody": "Document source"
+      },
+      "sourceLabels": {
+        "interview": "Interview",
+        "file": "Imported file"
+      },
+      "importHeading": "Import knowledge sources",
+      "importHelper": "Files are parsed automatically before indexing.",
+      "importNameLabel": "Knowledge base name",
+      "importNamePlaceholder": "Optional; we'll name it for you.",
+      "importButtonLabel": "Select file to import",
+      "startImportLabel": "Import files",
+      "documentImport": {
+        "file": {
+          "dropzone": "Drop files here, or",
+          "clickUpload": "choose files",
+          "replaceFile": "choose another file",
+          "supportedFormats": "PDF, DOCX, TXT, Markdown, PNG, or JPEG. Convert legacy DOC files first."
+        },
+        "destination": {
+          "label": "Import destination",
+          "newKnowledgeBase": "Create one knowledge base for this batch",
+          "defaultKnowledgeBaseName": "Imported documents",
+          "targetLabel": "Source name",
+          "selectedFilesHeading": "Selected files",
+          "queueHeading": "Import progress"
+        },
+        "status": {
+          "phase": {
+            "idle": "Ready",
+            "validating": "Checking file",
+            "parsing": "Parsing document",
+            "waiting_ocr": "Waiting for OCR",
+            "ocr": "Recognizing pages",
+            "preview": "Document ready",
+            "partial": "Some pages need attention",
+            "failed": "Import failed",
+            "cancelled": "Import cancelled",
+            "paused": "Paused"
+          },
+          "pages": "{{completed}} / {{total}} pages",
+          "failedPages": "Failed pages: {{pages}}",
+          "ocrRoute": "{{provider}} · {{source}}",
+          "ocrConfigure": "Select and configure OCR before continuing.",
+          "layoutWarning": "Review the completeness and reading order of the recognized content on pages {{pages}}.",
+          "layoutWarningMany": "Recognized content on {{count}} pages needs review.",
+          "pausedDescription": {
+            "parsing": "Continuing restarts parsing from the beginning.",
+            "ocr": "Continuing recognizes only the remaining pages."
+          },
+          "source": {
+            "local": "Local",
+            "byok": "BYOK",
+            "server": "Server"
+          },
+          "pageDetails": {
+            "heading": "Page analysis",
+            "kind": {
+              "text": "Text page",
+              "scan": "Scanned page",
+              "mixed": "Text and images",
+              "blank": "Blank page"
+            },
+            "status": {
+              "complete": "Text extracted",
+              "pending": "Needs OCR",
+              "processing": "Recognizing",
+              "failed": "Failed",
+              "skipped": "Skipped"
+            },
+            "target": "OCR target · page {{pages}}",
+            "targetMany": "{{count}} pages need OCR",
+            "modelLabel": "Model",
+            "modelUnavailable": "Not selected",
+            "confirmOcr": "Confirm and recognize page {{pages}}",
+            "confirmOcrMany": "Confirm and recognize {{count}} pages",
+            "startOcr": "Recognize page {{pages}}",
+            "startOcrMany": "Recognize {{count}} pages",
+            "consent": {
+              "local": "Runs offline on this device. The page is not uploaded.",
+              "byok": "Confirmation sends each full page to the selected provider; provider charges may apply.",
+              "server": "Confirmation sends each full page to the platform service and charges your account."
+            },
+            "processingSummary": "Recognizing only the pages that still need OCR."
+          },
+          "cancel": "Cancel parsing",
+          "pausing": "Pausing after this page…",
+          "pause": "Pause import",
+          "resume": "Resume import",
+          "remove": "Remove file",
+          "retry": "Retry parsing",
+          "acceptPartial": "Accept partial document",
+          "continueOcr": "Continue OCR",
+          "encoding": "Text encoding",
+          "utf8": "UTF-8",
+          "gb18030": "GB18030",
+          "pageOcr": {
+            "pageRangeLabel": "Pages to re-recognize",
+            "pageRangePlaceholder": "e.g. 1, 3-5",
+            "action": "Recognize selected pages"
+          }
+        },
+        "preview": {
+          "heading": "Document preview",
+          "expand": "Show full text",
+          "collapse": "Hide full text",
+          "confirm": "Index ready files",
+          "billingNotice": "Indexing sends text to the selected service and may incur charges.",
+          "recheckModel": "Check model again",
+          "batchOcr": "Confirm OCR for waiting files",
+          "modelUnavailable": "Embedding model unavailable",
+          "characters": "{{count}} characters"
+        },
+        "job": {
+          "status": {
+            "awaiting_confirmation": "Awaiting confirmation",
+            "indexing": "Indexing",
+            "paused": "Indexing paused",
+            "ready": "Searchable",
+            "failed": "Indexing failed",
+            "cancelled": "Indexing cancelled",
+            "interrupted": "Interrupted, retry available"
+          },
+          "progress": "{{acknowledged}} / {{total}} chunks confirmed",
+          "retry": "Retry failed chunks",
+          "pause": "Pause indexing",
+          "resume": "Resume indexing",
+          "preview": "View text",
+          "cancel": "Cancel indexing"
+        }
+      },
+      "embeddingColumn": "Embedding Model",
+      "legacyLabel": "(Legacy)",
+      "mismatchTooltip": "This knowledge base was created with {{provider}}. Switch back to the corresponding model.",
+      "documentsSummary": "{{count}} documents · {{characters}} characters · {{chunks}} chunks",
+      "expandDocuments": "Show file details",
+      "collapseDocuments": "Hide file details",
+      "documentStats": {
+        "processingHeading": "Processing time",
+        "pages": "{{count}} pages",
+        "fileSize": "{{size}}",
+        "ocrPages": "{{count}} OCR pages",
+        "parse": "Parsing {{duration}} ms",
+        "ocr": "OCR {{duration}} ms",
+        "chunking": "Chunking {{duration}} ms",
+        "embedding": "Embedding {{duration}} ms",
+        "collectionInitialization": "Collection initialization {{duration}} ms",
+        "qdrant": "Qdrant write {{duration}} ms",
+        "indexing": "Indexing {{duration}} ms",
+        "embeddingUsage": "Embedding usage: {{summary}}",
+        "embeddingUsageUnavailable": "Usage not reported by provider",
+        "historyUnavailable": "Historical timings unavailable"
+      },
+      "compatibility": {
+        "heading": "Knowledge Base Compatibility",
+        "description": "These knowledge bases were created with a different embedding model and may not be searchable with the current selection.",
+        "switchBack": "To use these knowledge bases, switch to the corresponding embedding model, or regenerate them with the current model."
+      }
+    },
+    "diagnostics": {
+      "heading": "Diagnostics",
+      "description": "Configure diagnostic logging and troubleshooting tools.",
+      "toggleLabel": "Diagnostic Logging",
+      "toggleHelper": "When enabled, detailed diagnostic logs are written to the console and, where available, local log files to help collect issue information.",
+      "exportButtonLabel": "Export Diagnostic Logs"
+    },
+    "uiControlPanel": {
+      "heading": "UI Controls",
+      "description": "Adjust overlay behavior without affecting the interview view."
+    },
+    "shortcuts": {
+      "heading": "Shortcuts",
+      "description": "Configure keyboard shortcuts for quick access."
+    },
+    "memory": {
+      "heading": "Knowledge Base"
+    },
+    "prompt": {
+      "heading": "System Prompt",
+      "description": "Control the base instructions that wrap every AI response.",
+      "placeholder": "Describe answer tone, behavior expectations, or format. The app passes the question and enabled context separately.",
+      "fullscreen": "Edit system prompt full screen",
+      "editorTitle": "Edit system prompt",
+      "close": "Close",
+      "helper": "The AI receives this text before each question. Save a concise directive or leave it blank for the default."
+    },
+    "nav": {
+      "interview": "Interview",
+      "settings": "Settings",
+      "about": "About"
+    }
+  },
+  "quitConfirm": {
+    "title": "Exit Confirmation",
+    "description": "Show a confirmation dialog before quitting the application.",
+    "confirmBeforeQuit": "Confirm before quitting"
+  },
+  "aria": {
+    "windowingGate": "Windowing gate",
+    "refineSileroGate": "Refine (Silero) gate"
+  }
+}

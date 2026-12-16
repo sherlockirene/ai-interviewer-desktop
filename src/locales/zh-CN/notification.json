@@ -1,0 +1,226 @@
+{
+  "sessionUnavailable": "关联会话不可用，可能已被删除。",
+  "sessionLocked": "请先停止语音采集，再打开会话。",
+  "mockInterview": {
+    "repeatedQuestion": "模型重复生成了已问过的问题，回答已保存。请重试或更换模型。",
+    "answerRequired": "请先填写回答再继续。",
+    "reviewUncertain": "本题复盘信息不足，暂时无法确定下一题。请补充回答或重试。",
+    "nextQuestionMissing": "回答已保存，但未能创建下一题，请重试。",
+    "failed": "模拟面试未能继续，请检查模型服务后重试。"
+  },
+  "productStates": {
+    "anonymous_required": "请先登录后再生成答案。",
+    "reauth_required": "登录状态已失效，请重新登录。",
+    "provider_not_configured": "AI Provider 未配置，请前往设置完成配置。",
+    "purchase_required": "余额不足，请前往购买页完成充值后重试。",
+    "retryable_limited": "达到当前套餐限制，请稍后重试。",
+    "retryable_network": "请求失败，请稍后重试。",
+    "retryable_model": "模型处理失败，请稍后重试。",
+    "access_blocked": "账号或设备已被限制，请联系支持。",
+    "fatal_unknown": "发生未知错误，请稍后重试或联系支持。"
+  },
+  "stt": {
+    "localAudioDeviceConflict": "双方使用同一输入设备会录到相同声音，无法区分；己方录音未启动，请更换设备。",
+    "localAudioDeviceIdentityUnknown": "无法确认默认输入是否与另一音频设备相同，请检查设备选择。",
+    "localAudioDeviceRequired": "已开启本地音频捕获，请先选择本地麦克风后再启动 STT。",
+    "micPermissionDenied": "麦克风权限未开启，请先授权后再启动 STT。",
+    "speechPermissionDenied": "语音识别权限未开启，请先授权后再启动 STT。",
+    "tencentRealtimeAuthFailed": "腾讯实时语音识别鉴权失败，请检查 AppID、SecretId、SecretKey 和实时识别服务是否已开通。",
+    "authRequired": "当前语音服务需要登录授权，请先登录后再启动 STT。",
+    "captureNoSource": "未检测到可用系统音频源，请授权屏幕录制后重试。",
+    "captureUnavailable": "当前环境不支持系统音频采集，请切换麦克风设备后重试。",
+    "captureStartFailed": "音频采集启动失败，请检查输入设备与系统权限后重试。",
+    "systemAudioScreenPermissionDenied": "系统音频采集需要屏幕录制权限，请授权后重试。",
+    "captureNotReadable": "音频设备当前不可读，请关闭占用麦克风的软件后重试。",
+    "localRuntimeFailed": "本地语音模型启动失败，请重试或切换语音服务。",
+    "captureDeviceNotFound": "未找到所选输入设备，请检查设备连接后重试。",
+    "captureOverconstrained": "当前采集参数与设备不兼容，请切换设备或重置设置后重试。",
+    "providerNotSupported": "当前账号尚未开通该语音服务，请登录后从服务端可用列表启用。",
+    "serviceAmbiguous": "当前语音服务配置存在歧义，请在设置中明确选择识别模式后重试。",
+    "serverPricingMisconfigured": "语音服务计费配置错误，请联系管理员修复。",
+    "emptyAudio": "未检测到有效语音，请先说话后再发送识别。",
+    "billingIncrementFailed": "语音计费记录失败，本次使用可能未被计入。",
+    "commitWindowFailed": "语音提交失败，请重试。",
+    "autoTurnUnsupported": "当前语音服务不支持自动提问，请更换语音服务或手动提问。",
+    "stopFailed": "语音停止失败，请重试。",
+    "audioEvidenceFailed": "音频证据保存失败，本次语音识别仍可继续，但本段音频可能无法回放。",
+    "resetFailed": "语音重置失败，请重试。",
+    "debugRefineFailed": "语音调试优化失败，请重试。",
+    "previewFailed": "语音预览失败，请重试。",
+    "clearWindowFailed": "语音清除失败，请重试。",
+    "permissionDenied": "麦克风或系统录音权限未开启，请授权后重试。"
+  },
+  "replay": {
+    "sessionReviewRealtimeSttConflict": "实时语音转写期间无法启动整轮复盘或评分。当前转写不会中断，请在结束实时转写后重试。"
+  },
+  "ai": {
+    "capabilityFallbackSwitched": "{{preferred}} 暂不可用，本次已切换至 {{actual}}。",
+    "capabilityCatalogRefreshFailed": "{{provider}}的{{capability}}模型列表暂时无法刷新，已保留原有选择。请检查服务连接，或在设置中检查服务地址。",
+    "capabilityLabels": {
+      "ai": "大语言模型（LLM）",
+      "embedding": "向量模型（Embedding）",
+      "stt": "语音识别（STT）",
+      "ocr": "OCR",
+      "tts": "语音合成（TTS）"
+    },
+    "capabilityByokUnavailable": "{{provider}}的{{capability}}配置不可用，请在设置中检查已选模型或 BYOK 凭据。",
+    "capabilityServerUnavailable": "{{provider}}的{{capability}}服务端配置不可用，请联系管理员或支持人员检查 Server 能力。",
+    "capabilityLocalUnavailable": "{{provider}}的{{capability}}本地配置不可用，请在设置中检查所选服务或模型。",
+    "capabilityUnavailable": "{{capability}}配置不可用，请在设置中检查所选服务、模型或凭据。",
+    "providerSourceNotSelected": "未选择 AI 服务来源（Server/BYOK），请在设置页面选择后重试。",
+    "aliyunServerCredentialInvalid": "阿里云服务端凭证无效，请联系管理员检查服务器 ALIYUN_DASHSCOPE_API_KEY。",
+    "aliyunProviderEndpointNotFound": "阿里云服务商接口返回 404，请联系管理员检查 DashScope 请求地址。",
+    "aliyunFreeTierOnly": "阿里云 DashScope 免费额度已用尽，请在阿里云百炼控制台关闭 free tier only 模式或联系管理员。",
+    "aliyunModelNotMultimodal": "当前模型不支持多模态，请切换到 qwen3.7-plus 等多模态模型，或使用 OCR 后提问。",
+    "imageInputUnavailable": "当前选择或模式无法发送已有图片。请确认模型支持读图并选择直接发送图片，或移除附件；草稿和图片已保留。",
+    "modelReasoningNotSupported": "当前模型不支持思考模式，请切换到支持深度思考的模型后重试。",
+    "ollamaModelNotChatCapable": "当前 Ollama 模型不支持对话生成，请在 LLM 中切换到支持 chat/generate 的模型。",
+    "invalidResult": "AI 返回结果无效，请重试。",
+    "ollamaJsonParseError": "AI 返回的内容格式不正确，可能是模型输出被截断。建议切换到更大的模型（如 deepseek-r1:14b）或重试。",
+    "ollamaFirstTokenTimeout": "AI 首次响应超时，当前模型需要更长时间生成回答。建议在设置中增加 AI 超时时间（如 30-60 秒）。",
+    "ollamaEmptyResponse": "AI 返回内容不完整，可能是模型格式输出异常。建议切换到更大的模型（如 deepseek-r1:14b）或重试。",
+    "ollamaConnectionRefused": "无法连接到 Ollama 服务，请检查服务是否已启动。",
+    "ollamaModelNotFound": "模型不存在，请运行 ollama pull <model> 下载。",
+    "providerNotConfigured": "AI Provider 未配置，请前往设置完成配置。",
+    "noValidProvider": "请先登录或配置有效的模型提供商。"
+  },
+  "auth": {
+    "expiredCode": "登录验证码已过期，请重新获取后再登录。"
+  },
+  "ocr": {
+    "screenCapturePermissionDenied": "屏幕录制权限未开启，需要授权后才能截取面试题目。",
+    "screenCaptureFailed": "截图失败，请重试。",
+    "recognitionFailed": "OCR 识别失败，请重试。",
+    "providerNotConfigured": "当前没有可用的 OCR 服务。请先在设置中选择服务；本地 OCR 需要先下载并部署。"
+  },
+  "memory": {
+    "writeSkipped": "本次内容未写入长期记忆。",
+    "writeFailed": "长期记忆写入失败，本次内容未被保存。"
+  },
+  "interviewContext": {
+    "persistFailed": "面试上下文保存失败，请重试。"
+  },
+  "extraction": {
+    "networkError": "网络连接失败，请检查网络设置后重试",
+    "emptyResult": "未能提取到结构化信息，建议更换更强的模型"
+  },
+  "shortcut": {
+    "handlerError": "快捷键操作执行失败，请重试。",
+    "handlerErrorWithAction": "快捷键操作 ({{actionId}}) 执行失败，请重试。"
+  },
+  "usage": {
+    "insufficientBalance": "余额不足，请前往购买页完成充值后重试。",
+    "settleInsufficientBalance": "结算扣费失败，余额不足，请充值后重试。",
+    "idempotencyConflict": "请求状态冲突，请刷新后重试。",
+    "usageIntentRetry": "请求状态待同步，请稍后重试。",
+    "usageIntentExpired": "请求已过期，请重新发起。"
+  },
+  "actions": {
+    "openSession": "前往处理",
+    "openLocalModels": "查看可选功能",
+    "goLogin": "去登录",
+    "reLogin": "重新登录",
+    "openSettings": "打开设置",
+    "goRecharge": "去充值",
+    "contactSupport": "联系支持",
+    "goAuthorize": "去授权",
+    "retryStart": "重试启动",
+    "retry": "重试",
+    "goToSettings": "去设置"
+  },
+  "localModels": {
+    "firstRun": "本地模型可免费下载并离线运行。选择想使用的功能后即可下载，完成后可在设置中启用。"
+  },
+  "rateLimit": {
+    "exactTemplate": "达到{{planLabel}}套餐的{{limitType}}限制，{{seconds}}秒后重试。",
+    "upperBoundTemplate": "达到{{planLabel}}套餐的{{limitType}}限制，预计最多{{seconds}}秒恢复（可能更早）。",
+    "dailyQuotaTemplate": "达到{{planLabel}}套餐的每日额度限制，约{{seconds}}秒后重置。",
+    "types": {
+      "userConcurrency": "用户并发",
+      "providerConcurrency": "Provider并发",
+      "providerGlobalConcurrency": "Provider全局并发",
+      "perMinuteRate": "每分钟调用频率",
+      "perMinuteSettlement": "每分钟结算频率",
+      "concurrency": "并发",
+      "dailyQuota": "每日额度",
+      "pendingSettlementCount": "待结算数量",
+      "pendingSettlementPoints": "待结算点数",
+      "loginRate": "登录频率",
+      "pendingSettlementQuota": "待结算额度",
+      "rate": "调用频率",
+      "availability": "服务可用性"
+    },
+    "fallbackPlanLabel": "当前登录"
+  },
+  "sttNotifications": {
+    "fallbackApplied": "检测到当前设备原生语音识别不可用，已自动切换到{{provider}}。",
+    "loginRequired": "当前设备原生语音识别不可用，请登录后使用服务端 STT 功能。",
+    "loginAction": "去登录",
+    "noServerProvider": "当前设备原生语音识别不可用，且未检测到可用的服务端 STT。请登录并在设置中启用服务端 STT。",
+    "openSettingsAction": "打开设置",
+    "fallbackFailed": "已尝试自动切换到服务端 STT，但启动失败。请检查服务端 STT 配置后重试。",
+    "errorPrefix": "STT 错误：{{message}}",
+    "serverPricingError": "STT 服务端计费配置异常，请联系管理员修复费率配置。"
+  },
+  "aiNotifications": {
+    "providerContextLimit": "服务商提示输入超过模型上下文限制。请减少输入或调整模型设置后重新提问。",
+    "contextBudgetTrimmed": "为适应模型上下文，本次回答省略了部分较早对话或检索资料。",
+    "shortTermContextDegraded": "短期记忆暂不可用，本次回答未使用完整历史。",
+    "contextBudgetExceeded": "请求超过可用上下文窗口。请减少输入或调整设置后重试；核心内容未被截断，本次未发起 AI 请求。",
+    "contextBudgetExceededWithDetails": "请求超过可用上下文窗口。当前受{{limit}}限制：{{scope}}估算 {{requiredTokens}} Token，可用输入 {{budgetTokens}} Token。请减少输入或调整设置后重试；核心内容未被截断，本次未发起 AI 请求。",
+    "inputBudgetLimit": "输入预算",
+    "customWindowLimit": "自定义上下文窗口",
+    "modelWindowLimit": "模型上下文窗口",
+    "coreInput": "核心输入",
+    "fullRequestText": "完整请求文本",
+    "shortTermContextUnavailable": "短期记忆读取失败，本次问题未发送。请重试。",
+    "usageReserved": "已预扣本次额度，正在生成答案。",
+    "usageSettled": "本次请求已完成结算。",
+    "usageSettlePending": "本次结算上报未确认，系统将稍后补报。",
+    "usageReconcilePending_one": "有 1 笔计费结果待对账，可能需要人工核对。",
+    "usageReconcilePending_other": "有 {{count}} 笔计费结果待对账，可能需要人工核对。",
+    "usageReconcileRecovered": "待对账计费结果已补报完成。",
+    "streamFallback": "流式响应不稳定，已自动切换稳定模式。",
+    "usageCancelUnconfirmed": "已请求取消，本次计费结果待确认。",
+    "memorySearchDegraded": "本次请求未能检索长期记忆。",
+    "errorTimeout": "请求超时，已保留部分内容",
+    "errorNetwork": "网络错误，请检查连接",
+    "errorCancelled": "请求已取消",
+    "errorProvider": "AI 服务错误: {{message}}",
+    "errorValidation": "响应格式无效",
+    "errorUnknown": "未知错误"
+  },
+  "reviewSpeech": {
+    "device_missing": "未检测到可用输入设备。请连接麦克风后重新检测，仍可继续输入文字作答。",
+    "capability_unavailable": "语音识别能力不可用，请检查语音设置；仍可继续输入文字作答。",
+    "stt_detect_failed": "语音设备检测失败，请重新检测。",
+    "stt_start_failed": "无法开始录音，请检查麦克风权限和输入设备后重试。",
+    "stt_stop_failed": "停止录音失败，请重试；已有回答仍保留。",
+    "stt_recognition_failed": "语音识别失败，请重试；已有回答仍保留。",
+    "tts_synthesis_failed": "题目语音准备失败，请检查语音设置后重试朗读。",
+    "tts_playback_failed": "题目语音播放失败，请检查音频输出后重试朗读。",
+    "tts_regeneration_failed": "题目语音重新生成失败，已保留原语音，请稍后重试。",
+    "tts_evidence_restore_failed": "题目音频证据恢复失败，原语音仍已保存，请重新打开题卡重试。",
+    "realtime_stt_active": "实时面试转写正在运行，暂不能开始复习录音；仍可继续输入文字作答。"
+  },
+  "documents": {
+    "document_format_unsupported": "暂不支持此文件格式；旧版 DOC 请先转换为 DOCX 或 PDF。",
+    "document_format_mismatch": "文件内容与扩展名或声明格式不符，请检查后重试。",
+    "document_file_too_large": "文件超过 25 MiB，请缩小或拆分文件。",
+    "document_page_limit_exceeded": "PDF 超过 100 页，请拆分后导入。",
+    "document_encoding_required": "文本不是有效 UTF-8；请明确选择 GB18030 后重试。",
+    "document_corrupted": "文档损坏或无法读取，请检查文件后重试。",
+    "document_encrypted": "PDF 已加密，请先解锁后导入。",
+    "document_timeout": "文档处理超时，任务已停止，请拆分文件后重试。",
+    "document_empty": "没有提取到可用文字，请检查文档或 OCR 设置。",
+    "document_partial": "部分页面识别失败；可仅重试失败页，或明确接受部分结果。",
+    "document_read_failed": "读取文件失败，请重新选择文件。",
+    "document_file_count_exceeded": "一次只能导入一个文件。",
+    "document_index_failed": "知识索引失败，未确认的分块可手动重试。",
+    "document_source_migration_failed": "知识资料迁移失败，历史资料暂不可用，请重启应用后重试。",
+    "document_delete_failed": "资料删除未完成，部分向量可能已清理，请重试删除。",
+    "document_edit_failed": "正文保存失败，原正文仍保留，请重试。",
+    "document_embedding_not_configured": "请先在设置中选择可用的 Embedding 服务，再确认知识入库。",
+    "document_embedding_incompatible": "该知识库使用了不同的 Embedding 模型。请改为新建知识库，或切换到相同模型后重试。"
+  }
+}
