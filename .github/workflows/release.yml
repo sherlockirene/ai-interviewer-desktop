@@ -18,7 +18,7 @@ concurrency:
 jobs:
   prepare-qdrant-runtime:
     name: Prepare pinned Qdrant runtime
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     steps:
       - name: Download platform runtimes
         run: |
