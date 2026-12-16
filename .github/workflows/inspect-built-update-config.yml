@@ -1,0 +1,65 @@
+name: Temporary macOS update config inspection
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Existing three-platform package run to inspect
+        required: true
+        default: '49769383770'
+
+permissions: {}
+
+jobs:
+  inspect-macos-update-config:
+    name: Inspect existing macOS package without rebuilding
+    runs-on: macos-15
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    steps:
+      - name: Download the existing Apple Silicon test artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: desktop-package-macos-arm64-${{ inputs.source_run_id }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/macos-arm64-artifact
+
+      - name: Verify packaged primary and fallback update sources
+        env:
+          OSS_UPDATE_BASE: https://interviewer-oss-releases.oss-cn-hangzhou.aliyuncs.com/releases/latest
+        shell: bash
+        run: |
+          set -euo pipefail
+          dmg="$(find "$RUNNER_TEMP/macos-arm64-artifact" -type f -name '*.dmg' -print -quit)"
+          test -n "$dmg"
+
+          mountpoint="$(mktemp -d)"
+          attached=0
+          cleanup() {
+            if [ "$attached" = 1 ]; then
+              hdiutil detach "$mountpoint" -force >/dev/null 2>&1 || true
+            fi
+            rm -rf "$mountpoint"
+          }
+          trap cleanup EXIT
+
+          hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mountpoint" >/dev/null
+          attached=1
+          app="$(find "$mountpoint" -maxdepth 3 -type d -name '*.app' -print -quit)"
+          test -n "$app"
+
+          update_config="$app/Contents/Resources/app-update.yml"
+          app_bundle="$app/Contents/Resources/app.asar"
+          test -f "$update_config"
+          test -f "$app_bundle"
+          grep -Fxq 'provider: github' "$update_config"
+          grep -Fxq 'owner: sherlockirene' "$update_config"
+          grep -Fxq 'repo: ai-interviewer-desktop' "$update_config"
+          grep -Fxq 'releaseType: release' "$update_config"
+          grep -Fq "$OSS_UPDATE_BASE" < <(strings -a "$app_bundle")
+
+          printf 'Packaged primary source: GitHub Releases (sherlockirene/ai-interviewer-desktop)\n'
+          printf 'Packaged OSS fallback base: %s\n' "$OSS_UPDATE_BASE"
