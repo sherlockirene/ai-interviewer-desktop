@@ -22,11 +22,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Restore pinned Qdrant archive cache
         id: qdrant-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/qdrant-v1.13.4/downloads
           key: qdrant-${{ runner.os }}-${{ env.QDRANT_VERSION }}-${{ hashFiles('scripts/qdrant-v1.13.4.sha256') }}
@@ -78,7 +78,7 @@ jobs:
           file "$cache/windows-x64/qdrant.exe"
 
       - name: Upload macOS Apple Silicon Qdrant runtime
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: qdrant-macos-arm64-${{ github.run_id }}
           path: ${{ runner.temp }}/qdrant-v1.13.4/macos-arm64/
@@ -86,7 +86,7 @@ jobs:
           retention-days: 1
 
       - name: Upload macOS Intel Qdrant runtime
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: qdrant-macos-x64-${{ github.run_id }}
           path: ${{ runner.temp }}/qdrant-v1.13.4/macos-x64/
@@ -94,7 +94,7 @@ jobs:
           retention-days: 1
 
       - name: Upload Windows x64 Qdrant runtime
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: qdrant-windows-x64-${{ github.run_id }}
           path: ${{ runner.temp }}/qdrant-v1.13.4/windows-x64/
@@ -125,12 +125,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Download pinned Qdrant runtimes
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: qdrant-${{ matrix.id }}-${{ github.run_id }}
           path: ${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/
@@ -231,7 +231,7 @@ jobs:
         run: pnpm package:windows:release
 
       - name: Upload package artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.id }}-${{ github.run_number }}
           path: dist/

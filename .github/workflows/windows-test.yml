@@ -25,7 +25,7 @@ jobs:
       WINDOWS_TEST_API_BASE_URL: ${{ inputs.api_base_url || vars.WINDOWS_TEST_API_BASE_URL }}
       PYTHONUTF8: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -65,7 +65,7 @@ jobs:
       - name: Build, run packaged native smoke, and create installer
         run: pnpm package:windows:test
       - name: Upload verified test package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-test-${{ github.run_number }}-${{ github.sha }}
           retention-days: 14
