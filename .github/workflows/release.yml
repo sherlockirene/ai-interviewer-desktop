@@ -230,8 +230,17 @@ jobs:
           WINDOWS_PUBLISHER_NAME: ''
         run: pnpm package:windows:release
 
-      - name: Upload macOS install packages
-        if: matrix.platform == 'macos'
+      - name: Upload macOS DMG for manual verification
+        if: matrix.platform == 'macos' && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: desktop-package-${{ matrix.id }}-${{ github.run_id }}
+          path: dist/v*/*.dmg
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload macOS release packages
+        if: matrix.platform == 'macos' && github.event_name == 'push'
         uses: actions/upload-artifact@v7
         with:
           name: desktop-package-${{ matrix.id }}-${{ github.run_id }}
