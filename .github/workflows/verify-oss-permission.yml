@@ -1,0 +1,94 @@
+name: Temporary OSS permission probe
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  oss-permission-probe:
+    name: Verify release bucket permissions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install the pinned OSS client
+        run: npm install --prefix "$RUNNER_TEMP/oss-permission-probe" --no-save --ignore-scripts --no-audit --no-fund ali-oss@6.23.0
+
+      - name: Verify put, head, list, and delete
+        env:
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+          OSS_BUCKET: interviewer-oss-releases
+          OSS_REGION: cn-hangzhou
+          OSS_PROBE_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          OSS_PROBE_ROOT: ${{ runner.temp }}/oss-permission-probe
+        run: |
+          node --input-type=module <<'NODE'
+          import { createRequire } from 'node:module';
+
+          const keyId = process.env.OSS_ACCESS_KEY_ID;
+          const keySecret = process.env.OSS_ACCESS_KEY_SECRET;
+          if (!keyId || !keySecret) {
+            process.stderr.write('OSS permission probe failed: secrets_missing\n');
+            process.exit(1);
+          }
+
+          const require = createRequire(`${process.env.OSS_PROBE_ROOT}/probe.cjs`);
+          const OSS = require('ali-oss');
+          const bucket = process.env.OSS_BUCKET;
+          const region = process.env.OSS_REGION;
+          const client = new OSS({
+            accessKeyId: keyId,
+            accessKeySecret: keySecret,
+            bucket,
+            region: `oss-${region}`,
+            timeout: 30_000,
+          });
+          const key = `releases/.permission-probe/${process.env.OSS_PROBE_RUN_ID}.txt`;
+          let deleted = false;
+          let operation = 'put';
+
+          const isMissingObject = error =>
+            error?.code === 'NoSuchKey' || error?.status === 404 || error?.statusCode === 404;
+          const errorCode = error =>
+            error?.code || (error?.statusCode ? `http_${error.statusCode}` : 'unknown');
+
+          try {
+            await client.put(key, Buffer.from('temporary OSS permission probe'), {
+              meta: { purpose: 'temporary-permission-probe' },
+            });
+
+            operation = 'head';
+            await client.head(key);
+
+            operation = 'list';
+            const result = await client.list({ prefix: key });
+            if (!result.objects?.some(object => object.name === key)) {
+              throw Object.assign(new Error(), { code: 'ProbeObjectNotListed' });
+            }
+
+            operation = 'delete';
+            await client.delete(key);
+            deleted = true;
+
+            operation = 'verify_delete';
+            try {
+              await client.head(key);
+              throw Object.assign(new Error(), { code: 'ProbeObjectStillExists' });
+            } catch (error) {
+              if (!isMissingObject(error)) throw error;
+            }
+
+            process.stdout.write('OSS permission probe passed: put, head, list, delete\n');
+          } catch (error) {
+            process.stderr.write(`OSS permission probe failed during ${operation}: ${errorCode(error)}\n`);
+            process.exitCode = 1;
+          } finally {
+            if (!deleted) await client.delete(key).catch(() => undefined);
+          }
+          NODE
