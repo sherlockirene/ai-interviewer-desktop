@@ -101,9 +101,13 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  visual-acceptance:
+    needs: prepare-qdrant-runtime
+    uses: ./.github/workflows/visual-acceptance.yml
+
   package:
     name: ${{ matrix.name }}
-    needs: prepare-qdrant-runtime
+    needs: visual-acceptance
     strategy:
       fail-fast: false
       matrix:
