@@ -230,7 +230,19 @@ jobs:
           WINDOWS_PUBLISHER_NAME: ''
         run: pnpm package:windows:release
 
-      - name: Upload package artifacts
+      - name: Upload macOS install packages
+        if: matrix.platform == 'macos'
+        uses: actions/upload-artifact@v7
+        with:
+          name: desktop-package-${{ matrix.id }}-${{ github.run_id }}
+          path: |
+            dist/v*/*.dmg
+            dist/v*/*.zip
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload Windows install package
+        if: matrix.platform == 'windows'
         uses: actions/upload-artifact@v7
         with:
           name: desktop-package-${{ matrix.id }}-${{ github.run_id }}
