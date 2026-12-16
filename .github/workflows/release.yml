@@ -10,6 +10,7 @@ permissions:
 
 env:
   QDRANT_VERSION: v1.13.4
+  QDRANT_RELEASE_TAG: qdrant-v1.13.4
 
 concurrency:
   group: desktop-packages-${{ github.ref }}
@@ -20,29 +21,45 @@ jobs:
     name: Prepare pinned Qdrant runtime
     runs-on: ubuntu-24.04
     steps:
-      - name: Download platform runtimes
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore pinned Qdrant archive cache
+        id: qdrant-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/qdrant-v1.13.4/downloads
+          key: qdrant-${{ runner.os }}-${{ env.QDRANT_VERSION }}-${{ hashFiles('scripts/qdrant-v1.13.4.sha256') }}
+
+      - name: Download and verify pinned Qdrant archives
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cache="$RUNNER_TEMP/qdrant-v1.13.4"
+          downloads="$cache/downloads"
+          mkdir -p "$downloads"
+
+          if [ "${{ steps.qdrant-cache.outputs.cache-hit }}" != "true" ]; then
+            gh release download "$QDRANT_RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --dir "$downloads" \
+              --pattern 'qdrant-aarch64-apple-darwin.tar.gz' \
+              --pattern 'qdrant-x86_64-apple-darwin.tar.gz' \
+              --pattern 'qdrant-x86_64-pc-windows-msvc.zip'
+          fi
+
+          (cd "$downloads" && sha256sum -c "$GITHUB_WORKSPACE/scripts/qdrant-v1.13.4.sha256")
+
           mkdir -p "$cache/macos-arm64" "$cache/macos-x64" "$cache/windows-x64"
-
-          curl --fail --location --retry 5 --retry-all-errors \
-            "https://github.com/qdrant/qdrant/releases/download/$QDRANT_VERSION/qdrant-aarch64-apple-darwin.tar.gz" \
-            --output "$RUNNER_TEMP/qdrant-macos-arm64.tar.gz"
-          tar -xzf "$RUNNER_TEMP/qdrant-macos-arm64.tar.gz" -C "$cache/macos-arm64" qdrant
+          tar -xzf "$downloads/qdrant-aarch64-apple-darwin.tar.gz" -C "$cache/macos-arm64" qdrant
           chmod 755 "$cache/macos-arm64/qdrant"
-          echo qdrant-aarch64-apple-darwin > "$cache/macos-arm64/version.txt"
+          echo qdrant-aarch64-apple-darwin > "$cache/macos-arm64/.version"
 
-          curl --fail --location --retry 5 --retry-all-errors \
-            "https://github.com/qdrant/qdrant/releases/download/$QDRANT_VERSION/qdrant-x86_64-apple-darwin.tar.gz" \
-            --output "$RUNNER_TEMP/qdrant-macos-x64.tar.gz"
-          tar -xzf "$RUNNER_TEMP/qdrant-macos-x64.tar.gz" -C "$cache/macos-x64" qdrant
+          tar -xzf "$downloads/qdrant-x86_64-apple-darwin.tar.gz" -C "$cache/macos-x64" qdrant
           chmod 755 "$cache/macos-x64/qdrant"
-          echo qdrant-x86_64-apple-darwin > "$cache/macos-x64/version.txt"
+          echo qdrant-x86_64-apple-darwin > "$cache/macos-x64/.version"
 
-          curl --fail --location --retry 5 --retry-all-errors \
-            "https://github.com/qdrant/qdrant/releases/download/$QDRANT_VERSION/qdrant-x86_64-pc-windows-msvc.zip" \
-            --output "$RUNNER_TEMP/qdrant-windows-x64.zip"
-          unzip -j -q "$RUNNER_TEMP/qdrant-windows-x64.zip" qdrant.exe -d "$cache/windows-x64"
+          unzip -j -q "$downloads/qdrant-x86_64-pc-windows-msvc.zip" qdrant.exe -d "$cache/windows-x64"
           QDRANT_CACHE_DIR="$cache/windows-x64" python3 - <<'PY'
           import hashlib
           import json
@@ -60,11 +77,27 @@ jobs:
           PY
           file "$cache/windows-x64/qdrant.exe"
 
-      - name: Upload pinned runtimes for this build
+      - name: Upload macOS Apple Silicon Qdrant runtime
         uses: actions/upload-artifact@v4
         with:
-          name: qdrant-${{ env.QDRANT_VERSION }}
-          path: ${{ runner.temp }}/qdrant-v1.13.4/
+          name: qdrant-macos-arm64-${{ github.run_id }}
+          path: ${{ runner.temp }}/qdrant-v1.13.4/macos-arm64/
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload macOS Intel Qdrant runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: qdrant-macos-x64-${{ github.run_id }}
+          path: ${{ runner.temp }}/qdrant-v1.13.4/macos-x64/
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload Windows x64 Qdrant runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: qdrant-windows-x64-${{ github.run_id }}
+          path: ${{ runner.temp }}/qdrant-v1.13.4/windows-x64/
           if-no-files-found: error
           retention-days: 1
 
@@ -99,15 +132,15 @@ jobs:
       - name: Download pinned Qdrant runtimes
         uses: actions/download-artifact@v4
         with:
-          name: qdrant-${{ env.QDRANT_VERSION }}
-          path: ${{ runner.temp }}/qdrant-v1.13.4/
+          name: qdrant-${{ matrix.id }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/
 
       - name: Stage macOS Qdrant runtime
         if: matrix.platform == 'macos'
         run: |
           mkdir -p resources/qdrant
           cp "${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/qdrant" resources/qdrant/qdrant
-          cp "${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/version.txt" resources/qdrant/.version
+          cp "${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/.version" resources/qdrant/.version
           chmod 755 resources/qdrant/qdrant
 
       - name: Stage Windows Qdrant runtime
