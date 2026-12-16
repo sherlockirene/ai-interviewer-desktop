@@ -8,13 +8,69 @@ on:
 permissions:
   contents: read
 
+env:
+  QDRANT_VERSION: v1.13.4
+
 concurrency:
   group: desktop-packages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  prepare-qdrant-runtime:
+    name: Prepare pinned Qdrant runtime
+    runs-on: macos-15
+    steps:
+      - name: Download platform runtimes
+        run: |
+          cache="$RUNNER_TEMP/qdrant-v1.13.4"
+          mkdir -p "$cache/macos-arm64" "$cache/macos-x64" "$cache/windows-x64"
+
+          curl --fail --location --retry 5 --retry-all-errors \
+            "https://github.com/qdrant/qdrant/releases/download/$QDRANT_VERSION/qdrant-aarch64-apple-darwin.tar.gz" \
+            --output "$RUNNER_TEMP/qdrant-macos-arm64.tar.gz"
+          tar -xzf "$RUNNER_TEMP/qdrant-macos-arm64.tar.gz" -C "$cache/macos-arm64" qdrant
+          chmod 755 "$cache/macos-arm64/qdrant"
+          echo qdrant-aarch64-apple-darwin > "$cache/macos-arm64/version.txt"
+
+          curl --fail --location --retry 5 --retry-all-errors \
+            "https://github.com/qdrant/qdrant/releases/download/$QDRANT_VERSION/qdrant-x86_64-apple-darwin.tar.gz" \
+            --output "$RUNNER_TEMP/qdrant-macos-x64.tar.gz"
+          tar -xzf "$RUNNER_TEMP/qdrant-macos-x64.tar.gz" -C "$cache/macos-x64" qdrant
+          chmod 755 "$cache/macos-x64/qdrant"
+          echo qdrant-x86_64-apple-darwin > "$cache/macos-x64/version.txt"
+
+          curl --fail --location --retry 5 --retry-all-errors \
+            "https://github.com/qdrant/qdrant/releases/download/$QDRANT_VERSION/qdrant-x86_64-pc-windows-msvc.zip" \
+            --output "$RUNNER_TEMP/qdrant-windows-x64.zip"
+          unzip -j -q "$RUNNER_TEMP/qdrant-windows-x64.zip" qdrant.exe -d "$cache/windows-x64"
+          QDRANT_CACHE_DIR="$cache/windows-x64" python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          directory = Path(os.environ['QDRANT_CACHE_DIR'])
+          binary = directory / 'qdrant.exe'
+          manifest = {
+              'asset': 'qdrant-x86_64-pc-windows-msvc',
+              'version': 'v1.13.4',
+              'sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
+          }
+          (directory / 'version.json').write_text(json.dumps(manifest))
+          PY
+          file "$cache/windows-x64/qdrant.exe"
+
+      - name: Upload pinned runtimes for this build
+        uses: actions/upload-artifact@v4
+        with:
+          name: qdrant-${{ env.QDRANT_VERSION }}
+          path: ${{ runner.temp }}/qdrant-v1.13.4/
+          if-no-files-found: error
+          retention-days: 1
+
   package:
     name: ${{ matrix.name }}
+    needs: prepare-qdrant-runtime
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +95,28 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Download pinned Qdrant runtimes
+        uses: actions/download-artifact@v4
+        with:
+          name: qdrant-${{ env.QDRANT_VERSION }}
+          path: ${{ runner.temp }}/qdrant-v1.13.4/
+
+      - name: Stage macOS Qdrant runtime
+        if: matrix.platform == 'macos'
+        run: |
+          mkdir -p resources/qdrant
+          cp "${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/qdrant" resources/qdrant/qdrant
+          cp "${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/version.txt" resources/qdrant/.version
+          chmod 755 resources/qdrant/qdrant
+
+      - name: Stage Windows Qdrant runtime
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force resources/qdrant | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/qdrant-v1.13.4/windows-x64/qdrant.exe" resources/qdrant/qdrant.exe
+          Copy-Item "$env:RUNNER_TEMP/qdrant-v1.13.4/windows-x64/version.json" resources/qdrant/.windows-version.json
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -78,12 +156,9 @@ jobs:
         if: matrix.platform == 'windows'
         run: |
           pnpm rebuild electron esbuild sharp
+          pnpm run prebuild
           pnpm run install:deps
           pnpm run auto-native
-
-      - name: Prepare macOS resources
-        if: matrix.platform == 'macos'
-        run: pnpm download:qdrant
 
       - name: Build macOS package
         if: matrix.platform == 'macos'
