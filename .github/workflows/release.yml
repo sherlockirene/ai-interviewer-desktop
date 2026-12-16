@@ -80,7 +80,7 @@ jobs:
       - name: Upload macOS Apple Silicon Qdrant runtime
         uses: actions/upload-artifact@v7
         with:
-          name: qdrant-macos-arm64-${{ github.run_id }}
+          name: desktop-package-qdrant-macos-arm64-${{ github.run_id }}
           path: ${{ runner.temp }}/qdrant-v1.13.4/macos-arm64/
           if-no-files-found: error
           retention-days: 1
@@ -88,7 +88,7 @@ jobs:
       - name: Upload macOS Intel Qdrant runtime
         uses: actions/upload-artifact@v7
         with:
-          name: qdrant-macos-x64-${{ github.run_id }}
+          name: desktop-package-qdrant-macos-x64-${{ github.run_id }}
           path: ${{ runner.temp }}/qdrant-v1.13.4/macos-x64/
           if-no-files-found: error
           retention-days: 1
@@ -96,7 +96,7 @@ jobs:
       - name: Upload Windows x64 Qdrant runtime
         uses: actions/upload-artifact@v7
         with:
-          name: qdrant-windows-x64-${{ github.run_id }}
+          name: desktop-package-qdrant-windows-x64-${{ github.run_id }}
           path: ${{ runner.temp }}/qdrant-v1.13.4/windows-x64/
           if-no-files-found: error
           retention-days: 1
@@ -132,7 +132,7 @@ jobs:
       - name: Download pinned Qdrant runtimes
         uses: actions/download-artifact@v8
         with:
-          name: qdrant-${{ matrix.id }}-${{ github.run_id }}
+          name: desktop-package-qdrant-${{ matrix.id }}-${{ github.run_id }}
           path: ${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/
 
       - name: Stage macOS Qdrant runtime
@@ -233,8 +233,63 @@ jobs:
       - name: Upload package artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.id }}-${{ github.run_number }}
+          name: desktop-package-${{ matrix.id }}-${{ github.run_id }}
           path: dist/
           if-no-files-found: error
           retention-days: 1
-          compression-level: 0
+
+  cleanup-manual-artifacts:
+    name: Clean previous manual build artifacts
+    needs: package
+    if: always() && !cancelled() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - name: Keep only the latest successful build artifacts
+        uses: actions/github-script@v9
+        env:
+          PACKAGE_RESULT: ${{ needs.package.result }}
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const currentRunId = Number(context.runId);
+            const currentBranch = context.ref.replace('refs/heads/', '');
+
+            const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+              owner,
+              repo,
+              workflow_id: 'release.yml',
+              branch: currentBranch,
+              event: 'workflow_dispatch',
+              per_page: 100,
+            });
+
+            const latestSuccessfulRun = runs
+              .filter((run) => run.id !== currentRunId && run.conclusion === 'success')
+              .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at))[0];
+
+            const keepRunIds = new Set([currentRunId]);
+            if (process.env.PACKAGE_RESULT !== 'success' && latestSuccessfulRun) {
+              keepRunIds.add(latestSuccessfulRun.id);
+            }
+
+            const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, {
+              owner,
+              repo,
+              per_page: 100,
+            });
+
+            const oldArtifacts = artifacts.filter((artifact) =>
+              artifact.name.startsWith('desktop-package-') &&
+              artifact.workflow_run?.head_branch === currentBranch &&
+              !keepRunIds.has(artifact.workflow_run.id)
+            );
+
+            for (const artifact of oldArtifacts) {
+              await github.rest.actions.deleteArtifact({ owner, repo, artifact_id: artifact.id });
+              core.info(`Deleted ${artifact.name} from run ${artifact.workflow_run.id}`);
+            }
+
+            core.info(`Retained artifacts for run IDs: ${[...keepRunIds].join(', ')}`);
