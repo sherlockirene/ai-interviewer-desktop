@@ -8,7 +8,7 @@ export const DEFAULT_GITHUB_RELEASE_REPOSITORY =
   'sherlockirene/ai-interviewer-downloads';
 export const DEFAULT_GITHUB_RELEASE_OSS_BASE_URL =
   'https://interviewer-oss-releases.oss-cn-hangzhou.aliyuncs.com';
-const PRIVATE_SOURCE_REPOSITORY = 'sherlockirene/ai-interviewer';
+const DESKTOP_SOURCE_REPOSITORY = 'sherlockirene/ai-interviewer-desktop';
 
 export interface GitHubReleaseAssetPlan {
   name: string;
@@ -91,7 +91,7 @@ export const prepareGitHubReleaseUpload = async (
 ): Promise<GitHubReleasePlan> => {
   if (!isReleaseRepository(repository))
     throw new Error('github_release_repository_invalid');
-  if (repository.toLowerCase() === PRIVATE_SOURCE_REPOSITORY)
+  if (repository.toLowerCase() === DESKTOP_SOURCE_REPOSITORY)
     throw new Error('github_release_source_repository_forbidden');
   if (!['all', 'mac', 'windows'].includes(target))
     throw new Error('github_release_target_invalid');

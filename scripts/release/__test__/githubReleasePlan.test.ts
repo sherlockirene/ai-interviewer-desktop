@@ -167,7 +167,7 @@ describe('GitHub release upload plan', () => {
     ).rejects.toThrow('github_release_repository_invalid');
   });
 
-  it('does not allow publishing packages beside the private source repository', async () => {
+  it('does not allow publishing packages to the desktop source repository', async () => {
     const { prepareGitHubReleaseUpload } = await load();
 
     await expect(
@@ -175,7 +175,7 @@ describe('GitHub release upload plan', () => {
         root,
         identity,
         'all',
-        'sherlockirene/ai-interviewer'
+        'sherlockirene/ai-interviewer-desktop'
       )
     ).rejects.toThrow('github_release_source_repository_forbidden');
   });

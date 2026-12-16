@@ -107,5 +107,5 @@ for (const f of files) {
 process.stdout.write("\n");
 process.stdout.write("✅ 发布完成\n");
 process.stdout.write(
-  `   https://github.com/sherlockirene/ai-interviewer/releases/tag/${tag}\n`
+  `   https://github.com/sherlockirene/ai-interviewer-desktop/releases/tag/${tag}\n`
 );

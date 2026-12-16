@@ -1,5 +1,5 @@
 [![License](https://img.shields.io/badge/license-Personal_Noncommercial-blue)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/sherlockirene/ai-interviewer?style=flat)](https://github.com/sherlockirene/ai-interviewer/stargazers)
+[![Stars](https://img.shields.io/github/stars/sherlockirene/ai-interviewer-desktop?style=flat)](https://github.com/sherlockirene/ai-interviewer-desktop/stargazers)
 
 # 面试舱
 
