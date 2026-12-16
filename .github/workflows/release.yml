@@ -236,4 +236,5 @@ jobs:
           name: ${{ matrix.id }}-${{ github.run_number }}
           path: dist/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1
+          compression-level: 0
