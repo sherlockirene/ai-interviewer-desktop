@@ -53,11 +53,11 @@ jobs:
           mkdir -p "$cache/macos-arm64" "$cache/macos-x64" "$cache/windows-x64"
           tar -xzf "$downloads/qdrant-aarch64-apple-darwin.tar.gz" -C "$cache/macos-arm64" qdrant
           chmod 755 "$cache/macos-arm64/qdrant"
-          echo qdrant-aarch64-apple-darwin > "$cache/macos-arm64/.version"
+          echo qdrant-aarch64-apple-darwin > "$cache/macos-arm64/version.txt"
 
           tar -xzf "$downloads/qdrant-x86_64-apple-darwin.tar.gz" -C "$cache/macos-x64" qdrant
           chmod 755 "$cache/macos-x64/qdrant"
-          echo qdrant-x86_64-apple-darwin > "$cache/macos-x64/.version"
+          echo qdrant-x86_64-apple-darwin > "$cache/macos-x64/version.txt"
 
           unzip -j -q "$downloads/qdrant-x86_64-pc-windows-msvc.zip" qdrant.exe -d "$cache/windows-x64"
           QDRANT_CACHE_DIR="$cache/windows-x64" python3 - <<'PY'
@@ -140,7 +140,7 @@ jobs:
         run: |
           mkdir -p resources/qdrant
           cp "${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/qdrant" resources/qdrant/qdrant
-          cp "${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/.version" resources/qdrant/.version
+          cp "${{ runner.temp }}/qdrant-v1.13.4/${{ matrix.id }}/version.txt" resources/qdrant/.version
           chmod 755 resources/qdrant/qdrant
 
       - name: Stage Windows Qdrant runtime
