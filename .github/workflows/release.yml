@@ -65,8 +65,21 @@ jobs:
         shell: pwsh
         run: pnpm config set python (Get-Command python).Source
 
-      - name: Install dependencies
+      - name: Install dependencies on macOS
+        if: matrix.platform == 'macos'
         run: pnpm install --frozen-lockfile
+
+      - name: Install dependencies on Windows
+        if: matrix.platform == 'windows'
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # 通用 postinstall 会调用只支持 macOS 的 Qdrant 下载器，改用 Windows 构建脚本内的专用下载器。
+      - name: Prepare Windows build dependencies
+        if: matrix.platform == 'windows'
+        run: |
+          pnpm rebuild electron esbuild sharp
+          pnpm run install:deps
+          pnpm run auto-native
 
       - name: Prepare macOS resources
         if: matrix.platform == 'macos'
