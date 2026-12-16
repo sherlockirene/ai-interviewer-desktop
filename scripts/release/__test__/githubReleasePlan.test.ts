@@ -26,7 +26,7 @@ const identity: ReleaseIdentity = {
     },
   ],
 };
-const targetRepo = 'sherlockirene/ai-interviewer-downloads';
+const targetRepo = 'sherlockirene/ai-interviewer-desktop';
 const ossBaseUrl =
   'https://interviewer-oss-releases.oss-cn-hangzhou.aliyuncs.com';
 const windowsExe = 'ai-interviewer-v0.2.9-windows-x64-setup.exe';
@@ -109,6 +109,12 @@ const load = async () => {
 };
 
 describe('GitHub release upload plan', () => {
+  it('uses the desktop source repository as the default release target', async () => {
+    const { DEFAULT_GITHUB_RELEASE_REPOSITORY } = await load();
+
+    expect(DEFAULT_GITHUB_RELEASE_REPOSITORY).toBe(targetRepo);
+  });
+
   it('includes only Mac and Windows installers from verified manifests', async () => {
     const { prepareGitHubReleaseUpload } = await load();
     await writeMacFixture();
@@ -167,17 +173,22 @@ describe('GitHub release upload plan', () => {
     ).rejects.toThrow('github_release_repository_invalid');
   });
 
-  it('does not allow publishing packages to the desktop source repository', async () => {
+  it('allows publishing packages to the desktop source repository', async () => {
     const { prepareGitHubReleaseUpload } = await load();
+    await writeMacFixture();
 
-    await expect(
-      prepareGitHubReleaseUpload(
-        root,
-        identity,
-        'all',
-        'sherlockirene/ai-interviewer-desktop'
-      )
-    ).rejects.toThrow('github_release_source_repository_forbidden');
+    const plan = await prepareGitHubReleaseUpload(
+      root,
+      identity,
+      'mac',
+      targetRepo
+    );
+
+    expect(plan.repository).toBe(targetRepo);
+    expect(plan.assets.map(asset => asset.name)).toEqual([
+      'ai-interviewer-v0.2.9-mac-arm64.dmg',
+      'ai-interviewer-v0.2.9-mac-arm64.zip',
+    ]);
   });
 
   it('requires proprietary package metadata instead of the MIT marker', async () => {

@@ -7,7 +7,7 @@
 
 [源码许可](LICENSE) · [官方发行版协议](EULA.md) · [贡献授权](CONTRIBUTING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
-[下载最新版 · GitHub Releases](https://github.com/sherlockirene/ai-interviewer-downloads/releases/latest) · [官网备用下载](https://www.simpleloop.cn/)
+[下载最新版 · GitHub Releases](https://github.com/sherlockirene/ai-interviewer-desktop/releases/latest) · [官网备用下载](https://www.simpleloop.cn/)
 
 一款为真实面试场景设计的桌面级辅助工具。  
 
@@ -226,11 +226,13 @@ Vitest · Storybook · Tailwind CSS · Pino
 - Developer ID + Notarization（不发布）：`pnpm run release:mac:developerid`
 - Developer ID + Notarization（发布）：`pnpm run release:mac:publish`
 - OSS 上传：`pnpm release:upload-oss`
-- GitHub 公开下载仓库：`pnpm release:upload-github`
+- GitHub Release（推送 `v*` tag 后由 Actions 自动构建并发布）
+- 手动上传已校验的安装包：`pnpm release:upload-github`
 
-应用使用 `SEE LICENSE IN EULA.md` 专有软件元数据。公开 Release 仓库只
-分发经过清单和 SHA-256 校验的安装包，不包含项目源码。先完成 OSS 上传，再
-从同一发布版本执行 GitHub 上传命令。
+应用使用 `SEE LICENSE IN EULA.md` 专有软件元数据。GitHub Release 与源码位于
+同一仓库；tag 工作流会在三平台构建成功后，仅上传经过发布清单和 SHA-256
+校验的 DMG、ZIP 和 Windows 安装器。OSS 同步可以单独执行，不是 GitHub
+Release 发布的前置步骤。
 
 当前 release 链会在 macOS 打包前自动构建 `SpeechSttHelper`，并把 helper 一并带入应用包。
 因此 macOS release 产物不再依赖外部手工注入 `MAC_SPEECH_STT_BINARY`。

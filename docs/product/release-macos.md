@@ -98,31 +98,33 @@ set +a
 pnpm run release:mac:publish
 ```
 
-## 4.1）同步安装包到公开 GitHub 下载仓库
+## 4.1）发布安装包到本仓库 GitHub Release
 
-源码仓库保持 Private；公开的 `sherlockirene/ai-interviewer-downloads`
-只保存 Release 说明和安装包，不接收源码、更新 feed 或构建调试文件。
-Release tag 指向下载仓库自己的 README 提交，不指向桌面源码仓库。
+源码和安装包 Release 位于 `sherlockirene/ai-interviewer-desktop`。推送
+`v*` 版本 tag 后，GitHub Actions 会构建 macOS Apple Silicon、macOS Intel
+和 Windows x64。全部平台构建成功后，工作流下载各平台工件，按发布清单
+验证 SHA-256，再创建并发布同 tag 的 GitHub Release。Release 只包含安装包，
+不会把 Actions 临时工件、调试文件或 Qdrant 依赖镜像混入应用资产。
 
-在 OSS 上传完成、当前版本的发布清单仍可用时执行：
+本地补传当前 tag 的已校验安装包时执行：
 
 ```bash
 pnpm release:upload-github
 ```
 
-命令只上传发布清单验证过的 Mac DMG/ZIP 与 Windows 安装器；重复上传时会
-核对 GitHub 返回的文件大小和 SHA-256。新 Release 先以草稿创建，所有文件
-校验通过后才公开。也可按平台执行：
+命令默认上传到本仓库，只上传发布清单验证过的 Mac DMG/ZIP 与 Windows
+安装器；重复上传时会核对 GitHub 返回的文件大小和 SHA-256。新 Release
+先以草稿创建，所有文件校验通过后才公开。也可按平台执行：
 
 ```bash
 pnpm release:upload-github:mac
 pnpm release:upload-github:windows
 ```
 
-本地运行需要已登录的 `gh` CLI。更换目标仓库时可设置
-`GITHUB_RELEASE_REPOSITORY=owner/repository`；上传器会拒绝将公开安装包放进
-私有源码仓库。GitHub Actions 的 `GITHUB_TOKEN` 只授权到运行工作流的仓库，
-若以后改为自动上传，需要用仅授权下载仓库写入的 GitHub App token。
+本地运行需要已登录且具备本仓库 Release 写入权限的 `gh` CLI。可通过
+`GITHUB_RELEASE_REPOSITORY=owner/repository` 显式指定其他目标；GitHub Actions
+使用本仓库的 `GITHUB_TOKEN` 和 `contents: write` 权限，不需要额外密钥。
+GitHub Release 发布不依赖 OSS 上传；OSS 更新源仍可按需单独同步。
 
 桌面包当前使用 `SEE LICENSE IN EULA.md` 专有软件元数据。发布器会接受该标记
 或 `UNLICENSED`，并拒绝 MIT 或其他未确定许可标记；已发布的 `v0.2.13` 安装包
@@ -171,7 +173,8 @@ export ELECTRON_UPDATE_DOWNLOAD_URL=http://127.0.0.1:5500
 - `pnpm run release:mac:developerid`（Developer ID 不发布）
 - `pnpm run release:mac:publish`（Developer ID 发布）
 - `pnpm release:upload-oss`（发布后同步 OSS 更新源）
-- `pnpm release:upload-github`（发布后同步公开 GitHub 下载仓库）
+- 推送 `v*` tag 后检查 Actions 的三平台构建与 GitHub Release 发布结果
+- `pnpm release:upload-github`（手动补传本仓库 GitHub Release）
 - 启动一次生成的 `.app` 并确认：
   - 应用可正常启动
   - 设置页可正常打开

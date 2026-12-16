@@ -4,16 +4,19 @@
 
 ## 一次配置
 
-在**实际上传的机器**上配置本地 `.env.release` 的 OSS 凭据，沿用 `.env.release.example`，不能提交 Git。仅负责构建的 Windows 主机不需要 OSS 凭据。
+若要从本机执行 OSS 同步，在实际上传的机器配置 `.env.release` 中的 OSS
+凭据，沿用 `.env.release.example`，不能提交 Git。GitHub Actions 构建与
+GitHub Release 发布不读取这些 OSS 凭据。
 
-Mac 要调用局域网 Windows 时，在 Mac 的 `.env.release` 额外配置：
+若要从 Mac 本机经 SSH 调用 Windows 补产，在 Mac 的 `.env.release` 额外配置：
 
 ```dotenv
 WINDOWS_RELEASE_SSH_HOST=builder@windows-build-host
 WINDOWS_RELEASE_REPO=C:/workspace/ai-interviewer
 ```
 
-Mac 必须已能无交互 SSH；Windows 必须已能用 Git 读取私有 origin，并具备既有 Node/pnpm/Python 3.11/MSVC 工具链。SSH 私钥、Git 凭据、OSS 密钥只留在各自主机的本地配置中。
+Mac 必须已能无交互 SSH；Windows 必须能读取该仓库并具备 Node/pnpm/Python
+3.11/MSVC 工具链。SSH 私钥、Git 凭据、OSS 密钥只留在各自主机的本地配置中。
 
 ## 版本和日志：只做一次
 
@@ -28,9 +31,23 @@ git push origin main --follow-tags
 
 所有公开构建/上传入口从 package.json 读取版本，并校验该版本 tag 已推送。若 HEAD 正好是 tag，直接使用；若 HEAD 在 tag 之后，只允许工作区干净、tag 是 HEAD 祖先，且 tag 后的提交仅修改 `scripts/release/` 或本指南。应用源码、依赖、打包配置、版本号和发布日志仍必须与 tag 完全一致；产物清单始终记录 tag 对应提交。其他提交或任何未提交改动都会被拒绝。不能手动覆盖版本，也不能用旧 tag 假冒包含新业务代码的构建。
 
-## 构建：命令不传版本号
+## GitHub Actions 自动构建和发布
 
-在 Mac 前端仓库目录：
+推送 `v*` 版本 tag 会触发 `.github/workflows/release.yml`。工作流从本仓库的
+Qdrant 固定版本 Release 取依赖，分别构建 macOS Apple Silicon、macOS Intel
+和 Windows x64。三项构建全部成功后，发布任务会下载并合并构建工件，重新
+校验发布清单和 SHA-256，再在本仓库创建草稿 Release、上传安装包、核对远端
+摘要，最后公开 Release。Mac 上传 DMG 与 ZIP，Windows 上传安装器。
+
+工作流使用仓库自带的 `GITHUB_TOKEN`，只给发布任务 `contents: write` 权限，
+不需要额外 GitHub 密钥。Actions 工件仅作发布任务的短期传递，保留 1 天；
+GitHub Release 才是长期下载位置。手动运行 `workflow_dispatch` 只构建临时
+验收工件，不创建应用 Release。OSS 更新源仍由 `pnpm release:upload-oss`
+单独同步，不阻塞 GitHub Release。
+
+## 本地构建：命令不传版本号
+
+若需本地补产或排查 CI，可在 Mac 前端仓库目录运行：
 
 ```bash
 pnpm release:mac:adhoc
@@ -49,7 +66,7 @@ pnpm release:windows
 
 成功后写入 `dist/release-mac-<arch>.json` 或 `dist/release-windows-x64.json`，记录版本/tag/提交、相对产物路径、大小和 SHA-256；上传再次重新计算实际摘要。已有版本产物目录不覆盖；若构建中断，保留现场，确认后将失败目录移走再重试，勿删除整个 dist。
 
-## 上传：显式平台或同时上传
+## OSS 上传：显式平台或同时上传
 
 ```bash
 pnpm release:upload-oss:mac
@@ -57,6 +74,9 @@ pnpm release:upload-oss:windows
 # 或在两平台产物已齐全的主机上，一次上传两平台：
 pnpm release:upload-oss
 ```
+
+在当前版本所有平台工件齐全时，也可用 `pnpm release:upload-github` 手动补传
+本仓库 Release。正常 tag 发布由 GitHub Actions 自动完成。
 
 平台命令只处理当前 tag 对应、且已经生成并通过摘要校验的产物。`release:upload-oss` 会扫描 Mac arm64、Mac x64 和 Windows x64：找到什么就发布什么；缺少的平台/架构会提示并跳过，不阻止其他已有产物上传。若一个当前版本的清单都没有，会提示无包可传并正常结束，不要求 OSS 凭据。它只认当前版本清单，不会从 `dist` 里捡起旧版本或未登记文件。
 

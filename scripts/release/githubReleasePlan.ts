@@ -5,10 +5,9 @@ import type { ReleaseIdentity } from './releaseIdentity';
 import { type UploadTarget, prepareReleaseUpload } from './releaseUploadPlan';
 
 export const DEFAULT_GITHUB_RELEASE_REPOSITORY =
-  'sherlockirene/ai-interviewer-downloads';
+  'sherlockirene/ai-interviewer-desktop';
 export const DEFAULT_GITHUB_RELEASE_OSS_BASE_URL =
   'https://interviewer-oss-releases.oss-cn-hangzhou.aliyuncs.com';
-const DESKTOP_SOURCE_REPOSITORY = 'sherlockirene/ai-interviewer-desktop';
 
 export interface GitHubReleaseAssetPlan {
   name: string;
@@ -91,8 +90,6 @@ export const prepareGitHubReleaseUpload = async (
 ): Promise<GitHubReleasePlan> => {
   if (!isReleaseRepository(repository))
     throw new Error('github_release_repository_invalid');
-  if (repository.toLowerCase() === DESKTOP_SOURCE_REPOSITORY)
-    throw new Error('github_release_source_repository_forbidden');
   if (!['all', 'mac', 'windows'].includes(target))
     throw new Error('github_release_target_invalid');
 
