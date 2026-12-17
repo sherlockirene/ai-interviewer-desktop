@@ -116,7 +116,7 @@ describe('GitHub release upload plan', () => {
     expect(DEFAULT_GITHUB_RELEASE_REPOSITORY).toBe(targetRepo);
   });
 
-  it('includes only Mac and Windows installers from verified manifests', async () => {
+  it('includes installers and updater blockmaps from verified manifests', async () => {
     const { prepareGitHubReleaseUpload } = await load();
     await writeMacFixture();
     await writeWindowsFixture();
@@ -132,8 +132,11 @@ describe('GitHub release upload plan', () => {
     expect(plan.tag).toBe(identity.tag);
     expect(plan.assets.map(asset => asset.name)).toEqual([
       'ai-interviewer-v0.2.9-mac-arm64.dmg',
+      'ai-interviewer-v0.2.9-mac-arm64.dmg.blockmap',
       'ai-interviewer-v0.2.9-mac-arm64.zip',
+      'ai-interviewer-v0.2.9-mac-arm64.zip.blockmap',
       windowsExe,
+      `${windowsExe}.blockmap`,
       'latest-mac.yml',
       'latest.yml',
     ]);
@@ -231,7 +234,9 @@ describe('GitHub release upload plan', () => {
     expect(plan.repository).toBe(targetRepo);
     expect(plan.assets.map(asset => asset.name)).toEqual([
       'ai-interviewer-v0.2.9-mac-arm64.dmg',
+      'ai-interviewer-v0.2.9-mac-arm64.dmg.blockmap',
       'ai-interviewer-v0.2.9-mac-arm64.zip',
+      'ai-interviewer-v0.2.9-mac-arm64.zip.blockmap',
       'latest-mac.yml',
     ]);
   });
@@ -305,7 +310,7 @@ describe('GitHub release upload plan', () => {
 
     expect(events[0]).toBe('create');
     expect(events.at(-1)).toBe('publish');
-    expect(events.filter(event => event.startsWith('upload:'))).toHaveLength(3);
+    expect(events.filter(event => event.startsWith('upload:'))).toHaveLength(5);
   });
 
   it('does not overwrite a published asset with a different digest', async () => {

@@ -255,7 +255,9 @@ jobs:
           name: desktop-package-${{ matrix.id }}-${{ github.run_id }}
           path: |
             dist/v*/*.dmg
+            dist/v*/*.dmg.blockmap
             dist/v*/*.zip
+            dist/v*/*.zip.blockmap
             dist/release-mac-${{ matrix.arch }}.json
           if-no-files-found: error
           retention-days: 1

@@ -29,6 +29,9 @@ describe('视觉验收强制检查', () => {
     expect(workflow).toContain('workflow_call:');
     expect(workflow).toContain('pnpm check:acceptance');
     expect(workflow).not.toContain('continue-on-error');
-    expect(readFileSync('.github/workflows/release.yml', 'utf8')).toContain('needs: visual-acceptance');
+    const releaseWorkflow = readFileSync('.github/workflows/release.yml', 'utf8');
+    expect(releaseWorkflow).toContain('needs: visual-acceptance');
+    expect(releaseWorkflow).toContain('dist/v*/*.dmg.blockmap');
+    expect(releaseWorkflow).toContain('dist/v*/*.zip.blockmap');
   });
 });

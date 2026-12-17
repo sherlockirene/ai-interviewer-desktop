@@ -104,7 +104,10 @@ export const prepareGitHubReleaseUpload = async (
     assetsFromManifest(
       root,
       manifest,
-      name => name.endsWith('.dmg') || name.endsWith('.zip')
+      name =>
+        name.endsWith('.dmg') ||
+        name.endsWith('.zip') ||
+        name.endsWith('.blockmap')
     )
   );
   if (sourcePlan.mac.length > 0) {
@@ -117,7 +120,10 @@ export const prepareGitHubReleaseUpload = async (
       ...assetsFromManifest(
         root,
         sourcePlan.windows.manifest,
-        name => name.endsWith('-setup.exe') || name === 'latest.yml'
+        name =>
+          name.endsWith('-setup.exe') ||
+          name.endsWith('.blockmap') ||
+          name === 'latest.yml'
       )
     );
   assets.sort((left, right) => left.name.localeCompare(right.name));
