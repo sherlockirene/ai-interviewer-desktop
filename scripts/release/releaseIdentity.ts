@@ -26,6 +26,7 @@ const releaseToolDocumentation = new Set([
 ]);
 const releaseRecoveryWorkflow = '.github/workflows/retry-oss-release.yml';
 const releaseUploaderScript = 'scripts/upload-to-oss.mjs';
+const releaseUploaderTest = 'scripts/__test__/upload-to-oss.test.ts';
 
 /** package.json may add only the all-platform GitHub uploader after a tag. */
 const isGithubReleaseScriptOnlyChange = (
@@ -141,6 +142,7 @@ export const resolveReleaseIdentity = (
           path.startsWith('scripts/release/') ||
           path === releaseRecoveryWorkflow ||
           path === releaseUploaderScript ||
+          path === releaseUploaderTest ||
           releaseToolDocumentation.has(path) ||
           (path === 'package.json' && packageJsonAllowed)
       );
