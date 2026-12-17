@@ -31,6 +31,12 @@ it('opens the local model picker from the notification inbox action', async () =
   document.body.append(canvas);
 
   trigger.addEventListener('click', () => {
+    const existingOcrNotice = document.createElement('article');
+    existingOcrNotice.dataset.testid = 'notification-banner-item';
+    existingOcrNotice.textContent =
+      'No usable OCR service is selected. Choose a service in Settings.';
+    canvas.append(existingOcrNotice);
+
     const inbox = document.createElement('dialog');
     inbox.setAttribute('open', '');
     inbox.setAttribute('aria-label', 'Notifications');

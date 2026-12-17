@@ -47,8 +47,12 @@ export async function prepareInterviewScene(
   }
 
   if (scenario === 'mock-interview') {
-    await userEvent.click(await canvas.findByRole('button', { name: /模拟面试 · 后端开发/ }));
-    await expect(await canvas.findByTestId('mock-interview-preparation')).toBeInTheDocument();
+    await userEvent.click(
+      await canvas.findByRole('button', { name: /模拟面试 · 后端开发/ })
+    );
+    await expect(
+      await canvas.findByTestId('mock-interview-preparation')
+    ).toBeInTheDocument();
     return;
   }
 
@@ -63,7 +67,7 @@ export async function prepareInterviewScene(
     await canvas.findByRole('button', {
       name:
         language === 'en'
-          ? /\[Full Demo\] Bilibili · Backend Engineer/
+          ? /\[Full Demo\] Platform B · Backend Engineer/
           : /\[完整示例\] 某B - 后端工程师/,
     })
   );
@@ -103,7 +107,7 @@ export async function prepareInterviewScene(
       name: '通知',
     });
     await expect(notificationDialog).toHaveTextContent(
-      '长期记忆暂不可用，本次回答未使用长期记忆。'
+      /本次请求未能检索长期记忆。|Long-term memory could not be retrieved for this request\./
     );
     await userEvent.click(
       await within(notificationDialog).findByRole('button', {
@@ -241,7 +245,9 @@ export async function prepareInterviewScene(
         '[data-testid="notification-banner-item"], [data-testid="notification-toast-item"]'
       );
       if (!feedback) throw new Error('STT 权限异常通知尚未显示');
-      expect(feedback.textContent).toMatch(/系统音频采集需要屏幕录制权限/);
+      expect(feedback.textContent).toMatch(
+        /系统音频采集需要屏幕录制权限|System audio capture requires screen recording permission/i
+      );
     });
     return;
   }

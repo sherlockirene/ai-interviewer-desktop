@@ -32,11 +32,29 @@ export const SoftwareTrialExpired = {
 export const AccountSubscription = {
   ...acceptanceStoryFactory('accountSubscription'),
   name: '账户与计费／订阅管理',
+  tags: ['deferred-subscription-qualification'],
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '暂缓自动化视觉验收：支付宝订阅商户资质尚未取得；取得资质后恢复验收。',
+      },
+    },
+  },
   play: acceptanceStoryFactory('accountSubscription').play,
 };
 export const AccountSubscriptionSandboxPending = {
   ...acceptanceStoryFactory('accountSubscriptionSandboxPending'),
   name: '账户与计费／沙箱待签约',
+  tags: ['deferred-subscription-qualification'],
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '暂缓自动化视觉验收：支付宝订阅商户资质尚未取得；取得资质后恢复验收。',
+      },
+    },
+  },
   play: acceptanceStoryFactory('accountSubscriptionSandboxPending').play,
 };
 export const General = {

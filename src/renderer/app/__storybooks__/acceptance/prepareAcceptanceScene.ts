@@ -61,11 +61,13 @@ export async function prepareAcceptanceScene(
       });
       await expect(ocrModel).toHaveValue('local-ppocr');
       expect(ocrModel.querySelectorAll('option')).toHaveLength(2);
-      expect(
-        canvasElement.querySelectorAll(
-          '[data-testid="notification-banner-item"]'
-        )
-      ).toHaveLength(0);
+      const banners = canvasElement.querySelectorAll(
+        '[data-testid="notification-banner-item"]'
+      );
+      await expect(banners).toHaveLength(1);
+      await expect(banners[0]).toHaveTextContent(
+        /当前没有可用的 OCR 服务|No usable OCR service is selected/i
+      );
       break;
     }
     case 'question-speech': {

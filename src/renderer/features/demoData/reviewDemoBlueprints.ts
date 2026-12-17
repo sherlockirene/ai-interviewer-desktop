@@ -160,7 +160,7 @@ export const DEMO_REVIEW_BLUEPRINTS: DemoReviewSessionBlueprint[] = [
     ],
   },
   {
-    sessionId: 'demo-bilibili-backend-001',
+    sessionId: 'demo-platform-b-backend-001',
     candidateReview: true,
     interviewerReview: true,
     cards: [

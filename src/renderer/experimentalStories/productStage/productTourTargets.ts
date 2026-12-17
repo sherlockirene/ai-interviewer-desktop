@@ -3,7 +3,7 @@ export const PRODUCT_TOUR_TARGETS = {
   emptyInterview: '[data-product-tour="empty-interview"]',
   sessionList: '[data-product-tour="session-list"]',
   sampleSession:
-    '[data-product-tour="session-row"][data-session-id="demo-bilibili-backend-001"] button',
+    '[data-product-tour="session-row"][data-session-id="demo-platform-b-backend-001"] button',
   quickControls: '[data-product-tour="quick-controls"]',
   quickControlsToggle: '[data-product-tour="quick-controls-toggle"]',
   reviewPlanEntry: '[data-product-tour="review-plan-entry"]',

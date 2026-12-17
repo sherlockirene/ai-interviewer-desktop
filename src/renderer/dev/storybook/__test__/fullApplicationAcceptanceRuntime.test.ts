@@ -275,7 +275,7 @@ describe('完整应用验收 Story 运行时', () => {
       order: 'desc',
     });
     expect(sessions).toHaveLength(1);
-    expect(sessions[0]?.title).toBe('[Full Demo] Bilibili · Backend Engineer');
+    expect(sessions[0]?.title).toBe('[Full Demo] Platform B · Backend Engineer');
 
     const cards = await window.App.interviewReplay.listCards(
       sessions[0]!.id

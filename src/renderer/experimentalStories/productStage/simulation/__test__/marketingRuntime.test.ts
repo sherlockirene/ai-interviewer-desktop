@@ -19,7 +19,7 @@ it('adds working AI, credentials, OCR and plan persistence only inside marketing
   ).resolves.toBe(false);
   const screenshot = await window.App.ocr.captureScreenshot();
   expect(screenshot?.image.byteLength).toBeGreaterThan(4);
-  const sourceCard = (await window.App.interviewReplay.listCards('demo-bilibili-backend-001'))[0];
+  const sourceCard = (await window.App.interviewReplay.listCards('demo-platform-b-backend-001'))[0];
   expect(await window.App.reviewPlan.getPracticeCard(sourceCard.cardId)).toMatchObject({questionText:sourceCard.questionText});
   const plan = (await window.App.reviewPlan.listPlans())[0];
   const bundle = await window.App.reviewPlan.getCurrentPlanBundle(plan.id);

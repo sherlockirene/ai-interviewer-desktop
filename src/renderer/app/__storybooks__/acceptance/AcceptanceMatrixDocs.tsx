@@ -32,7 +32,15 @@ export function AcceptanceMatrixDocs() {
                   {scene.label}
                 </a>
               </td>
-              <td>{scene.checkpoint}</td>
+              <td>
+                {'testSkipReason' in scene && scene.testSkipReason ? (
+                  <p>
+                    <strong>自动化验收暂缓：</strong>
+                    {scene.testSkipReason}
+                  </p>
+                ) : null}
+                {scene.checkpoint}
+              </td>
             </tr>
           ))}
         </tbody>

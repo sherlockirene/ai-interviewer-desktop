@@ -53,7 +53,7 @@ describe('示例数据启动注入', () => {
       'demo-tencent-senior-fe-001',
       'demo-alibaba-fullstack-001',
       'demo-meituan-backend-001',
-      'demo-bilibili-backend-001',
+      'demo-platform-b-backend-001',
       'user-session-001'
     );
     const values = new Map<string, string>();
@@ -130,7 +130,7 @@ describe('示例数据启动注入', () => {
     expect(localStorage.getItem(DEMO_DATA_SEEDED_KEY)).toBe('8');
     expect(facadeMocks.upsertSession).toHaveBeenCalledWith(
       expect.objectContaining({
-        id: 'demo-bilibili-backend-001',
+        id: 'demo-platform-b-backend-001',
         metadata: expect.objectContaining({
           review: expect.objectContaining({ status: 'ready' }),
           interviewerReview: expect.objectContaining({ status: 'ready' }),

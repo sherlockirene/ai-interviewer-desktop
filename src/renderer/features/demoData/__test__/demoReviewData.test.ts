@@ -18,7 +18,7 @@ describe('默认复盘评分示例数据', () => {
     expect(deepSessions.map(demo => demo.session.id)).toEqual([
       'demo-bytedance-fe-001',
       'demo-xiaohongshu-pm-001',
-      'demo-bilibili-backend-001',
+      'demo-platform-b-backend-001',
     ]);
     expect(
       deepSessions.every(demo => demo.session.tags?.includes('双模式'))
@@ -117,10 +117,10 @@ describe('默认复盘评分示例数据', () => {
 
   it('五个维度提供各自的诊断内容而不是重复同一段模板', async () => {
     const sessions = await sessionExports.buildDemoSessions(1_800_000_000_000);
-    const bilibili = sessions.find(
-      demo => demo.session.id === 'demo-bilibili-backend-001'
+    const platformB = sessions.find(
+      demo => demo.session.id === 'demo-platform-b-backend-001'
     );
-    const firstCard = bilibili?.cards[0];
+    const firstCard = platformB?.cards[0];
     const candidateDimensions = (
       firstCard?.metadata?.review as {
         dimensions: Record<string, { detail: { gap: string } }>;

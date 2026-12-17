@@ -21,7 +21,13 @@ export interface AcceptanceScene {
   reviewPlanState?: 'normal' | 'empty' | 'load-failed';
   /** 中文：目视验收要点，不等价于已经人工确认。 */
   checkpoint: string;
+  /** 中文：自动化验收暂缓原因；场景仍保留在导航与覆盖矩阵中。 */
+  testSkipReason?: string;
 }
+
+/** 中文：仅对商户资质未取得的订阅视觉场景启用明确的测试跳过标记。 */
+export const DEFERRED_SUBSCRIPTION_TEST_TAG =
+  'deferred-subscription-qualification';
 
 /** 中文：能力矩阵中的稳定场景登记；主题组合不重复创建条目。 */
 export const ACCEPTANCE_SCENES = {
@@ -212,6 +218,8 @@ export const ACCEPTANCE_SCENES = {
     },
     checkpoint:
       '保留正式账户余额和状态；展示三档订阅、当前 Pro 周期；管理续费后内联显示详情，取消需二次确认；所有操作仅使用内存桥',
+    testSkipReason:
+      '暂缓自动化视觉验收：支付宝订阅商户资质尚未取得；取得资质后恢复验收。',
   },
   accountSubscriptionSandboxPending: {
     capability: '设置',
@@ -229,6 +237,8 @@ export const ACCEPTANCE_SCENES = {
     },
     checkpoint:
       '正式账户页显示待签约状态、工作台导入与打开入口；全部使用内存桥，不连接支付宝',
+    testSkipReason:
+      '暂缓自动化视觉验收：支付宝订阅商户资质尚未取得；取得资质后恢复验收。',
   },
   general: {
     capability: '设置',

@@ -1,14 +1,14 @@
 import { DEMO_REVIEW_BLUEPRINTS } from '../reviewDemoBlueprints';
 import { materializeDemoReviewSession } from '../reviewDemoBuilder';
 import type { DemoSession } from '../types';
-import { bilibiliBackend } from './bilibili-backend';
 import { bytedanceFe } from './bytedance-fe';
+import { platformBBackend } from './platform-b-backend';
 import { xiaohongshuPm } from './xiaohongshu-pm';
 
 export const DEMO_SESSIONS: DemoSession[] = [
   bytedanceFe,
   xiaohongshuPm,
-  bilibiliBackend,
+  platformBBackend,
 ];
 
 /**

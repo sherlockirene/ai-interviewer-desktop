@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import { DEFERRED_SUBSCRIPTION_TEST_TAG } from './src/renderer/dev/storybook/fullApplicationAcceptanceMatrix';
 
 /** 中文：只运行生产视觉验收入口，禁止复用普通 Story 的装饰器和测试初始化。 */
 export default defineConfig(async () => {
@@ -17,7 +18,10 @@ export default defineConfig(async () => {
     plugins: [
       react(),
       tsconfigPaths(),
-      storybookTest({ configDir: '.storybook-acceptance' }),
+      storybookTest({
+        configDir: '.storybook-acceptance',
+        tags: { skip: [DEFERRED_SUBSCRIPTION_TEST_TAG] },
+      }),
     ],
     test: {
       fileParallelism: false,
@@ -40,6 +44,9 @@ export default defineConfig(async () => {
         ],
       },
       setupFiles: ['.storybook-acceptance/vitest.setup.ts'],
+    },
+    optimizeDeps: {
+      include: ['mammoth', 'pdfjs-dist/legacy/build/pdf.mjs'],
     },
   };
 });

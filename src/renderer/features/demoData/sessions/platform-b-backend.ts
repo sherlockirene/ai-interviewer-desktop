@@ -1,9 +1,9 @@
 import type { DemoSession } from '../types';
 
-const SESSION_ID = 'demo-bilibili-backend-001';
+const SESSION_ID = 'demo-platform-b-backend-001';
 
 /** 某B后端工程师双模式完整示例的基础问答数据。 */
-export const bilibiliBackend = {
+export const platformBBackend = {
   session: {
     id: SESSION_ID,
     title: '[完整示例] 某B - 后端工程师',

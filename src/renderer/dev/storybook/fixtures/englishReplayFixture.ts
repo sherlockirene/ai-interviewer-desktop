@@ -4,11 +4,11 @@ import type { DemoSession } from 'renderer/features/demoData/types';
 /** English full-application replay content, isolated from seeded user data. */
 export const ENGLISH_REPLAY_SESSION: DemoSession = {
   session: {
-    id: 'demo-bilibili-backend-001',
-    title: '[Full Demo] Bilibili · Backend Engineer',
+    id: 'demo-platform-b-backend-001',
+    title: '[Full Demo] Platform B · Backend Engineer',
     description:
       'Second-round interview covering high concurrency, cache consistency, message reliability, and incident response.',
-    interviewer: 'Bilibili Backend Interviewer',
+    interviewer: 'Platform B Backend Interviewer',
     startedAt: Date.now() - 12 * 60 * 60 * 1000,
     endedAt: Date.now() - 12 * 60 * 60 * 1000 + 52 * 60 * 1000,
     tags: ['Backend', 'Experienced hire', 'Round 2', 'Full demo'],
@@ -47,7 +47,7 @@ export const ENGLISH_REPLAY_SESSION: DemoSession = {
             'Design and build backend systems for video and community products. Keep high-traffic services reliable. Requires experience with Go or Java, MySQL, Redis, messaging systems, capacity planning, incident response, and cross-team delivery.',
           extractedInfo: {
             position: 'Backend Engineer',
-            company: 'Bilibili',
+            company: 'Platform B',
             department: 'Video Platform Engineering',
             experienceRequirement: '3–5 years',
             requiredSkills: [
@@ -70,18 +70,18 @@ export const ENGLISH_REPLAY_SESSION: DemoSession = {
               'Cross-team collaboration',
             ],
           },
-          generatedTitle: 'Bilibili · Backend Engineer',
+          generatedTitle: 'Platform B · Backend Engineer',
           compactSummary:
             '3–5 years of experience with high traffic, caching, messaging, and reliability.',
         },
         compactSummary:
-          'Zhou Hang, a backend engineer with 4 years of experience, interviewing for Bilibili.',
+          'Zhou Hang, a backend engineer with 4 years of experience, interviewing for Platform B.',
       },
     },
   },
   cards: [
     {
-      cardId: 'demo-bilibili-backend-001-card-1',
+      cardId: 'demo-platform-b-backend-001-card-1',
       questionText:
         'A homepage video suddenly gets 100× traffic. How would you design caching and rate limiting?',
       summary:
@@ -107,7 +107,7 @@ export const ENGLISH_REPLAY_SESSION: DemoSession = {
       createdAtOffsetMs: 120_000,
     },
     {
-      cardId: 'demo-bilibili-backend-001-card-2',
+      cardId: 'demo-platform-b-backend-001-card-2',
       questionText:
         'The database update succeeds, but cache invalidation fails. How would you preserve eventual consistency?',
       summary:
@@ -133,7 +133,7 @@ export const ENGLISH_REPLAY_SESSION: DemoSession = {
       createdAtOffsetMs: 480_000,
     },
     {
-      cardId: 'demo-bilibili-backend-001-card-3',
+      cardId: 'demo-platform-b-backend-001-card-3',
       questionText:
         'Kafka consumers are redelivering messages while the backlog is growing. How would you diagnose and fix it?',
       summary:
@@ -159,7 +159,7 @@ export const ENGLISH_REPLAY_SESSION: DemoSession = {
       createdAtOffsetMs: 900_000,
     },
     {
-      cardId: 'demo-bilibili-backend-001-card-4',
+      cardId: 'demo-platform-b-backend-001-card-4',
       questionText:
         'Tell me about a production incident you led. Focus on your decisions, trade-offs, and follow-up actions.',
       summary:
@@ -185,7 +185,7 @@ export const ENGLISH_REPLAY_SESSION: DemoSession = {
       createdAtOffsetMs: 1_320_000,
     },
     {
-      cardId: 'demo-bilibili-backend-001-card-5',
+      cardId: 'demo-platform-b-backend-001-card-5',
       questionText:
         'How would you migrate a core recommendation API from one data center to multi-region disaster recovery?',
       summary:
@@ -215,7 +215,7 @@ export const ENGLISH_REPLAY_SESSION: DemoSession = {
 
 /** English review content aligned with the five real replay questions. */
 export const ENGLISH_REPLAY_REVIEW: DemoReviewSessionBlueprint = {
-  sessionId: 'demo-bilibili-backend-001',
+  sessionId: 'demo-platform-b-backend-001',
   candidateReview: true,
   interviewerReview: true,
   cards: [
@@ -231,8 +231,7 @@ export const ENGLISH_REPLAY_REVIEW: DemoReviewSessionBlueprint = {
       },
       strength:
         'The answer identifies cache stampedes, rate limiting, and graceful degradation as core concerns.',
-      gap:
-        'It needs a capacity estimate, hot-key strategy, layered limits, and measurable service-level targets.',
+      gap: 'It needs a capacity estimate, hot-key strategy, layered limits, and measurable service-level targets.',
       action:
         'State a peak-traffic assumption, then connect cache layers, request coalescing, limits, fallbacks, and monitoring.',
       competency: 'high-concurrency service design',
@@ -250,8 +249,7 @@ export const ENGLISH_REPLAY_REVIEW: DemoReviewSessionBlueprint = {
       },
       strength:
         'The answer separates the authoritative database from asynchronous cache repair.',
-      gap:
-        'The tolerated inconsistency window and duplicate-event behavior need clearer validation.',
+      gap: 'The tolerated inconsistency window and duplicate-event behavior need clearer validation.',
       action:
         'Name the consistency target, retry policy, idempotency key, dead-letter action, and alert threshold.',
       competency: 'data consistency and cache reliability',
@@ -269,8 +267,7 @@ export const ENGLISH_REPLAY_REVIEW: DemoReviewSessionBlueprint = {
       },
       strength:
         'The answer distinguishes consumer lag from duplicate side effects and includes downstream capacity.',
-      gap:
-        'It could define how partition skew and retry storms are distinguished from a general throughput shortage.',
+      gap: 'It could define how partition skew and retry storms are distinguished from a general throughput shortage.',
       action:
         'Compare lag, processing time, retry rate, partition ownership, and downstream latency before scaling.',
       competency: 'Kafka operations and message reliability',
@@ -288,8 +285,7 @@ export const ENGLISH_REPLAY_REVIEW: DemoReviewSessionBlueprint = {
       },
       strength:
         'The answer gives a clear timeline, personal role, evidence, recovery action, and follow-up.',
-      gap:
-        'The impact window and the measured recovery result would make the incident evidence more concrete.',
+      gap: 'The impact window and the measured recovery result would make the incident evidence more concrete.',
       action:
         'Add affected traffic, time to mitigate, the recovery metric, and how the follow-up drill passed.',
       competency: 'incident leadership and operational ownership',
@@ -307,8 +303,7 @@ export const ENGLISH_REPLAY_REVIEW: DemoReviewSessionBlueprint = {
       },
       strength:
         'The answer covers gradual migration, traffic control, and disaster-recovery exercises.',
-      gap:
-        'It does not yet define recovery objectives, write-conflict handling, split-brain prevention, dependencies, or failback criteria.',
+      gap: 'It does not yet define recovery objectives, write-conflict handling, split-brain prevention, dependencies, or failback criteria.',
       action:
         'Set recovery objectives first, then specify data ownership, traffic gates, dependencies, and failback verification.',
       competency: 'multi-region disaster-recovery design',

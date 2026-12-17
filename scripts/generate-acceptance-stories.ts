@@ -4,9 +4,12 @@ import { resolve } from 'node:path';
 import {
   ACCEPTANCE_GROUPS,
   ACCEPTANCE_SCENES,
+  DEFERRED_SUBSCRIPTION_TEST_TAG,
 } from '../src/renderer/dev/storybook/fullApplicationAcceptanceMatrix';
 
 const checkOnly = process.argv.includes('--check');
+const quoteSingle = (value: string) =>
+  `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
 let failed = false;
 for (const group of ACCEPTANCE_GROUPS) {
   const entries = Object.entries(ACCEPTANCE_SCENES).filter(([, scene]) =>
@@ -34,6 +37,19 @@ for (const group of ACCEPTANCE_GROUPS) {
         `export const ${exportName} = {`,
         `  ...acceptanceStoryFactory('${id}'),`,
         `  name: '${scene.label}',`,
+        ...(scene.testSkipReason
+          ? [
+              `  tags: ['${DEFERRED_SUBSCRIPTION_TEST_TAG}'],`,
+              '  parameters: {',
+              '    docs: {',
+              '      description: {',
+              '        story:',
+              `          ${quoteSingle(scene.testSkipReason)},`,
+              '      },',
+              '    },',
+              '  },',
+            ]
+          : []),
         `  play: acceptanceStoryFactory('${id}').play,`,
         '};',
       ].join('\n');

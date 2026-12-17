@@ -6,10 +6,11 @@ describe('完整应用英文回放夹具', () => {
   it('英文故事中的会话、问答与复盘内容均使用英文', async () => {
     const store = await createMemoryReplayStore('normal', 'en');
     const session = [...store.sessions.values()].find(item =>
-      item.id.includes('bilibili-backend')
+      item.id.includes('platform-b-backend')
     );
     expect(session).toBeDefined();
-    expect(session?.title).toBe('[Full Demo] Bilibili · Backend Engineer');
+    expect(session?.id).toBe('demo-platform-b-backend-001');
+    expect(session?.title).toBe('[Full Demo] Platform B · Backend Engineer');
 
     const cards = [...(store.cards.get(session?.id ?? '')?.values() ?? [])];
     expect(cards).toHaveLength(5);
@@ -21,6 +22,7 @@ describe('完整应用英文回放夹具', () => {
       /"label":"第 \d+ 题"/g,
       ''
     );
+    expect(visibleFixtureText).toContain('Platform B');
     const remainingChinese = visibleFixtureText.match(
       /.{0,48}[\u3400-\u9fff].{0,48}/g
     );

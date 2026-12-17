@@ -34,7 +34,7 @@ export const reviewPlanWorkspaceReadyFixture: ReviewPlanLibraryDisplayModel = {
     selectedPlanIds: [],
     matchingPlanIds: [
       'plan-backend',
-      'plan-bilibili',
+      'plan-platform-b',
       'plan-redbook',
       'plan-product',
       'plan-general',
@@ -52,7 +52,7 @@ export const reviewPlanWorkspaceReadyFixture: ReviewPlanLibraryDisplayModel = {
         count: 5,
         planIds: [
           'plan-backend',
-          'plan-bilibili',
+          'plan-platform-b',
           'plan-redbook',
           'plan-product',
           'plan-general',
@@ -103,7 +103,7 @@ export const reviewPlanWorkspaceReadyFixture: ReviewPlanLibraryDisplayModel = {
           true
         ),
         createPlan(
-          'plan-bilibili',
+          'plan-platform-b',
           '某B后端 · 系统设计强化',
           'active',
           '进行中',

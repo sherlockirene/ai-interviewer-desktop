@@ -50,7 +50,7 @@ describe('验收宿主生命周期', () => {
       });
       expect(sessions).toHaveLength(1);
       expect(sessions?.[0]?.title).toBe(
-        '[Full Demo] Bilibili · Backend Engineer'
+        '[Full Demo] Platform B · Backend Engineer'
       );
     });
   });

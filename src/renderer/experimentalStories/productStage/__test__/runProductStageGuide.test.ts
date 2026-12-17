@@ -28,7 +28,7 @@ it('continues to the session review when the current toolbar is not collapsible'
   sessionList.dataset.productTour = 'session-list';
   const sessionRow = document.createElement('div');
   sessionRow.dataset.productTour = 'session-row';
-  sessionRow.dataset.sessionId = 'demo-bilibili-backend-001';
+  sessionRow.dataset.sessionId = 'demo-platform-b-backend-001';
   const session = document.createElement('button');
   session.textContent = '示例面试';
   sessionRow.append(session);

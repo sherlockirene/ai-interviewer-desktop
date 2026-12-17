@@ -59,7 +59,7 @@ describe('marketing tour target contract', () => {
 
   it('targets the sample session by its stable ID instead of display text', () => {
     expect(PRODUCT_TOUR_TARGETS.sampleSession).toContain(
-      '[data-session-id="demo-bilibili-backend-001"]'
+      '[data-session-id="demo-platform-b-backend-001"]'
     );
     expect(PRODUCT_TOUR_TARGETS.sampleSession).not.toContain('某B');
   });
