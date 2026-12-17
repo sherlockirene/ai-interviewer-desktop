@@ -11,5 +11,8 @@ export type MacAppIdentifierInput = {
 export const resolveMacAppIdentifier = ({
   packageName,
   authorName,
-}: MacAppIdentifierInput): string =>
-  `com.${authorName.replace(/\s+/g, '-')}.${packageName}`.toLowerCase();
+}: MacAppIdentifierInput): string => {
+  // 与打包器保持一致，移除本地化作者名中的非 Bundle ID 字符。
+  const author = authorName.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9.-]/g, '');
+  return `com.${author}.${packageName}`.toLowerCase();
+};

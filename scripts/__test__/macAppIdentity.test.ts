@@ -14,3 +14,12 @@ describe('macOS app identity', () => {
     ).toBe('com.dalton-menezes.ai-interviewer');
   });
 });
+
+it('matches the packaged SimpleLoop identifier for the localized author', () => {
+  expect(
+    resolveMacAppIdentifier({
+      packageName: 'ai-interviewer',
+      authorName: '面试舱（SimpleLoop）',
+    })
+  ).toBe('com.simpleloop.ai-interviewer');
+});
