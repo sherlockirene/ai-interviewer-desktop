@@ -2,7 +2,7 @@
   "displayName": "面试舱",
   "name": "ai-interviewer",
   "description": "Desktop interview assistant for capture, OCR, and AI-guided answers",
-  "version": "0.2.20",
+  "version": "0.2.21",
   "private": true,
   "engines": {
     "node": ">=20.19.0"

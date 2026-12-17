@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.2.21",
+    "date": "2026-12-17",
+    "changes": [
+      "完善 Windows 与 macOS 多架构安装包发布，应用更新优先使用 GitHub，连接失败时回退 OSS"
+    ]
+  },
+  {
     "version": "0.2.20",
     "date": "2026-12-07",
     "changes": [
