@@ -8,9 +8,10 @@ import { valid as validSemver } from 'semver';
 
 import type { Logger } from 'lib/logger/Logger';
 import { UPDATE_IPC_CHANNELS } from 'shared/update/ipc';
-import type { UpdateState } from 'shared/update/types';
+import type { UpdateSource, UpdateState } from 'shared/update/types';
 import { setWindowsQuitRequested } from '../lifecycle/windowsQuitIntent';
 import {
+  GITHUB_UPDATE_FEED,
   createUpdateSourceFailover,
   resolveMacFallbackArtifactUrl,
   resolveMacFallbackFeedUrl,
@@ -88,6 +89,10 @@ type RegisterAutoUpdateInput = {
     handler: () => Promise<UpdateState> | UpdateState
   ) => void;
   registerInstallHandler?: (handler: () => Promise<boolean> | boolean) => void;
+  registerGetSourceHandler?: (handler: () => UpdateSource) => void;
+  registerSetSourceHandler?: (
+    handler: (source: unknown) => UpdateSource
+  ) => void;
   registerCheckHandler?: (handler: () => Promise<void> | void) => void;
 };
 
@@ -238,6 +243,14 @@ export const registerAutoUpdate = ({
   registerCheckHandler = handler => {
     ipcMain.handle(UPDATE_IPC_CHANNELS.checkForUpdates, handler);
   },
+  registerGetSourceHandler = handler => {
+    ipcMain.handle(UPDATE_IPC_CHANNELS.getSource, () => handler());
+  },
+  registerSetSourceHandler = handler => {
+    ipcMain.handle(UPDATE_IPC_CHANNELS.setSource, (_event, source) =>
+      handler(source)
+    );
+  },
   schedule = (task, delayMs) => {
     setTimeout(task, delayMs);
   },
@@ -258,6 +271,8 @@ export const registerAutoUpdate = ({
     process.env.ELECTRON_UPDATE_PROVIDER === 'generic' || !fallbackFeedUrl
       ? null
       : createUpdateSourceFailover({ updater, fallbackFeedUrl });
+  let selectedSource: UpdateSource =
+    process.env.ELECTRON_UPDATE_PROVIDER === 'generic' ? 'oss' : 'github';
   let updateOperationInFlight = false;
 
   const getStateSummary = (state: UpdateState) => {
@@ -308,6 +323,16 @@ export const registerAutoUpdate = ({
       });
       return;
     }
+    if (
+      currentState.status === 'downloaded' &&
+      enriched.status === 'upToDate'
+    ) {
+      logger.info('[update] stale state ignored', {
+        currentState: getStateSummary(currentState),
+        nextState: getStateSummary(enriched),
+      });
+      return;
+    }
     const previousState = currentState;
     currentState = enriched;
     logger.info('[update] state changed', {
@@ -319,13 +344,22 @@ export const registerAutoUpdate = ({
   };
 
   const checkForUpdates = async (): Promise<unknown> => {
+    if (selectedSource === 'oss' && !fallbackFeedUrl) {
+      publishState({
+        status: 'error',
+        message: 'update_oss_source_unavailable',
+      });
+      return;
+    }
     updateOperationInFlight = true;
     try {
       const result = await (updateSources
-        ? updateSources.checkForUpdates()
+        ? updateSources.checkForUpdates(selectedSource)
         : updater.checkForUpdates());
-      if (updateSources?.activeSource === 'oss') {
-        logger.warn('[update] GitHub feed unavailable; OSS feed used');
+      if (updateSources && updateSources.activeSource !== selectedSource) {
+        logger.warn(
+          '[update] selected update source unavailable; backup feed used'
+        );
       }
       return result;
     } catch {
@@ -343,19 +377,24 @@ export const registerAutoUpdate = ({
     dmgPath: string,
     onProgress: (percent: number, transferred: number, total: number) => void
   ): Promise<void> => {
+    const ossDmgUrl = resolveMacFallbackArtifactUrl(
+      fallbackFeedUrl,
+      version,
+      runtimeArch
+    );
+    const preferredDmgUrl =
+      selectedSource === 'oss'
+        ? (ossDmgUrl ?? availableDmgUrl)
+        : availableDmgUrl;
+    const backupDmgUrl = selectedSource === 'oss' ? availableDmgUrl : ossDmgUrl;
     try {
-      await downloadDmg(availableDmgUrl, dmgPath, onProgress);
+      await downloadDmg(preferredDmgUrl, dmgPath, onProgress);
     } catch (primaryError) {
-      const fallbackDmgUrl = resolveMacFallbackArtifactUrl(
-        fallbackFeedUrl,
-        version,
-        runtimeArch
-      );
-      if (!fallbackDmgUrl || updateSources?.activeSource === 'oss') {
+      if (!backupDmgUrl || backupDmgUrl === preferredDmgUrl) {
         throw primaryError;
       }
-      logger.warn('[update] GitHub DMG download failed; trying OSS');
-      await downloadDmg(fallbackDmgUrl, dmgPath, onProgress);
+      logger.warn('[update] preferred DMG download failed; trying backup');
+      await downloadDmg(backupDmgUrl, dmgPath, onProgress);
     }
   };
 
@@ -400,7 +439,7 @@ export const registerAutoUpdate = ({
       updateOperationInFlight = true;
       void (
         updateSources
-          ? updateSources.downloadUpdate()
+          ? updateSources.downloadUpdate(selectedSource)
           : updater.downloadUpdate()
       )
         .catch(() => {
@@ -442,6 +481,20 @@ export const registerAutoUpdate = ({
 
   registerGetStateHandler(async () => currentState);
   registerInstallHandler(async () => installUpdate());
+  registerGetSourceHandler(() => selectedSource);
+  registerSetSourceHandler(source => {
+    if (source === 'github' || source === 'oss') {
+      selectedSource = source;
+      if (!updateSources) {
+        if (source === 'oss' && fallbackFeedUrl) {
+          updater.setFeedURL({ provider: 'generic', url: fallbackFeedUrl });
+        } else if (source === 'github') {
+          updater.setFeedURL(GITHUB_UPDATE_FEED);
+        }
+      }
+    }
+    return selectedSource;
+  });
   registerCheckHandler(async () => {
     void checkForUpdates().catch(() => undefined);
   });
@@ -594,7 +647,7 @@ export const registerAutoUpdate = ({
   });
 
   updater.on('update-not-available', () => {
-    publishState({ status: 'idle' });
+    publishState({ status: 'upToDate' });
     logger.info('[update] no update available');
   });
 

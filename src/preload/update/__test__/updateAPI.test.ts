@@ -53,4 +53,20 @@ describe('createUpdateAPI', () => {
 
     expect(invokeMock).toHaveBeenCalledWith(UPDATE_IPC_CHANNELS.checkForUpdates);
   });
+
+  it('reads and changes the selected update source over IPC', async () => {
+    invokeMock.mockClear();
+    invokeMock.mockResolvedValueOnce('oss').mockResolvedValueOnce('github');
+    const api = createUpdateAPI();
+
+    await expect(api.getSource()).resolves.toBe('oss');
+    await expect(api.setSource('github')).resolves.toBe('github');
+
+    expect(invokeMock).toHaveBeenNthCalledWith(1, UPDATE_IPC_CHANNELS.getSource);
+    expect(invokeMock).toHaveBeenNthCalledWith(
+      2,
+      UPDATE_IPC_CHANNELS.setSource,
+      'github'
+    );
+  });
 });

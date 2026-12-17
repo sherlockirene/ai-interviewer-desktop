@@ -3,9 +3,12 @@ import { BrowserWindow, app, ipcMain } from 'electron';
 import { autoUpdater } from 'electron-updater';
 import type { Logger } from 'lib/logger/Logger';
 import { UPDATE_IPC_CHANNELS } from 'shared/update/ipc';
-import type { UpdateState } from 'shared/update/types';
+import type { UpdateSource, UpdateState } from 'shared/update/types';
 import { setUpdateQuitRequested } from './updateQuitIntent';
-import { createUpdateSourceFailover } from './updateSourceFailover';
+import {
+  GITHUB_UPDATE_FEED,
+  createUpdateSourceFailover,
+} from './updateSourceFailover';
 
 type WindowsUpdaterEvent =
   | 'checking-for-update'
@@ -37,7 +40,7 @@ export interface WindowsAutoUpdateOptions {
   getVersion?: () => string;
   beforeInstall?: () => Promise<void>;
   broadcast?: (state: UpdateState) => void;
-  handle?: (channel: string, callback: () => unknown) => void;
+  handle?: (channel: string, callback: (...args: unknown[]) => unknown) => void;
   schedule?: (callback: () => void, delay: number) => void;
   fallbackFeedUrl?: string;
 }
@@ -59,7 +62,7 @@ export const registerWindowsAutoUpdate = ({
     }
   },
   handle = (channel, callback) => {
-    ipcMain.handle(channel, () => callback());
+    ipcMain.handle(channel, (_event, ...args) => callback(...args));
   },
   schedule = (callback, delay) => {
     setTimeout(callback, delay);
@@ -70,6 +73,8 @@ export const registerWindowsAutoUpdate = ({
     process.env.ELECTRON_UPDATE_PROVIDER === 'generic' || !fallbackFeedUrl
       ? null
       : createUpdateSourceFailover({ updater, fallbackFeedUrl });
+  let selectedSource: UpdateSource =
+    process.env.ELECTRON_UPDATE_PROVIDER === 'generic' ? 'oss' : 'github';
   let state: UpdateState = { status: 'idle', currentVersion: getVersion() };
   let targetVersion: string | undefined;
   let checkInFlight: Promise<void> | undefined;
@@ -88,12 +93,16 @@ export const registerWindowsAutoUpdate = ({
       state.status === 'downloading'
     )
       return;
+    if (selectedSource === 'oss' && !fallbackFeedUrl) {
+      publish({ status: 'error', message: 'update_oss_source_unavailable' });
+      return;
+    }
     if (checkInFlight) return checkInFlight;
     publish({ status: 'checking' });
     const operation = Promise.resolve()
       .then(() =>
         updateSources
-          ? updateSources.checkForUpdates()
+          ? updateSources.checkForUpdates(selectedSource)
           : updater.checkForUpdates()
       )
       .then(() => undefined)
@@ -102,8 +111,10 @@ export const registerWindowsAutoUpdate = ({
           publish({ status: 'error', message: 'update_check_failed' });
       })
       .then(() => {
-        if (updateSources?.activeSource === 'oss') {
-          logger.warn('[update] GitHub feed unavailable; OSS feed used');
+        if (updateSources && updateSources.activeSource !== selectedSource) {
+          logger.warn(
+            '[update] selected update source unavailable; backup feed used'
+          );
         }
       });
     checkInFlight = operation;
@@ -120,10 +131,12 @@ export const registerWindowsAutoUpdate = ({
       downloadInFlight = true;
       try {
         await (updateSources
-          ? updateSources.downloadUpdate()
+          ? updateSources.downloadUpdate(selectedSource)
           : updater.downloadUpdate());
-        if (updateSources?.activeSource === 'oss') {
-          logger.warn('[update] GitHub download unavailable; OSS package used');
+        if (updateSources && updateSources.activeSource !== selectedSource) {
+          logger.warn(
+            '[update] selected update source unavailable; backup package used'
+          );
         }
       } catch {
         if (!isDownloaded())
@@ -149,6 +162,20 @@ export const registerWindowsAutoUpdate = ({
   };
 
   handle(UPDATE_IPC_CHANNELS.getState, () => state);
+  handle(UPDATE_IPC_CHANNELS.getSource, () => selectedSource);
+  handle(UPDATE_IPC_CHANNELS.setSource, source => {
+    if (source === 'github' || source === 'oss') {
+      selectedSource = source;
+      if (!updateSources) {
+        if (source === 'oss' && fallbackFeedUrl) {
+          updater.setFeedURL({ provider: 'generic', url: fallbackFeedUrl });
+        } else if (source === 'github') {
+          updater.setFeedURL(GITHUB_UPDATE_FEED);
+        }
+      }
+    }
+    return selectedSource;
+  });
   handle(UPDATE_IPC_CHANNELS.checkForUpdates, check);
   handle(UPDATE_IPC_CHANNELS.installUpdate, installUpdate);
   if (isEnabled) {
@@ -187,7 +214,7 @@ export const registerWindowsAutoUpdate = ({
     });
     updater.on('update-not-available', () => {
       if (state.status !== 'downloaded' && state.status !== 'downloading')
-        publish({ status: 'idle' });
+        publish({ status: 'upToDate' });
     });
     updater.on('error', () => {
       if (checkInFlight || downloadInFlight) return;

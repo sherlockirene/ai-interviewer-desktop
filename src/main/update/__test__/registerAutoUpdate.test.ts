@@ -1,5 +1,5 @@
 // Unit tests for main-process auto-update orchestration.
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { app } from 'electron';
 
@@ -123,6 +123,10 @@ describe('registerAutoUpdate', () => {
       }
     );
     checkDmgExists = vi.fn().mockReturnValue(null);
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it('skips auto update in development mode when dev-update is disabled', () => {
@@ -373,12 +377,47 @@ describe('registerAutoUpdate', () => {
     updater.emit('error', new Error('network_failed'));
 
     expect(broadcastState).toHaveBeenNthCalledWith(1, { status: 'checking', currentVersion: '0.1.0' });
-    expect(broadcastState).toHaveBeenNthCalledWith(2, { status: 'idle', currentVersion: '0.1.0' });
+    expect(broadcastState).toHaveBeenNthCalledWith(2, { status: 'upToDate', currentVersion: '0.1.0' });
     expect(broadcastState).toHaveBeenNthCalledWith(3, {
       status: 'error',
       message: 'network_failed',
       currentVersion: '0.1.0',
     });
+  });
+
+  it('checks updates from the source selected in settings', async () => {
+    vi.stubEnv('ELECTRON_UPDATE_PROVIDER', 'github');
+    let getSource: (() => string) | undefined;
+    let setSource: ((source: unknown) => string) | undefined;
+    let checkForUpdates: (() => Promise<void> | void) | undefined;
+    registerAutoUpdate({
+      logger,
+      updater,
+      isDev: false,
+      isPackaged: true,
+      updateFallbackBaseUrl: 'https://oss.example.com/releases/latest',
+      registerGetSourceHandler: handler => {
+        getSource = handler;
+      },
+      registerSetSourceHandler: handler => {
+        setSource = handler;
+      },
+      registerCheckHandler: handler => {
+        checkForUpdates = handler;
+      },
+      schedule,
+      broadcastState,
+    });
+
+    expect(getSource?.()).toBe('github');
+    expect(setSource?.('oss')).toBe('oss');
+    await checkForUpdates?.();
+
+    expect(updater.setFeedURL).toHaveBeenCalledWith({
+      provider: 'generic',
+      url: `https://oss.example.com/releases/latest${HOST_ARCH === 'x64' ? '/x64' : ''}`,
+    });
+    expect(updater.checkForUpdates).toHaveBeenCalledOnce();
   });
 
   it('keeps downloaded state when stale updater events arrive later', () => {
@@ -827,6 +866,43 @@ describe('registerAutoUpdate', () => {
     );
     await vi.waitFor(() =>
       expect(autoUpdate.getState().status).toBe('downloaded')
+    );
+  });
+
+  it('downloads the Mac DMG from the source selected in settings', async () => {
+    const manualDownloadDmg = vi.fn().mockResolvedValue(undefined);
+    let setSource: ((source: unknown) => string) | undefined;
+    const autoUpdate = registerAutoUpdate({
+      logger,
+      updater,
+      isDev: false,
+      isPackaged: true,
+      signingMode: 'ad-hoc',
+      updateFallbackBaseUrl: 'https://oss.example.com/releases/latest',
+      downloadDmg: manualDownloadDmg,
+      registerSetSourceHandler: handler => {
+        setSource = handler;
+      },
+      schedule,
+      broadcastState,
+    });
+    const version = '0.3.1';
+    setSource?.('oss');
+
+    updater.emit('update-available', {
+      version,
+      files: [
+        {
+          url: `https://github.com/sherlockirene/ai-interviewer-desktop/releases/download/v${version}/ai-interviewer-v${version}-mac-${HOST_ARCH}.zip`,
+        },
+      ],
+    });
+    autoUpdate.installUpdate();
+
+    expect(manualDownloadDmg).toHaveBeenCalledWith(
+      `https://oss.example.com/releases/v${version}/ai-interviewer-v${version}-mac-${HOST_ARCH}.dmg`,
+      expect.stringContaining(`ai-interviewer-v${version}-mac-${HOST_ARCH}.dmg`),
+      expect.any(Function)
     );
   });
 

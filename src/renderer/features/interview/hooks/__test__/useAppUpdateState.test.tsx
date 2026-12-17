@@ -47,6 +47,8 @@ describe('useAppUpdateState', () => {
     const listenerRefs: Array<(state: UpdateState) => void> = [];
     const updateApi = {
       getState: vi.fn().mockResolvedValue({ status: 'idle' } satisfies UpdateState),
+      getSource: vi.fn().mockResolvedValue('github'),
+      setSource: vi.fn().mockResolvedValue('github'),
       installUpdate: vi.fn(),
       checkForUpdates: vi.fn(),
       onStateChange: vi.fn((listener: (state: UpdateState) => void) => {
@@ -82,6 +84,8 @@ describe('useAppUpdateState', () => {
             resolveState = resolve;
           })
       ),
+      getSource: vi.fn().mockResolvedValue('github'),
+      setSource: vi.fn().mockResolvedValue('github'),
       installUpdate: vi.fn(),
       checkForUpdates: vi.fn(),
       onStateChange: vi.fn((listener: (state: UpdateState) => void) => {
@@ -114,6 +118,8 @@ describe('useAppUpdateState', () => {
             resolveState = resolve;
           })
       ),
+      getSource: vi.fn().mockResolvedValue('github'),
+      setSource: vi.fn().mockResolvedValue('github'),
       installUpdate: vi.fn(),
       checkForUpdates: vi.fn(),
       onStateChange: vi.fn((listener: (state: UpdateState) => void) => {

@@ -46,7 +46,7 @@ describe('Windows NSIS update flow', () => {
     const h = await createHarness();
     expect(h.updater.autoDownload).toBe(false);
     expect(h.updater.autoInstallOnAppQuit).toBe(false);
-    expect(h.ipc.size).toBe(3);
+    expect(h.ipc.size).toBe(5);
     h.emit('update-available', { version: '0.2.8-rc.2', files: [{ url: 'setup.exe' }] });
     expect(await h.installUpdate()).toBe(true);
     expect(h.updater.downloadUpdate).toHaveBeenCalledOnce();
@@ -110,6 +110,38 @@ describe('Windows NSIS update flow', () => {
       url: 'https://oss.example.com/releases/windows/x64',
     });
     expect(h.updater.checkForUpdates).toHaveBeenCalledTimes(2);
+  });
+
+  it('checks the source selected in settings and reports it to the renderer', async () => {
+    const h = await createHarness(
+      true,
+      'https://oss.example.com/releases/windows/x64'
+    );
+
+    await h.ipc.get(UPDATE_IPC_CHANNELS.setSource)?.('oss');
+    expect(await h.ipc.get(UPDATE_IPC_CHANNELS.getSource)?.()).toBe('oss');
+    await h.ipc.get(UPDATE_IPC_CHANNELS.checkForUpdates)?.();
+
+    expect(h.updater.setFeedURL).toHaveBeenCalledWith({
+      provider: 'generic',
+      url: 'https://oss.example.com/releases/windows/x64',
+    });
+    expect(h.updater.checkForUpdates).toHaveBeenCalledOnce();
+    h.emit('update-available', { version: '0.2.8-rc.2' });
+    expect(await h.installUpdate()).toBe(true);
+    expect(h.updater.downloadUpdate).toHaveBeenCalledOnce();
+  });
+
+  it('publishes an explicit up-to-date state when no update is available', async () => {
+    const h = await createHarness();
+
+    await h.ipc.get(UPDATE_IPC_CHANNELS.checkForUpdates)?.();
+    h.emit('update-not-available');
+
+    expect(h.getState()).toMatchObject({ status: 'upToDate' });
+    expect(h.broadcast).toHaveBeenLastCalledWith(
+      expect.objectContaining({ status: 'upToDate' })
+    );
   });
 
   it('rechecks and downloads the Windows update from OSS after GitHub download fails', async () => {

@@ -1,4 +1,8 @@
 // Keep GitHub Releases authoritative and retry the same update through OSS.
+import type { UpdateSource } from 'shared/update/types';
+
+export type { UpdateSource } from 'shared/update/types';
+
 export const GITHUB_UPDATE_FEED = {
   provider: 'github',
   owner: 'sherlockirene',
@@ -15,8 +19,6 @@ export type UpdateSourceUpdater = {
   checkForUpdates: () => Promise<unknown>;
   downloadUpdate: () => Promise<unknown>;
 };
-
-export type UpdateSource = 'github' | 'oss';
 
 export const resolveMacFallbackFeedUrl = (
   baseUrl: string,
@@ -39,6 +41,7 @@ export const createUpdateSourceFailover = (input: {
 }) => {
   const fallbackFeedUrl = input.fallbackFeedUrl?.trim();
   let activeSource: UpdateSource = 'github';
+  let lastCheckedSource: UpdateSource | undefined;
 
   const useGithub = () => {
     input.updater.setFeedURL(GITHUB_UPDATE_FEED);
@@ -51,22 +54,38 @@ export const createUpdateSourceFailover = (input: {
     activeSource = 'oss';
   };
 
-  const checkForUpdates = async (): Promise<unknown> => {
+  const checkForUpdates = async (
+    preferredSource: UpdateSource = 'github'
+  ): Promise<unknown> => {
+    lastCheckedSource = preferredSource;
     if (!fallbackFeedUrl) return input.updater.checkForUpdates();
 
-    useGithub();
+    if (preferredSource === 'oss') useOss();
+    else useGithub();
     try {
       return await input.updater.checkForUpdates();
     } catch {
-      useOss();
+      if (preferredSource === 'oss') useGithub();
+      else useOss();
       return input.updater.checkForUpdates();
     }
   };
 
-  const downloadUpdate = async (): Promise<unknown> => {
-    if (!fallbackFeedUrl || activeSource === 'oss') {
+  const downloadUpdate = async (
+    preferredSource: UpdateSource = 'github'
+  ): Promise<unknown> => {
+    if (!fallbackFeedUrl) {
       return input.updater.downloadUpdate();
     }
+
+    if (lastCheckedSource !== preferredSource) {
+      const selectedFeedCheck = await checkForUpdates(preferredSource);
+      if (!isUpdateAvailable(selectedFeedCheck)) {
+        throw new Error('update_not_available_from_selected_source');
+      }
+    }
+
+    if (activeSource === 'oss') return input.updater.downloadUpdate();
 
     try {
       return await input.updater.downloadUpdate();

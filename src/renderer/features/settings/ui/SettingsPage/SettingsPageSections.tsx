@@ -17,6 +17,7 @@ import { createSettingsPromptSectionSpec } from './sections/prompt';
 import { createSettingsProviderSectionSpec } from './sections/provider';
 import { createSettingsQuitConfirmSectionSpec } from './sections/quit-confirm';
 import { createSettingsShortcutSectionSpec } from './sections/shortcut';
+import { createSettingsSoftwareUpdateSectionSpec } from './sections/software-update';
 import { createSettingsStreamSectionSpec } from './sections/stream';
 import { createSettingsUiControlSectionSpec } from './sections/ui-control';
 import { SETTINGS_PAGE_TEXT } from './text/settingsPageText';
@@ -24,7 +25,7 @@ import type { SettingsPageProps } from './types/SettingsPage.types';
 
 /** 中文：只组织展示分区，不保存或推断任何 AI 能力选择。 */
 const SETTINGS_VIEW_SECTIONS: Record<string, readonly string[]> = {
-  general: ['quit-confirm', 'ui-control'],
+  general: ['quit-confirm', 'ui-control', 'software-update'],
   provider: ['provider'],
   behavior: ['behavior'],
   'knowledge-base': ['knowledge-base', 'prompt'],
@@ -103,6 +104,7 @@ export const createSettingsPageSectionSpecs = (): SettingsSectionSpec[] => {
     createSettingsPromptSectionSpec(),
     createSettingsQuitConfirmSectionSpec(),
     createSettingsUiControlSectionSpec(),
+    createSettingsSoftwareUpdateSectionSpec(),
     createSettingsShortcutSectionSpec(),
     createSettingsDiagnosticsSectionSpec(),
   ];

@@ -271,6 +271,30 @@
     }
   },
   "page": {
+    "softwareUpdate": {
+      "heading": "Version & Updates",
+      "description": "View your current version and choose an update source.",
+      "currentVersion": "Current version",
+      "checkButton": "Check for updates",
+      "checkingButton": "Checking…",
+      "retryButton": "Check again",
+      "downloadButton": "Download update",
+      "downloadingButton": "Downloading {{percent}}%",
+      "installButton": "Install update",
+      "sourceLabel": "Download source",
+      "sourceDescription": "GitHub is the default; switch to Aliyun OSS if needed.",
+      "githubSource": "GitHub Releases",
+      "ossSource": "Aliyun OSS",
+      "status": {
+        "checking": "Checking for updates…",
+        "failed": "Could not connect to the update source. Switch sources or try again later.",
+        "upToDate": "You're up to date (v{{version}}).",
+        "available": "Version v{{version}} is available.",
+        "downloading": "Downloading update v{{version}}… {{percent}}%",
+        "downloaded": "Version v{{version}} is downloaded and ready to install.",
+        "downloadProgress": "Update download progress"
+      }
+    },
     "progressive": {
       "voiceDescription": "Choose when speech is submitted and how audio is prepared.",
       "presetHeading": "Recognition profile",

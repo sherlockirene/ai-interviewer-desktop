@@ -2,12 +2,16 @@
 import { ipcRenderer } from 'electron';
 
 import { UPDATE_IPC_CHANNELS } from 'shared/update/ipc';
-import type { UpdateState } from 'shared/update/types';
+import type { UpdateSource, UpdateState } from 'shared/update/types';
 
 export const createUpdateAPI = () => {
   return {
     getState: (): Promise<UpdateState> =>
       ipcRenderer.invoke(UPDATE_IPC_CHANNELS.getState),
+    getSource: (): Promise<UpdateSource> =>
+      ipcRenderer.invoke(UPDATE_IPC_CHANNELS.getSource),
+    setSource: (source: UpdateSource): Promise<UpdateSource> =>
+      ipcRenderer.invoke(UPDATE_IPC_CHANNELS.setSource, source),
     installUpdate: (): Promise<boolean> =>
       ipcRenderer.invoke(UPDATE_IPC_CHANNELS.installUpdate),
     checkForUpdates: (): Promise<void> =>

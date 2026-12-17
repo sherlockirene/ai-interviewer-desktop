@@ -3,6 +3,7 @@ import { createI18nTextProxy } from 'i18n/proxyText';
 import { behaviorSectionText } from './behaviorSectionText';
 import { commonSectionText } from './commonSectionText';
 import { providerSectionText } from './providerSectionText';
+import { softwareUpdateSectionText } from './softwareUpdateSectionText';
 
 const SETTINGS_PAGE_TEXT_FALLBACK = {
   progressive: {
@@ -24,6 +25,7 @@ const SETTINGS_PAGE_TEXT_FALLBACK = {
     },
   },
   ...commonSectionText,
+  softwareUpdate: softwareUpdateSectionText,
   providerSettings: providerSectionText,
   advanced: behaviorSectionText,
 } as const;

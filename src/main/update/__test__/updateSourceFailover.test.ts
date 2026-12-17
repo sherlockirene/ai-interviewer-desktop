@@ -30,6 +30,23 @@ describe('update source failover', () => {
     expect(sources.activeSource).toBe('github');
   });
 
+  it('starts from the user-selected OSS source', async () => {
+    const updater = createUpdater();
+    updater.checkForUpdates.mockResolvedValue({ isUpdateAvailable: true });
+    const sources = createUpdateSourceFailover({
+      updater,
+      fallbackFeedUrl: 'https://oss.example.com/releases/latest',
+    });
+
+    await sources.checkForUpdates('oss');
+
+    expect(updater.setFeedURL).toHaveBeenCalledExactlyOnceWith({
+      provider: 'generic',
+      url: 'https://oss.example.com/releases/latest',
+    });
+    expect(sources.activeSource).toBe('oss');
+  });
+
   it('retries the update check from OSS after GitHub fails', async () => {
     const updater = createUpdater();
     updater.checkForUpdates
