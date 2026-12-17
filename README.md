@@ -1,71 +1,27 @@
+# 面试舱 · AI 面试助手
+
 [![License](https://img.shields.io/badge/license-Personal_Noncommercial-blue)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/sherlockirene/ai-interviewer-desktop?style=flat)](https://github.com/sherlockirene/ai-interviewer-desktop/stargazers)
 
-# 面试舱
+用简历和岗位要求准备模拟面试，面试中实时转写问题并获取 AI 回答建议，结束后回看追问、整理复盘笔记。
 
-源码可见，允许个人修改、编译和求职自用。未经另行授权不得商用或分发安装包。自编译客户端使用官方服务时仍适用账号、额度和计费规则。
+**AI Interview Assistant & Interview Copilot** for macOS and Windows. Practice with your résumé, follow live transcripts, and review questions and answers after each interview.
 
-[源码许可](LICENSE) · [官方发行版协议](EULA.md) · [贡献授权](CONTRIBUTING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[**下载最新版 · GitHub Releases**](https://github.com/sherlockirene/ai-interviewer-desktop/releases/latest) · [官方网站](https://www.simpleloop.cn/) · [功能介绍](#功能介绍) · [从源码运行](#quick-start) · [源码许可](LICENSE)
 
-[下载最新版 · GitHub Releases](https://github.com/sherlockirene/ai-interviewer-desktop/releases/latest) · [官网备用下载](https://www.simpleloop.cn/)
+支持 macOS（Apple Silicon / Intel）和 Windows x64。可使用 Ollama 本地模型、自带 API Key（BYOK）或官方服务。
 
-一款为真实面试场景设计的桌面级辅助工具。  
+> 源码允许个人非商业修改、编译和求职自用。未经另行授权不得商用或分发安装包。自编译客户端使用官方服务时仍适用账号、额度和计费规则。
 
-> 它不会打断会议，也不会替你“代答”，  
-> 不会替你做决定，也不会声称知道所有答案；  
+[官方发行版协议](EULA.md) · [贡献授权](CONTRIBUTING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
-**但它让你在关键时刻，能更快走到答案的边缘。**
+## 功能介绍
 
----
-
-## 它可能适合你，如果你…
-
-### 🧑‍💻 作为用户（User / Interviewee）
-
-- 需要在技术 / 产品 / 行为面试中快速理解复杂问题  
-- 希望在远程会议中，迅速抓住重点，整理思路，给出答案，而不是低头查资料  
-- 面对多轮追问或即兴提问时，希望有辅助思路提示  
-- 面试结束后需要快速生成回顾摘要或复盘材料  
-- 想把会议语音、问题、建议统一整理、存档并可重访
-
-### 👨‍🔧 作为开发者（Developer / Contributor）
-
-- 对“工程质量比炫技更重要”的工具有偏好  
-- 想参与一个边界清晰、结构克制的 Electron 项目  
-- 期待参与一个与 AI 深度协作的工程化实践，让 AI 在文档、提示与内容生成中成为高效的生产力伙伴。
-
-如果以上描述让你点了下头，那你大概来对地方了。
-
----
-
-## 我们希望做到：
-
-- 🎙 **实时语音转写**  
-  把现场语音实时转成文字，让你专注听懂问题而不再费力记录。
-
-- 🔔 **关键词唤醒触发 AI**  
-  通过特定关键词自动唤醒 AI 参考回答，让系统在关键时刻更贴心，而不是每次都打断你的思路。
-
-- 🧠 **记忆与智能检索**
-  支持跨会话的**短期与长期记忆**能力，**RAG搜索**，允许接入**自定义知识库**。  
-  给软件装上“记忆 + 大脑”：不只是记住重点，还能翻阅历史线索，让 AI 给出贴近上下文的建议。
-
-- 📦 **定制知识库接入**  
-  支持把自己的知识库扩展到体系中，让参考回答更贴合你的场景与习惯。
-
-- 🤖 **AI 参考回答**  
-  把全球的 AI 当作你的外接大脑，帮你丰富思路，但不替你做决定。
-
-- 🖥 **桌面级运行**  
-  始终独立于会议软件之外，随时隐藏，只在需要时伸出援手。
-
-- 🧩 **清晰的应用层架构**  
-  结构分明，便于实验、调试和扩展，而不是一坨看不懂的业务堆栈。
-
-我们更关心它在关键时刻是否可靠，  
-而不是功能列表是否热闹。
-
----
+| 使用场景 | 你可以做什么 |
+| --- | --- |
+| 面试准备 | 把简历、项目经历和岗位资料加入个人知识库，通过模拟面试练习回答。 |
+| 实时辅助 | 用语音识别实时转写问题，结合上下文和知识库检索（RAG）获取回答思路。 |
+| 面试复盘 | 回看问题、追问和回答，把需要改进的部分加入后续练习。 |
 
 ## Quick Start
 请使用node 20
