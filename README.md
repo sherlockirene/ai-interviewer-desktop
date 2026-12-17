@@ -10,55 +10,31 @@
 </p>
 <p align="center"><strong><a href="https://github.com/sherlockirene/ai-interviewer-desktop/releases/latest">下载 Windows / macOS 版</a></strong> · <a href="https://www.simpleloop.cn/">官网备用下载</a> · <a href="#下载安装">安装指南</a> · <a href="#开发者专区">从源码运行</a></p>
 
-![面试舱复习计划，查看练习进度、能力评分和下一次复习时间](assets/screenshots/07-review-plan.png)
-
 ## 功能介绍
 
-### 面试前 · 找出最值得准备的项目
+**面试准备与实时辅助**　对照简历和岗位要求准备模拟面试，实时转写对话，结合个人知识库获取 AI 回答建议。
 
-把简历和职位描述放在一起，看看岗位要求与你的经历有哪些交集。把相关项目资料加入个人知识库，围绕其中的技术难点练习追问。
+<p align="center">
+  <a href="assets/screenshots/01-interview-preparation.png"><img src="assets/screenshots/01-interview-preparation.png" width="32%" alt="面试主界面，简历与岗位要求"></a>
+  <a href="assets/screenshots/02-live-transcription.png"><img src="assets/screenshots/02-live-transcription.png" width="32%" alt="实时语音转写"></a>
+  <a href="assets/screenshots/03-ai-answer-cards.png"><img src="assets/screenshots/03-ai-answer-cards.png" width="32%" alt="AI 回答卡片"></a>
+</p>
 
-![简历要点与岗位要求并排对照](assets/screenshots/01-interview-preparation.png)
+**面试复盘**　回看每道题的回答，结合能力分析和整场报告，找出需要补充的细节。
 
-### 面试中 · 跟上追问，理清回答思路
+<p align="center">
+  <a href="assets/screenshots/04-question-review.png"><img src="assets/screenshots/04-question-review.png" width="32%" alt="单题复盘"></a>
+  <a href="assets/screenshots/05-review-analysis.png"><img src="assets/screenshots/05-review-analysis.png" width="32%" alt="能力分析"></a>
+  <a href="assets/screenshots/06-session-report.png"><img src="assets/screenshots/06-session-report.png" width="32%" alt="整场面试报告"></a>
+</p>
 
-实时语音识别将对话转成文字。遇到长问题，可以结合上下文和知识库检索（RAG）整理回答要点。遇到图片题，可以直接发送截图或先用 OCR 提取文字。
+**持续练习**　把难题加入复习计划，先独立作答，再对照参考答案查看进步。
 
-![AI 回答卡片展示摘要、要点和详细解释](assets/screenshots/03-ai-answer-cards.png)
-
-<details>
-<summary>查看语音采集和提问界面</summary>
-
-![语音采集状态和提问输入区](assets/screenshots/02-live-transcription.png)
-
-</details>
-
-### 面试后 · 找到回答中缺少的证据
-
-从整场报告看哪些问题影响最大，再回到单题，对照实际回答和改进建议。例如，讲清了多机房迁移步骤，却漏掉了如何验证数据一致性，就可以把验证方案单独拿出来练习。
-
-![整场面试复盘报告与逐题表现](assets/screenshots/06-session-report.png)
-
-<details>
-<summary>查看单题复盘和能力分析</summary>
-
-![单题复盘的五维能力雷达图](assets/screenshots/04-question-review.png)
-![各维度得分和改进建议](assets/screenshots/05-review-analysis.png)
-
-</details>
-
-### 持续练习 · 先自己回答，再对照参考答案
-
-把难题加入复习计划。按计划重新作答，查看参考答案，跟踪同一道题在多次练习中的变化。
-
-![练习时先独立作答](assets/screenshots/08-practice-answer.png)
-
-<details>
-<summary>查看参考答案和练习记录</summary>
-
-![卡片成长详情与参考答案](assets/screenshots/09-reveal-answer.png)
-
-</details>
+<p align="center">
+  <a href="assets/screenshots/07-review-plan.png"><img src="assets/screenshots/07-review-plan.png" width="32%" alt="复习计划"></a>
+  <a href="assets/screenshots/08-practice-answer.png"><img src="assets/screenshots/08-practice-answer.png" width="32%" alt="独立作答"></a>
+  <a href="assets/screenshots/09-reveal-answer.png"><img src="assets/screenshots/09-reveal-answer.png" width="32%" alt="参考答案与练习记录"></a>
+</p>
 
 ## 下载安装
 
