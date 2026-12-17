@@ -1,0 +1,201 @@
+name: Retry OSS release mirror
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published version tag to mirror, for example v0.2.21
+        required: true
+        type: string
+      source_run_id:
+        description: Successful package build run ID whose artifacts should be reused
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: retry-oss-release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Mirror existing packages to OSS
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Checkout current release tooling
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Validate source build and published release
+        id: source
+        uses: actions/github-script@v9
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process');
+            const tag = process.env.RELEASE_TAG;
+            const sourceRunId = Number(process.env.SOURCE_RUN_ID);
+            const { owner, repo } = context.repo;
+            const fullName = `${owner}/${repo}`;
+
+            if (fullName !== 'sherlockirene/ai-interviewer-desktop') {
+              throw new Error('recovery_repository_invalid');
+            }
+            if (context.ref !== 'refs/heads/main') {
+              throw new Error('recovery_must_run_from_main');
+            }
+            if (!/^v\d+\.\d+\.\d+$/.test(tag || '')) {
+              throw new Error('recovery_tag_invalid');
+            }
+            if (!Number.isSafeInteger(sourceRunId) || sourceRunId <= 0) {
+              throw new Error('recovery_source_run_id_invalid');
+            }
+
+            const tagCommit = execFileSync(
+              'git',
+              ['rev-parse', `${tag}^{commit}`],
+              { encoding: 'utf8' }
+            ).trim();
+            const { data: sourceRun } = await github.rest.actions.getWorkflowRun({
+              owner,
+              repo,
+              run_id: sourceRunId,
+            });
+            const { data: sourceWorkflow } = await github.rest.actions.getWorkflow({
+              owner,
+              repo,
+              workflow_id: sourceRun.workflow_id,
+            });
+
+            if (
+              sourceWorkflow.path !== '.github/workflows/release.yml' ||
+              sourceRun.event !== 'push' ||
+              sourceRun.head_branch !== tag ||
+              sourceRun.head_sha !== tagCommit ||
+              sourceRun.repository?.full_name !== fullName
+            ) {
+              throw new Error('recovery_source_run_mismatch');
+            }
+
+            const jobs = await github.paginate(
+              github.rest.actions.listJobsForWorkflowRun,
+              { owner, repo, run_id: sourceRunId, per_page: 100 }
+            );
+            const requiredJobs = [
+              'Prepare pinned Qdrant runtime',
+              'visual-acceptance / acceptance',
+              'macOS Apple Silicon',
+              'macOS Intel',
+              'Windows x64',
+            ];
+            for (const name of requiredJobs) {
+              const job = jobs.find((candidate) => candidate.name === name);
+              if (job?.conclusion !== 'success') {
+                throw new Error(`recovery_source_job_not_successful: ${name}`);
+              }
+            }
+
+            const artifacts = await github.paginate(
+              github.rest.actions.listWorkflowRunArtifacts,
+              { owner, repo, run_id: sourceRunId, per_page: 100 }
+            );
+            for (const platform of ['macos-arm64', 'macos-x64', 'windows-x64']) {
+              const expectedName = `desktop-package-${platform}-${sourceRunId}`;
+              const artifact = artifacts.find((candidate) => candidate.name === expectedName);
+              if (!artifact || artifact.expired) {
+                throw new Error(`recovery_source_artifact_unavailable: ${expectedName}`);
+              }
+            }
+
+            const { data: release } = await github.rest.repos.getReleaseByTag({
+              owner,
+              repo,
+              tag,
+            });
+            if (release.draft || release.tag_name !== tag) {
+              throw new Error('recovery_release_not_published');
+            }
+
+            core.setOutput('source-run-id', String(sourceRunId));
+            core.setOutput('tag', tag);
+            core.info(`Validated ${tag} from package run ${sourceRunId}`);
+
+      - name: Download existing macOS Apple Silicon package
+        uses: actions/download-artifact@v8
+        with:
+          name: desktop-package-macos-arm64-${{ steps.source.outputs.source-run-id }}
+          run-id: ${{ steps.source.outputs.source-run-id }}
+          github-token: ${{ github.token }}
+          path: dist/
+
+      - name: Download existing macOS Intel package
+        uses: actions/download-artifact@v8
+        with:
+          name: desktop-package-macos-x64-${{ steps.source.outputs.source-run-id }}
+          run-id: ${{ steps.source.outputs.source-run-id }}
+          github-token: ${{ github.token }}
+          path: dist/
+
+      - name: Download existing Windows x64 package
+        uses: actions/download-artifact@v8
+        with:
+          name: desktop-package-windows-x64-${{ steps.source.outputs.source-run-id }}
+          run-id: ${{ steps.source.outputs.source-run-id }}
+          github-token: ${{ github.token }}
+          path: dist/
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.0.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install release tooling
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Mirror verified packages to OSS
+        env:
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+          OSS_BUCKET: interviewer-oss-releases
+          OSS_REGION: cn-hangzhou
+          RELEASE_RECOVERY_TAG: ${{ steps.source.outputs.tag }}
+          RELEASE_RECOVERY_SOURCE_RUN_ID: ${{ steps.source.outputs.source-run-id }}
+        run: pnpm release:upload-oss
+
+      - name: Delete temporary package artifacts
+        if: success()
+        uses: actions/github-script@v9
+        env:
+          SOURCE_RUN_ID: ${{ steps.source.outputs.source-run-id }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const runId = Number(process.env.SOURCE_RUN_ID);
+            const artifacts = await github.paginate(
+              github.rest.actions.listWorkflowRunArtifacts,
+              { owner, repo, run_id: runId, per_page: 100 }
+            );
+            for (const artifact of artifacts) {
+              await github.rest.actions.deleteArtifact({
+                owner,
+                repo,
+                artifact_id: artifact.id,
+              });
+              core.info(`Deleted ${artifact.name} from run ${runId}`);
+            }

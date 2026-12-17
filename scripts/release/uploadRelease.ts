@@ -1,6 +1,8 @@
 // OSS 发布入口：先检查当前目标对象，冲突时不写 feed；凭据仅在上传主机读取。
+import { statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { uploadOssArtifact } from './ossArtifactUpload';
 import { assertGitHubTagReleaseContext } from './releaseContext';
 import { resolveReleaseIdentity } from './releaseIdentity';
 import {
@@ -23,6 +25,15 @@ interface OssClient {
     key: string,
     value: string | Buffer,
     options?: { meta: Record<string, string> }
+  ) => Promise<unknown>;
+  multipartUpload: (
+    key: string,
+    path: string,
+    options: {
+      parallel: number;
+      partSize: number;
+      meta: Record<string, string>;
+    }
   ) => Promise<unknown>;
 }
 
@@ -80,6 +91,7 @@ const main = async () => {
     accessKeySecret: secret,
     bucket,
     region: `oss-${region}`,
+    secure: true,
     timeout: 300_000,
   });
   await executeReleaseUpload(plan, {
@@ -93,7 +105,7 @@ const main = async () => {
       }
     },
     putFile: async (name, path, sha256) => {
-      await client.put(name, path, { meta: { sha256 } });
+      await uploadOssArtifact(client, name, path, statSync(path).size, sha256);
     },
     putText: async (name, content) => {
       await client.put(name, Buffer.from(content));

@@ -18,10 +18,19 @@ import OSS from 'ali-oss';
 const pkg = JSON.parse(readFileSync(resolve('package.json'), 'utf-8'));
 const version = pkg.version;
 const tag = `v${version}`;
+const isTagPush =
+  process.env.GITHUB_EVENT_NAME === 'push' &&
+  process.env.GITHUB_REF === `refs/tags/${tag}`;
+const isOssRecovery =
+  process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' &&
+  process.env.GITHUB_REF === 'refs/heads/main' &&
+  process.env.GITHUB_WORKFLOW_REF ===
+    'sherlockirene/ai-interviewer-desktop/.github/workflows/retry-oss-release.yml@refs/heads/main' &&
+  process.env.RELEASE_RECOVERY_TAG === tag &&
+  /^\d+$/.test(process.env.RELEASE_RECOVERY_SOURCE_RUN_ID || '');
 const githubTagContextIsValid =
   process.env.GITHUB_ACTIONS === 'true' &&
-  process.env.GITHUB_EVENT_NAME === 'push' &&
-  process.env.GITHUB_REF === `refs/tags/${tag}` &&
+  (isTagPush || isOssRecovery) &&
   process.env.GITHUB_REPOSITORY === 'sherlockirene/ai-interviewer-desktop';
 
 if (!githubTagContextIsValid) {
@@ -67,6 +76,7 @@ const client = new OSS({
   accessKeySecret: OSS_ACCESS_KEY_SECRET,
   region: `oss-${OSS_REGION}`,
   bucket: OSS_BUCKET,
+  secure: true,
   timeout: 300_000, // 5 minutes — large DMG/ZIP uploads need extended timeout
 });
 

@@ -91,6 +91,9 @@ const BASE_ENV = {
   GITHUB_EVENT_NAME: "push",
   GITHUB_REF: `refs/tags/v${VERSION}`,
   GITHUB_REPOSITORY: "sherlockirene/ai-interviewer-desktop",
+  GITHUB_WORKFLOW_REF: "",
+  RELEASE_RECOVERY_TAG: "",
+  RELEASE_RECOVERY_SOURCE_RUN_ID: "",
 };
 
 function setEnv(overrides: Record<string, string> = {}) {
@@ -239,6 +242,51 @@ describe("upload-to-oss", () => {
     expect(ossConstructorArgs.length).toBeGreaterThanOrEqual(1);
     const opts = ossConstructorArgs[0];
     expect(opts).toHaveProperty("timeout", 300_000);
+    expect(opts).toHaveProperty("secure", true);
+  });
+
+  it("allows OSS pointer publication from the explicit recovery workflow", async () => {
+    setEnv({
+      GITHUB_EVENT_NAME: 'workflow_dispatch',
+      GITHUB_REF: 'refs/heads/main',
+      GITHUB_WORKFLOW_REF:
+        'sherlockirene/ai-interviewer-desktop/.github/workflows/retry-oss-release.yml@refs/heads/main',
+      RELEASE_RECOVERY_TAG: `v${VERSION}`,
+      RELEASE_RECOVERY_SOURCE_RUN_ID: '49973244372',
+    });
+
+    await runUpload();
+
+    expect(putCalls.map(call => call.name)).toContain(
+      'releases/latest/x64/latest-mac.yml'
+    );
+  });
+
+  it("rejects workflow dispatch from any other workflow", () => {
+    try {
+      execFileSync("node", [SCRIPT_PATH], {
+        cwd: process.cwd(),
+        env: {
+          ...process.env,
+          ...BASE_ENV,
+          OSS_ACCESS_KEY_ID: "",
+          OSS_ACCESS_KEY_SECRET: "",
+          GITHUB_EVENT_NAME: 'workflow_dispatch',
+          GITHUB_REF: 'refs/heads/main',
+          GITHUB_WORKFLOW_REF:
+            'sherlockirene/ai-interviewer-desktop/.github/workflows/release.yml@refs/heads/main',
+          RELEASE_RECOVERY_TAG: `v${VERSION}`,
+          RELEASE_RECOVERY_SOURCE_RUN_ID: '49973244372',
+        },
+        encoding: "utf8",
+        stdio: "pipe",
+      });
+      throw new Error("expected script to fail");
+    } catch (error: unknown) {
+      expect((error as { stderr?: string }).stderr ?? "").toContain(
+        "oss_upload_tag_ci_required"
+      );
+    }
   });
 
   // ── 上传逻辑 ──

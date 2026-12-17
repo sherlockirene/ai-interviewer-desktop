@@ -52,6 +52,8 @@ describe('tag release identity', () => {
         return [
           'scripts/release/uploadRelease.ts',
           'scripts/release/__test__/releaseUploadPlan.test.ts',
+          'scripts/upload-to-oss.mjs',
+          '.github/workflows/retry-oss-release.yml',
           'README.md',
           'docs/DESKTOP_RELEASE.md',
           'docs/product/release-macos.md',
